@@ -1,0 +1,195 @@
+"""Critical review of the results, 1 Dec 2026 (tutor feedback 24 Nov, W1): questions for Angelos, not a presentation.
+Each slide: one result, its critical reading, one question. Same helpers, palette and figures as the final deck.
+Numbers: thesis/results_numbers.md, databases/barcelona/cost_per_layout.csv, citylp_city.csv / citylp_summary.csv (67 barris),
+gain decomposition PR #193 (Porta, m2h: palette 13,859, species 5,269, placement 916), proxy vs Ladybug notes/methodology.md l.74.
+Output: slides/review_1dec/review_1dec.pptx. Run from scripts/: python make_review_1dec.py
+"""
+from pptx import Presentation
+from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.util import Inches
+from make_rm_personal import ico, ROOT, INK, MUTED, BG, HEAT, RAIN, TREE, WARN, W, H, M, rgb, tint, text, box, head, source
+from make_midterm_pechakucha import page_number
+from make_final_new import pic_h, GREY
+
+OUT = ROOT / "slides/review_1dec"
+
+
+def question(s, q, y=5.55, x=M):
+    """The question for Angelos: one accent box at the bottom."""
+    box(s, x, y, W - M - x, 1.15, tint(WARN, 0.14))
+    ico(s, "circle-help", WARN, x + 0.25, y + 0.33, 0.48)
+    text(s, x + 0.95, y, W - M - x - 1.15, 1.15, q, 17, INK, True, anchor=MSO_ANCHOR.MIDDLE)
+
+
+def reading(s, x, y, w, rows):
+    """Finding / critical reading rows: (big, small, colour)."""
+    for k, (big, small, c) in enumerate(rows):
+        text(s, x, y + k * 1.25, w, 1.2, [[(big, {"bold": True, "color": c, "size": 26})], small], 14, INK)
+
+
+def dot(s, x, y, d, c):
+    o = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x - d / 2), Inches(y - d / 2), Inches(d), Inches(d))
+    o.fill.solid(); o.fill.fore_color.rgb = rgb(c); o.line.fill.background()
+
+
+def r_title(s):
+    text(s, M, 2.3, W - 2 * M, 1.0, "Critical review of the results", 44, TREE, True, name="Title")
+    text(s, M, 3.4, W - 2 * M, 1.2, "Six questions, one per result. 1 Dec 2026, with Angelos", 22, MUTED)
+    text(s, M, 6.2, W - 2 * M, 0.4, "Giovanni Volpe · MaCAD, IAAC · Shade and Sponge", 14, MUTED, name="Mono")
+
+
+def r_glance(s):
+    head(s, "The results, in one picture", "Summer shade of the new trees, % of today: city practice vs method")
+    rows = [("Porta, 832 planes", 97.6, 103.2, ""), ("Porta, the city's own plan (513)", 98.2, 101.4, "same diversity"),
+            ("Mataró, 6 streets", 106, 127, "median, wins 6 of 6"), ("Florence, 10 sites", 74, 92, "≥ 9.4 eff. species"),
+            ("Whole city, 67 barris", 81.4, 90.5, "wins 64 of 67")]
+    x0, x1, lo, hi = M + 4.0, W - M - 2.6, 70, 130
+    px = lambda v: x0 + (x1 - x0) * (v - lo) / (hi - lo)
+    box(s, px(100) - 0.01, 1.8, 0.02, 4.0, "#CFC9BC", radius=0)
+    text(s, px(100) - 0.6, 1.5, 1.2, 0.3, "today = 100", 11, MUTED, align=PP_ALIGN.CENTER)
+    for k, (lab, c, m, note) in enumerate(rows):
+        y = 1.85 + k * 0.82
+        text(s, M, y - 0.25, 3.9, 0.5, lab, 16, INK, anchor=MSO_ANCHOR.MIDDLE)
+        box(s, px(c), y - 0.03, px(m) - px(c), 0.06, "#CFC9BC", radius=0)
+        dot(s, px(c), y, 0.26, GREY)
+        dot(s, px(m), y, 0.3, TREE)
+        text(s, px(c) - 1.05, y - 0.25, 0.85, 0.5, f"{c:g}%", 13, MUTED, align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE)
+        text(s, px(m) + 0.15, y - 0.25, 0.9, 0.5, f"{m:g}%", 16, TREE, True, anchor=MSO_ANCHOR.MIDDLE)
+        text(s, x1 + 0.75, y - 0.25, 2.2, 0.5, note, 12, MUTED, anchor=MSO_ANCHOR.MIDDLE)
+    dot(s, M + 0.15, 6.15, 0.22, GREY); text(s, M + 0.35, 5.98, 2.0, 0.35, "city practice", 13, MUTED)
+    dot(s, M + 2.15, 6.15, 0.26, TREE); text(s, M + 2.35, 5.98, 2.0, 0.35, "method", 13, MUTED)
+    text(s, M + 4.0, 5.95, W - 2 * M - 4.0, 0.7, [[("Also: ", {"bold": True}), ("23 of 26 real replacements won (back-test); "
+         "runoff never worse than the city's practice.", {})]], 14, INK)
+    source(s, "Open Data BCN, arbrat viari; ICGC, LiDAR 2021; Ajuntament de Mataró; Comune di Firenze, LiDAR 2023.")
+
+
+def r_why(s):
+    head(s, "1 · Why it works", "Porta: where the method's gain over city practice comes from (summer shade, 20,044 m²·h = 100%)")
+    parts = [("Wider palette", 13859, TREE, "30 species instead of the city's 7"),
+             ("Species choice", 5269, RAIN, "inside the same rules"),
+             ("Placement", 916, HEAT, "which one where")]
+    x, w, tot = M, W - 2 * M, 20044
+    for lab, v, c, note in parts:
+        ww = w * v / tot
+        box(s, x, 1.6, ww, 0.75, c, radius=0)
+        tw = max(ww, 1.7)
+        tx, al = (x, PP_ALIGN.LEFT) if x + tw <= W - M else (W - M - tw, PP_ALIGN.RIGHT)
+        text(s, tx, 2.45, tw, 1.2, [[(f"{100 * v / tot:.0f}%", {"bold": True, "color": c, "size": 26})],
+             [(lab, {"bold": True})], note], 13, INK, align=al)
+        x += ww
+    reading(s, M, 3.85, W - 2 * M, [("Critical reading", "Two thirds of the gain is the wider species list, which the city could adopt "
+            "without any tool. The method's own part, choosing the species and their place, is about a third.", MUTED)])
+    question(s, "Is the contribution the wider palette, or the method that chooses inside it? How should I frame it in the thesis?")
+    source(s, "Shade and Sponge, gain decomposition on the Porta replacement (same positions, same rules).")
+
+
+def r_winter(s):
+    head(s, "2 · The whole city: summer wins, winter and diversity pay", "Every plane in 67 barris, city-wide 15% cap, layout with the most summer shade")
+    pic_h(s, "city_all_map", M, 1.35, 4.1, 4.2)
+    x = M + 4.6
+    reading(s, x, 1.4, W - M - x, [("90.5% vs 81.4%", "summer shade, method vs city practice; 3 barris lose by < 1 point", TREE),
+                                   ("113% vs 96%", "winter shade, method vs city practice: more shade when the sun is wanted", HEAT),
+                                   ("5.5 vs 6.3", "effective species: the method is less diverse than practice", HEAT)])
+    question(s, "Should the whole-city headline use the balanced layout (summer shade and winter sun, as in Porta), "
+             "even if its summer number is lower?")
+    source(s, "Open Data BCN, arbrat viari and barri outlines; ICGC, LiDAR 2021; Pla director de l'arbrat 2017–2037.")
+
+
+def r_sure(s):
+    head(s, "3 · How sure are the numbers?", "What each module can and cannot say")
+    rows = [("sun", HEAT, "Heat = shade, not felt temperature",
+             "the shade proxy ranks points as Ladybug does: r = −0.73 across points, −0.82 on the change; ≈ −0.5 °C UTCI per hour of full shade"),
+            ("droplets", RAIN, "Runoff barely moves",
+             "differences are below what the model resolves: runoff is a do-no-harm check, not a result"),
+            ("tree-deciduous", TREE, "New trees at today's size",
+             "each species at its median Barcelona crown, at the planes' trunk class; growth and mortality not modelled")]
+    for k, (ic, c, t, sm) in enumerate(rows):
+        y = 1.55 + k * 1.3
+        ico(s, ic, c, M, y + 0.05, 0.5)
+        text(s, M + 0.75, y - 0.05, W - 2 * M - 0.75, 1.2, [[(t, {"bold": True, "color": c})], sm], 17, INK)
+    question(s, "Is the ranking check against Ladybug enough, or do you want felt temperature (UTCI) on the final Porta layouts?")
+    source(s, "Ladybug Tools (UTCI, mesh rerun on Porta); ICGC, LiDAR 2021; Anys and Weiler 2024 (interception).")
+
+
+def r_transfer(s):
+    head(s, "4 · Does it travel?", "Two transfer cities, every plane replaced, same rules")
+    pic_h(s, "florence_sites_map", M, 1.35, 4.1, 4.2)
+    x = M + 4.6
+    reading(s, x, 1.4, W - M - x, [("Mataró 127% vs 106%", "six streets, today's crowns from Mataró's own LiDAR", TREE),
+                                   ("Florence 92% vs 74%", "ten sites, 133 planes, today's crowns from the Comune's LiDAR", TREE),
+                                   ("Critical reading", "new trees take Barcelona's species crowns in both cities, and both are plane "
+                                    "replacements: the transfer tests the rules and the data pipeline, not new species data", MUTED)])
+    question(s, "Are two cities with borrowed species crowns enough to say the method transfers, or what would convince you?")
+    source(s, "Ajuntament de Mataró, arbrat; Comune di Firenze, LiDAR 2023 and Alberi (CC BY 4.0); ICGC, LiDAR 2021.")
+
+
+def r_scale(s):
+    head(s, "5 · How to scale the full tool to the whole city?", "What runs city-wide today, and what still runs only in Porta")
+    cols = [("Runs city-wide", TREE, ["Species choice on every plane position (67 barris)", "One 15% cap for the whole city",
+                                     "Summer shade, winter shade, runoff per position", "Adding trees in the 3 barris without planes"]),
+            ("Only in Porta", HEAT, ["The 30-species palette", "Free / conditional / blocked spots, utilities",
+                                    "Keep, move, add for every tree", "The project tool (draw an area, compare, report)"])]
+    cw = (W - 2 * M - 0.4) / 2
+    for k, (t, c, items) in enumerate(cols):
+        x = M + k * (cw + 0.4)
+        box(s, x, 1.5, cw, 2.9, tint(c, 0.10))
+        ico(s, "circle-check" if k == 0 else "circle-dashed", c, x + 0.25, 1.7, 0.42)
+        text(s, x + 0.8, 1.65, cw - 1.0, 0.5, t, 18, c, True)
+        text(s, x + 0.3, 2.35, cw - 0.5, 2.8, [f"·  {i}" for i in items], 15, INK)
+    question(s, "For the thesis, is the city view a planning layer with the full tool per project, or must every step "
+             "(spots, utilities, all four actions) run on the whole city?")
+    source(s, "Shade and Sponge, city run (67 barris) and Porta tool; Pla director de l'arbrat 2017–2037.")
+
+
+def r_cost(s):
+    head(s, "6 · Cost and who decides", "The method changes the species, not the works")
+    reading(s, M, 1.4, 6.0, [("Same cost", "39,133 replacements city-wide: 7.4–41.9 M€, for the method as for city practice", HEAT),
+                             ("10 M€ ≈ +6 ha", "≈ 8,500 replacements; more ground shaded on summer afternoons than city practice", TREE),
+                             ("Not priced", "four years of watering, the value of the trees cut, moving a lamp or a sign", MUTED)])
+    x = M + 6.6
+    box(s, x, 1.45, W - M - x, 3.7, tint(TREE, 0.10))
+    text(s, x + 0.3, 1.6, W - M - x - 0.5, 3.5, [[("Who decides", {"bold": True, "color": TREE, "size": 18})],
+         [("Ajuntament ", {"bold": True}), ("pays and approves", {})],
+         [("BIMSA ", {"bold": True}), ("runs the investment, commissions the design", {})],
+         [("Designer ", {"bold": True}), ("uses the tool", {})],
+         [("Parcs i Jardins ", {"bold": True}), ("decides the species: 93 green technicians", {})],
+         [("Neighbours ", {"bold": True}), ("comment, and get the shade", {})]], 15, INK)
+    question(s, "Is “same cost, more shade” a strong enough argument, or must the defence price maintenance and the trees lost?")
+    source(s, "CYPE, Generador de precios; BOPB project approvals (2025); BIMSA; Parcs i Jardins de Barcelona.")
+
+
+def r_all(s):
+    head(s, "The six questions", "One answer each is enough")
+    qs = ["Is the contribution the wider palette, or the method that chooses inside it?",
+          "Whole city: balanced layout as the headline, even with less summer shade?",
+          "Ladybug ranking check enough, or UTCI on the final Porta layouts?",
+          "Are two transfer cities with borrowed crowns enough?",
+          "Whole city: a planning layer plus the project tool, or every step city-wide?",
+          "“Same cost, more shade”: enough, or price maintenance and lost trees?"]
+    for k, q in enumerate(qs):
+        y = 1.45 + k * 0.82
+        text(s, M, y, 0.6, 0.6, str(k + 1), 26, WARN, True)
+        text(s, M + 0.7, y + 0.05, W - 2 * M - 0.7, 0.7, q, 18, INK)
+
+
+SLIDES = [r_title, r_glance, r_why, r_winter, r_sure, r_transfer, r_scale, r_cost, r_all]
+
+
+def build():
+    OUT.mkdir(exist_ok=True)
+    prs = Presentation()
+    prs.slide_width, prs.slide_height = Inches(W), Inches(H)
+    for fn in SLIDES:
+        s = prs.slides.add_slide(prs.slide_layouts[6])
+        s.background.fill.solid()
+        s.background.fill.fore_color.rgb = rgb(BG)
+        fn(s)
+        page_number(s)
+    out = OUT / "review_1dec.pptx"
+    prs.save(out)
+    print("wrote", out.relative_to(ROOT), f"({len(prs.slides)} slides)")
+
+
+if __name__ == "__main__":
+    build()
