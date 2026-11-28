@@ -1,6 +1,7 @@
 """Critical review of the results, 1 Dec 2026 (tutor feedback 24 Nov, W1): questions for Angelos, not a presentation.
 Each slide: one result, its critical reading, one question. Same helpers, palette and figures as the final deck.
-Numbers: thesis/results_numbers.md, databases/barcelona/cost_per_layout.csv, citylp_city.csv / citylp_summary.csv (67 barris),
+Numbers: thesis/results_numbers.md, databases/barcelona/cost_per_layout.csv, citylp_city_balanced.csv / citylp_summary.csv (67 barris, balanced layout; summer 88.9 / winter 99.6
+is the S4_s0.50_w0.50_r0.00 row summed over citylp/tool_v0_citylp_<slug>.csv),
 gain decomposition PR #193 (Porta, m2h: palette 13,859, species 5,269, placement 916), proxy vs Ladybug notes/methodology.md l.74.
 Output: slides/review_1dec/review_1dec.pptx. Run from scripts/: python make_review_1dec.py
 """
@@ -43,7 +44,7 @@ def r_glance(s):
     head(s, "The results, in one picture", "Summer shade of the new trees, % of today: city practice vs method")
     rows = [("Porta, 832 planes", 97.6, 103.2, ""), ("Porta, the city's own plan (513)", 98.2, 101.4, "same diversity"),
             ("Mataró, 6 streets", 106, 127, "median, wins 6 of 6"), ("Florence, 10 sites", 74, 92, "≥ 9.4 eff. species"),
-            ("Whole city, 67 barris", 81.4, 90.5, "wins 64 of 67")]
+            ("Whole city, 67 barris", 81.4, 89.9, "wins 64 of 67")]
     x0, x1, lo, hi = M + 4.0, W - M - 2.6, 70, 130
     px = lambda v: x0 + (x1 - x0) * (v - lo) / (hi - lo)
     box(s, px(100) - 0.01, 1.8, 0.02, 4.0, "#CFC9BC", radius=0)
@@ -85,14 +86,14 @@ def r_why(s):
 
 
 def r_winter(s):
-    head(s, "2 · The whole city: summer wins, winter and diversity pay", "Every plane in 67 barris, city-wide 15% cap, layout with the most summer shade")
+    head(s, "2 · The whole city: summer wins, winter and diversity pay", "Every plane in 67 barris, city-wide 15% cap, balanced layout (as Porta)")
     pic_h(s, "city_all_map", M, 1.35, 4.1, 4.2)
     x = M + 4.6
-    reading(s, x, 1.4, W - M - x, [("90.5% vs 81.4%", "summer shade, method vs city practice; 3 barris lose by < 1 point", TREE),
-                                   ("113% vs 96%", "winter shade, method vs city practice: more shade when the sun is wanted", HEAT),
-                                   ("5.5 vs 6.3", "effective species: the method is less diverse than practice", HEAT)])
-    question(s, "Should the whole-city headline use the balanced layout (summer shade and winter sun, as in Porta), "
-             "even if its summer number is lower?")
+    reading(s, x, 1.4, W - M - x, [("89.9% vs 81.4%", "summer shade, method vs city practice; 2 barris lose by < 1 point, 1 ties", TREE),
+                                   ("105% vs 96%", "winter shade, method vs city practice: above today, against H1", HEAT),
+                                   ("5.1 vs 6.3", "effective species: the method is less diverse than practice", HEAT)])
+    question(s, "H1 allows no more winter shade than today. Should the city use the weights that meet it (summer 88.9%, "
+             "winter 99.6%), and hold diversity at practice's 6.3?")
     source(s, "Open Data BCN, arbrat viari and barri outlines; ICGC, LiDAR 2021; Pla director de l'arbrat 2017–2037.")
 
 
@@ -162,7 +163,7 @@ def r_cost(s):
 def r_all(s):
     head(s, "The six questions", "One answer each is enough")
     qs = ["Is the contribution the wider palette, or the method that chooses inside it?",
-          "Whole city: balanced layout as the headline, even with less summer shade?",
+          "Whole city: weights that keep winter shade at today's level, and diversity at 6.3?",
           "Ladybug ranking check enough, or UTCI on the final Porta layouts?",
           "Are two transfer cities with borrowed crowns enough?",
           "Whole city: a planning layer plus the project tool, or every step city-wide?",

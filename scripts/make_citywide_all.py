@@ -3,7 +3,9 @@ Input: databases/barcelona/citylp_summary.csv + citylp_city.csv (python scripts/
        web/public/data/barris.geojson (official outlines, Open Data BCN, CC BY 4.0; scripts/make_barris_web.py).
        databases/barcelona/citylp_add_only.csv if present (barris with no planes: trees added in free spots, shown apart).
 --per-barri: plot the per-barri runs instead (barris_summary.csv; each barri with its own cap), the baseline.
-Output: slides/fig_v7/res_08_city_all[_per_barri].svg/.png. Run from scripts/: python make_citywide_all.py [--per-barri]
+--balanced: the joint city LP at the balanced weights S4_s0.50_w0.25_r0.25 (user, 28 Nov; citylp_city_balanced.csv from
+            citylp_balanced.py, per-barri shares from citylp/tool_v0_citylp_<slug>.csv) instead of the summer-only layout.
+Output: slides/fig_v7/res_08_city_all[_per_barri|_balanced].svg/.png. Run from scripts/: python make_citywide_all.py [--per-barri|--balanced]
 """
 import json, math, re, sys, unicodedata
 import numpy as np
@@ -14,6 +16,7 @@ from make_infographics import t, para, rect, save, ROOT, INK, MUTED, GRID, BG, T
 mi.OUT = ROOT / "slides/fig_v7"
 DB = ROOT / "databases/barcelona"
 PER = "--per-barri" in sys.argv
+BAL = "--balanced" in sys.argv
 key = lambda n: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", str(n)).encode("ascii", "ignore").decode().lower())
 
 if PER:
@@ -24,6 +27,13 @@ else:
     m = "method_city_lp"
 d["gain"] = d.method - d.summer_pct_s1b                      # points of today's summer shade, method vs city practice
 c = pd.read_csv(DB / "citylp_city.csv").set_index("scenario")
+if BAL:
+    sys.path.insert(0, str(ROOT))
+    from shade_sponge.site import slug
+    sh = lambda r: r.loc["S4_s0.50_w0.25_r0.25"].shade_summer_m2h / r.loc["S0_current"].shade_summer_m2h
+    d["method"] = [round(100 * sh(pd.read_csv(DB / f"citylp/tool_v0_citylp_{slug(b)}.csv").set_index("scenario")), 1) for b in d.barri]
+    d["gain"] = d.method - d.summer_pct_s1b
+    c, m = pd.read_csv(DB / "citylp_city_balanced.csv").set_index("scenario"), "method_city_lp_balanced"
 fa = DB / "citylp_add_only.csv"
 add = pd.read_csv(fa) if fa.exists() else pd.DataFrame(columns=["barri", "spots", "summer_added_pct_method"])
 
@@ -80,7 +90,7 @@ def fig():
                   " (not in the totals above)", 560, 16, fill=MUTED)[0]
     sub = ("Each barri with its own 15% cap" if PER else "One city-wide 15% cap") + \
           f": every plane replaced in {len(d)} barris, against the city's own practice"
-    save("res_08_city_all" + ("_per_barri" if PER else ""), "The whole city: same rules, every plane", sub, b,
+    save("res_08_city_all" + ("_per_barri" if PER else "_balanced" if BAL else ""), "The whole city: same rules, every plane", sub, b,
          "Ajuntament de Barcelona, Open Data BCN (street tree inventory; barri outlines, CC BY 4.0); ICGC LiDAR 2021; "
          "Pla director de l'arbrat de Barcelona 2017-2037 (15% species cap). Heat = effective-shade proxy, not UTCI.")
 
