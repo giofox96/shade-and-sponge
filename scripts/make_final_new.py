@@ -481,6 +481,37 @@ def n_cobenefits(s):
     source(s, "Jucker et al. 2017 (carbon from height and crown); Cariñanos et al. 2014 (pollen); ICGC, LiDAR 2021.")
 
 
+def n_city(s):
+    """Whole city (PR #212, city_lp.py --all): every plane in 67 barris replaced, one city-wide 15% cap, city palette.
+    Costs from cost_per_layout.csv (PR #214): 39,133 trees, 190-1,070 EUR each; gain 7.3 m2 per tree over city practice."""
+    from pptx.enum.shapes import MSO_SHAPE
+    head(s, "The whole city", "Every plane in 67 barris replaced, one city-wide 15% cap")
+    pic_h(s, "city_all_map", M, 1.3, 4.75, 4.6)
+    y = 6.05
+    text(s, M, y - 0.05, 4.6, 0.3, "Gain over city practice (points)", 11, MUTED, True)
+    for k, c in enumerate(("#D7DBD0", "#B8C4B3", "#9AAC95", "#7D9579", "#5D7E5C", "#3F663E")):
+        box(s, M + k * 0.32, y + 0.3, 0.32, 0.18, c, radius=0)
+    text(s, M, y + 0.45, 2.2, 0.3, "0                                24", 10, MUTED)
+    for k, (c, lab) in enumerate((("#967837", "below practice"), ("#79869B", "no planes: trees added"))):
+        o = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(M + 2.2), Inches(y + 0.3 + k * 0.28), Inches(0.18), Inches(0.18))
+        o.fill.solid(); o.fill.fore_color.rgb = rgb(c); o.line.fill.background()
+        text(s, M + 2.45, y + 0.21 + k * 0.28, 2.2, 0.3, lab, 10, MUTED)
+    x = M + 5.2
+    text(s, x, 1.35, W - M - x, 0.4, "Summer shade of the whole city, % of today", 15, INK, True)
+    bars(s, x - 0.1, 1.75, W - M - x + 0.1, 1.75, ["Method", "City announced mix", "City practice"], [90.5, 83.1, 81.4],
+         [TREE, GREY, GREY], axis_min=60, axis_max=108).has_title = False
+    for k, (big, small) in enumerate((("64 of 67", "barris where the method beats city practice"),
+                                      ("5.5 vs 6.3", "effective species, method vs city practice"))):
+        text(s, x + k * 3.6, 3.6, 3.4, 1.1, [[(big, {"bold": True, "color": TREE, "size": 30})], small], 13, INK)
+    box(s, x, 4.85, W - M - x, 1.35, tint(HEAT, 0.10))
+    text(s, x + 0.25, 4.85, W - M - x - 0.4, 1.35, [[("Same cost: 7.4–41.9 M€ ", {"bold": True, "color": HEAT}),
+         ("for 39,133 replacements, as city practice", {})],
+         [("10 M€ ≈ 8,500 replacements ≈ +6 ha ", {"bold": True, "color": TREE}), ("shaded on summer afternoons, no extra cost", {})],
+         [("Not included: watering, the value of the trees cut.", {"color": MUTED, "size": 12})]], 14, INK, anchor=MSO_ANCHOR.MIDDLE)
+    text(s, x, 6.3, W - M - x, 0.5, "No planes in la Clota, Ciutat Meridiana, Torre Baró: 843 trees added in free spots (not in the totals).", 11, MUTED)
+    source(s, "Open Data BCN, arbrat viari and barri outlines; ICGC, LiDAR 2021; Pla director de l'arbrat 2017–2037; CYPE, Generador de precios.")
+
+
 def n_cost(s):
     head(s, "Cost of each action", "Direct cost per tree; the method changes the species, not the number of works")
     rows = [("circle-check", "Keep", 44, 44, "~44 €", TREE), ("circle-plus", "Add", 260, 260, "~260 €", TREE),
@@ -513,8 +544,8 @@ def n_impact(s):
         text(s, M + 3.1 + 2.4 * v / 2.3, y, 1.2, 0.55, f"{v:.2f} M€".replace(".30", ".3"), 14, RAIN, True, anchor=MSO_ANCHOR.MIDDLE)
     x = 7.0
     for k, (big, small, c) in enumerate((("≈ 1,950 m²", "more shaded ground on summer afternoons in Porta, if the 513 planes the city plans to change followed the method: same cost, same diversity", TREE),
-                                         ("≈ 9,300", "replacements with 10 M€ at ~1,070 € each, as many as the city made in 2018–2026", HEAT),
-                                         ("≈ 3.5 ha", "more shade for the same 10 M€, at Porta's gain per tree (extrapolation)", TREE))):
+                                         ("≈ 8,500", "replacements with 10 M€ at ~1,170 € each (tree + wider pit)", HEAT),
+                                         ("≈ 6 ha", "more shaded ground for the same 10 M€, at the whole city's gain per tree (7.3 m²)", TREE))):
         y = 1.5 + k * 1.55
         box(s, x, y, W - M - x, 1.4, tint(c, 0.10))
         text(s, x + 0.25, y, W - M - x - 0.4, 1.4, [[(big, {"bold": True, "color": c, "size": 24})], [(small, {"size": 12})]], 12, INK,
@@ -564,7 +595,7 @@ SLIDES = [
     (n_diversity,"Diversity is cheap: matching the city's announced mix costs a fifth of a point of shade; at the city's practice diversity the top species falls from 45% to 21% of the replacements; and even at twenty effective species the method stays above the city's practice."),
     (n_mataro, "Does it travel? In Mataró, replacing every plane on six streets, the method gives 127% of today's planes' summer shade against 106% for the city's practice (median of the six streets), and wins all six streets by 17 to 35 points. Mataró's own recent plantings would give 90%. Today's crowns come from Mataró's own LiDAR. Florence follows."),
     (n_cost, "Each action has a price: keeping a tree about 44 euros, adding one about 260, replacing one 190 to 1,070, moving a young tree 700 to 3,000. The method replaces the same trees as the city, so the works and the cost are the same."),
-    (n_impact, "Real projects cost one to two million euros. If the 513 planes the city plans to change in Porta followed the method, about 1,950 square metres more ground would be shaded on summer afternoons, for the same money. With ten million euros, about 9,300 replacements, the same order as the city made in eight years, and about three and a half hectares more shade."),
+    (n_impact, "Real projects cost one to two million euros. If the 513 planes the city plans to change in Porta followed the method, about 1,950 square metres more ground would be shaded on summer afternoons, for the same money. With ten million euros, about 8,500 replacements and, at the whole city's gain per tree, about six hectares more shaded ground on summer afternoons than the city's practice, at no extra cost."),
     (n_stakeholders,"Who does what in a Barcelona street project. The Ajuntament pays and approves, the District promotes, BIMSA runs the investment and commissions the design. The designer uses the tool, with the utilities' service plans. Parcs i Jardins decides the species and checks every project with trees: 93 green technicians, 21 senior and 72 mid-level. So the agronomists are already in the process. The tool does not replace them: it gives them and the designer the same rules and numbers to compare. The neighbours comment during the public exhibition and get the shade."),
     (n_contribution, "What the results say: in Porta, same spots and same works, two thirds of the gain come from the wider palette and a quarter from choosing species; at the city's own diversity the method still gains; it holds in 23 of 26 real replacements, in Mataró and in Florence; runoff does not move, so it stays a do-no-harm check."),
     (n_limits, "These are the limits: new trees at today's size, heat as shade checked with felt temperature, one interception rate, runoff that barely moves, free spots as an upper bound, and the cap on street trees only."),
@@ -582,6 +613,7 @@ SLIDES = [
     (n_runoff, "The runoff module: the design storm falls on a one-metre grid; crowns hold water, the soil takes some, the rest flows downhill to the flood spots."),
     (n_cobenefits, "The tool also reports co-benefits, without optimising them. Once the new trees are grown, the method stores 56% of today's carbon against 45% for city practice. Pollen falls with any replacement, because the planes are highly allergenic: between 8 and 43% of today, depending on how unscored species count; the ranking between method and practice flips with that choice, so I do not claim it."),
     (n_florence, "And in Florence: in Firenze Nova, ten sites with 133 planes, the method at the city's announced diversity gives 92% of today's planes' summer shade, against 74% for city practice and 63% for Florence's own recent plantings. Without the diversity floor it reaches 97.5%, but almost all one species, so the floor stays. Runoff rises slightly for every option, 0.14% for the method."),
+    (n_city, "Then the whole city: every plane in 67 barris replaced, with one fifteen percent cap for the city. The method keeps 90.5% of today's summer shade, against 81.4% for the city's practice and 83% for its announced mix, and wins in 64 of 67 barris. It uses slightly fewer effective species, 5.5 against 6.3. Same replacements, same cost, 7 to 42 million euros; every ten million buys about six hectares more summer shade than the city's practice. Watering and the value of the trees cut are not included."),
 ]
 
 
@@ -600,7 +632,7 @@ ORDER = ["OLD M1", "NEW N15", "NEW N16", "NEW N17", "NEW N18",               # w
          "NEW N3", "NEW N21",                                               # scenarios, city practice
          "§Results", "NEW N4", "NEW N27", "NEW N5", "NEW N6", "OLD B8",                # Porta, city plan, back-test, Rio de Janeiro
          "NEW N7", "NEW N8",                                                # diversity explained, its cost
-         "OLD B5", "NEW N9", "NEW N28",                                                # Mataró: why, result
+         "NEW N29", "OLD B5", "NEW N9", "NEW N28",                                              # Mataró: why, result
          "§In practice", "NEW N10", "NEW N11",                              # cost, 10 M€
          "§Conclusions", "NEW N13", "NEW N14", "OLD M15", "NEW N22"]                   # results read, limits, next/thanks
 # Removed in the review (26 Nov): replaced by a new slide, or the appendix.
