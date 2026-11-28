@@ -2,7 +2,7 @@
 // Icon column on the right edge of the map: one button per map layer, grouped in pills. A dot marks a layer that is on;
 // the tooltip gives name, state and action. "More" opens the month (leaf calendar) and building-opacity tools.
 import { ref } from 'vue'
-import { state, MONTHS, setGround3d, setLidar, setParks, setUtilities } from '../store.js'
+import { state, MONTHS, setGround3d, setUtilities, UTIL_NETS } from '../store.js'
 import Icon from './Icon.vue'
 
 const more = ref(false)
@@ -28,36 +28,35 @@ const hint = (on) => (on ? 'Visible on map · click to hide' : 'Hidden · click 
         <span class="tt"><b>Aerial photo</b>{{ state.basemap === 'satellite' ? 'On · click for the street map' : 'Street map · click for the aerial photo' }}
           <em>Orthophoto of Catalonia, ICGC.</em></span>
       </button>
-      <button v-if="state.meta.lidar" class="tb" :aria-pressed="state.showLidar" aria-label="LiDAR points" @click="setLidar(!state.showLidar)">
-        <Icon name="points" /><i v-if="state.showLidar" class="dot"></i>
-        <span class="tt"><b>LiDAR points</b>{{ state.showLidar ? 'Visible on map · click to hide' : 'Hidden · click to show' }}
-          <em>The laser scan behind the crowns, building heights and ground (ICGC, flown 26 Sept 2021), thinned to one point per {{ state.meta.lidar.voxel_m }} m cube: {{ state.meta.lidar.n.toLocaleString('en') }} points. Brown = ground, green = vegetation, red = buildings, grey = unclassified.</em></span>
-      </button>
     </div>
     <div class="pill">
-      <button class="tb" :aria-pressed="state.showStreets" aria-label="Sidewalks and free spots" @click="state.showStreets = !state.showStreets">
+      <button class="tb" :aria-pressed="state.showStreets" aria-label="Sidewalk lines" @click="state.showStreets = !state.showStreets">
         <Icon name="sidewalk" /><i v-if="state.showStreets" class="dot"></i>
-        <span class="tt"><b>Sidewalks and free spots</b>{{ hint(state.showStreets) }}
-          <em>Brown = façade, dark = kerb. Green dots = free spots, light to dark = small / medium / large tree. Both lines come from the city's 1:1000 map; a tree's sidewalk width is measured along a line through it (thin grey lines; the selected tree's in blue): 1,545 of Porta's 2,825 street trees.</em></span>
+        <span class="tt"><b>Sidewalk lines</b>{{ hint(state.showStreets) }}
+          <em>Grey = façade, dark = kerb, both from the city's 1:1000 map; a tree's sidewalk width is measured along a line through it: 1,545 of Porta's 2,825 street trees. Squares at the trunks = the minimum tree pit of the 2011 guide (1 × 1 or 1.2 × 1.2 m), not a measured pit.</em></span>
       </button>
-      <button v-if="state.meta.parks" class="tb" :aria-pressed="state.showParks" aria-label="Park trees" @click="setParks(!state.showParks)">
-        <Icon name="park" /><i v-if="state.showParks" class="dot"></i>
-        <span class="tt"><b>Park trees</b>{{ hint(state.showParks) }}
-          <em>{{ state.meta.parks.n.toLocaleString('en') }} trees of parks and squares (city inventories, Open Data BCN), sized from the LiDAR. Context only: the tool does not change or score them; their shade is already in the model as fixed canopy.</em></span>
+      <button class="tb" :aria-pressed="state.showSpots" aria-label="Free planting spots" @click="state.showSpots = !state.showSpots">
+        <Icon name="fill" /><i v-if="state.showSpots" class="dot"></i>
+        <span class="tt"><b>Free planting spots</b>{{ hint(state.showSpots) }}
+          <em>Green discs = free spots, light to dark = small / medium / large tree; an amber centre = a field check first, orange = a buried service (SYNTHETIC lines in this public version), red = blocked.</em></span>
       </button>
       <button v-if="state.meta.utilities" class="tb" :aria-pressed="state.showUtilities" aria-label="Underground services (synthetic)"
               @click="setUtilities(!state.showUtilities)">
         <Icon name="pipe" /><i v-if="state.showUtilities" class="dot"></i>
         <span class="tt"><b>Underground services · SYNTHETIC</b>{{ hint(state.showUtilities) }}
-          <em>A mock layer, not Porta's real services (those plans cannot be published). Built from published layout rules: house
-            connections cross the sidewalk from each building, water, gas and electricity run along it. Blue = water, yellow = gas,
-            red = electricity, purple = house connections. {{ state.meta.utilities.free_spots_flagged }} free spots would sit on a line
-            and count as conditional.</em></span>
+          <em>Random lines drawn from how the real networks sit in Porta's streets (eWise plans, aggregates only): not the real
+            services. A free spot whose pit would sit on a line gets an orange centre.</em></span>
       </button>
       <button class="tb" :aria-pressed="state.buildingOpacity > 0" aria-label="Buildings" @click="toggleBuildings">
         <Icon name="building" /><i v-if="state.buildingOpacity > 0" class="dot"></i>
         <span class="tt"><b>Buildings</b>{{ state.buildingOpacity > 0 ? `${Math.round(state.buildingOpacity * 100)}% opaque · click to hide` : 'Hidden · click to show' }}</span>
       </button>
+    </div>
+    <!-- the legend of the services layer, while it is on (user 27 Nov) -->
+    <div v-if="state.showUtilities" class="ulegend" role="note" aria-label="Underground services legend">
+      <b>Underground services <span class="syn">synthetic</span></b>
+      <span v-for="[k, l, c] in UTIL_NETS" :key="k"><i :style="{ background: `rgb(${c})` }"></i>{{ l }}</span>
+      <span class="thin"><i></i>thin line: service to a building</span>
     </div>
     <div class="pill">
       <button v-for="o in state.meta.overlays" :key="o.id" class="tb" :aria-pressed="state.overlay === o.id" :aria-label="o.label"
@@ -113,4 +112,9 @@ const hint = (on) => (on ? 'Visible on map · click to hide' : 'Hidden · click 
 .months button:hover { background: var(--hover); }
 .months button.on { background: var(--accent); color: var(--panel); }
 .tool input[type='range'] { width: 150px; }
+.ulegend { position: absolute; right: 46px; top: 120px; display: flex; flex-direction: column; gap: 3px; padding: 8px 10px; border-radius: 10px;
+  background: var(--panel); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); font-size: 11.5px; white-space: nowrap; }
+.ulegend b { font-size: 12px; margin-bottom: 2px; } .ulegend .syn { font-weight: 400; color: var(--muted); }
+.ulegend span { display: flex; align-items: center; gap: 6px; }
+.ulegend i { width: 16px; height: 3px; border-radius: 2px; } .ulegend .thin i { height: 1px; background: var(--muted); }
 </style>

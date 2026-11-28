@@ -9,12 +9,12 @@ export const LIVE = 'live'
 export const AREA = 'area'
 
 export const state = reactive({
-  site: 'porta',
+  site: 'porta-barcelona', // one palette only: the Barcelona shortlist of 30 species (user 27 Nov)
   barri: 'Porta', // neighbourhood picked in BarriPicker (only barris with exported data change `site`)
   meta: null,
   trees: null,
   pot: null,
-  scenarioId: BALANCED,
+  scenarioId: 'S0_current', // the tool always opens on today's trees (user 27 Nov)
   view: 'map', // 'map' | 'compare' (side-by-side columns: today | city practice | optimised) | 'species' (botanical cards)
   speciesScope: 'site', // Species tab: 'site' (whole neighbourhood) or 'area' (the project area, when one is drawn)
   // project area: only the plane positions inside a drawn polygon are replaced; outside, today's trees stay
@@ -22,14 +22,15 @@ export const state = reactive({
   editing: false, // moving the corners of the project area (draft holds the polygon being edited)
   draft: [], // [lon, lat] vertices while drawing
   area: null, // { poly, idx, keptIdx, spotIdx, all, weights, layout, keptLayout, metrics, counts, city, ms }
-  buildingOpacity: 1, // Map display slider: 1 = solid, lower = see-through buildings
-  showStreets: true, // sidewalk edges (facades, kerbs) and free planting spots on the map
+  buildingOpacity: 0.9, // Map display slider: 1 = solid, lower = see-through; 0.9 so trees behind buildings show (user 27 Nov)
+  showStreets: true, // sidewalk edges (facades, kerbs) and minimum pits on the map
+  showSpots: true, // free planting spots, on their own switch (user 27 Nov)
   overlay: '', // none by default: sidewalks and free spots read better (the sun / water layers are in Map display)
   basemap: 'map', // 'map' (street map) | 'satellite' (ICGC orthophoto)
   ground3d: false, // relief from the site DTM (meta.terrain); trees, buildings and lines then sit on it
   terrain: null, // { w, h, z (Float32Array, m above the site's lowest point), bounds: [west, south, east, north] } once loaded
   showLidar: false, // thinned LiDAR cloud (meta.lidar), loaded on first use
-  showParks: false, // park and zone trees (meta.parks): context only, never scored
+  showParks: true, // park and zone trees (meta.parks): context only, never scored; always drawn (user 27 Nov)
   parks: null, // { site, id, kind, place, species, lon, lat, height_m, crown_diam_m, crown_base_m } once loaded
   showUtilities: false, // SYNTHETIC underground services (meta.utilities, scripts/synthetic_utilities.py): a mock, not real plans
   utilities: null, // { site, features } once loaded
@@ -79,7 +80,7 @@ export async function switchSite(site, keep = true) {
   const oldName = state.meta?.site.name // only within the same neighbourhood: another barri's trees are elsewhere
   const carry = keep && state.meta && (state.area || state.added.length || Object.keys(state.schedule.trees).length || Object.keys(state.schedule.spots).length)
     ? JSON.parse(configJson()) : null
-  Object.assign(state, { scenarioId: BALANCED, live: null, selected: null, exclude: [], minEff: 0, liveError: null, meta: null, added: [], addMsg: null, area: null, drawing: false, editing: false, draft: [], addMode: false, schedule: { trees: {}, spots: {} } }) // the new site's grid loads with the next Add trees
+  Object.assign(state, { scenarioId: 'S0_current', live: null, selected: null, exclude: [], minEff: 0, liveError: null, meta: null, added: [], addMsg: null, area: null, drawing: false, editing: false, draft: [], addMode: false, schedule: { trees: {}, spots: {} } }) // the new site's grid loads with the next Add trees
   grid = null
   planePotCache.clear()
   planeScale = null
@@ -89,6 +90,24 @@ export async function switchSite(site, keep = true) {
   carry.rules.exclude = carry.rules.exclude.filter((x) => names.includes(x)) // species the new palette lacks drop out
   await loadConfig({ ...carry, site })
 }
+
+// Leaf habit of every species drawn (web/public/data/leaf_habit.json, scripts/web_leaf_habit.py): colour code of today's
+// trees and park trees, as the palette's (ochre deciduous, green evergreen, olive semi-deciduous; grey unknown)
+export const HABIT_RGB = { deciduous: [176, 138, 46], evergreen: [94, 143, 85], 'semi-deciduous': [163, 163, 90], unknown: [150, 150, 140] }
+export const habits = reactive({ map: {} })
+fetch('./data/leaf_habit.json').then((r) => r.json()).then((m) => (habits.map = m)).catch(() => {})
+// a cultivar falls back to its species (first two words, without the cultivar name)
+export function habitOf(sp) {
+  const m = habits.map
+  return m[sp] ?? m[(sp ?? '').replace(/['‘’].*/, '').replace(/[×�]/g, 'x').split(/\s+/).slice(0, 2).join(' ')] ?? 'unknown'
+}
+
+// Whole-city view (scripts/make_city_web.py): every barri's numbers and the method's new trees, one light file
+export const city = reactive({ data: null })
+fetch('./data/city.json').then((r) => r.json()).then((d) => (city.data = markRaw(d))).catch(() => {})
+const CITY_RGB = [[63, 102, 62], [40, 63, 102], [102, 56, 37], [140, 106, 36], [157, 181, 150], [120, 90, 140],
+  [60, 130, 140], [170, 90, 60], [110, 120, 50], [168, 162, 147]]
+export const cityColor = (k) => CITY_RGB[k % CITY_RGB.length]
 
 export const dataUrl = (file) => `./data/${state.site}/${file}`
 
@@ -141,7 +160,13 @@ export async function setParks(on) {
     state.parks = markRaw({ site: state.site, ...(await (await fetch(dataUrl(state.meta.parks.file))).json()) })
   state.showParks = on && !!state.parks
 }
-// Synthetic underground services (python scripts/synthetic_utilities.py): published layout rules + random choices, not real plans
+// Synthetic underground services (python scripts/synthetic_utilities.py): random lines drawn from the real networks' statistics, not real plans
+// one colour per synthetic network (map lines and the legend); a service line to a building takes its network's colour, thinner
+export const UTIL_NETS = [['water', 'Water', [40, 110, 210]], ['gas', 'Gas', [230, 170, 20]], ['electricity (LV)', 'Electricity, low voltage', [210, 50, 50]],
+  ['electricity (MV)', 'Electricity, medium voltage', [130, 20, 40]], ['telecom', 'Telecom (Telefónica)', [140, 80, 190]],
+  ['telecom (ONO)', 'Telecom (Vodafone-ONO)', [40, 150, 70]], ['lighting', 'Street lighting', [240, 120, 20]]]
+export const UTIL_COLOR = Object.fromEntries([...UTIL_NETS.map(([k, , c]) => [k, c]),
+  ['gas service', [230, 170, 20]], ['water service', [40, 110, 210]], ['electricity service', [210, 50, 50]]])
 export async function setUtilities(on) {
   if (on && state.meta?.utilities && state.utilities?.site !== state.site)
     state.utilities = markRaw({ site: state.site, features: (await (await fetch(dataUrl(state.meta.utilities.file))).json()).features })
@@ -277,7 +302,7 @@ export function addableMask() {
   const img = ctx.createImageData(W, H)
   for (let k = 0; k < W * H; k++) {
     if ((flags[k] & 5) !== 1 || facade[k] < 10 || !inArea(k)) continue
-    img.data.set(near[k] || facade[k] < 20 ? [230, 160, 30, 120] : [70, 190, 80, 120], 4 * k)
+    img.data.set(near[k] || facade[k] < 20 ? [230, 160, 30, 170] : [70, 190, 80, 170], 4 * k) // strong enough to see where a click counts
   }
   ctx.putImageData(img, 0, 0)
   return cv
@@ -295,6 +320,10 @@ export function addTreeAt(lon, lat) {
   const tree = { lon, lat, x: q.x, y: q.y, pot: { summer: q.summer, winter: q.winter, water: q.water, fit: q.fit }, warn,
     sun_summer: q.sun_summer, sun_winter: q.sun_winter, drains_to_hotspot: q.drains_to_hotspot }
   tree.species = recommend(tree.pot)
+  if (tree.species < 0) { // no sidewalk size class here (a courtyard, a square): best species without the sizing rule
+    tree.species = recommend({ ...tree.pot, fit: tree.pot.fit.map(() => 1) })
+    warn.push('no sidewalk sizing rule here: check the species')
+  }
   tree.auto = true
   state.added.push(tree)
   state.addedVersion++
@@ -526,7 +555,8 @@ function areaCity(rows) {
   }))
   const mostLikely = P.map((p) => p.indexOf(Math.max(...p))) // for drawing the kept trees the rule would replace
   return { metrics: areaMetrics(rows, sums), counts: Object.fromEntries(Object.entries(counts).map(([s, n]) => [s, Math.round(n)])),
-    keptLayout: rows.map((r, n) => (r.kind === 'kept' ? mostLikely[n] : null)).filter((j) => j != null) }
+    keptLayout: rows.map((r, n) => (r.kind === 'kept' ? mostLikely[n] : null)).filter((j) => j != null),
+    planeLayout: rows.map((r, n) => (r.kind === 'plane' ? mostLikely[n] : null)).filter((j) => j != null) } // A.idx order, for the report
 }
 
 export async function finishArea() {
@@ -589,7 +619,24 @@ export const spotWhy = (s) => {
     S.utility_conditional?.[s] && `buried service${state.meta?.utilities?.synthetic ? ' (synthetic)' : ''}`].filter(Boolean).join(', ')
 }
 // the area's spots that "Fill" plants: free ones, plus conditional ones when the switch is on
-export const fillableSpots = () => state.area.spotIdx.filter((s) => spotClass(s) === 'free' || state.useConditional)
+// Move (user tests 27 Nov): a tree marked Move goes to an empty spot the designer picks on the map. Its old pit is replaced
+// like any other row; at the new spot the tree is drawn with its own crown and its transplant is costed, but its shade and
+// water there are not scored (ASSUMPTION: a moved tree's effect at the spot is left out of the estimates).
+export const moveTargets = () => {
+  const m = new Map()
+  for (const [key, e] of Object.entries(state.schedule.trees)) if (e.action === 'move' && e.to) m.set(e.to, key)
+  return m
+}
+export function pickMoveTarget(key) { state.movePick = key; state.addMsg = 'Click an empty spot on the map for this tree.' }
+export async function setMoveTarget(spotIdx) {
+  const key = state.movePick, id = state.trees.spots.id[spotIdx]
+  state.movePick = null
+  state.addMsg = null
+  if (!key || moveTargets().has(id)) return
+  await setTreeEntry(key, { action: 'move', to: id })
+}
+export const fillableSpots = () => state.area.spotIdx.filter((s) => (spotClass(s) === 'free' || state.useConditional) &&
+  !moveTargets().has(state.trees.spots.id[s])) // a spot that receives a moved tree is taken
 
 // "Fill the free spots": every free planting spot in the area becomes an added tree (sizing rule of its sidewalk)
 export async function fillAreaSpots() {
@@ -666,6 +713,7 @@ export async function setSpotEntry(s, patch) {
   if (!('action' in patch) || patch.action === prev.action) return
   const k = state.added.findIndex((t) => t.spot === id)
   if (patch.action === 'add' && k < 0) {
+    if (spotClass(s) === 'blocked') return void (state.addMsg = 'A blocked spot cannot take a tree.')
     await ensureGrid()
     pushSpotTree(s)
   } else if (patch.action !== 'add' && k >= 0) state.added.splice(k, 1)
@@ -856,14 +904,14 @@ watch(() => ui.theme, (t) => {
 // Earth palette (as the slides) for deck.gl and ECharts, light and dark
 export const themeColors = computed(() => (isDark.value
   ? { text: '#F2F0EA', muted: '#B3BAB9', grid: '#333A33', plane: '#E4DFD3', other: '#5E5B54', kept: [150, 150, 140, 150], park: [110, 140, 105, 140],
-      building: [64, 70, 64, 235], buildingLine: [40, 44, 40], facade: [120, 120, 115, 170], kerb: [170, 176, 184, 150],
+      building: [64, 70, 64, 235], buildingLine: [40, 44, 40], facade: [120, 120, 115, 170], kerb: [170, 176, 184, 150], pit: [176, 120, 88, 170],
       ring: [242, 240, 234], ringOn: [157, 180, 222], area: [157, 180, 222], draft: [217, 184, 102],
       random: '#7A776E', city: '#D9B866', announced: '#8F8460', optimised: '#9DB4DE', current: '#E4DFD3', on: '#F2F0EA',
       ground: [44, 48, 44], basemap: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json' }
   : { text: '#2A2622', muted: '#665E4F', grid: '#DCD8CE', plane: '#3A3630', other: '#C9C4B8', kept: [150, 155, 135, 150], park: [120, 150, 110, 140],
-      building: [222, 218, 208, 235], buildingLine: [180, 176, 166], facade: [195, 195, 190, 210], kerb: [110, 116, 128, 210],
+      building: [228, 226, 219, 235], buildingLine: [180, 176, 166], facade: [195, 195, 190, 210], kerb: [110, 116, 128, 210], pit: [102, 56, 37, 150],
       ring: [255, 255, 255], ringOn: [40, 63, 102], area: [40, 63, 102], draft: [140, 106, 36],
       random: '#B4AE9F', city: '#8C6A24', announced: '#CDB98A', optimised: '#5D7BAA', current: '#2A2622', on: '#283F66',
-      ground: [236, 233, 225], basemap: 'https://tiles.openfreemap.org/styles/positron' }))
+      ground: [242, 243, 240], basemap: 'https://tiles.openfreemap.org/styles/positron' }))
 // Orthophoto of Catalonia, ICGC base-map service (CC BY 4.0)
 export const ORTO = 'https://geoserveis.icgc.cat/servei/catalunya/mapa-base/wmts/orto/MON3857NW/{z}/{x}/{y}.png'

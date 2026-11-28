@@ -89,11 +89,11 @@ lon, lat = to_ll(pos.x.values, pos.y.values)
 kept = site.trees[~site.trees.is_plane & (site.trees.flag == "ok")]
 sw = pd.read_csv(DB / f"{name}_sidewalk_width.csv").set_index("tree_id")          # scripts/porta_sidewalk_width.py
 # planting spots (scripts/porta_planting_spots.py): free and conditional ones (scripts/porta_spot_classes.py, user decision
-# 18 Nov); blocked spots are left out. Still an upper bound, see shade_sponge/README.md "Additions"
+# 18 Nov) and, since 27 Nov, the blocked ones for the map legend. Still an upper bound, see shade_sponge/README.md "Additions"
 sp_ = pd.read_csv(DB / f"{name}_planting_spots.csv")
 if "spot_class" not in sp_:
     sp_["spot_class"] = np.where(sp_.get("excluded_by", pd.Series("", index=sp_.index)).fillna("") == "", "free", "blocked")
-sp_ = sp_[sp_.spot_class != "blocked"]
+sp_ = pd.concat([sp_[sp_.spot_class != "blocked"], sp_[sp_.spot_class == "blocked"]])   # blocked last: shown on the map (red centre), never planted
 slon, slat = to_ll(sp_.x.values, sp_.y.values)
 klon, klat = to_ll(kept.x.values, kept.y.values)
 
@@ -105,7 +105,10 @@ def sidewalk(ids):
     c, d = to_ll(w.ray_x1.fillna(0).values, w.ray_y1.fillna(0).values)
     ray = [[round(float(v), 6) for v in r] if ok else None for r, ok in zip(zip(a, b, c, d), w.ray_x0.notna())]
     return dict(sw_width_m=[None if pd.isna(v) else round(float(v), 2) for v in w.width_m], sw_flag=w.flag.fillna("none").tolist(),
-                sw_size_class=w.size_class.fillna("check").tolist(), sw_ray=ray)
+                sw_size_class=w.size_class.fillna("check").tolist(), sw_ray=ray,
+                # minimum pit area of the 2011 street-tree guide p.25 (scripts/porta_sidewalk_width.py): a standard, not a measured pit
+                pit_min_m2=[None if pd.isna(v) else float(v) for v in w.pit_min_m2],
+                pit_basis=w.pit_basis.fillna("none").tolist())
 
 
 
@@ -124,7 +127,7 @@ trees = dict(
                    water_convergence_m2=P.water_convergence_m2.astype(int).tolist(),
                    s0_crown_diam_m=r2(s0.crown_diam_m.fillna(0)), s0_height_m=r2(s0.height_m.fillna(0)),
                    s0_crown_base_m=r2(s0.crown_base_m.fillna(0)), **sidewalk(P.tree_id)),
-    kept=dict(lon=r6(klon), lat=r6(klat), species=kept.sp.tolist(), lai=r2(kept.lai),
+    kept=dict(tree_id=kept.tree_id.tolist(), lon=r6(klon), lat=r6(klat), species=kept.sp.tolist(), lai=r2(kept.lai),
               size_class=kept.tree_id.map(sw.size_class).fillna("check").tolist(), crown_diam_m=r2(kept.crown_diam_m),
               height_m=r2(kept.height_m), crown_base_m=r2(kept.crown_base_m), **{k: v for k, v in sidewalk(kept.tree_id).items() if k != "sw_size_class"}),
     spots=dict(id=sp_.spot_id.tolist(), lon=r6(slon), lat=r6(slat), size_class=sp_.size_class.tolist(), width_m=r2(sp_.width_m),
@@ -217,8 +220,11 @@ if kind == "city" and trunk == "TERCERA" and size_rule == "exact":   # the addit
                               city_pts=round(float(a_.filter(regex="^A_S1a", axis=0).canopy_pct.mean() - a_.loc["S0_current", "canopy_pct"]), 2))
 lon_c, lat_c = to_ll(x0 + W / 2, y1 - H / 2)
 leaf_by_species = {s: [float(phen.loc[s, f"m{m:02d}"]) for m in range(1, 13)] for s in sorted(set(kept.sp)) if s in phen.index}
+# leaf habit of the other kept species without a leaf calendar (databases/traits/leaf_habit_extra.csv, sourced per species)
+oh = pd.read_csv(DB.parent / "traits/leaf_habit_extra.csv").set_index("species").habit
+habit_by_species = {s: oh[s] for s in sorted(set(kept.sp)) if s not in phen.index and s in oh.index}
 meta = dict(palette_kind=kind, run=dict(size_rule=size_rule, trunk_class=trunk), s1a_mix=layout.S1A_MIX, cover=cover,
-            leaf_by_species=leaf_by_species, grid=grid, model=model, site=dict(name=name.capitalize(), center=[round(lon_c, 6), round(lat_c, 6)], corners=[r6(c) for c in corners]),
+            leaf_by_species=leaf_by_species, habit_by_species=habit_by_species, grid=grid, model=model, site=dict(name=name.capitalize(), center=[round(lon_c, 6), round(lat_c, 6)], corners=[r6(c) for c in corners]),
             palette=palette, scenarios=scen, overlays=overlays, storm="PDISBA T = 2 yr, 1 h (31.9 mm), season-weighted",
             sensitivity=sens.to_dict(orient="records"),
             assumptions=["Leafless crown opacity 0.35 (test 0.25–0.54)", "Design days 15 Jul 12–17 h CEST and 15 Jan 10–15 h CET (summer window = the decided heat-metric window, 12–17 h local clock; the day is an assumption)",
