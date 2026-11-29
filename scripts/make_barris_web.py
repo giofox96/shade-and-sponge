@@ -31,7 +31,10 @@ print(f"{len(g)} barris from {source}; screening names not matched: {missing}")
 g["district"] = g.k.map(s.nom_districte)
 g["planes"] = g.k.map(s.plane_trees).astype("Int64")
 g["street_trees"] = g.k.map(s.street_trees).astype("Int64")
-g["site"] = g.name.map(SITES)
+import sys; sys.path.insert(0, str(ROOT))
+from shade_sponge.site import slug                                       # noqa: E402
+# any other barri whose Barcelona-palette export is in web/public/data/<slug>-barcelona/ (shade_sponge/web_export.py)
+g["site"] = [SITES.get(n) or (f"{slug(n)}-barcelona" if (OUT.parent / f"{slug(n)}-barcelona/meta.json").exists() else None) for n in g.name]
 g["geometry"] = g.simplify(TOL)
 g = g.drop(columns="k").sort_values(["district", "name"]).to_crs(4326)
 g["geometry"] = shapely.set_precision(g.geometry.values, 1e-5)             # ~1 m, enough for a 200 px mini-map
