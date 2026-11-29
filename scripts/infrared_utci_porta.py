@@ -46,7 +46,9 @@ def main():
     x0, y1 = site.x0, site.y1
     x1, y0 = x0 + W * site.res, y1 - H * site.res
     o = json.load(open(EX / "site_origin.json"))
-    L = pd.read_csv(sorted(glob.glob(str(EX / "to_gh/layouts_tool_v0_barcelona_sizeexact_trunkTERCERA_2*.csv")))[-1])
+    lay_file = sorted(glob.glob(str(EX / "to_gh/layouts_tool_v0_barcelona_sizeexact_trunkTERCERA_2*.csv")))[-1]
+    print("layouts:", lay_file, flush=True)
+    L = pd.read_csv(lay_file)
     L["x"], L["y"] = L.x + o["origin_x"], L.y + o["origin_y"]
     t = trees_porta()
     kept = t[(t.flag == "ok") & ~t.tree_id.isin(L.tree_id)][["x", "y", "sp", "height_m", "crown_diam_m"]]
@@ -88,9 +90,15 @@ def main():
         location=Location(latitude=lc[1], longitude=lc[0]), time_period=window, weather_data=rows_epw)
     pos = L[L.scenario == "S0_current"]
     near = shapely.union_all([Point(x, y).buffer(NEAR_M) for x, y in zip(pos.x, pos.y)]).difference(shapely.union_all(bld.geometry.values))
-    out, total = [], 0
+    total = 0
+    only = [a.split("=")[1] for a in sys.argv if a.startswith("--only=")]   # e.g. --only=S1b,method: rerun some layouts only
+    old = pd.read_csv(DB / "infrared_utci_porta.csv") if only and (DB / "infrared_utci_porta.csv").exists() else pd.DataFrame()
+    out = old[~old.layout.isin(only[0].split(","))].to_dict("records") if len(old) else []
     for name, sc in LAYOUTS.items():
+        if only and name not in only[0].split(","):
+            continue
         new = L[L.scenario == sc][["x", "y", "species", "height_m", "crown_diam_m"]].rename(columns={"species": "sp"})
+        assert len(new) == len(pos) and new.height_m.gt(0).all(), f"{sc}: {len(new)} of {len(pos)} positions with a tree in {lay_file}" 
         trees = pd.concat([kept, new], ignore_index=True)
         veg = {f"t{i}": {"type": "Feature", "geometry": {"type": "Point", "coordinates": list(ib.to_wgs.transform(r.x, r.y))},
                          "properties": {"genus": r.sp.split()[0].lower(), "height": float(r.height_m), "crownDiameter": float(r.crown_diam_m)}}
