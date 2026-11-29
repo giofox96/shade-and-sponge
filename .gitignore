@@ -41,3 +41,7 @@ thesis/build/
 
 # City policy PDFs and their extracted text (re-downloadable, see notes/tree_master_plan.md §8)
 databases/policy/
+
+# other barris' web data: published from the orphan branch barri-data (.github/workflows/pages.yml), not from main
+web/public/data/*-barcelona/
+!web/public/data/porta-barcelona/

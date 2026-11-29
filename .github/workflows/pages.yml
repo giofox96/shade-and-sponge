@@ -37,6 +37,14 @@ jobs:
             (cd "$RUNNER_TEMP/$tag/web" && npm ci && npm run build)
             cp -r "$RUNNER_TEMP/$tag/web/dist" "web/dist/$tag"
           done
+      # the other barris' data (about 13 MB each) live on the orphan branch barri-data, force-pushed with one commit, so they
+      # never enter main's history; they join the site only here (python -m shade_sponge.web_export "<barri>" --palette=barcelona)
+      - name: Add the barri data
+        run: |
+          if git ls-remote --exit-code --heads origin barri-data > /dev/null; then
+            git fetch -q --depth 1 origin barri-data
+            git --work-tree=web/dist/data checkout FETCH_HEAD -- .
+          fi
       - name: Publish web/dist to gh-pages
         working-directory: web/dist
         run: |
