@@ -31,7 +31,10 @@ print(f"{len(g)} barris from {source}; screening names not matched: {missing}")
 g["district"] = g.k.map(s.nom_districte)
 g["planes"] = g.k.map(s.plane_trees).astype("Int64")
 g["street_trees"] = g.k.map(s.street_trees).astype("Int64")
-g["site"] = g.name.map(SITES)
+import sys as _s; _s.path.insert(0, str(ROOT))
+from shade_sponge.site import slug as _slug     # any barri exported by python -m shade_sponge.web_export "<barri>" opens on the map
+_done = {p.parent.name for p in (ROOT / "web/public/data").glob("*/meta.json")}
+g["site"] = g.name.map(lambda n: SITES.get(n) or (_slug(n) if _slug(n) in _done else None))
 g["geometry"] = g.simplify(TOL)
 g = g.drop(columns="k").sort_values(["district", "name"]).to_crs(4326)
 g["geometry"] = shapely.set_precision(g.geometry.values, 1e-5)             # ~1 m, enough for a 200 px mini-map

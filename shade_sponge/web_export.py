@@ -11,7 +11,7 @@ from matplotlib.colors import LinearSegmentedColormap
 from pyproj import Transformer
 from rasterio.features import rasterize
 from shapely.geometry import Point
-from .site import load_site, rc, species_lidar, ROOT, DB, EX
+from .site import load_site, rc, species_lidar, slug, ROOT, DB, EX
 from . import heat, layout, season, runoff
 
 # Palette order, in the deck's "Earth" tones (scripts/make_infographics.py); fixed order validated for colour-vision
@@ -26,16 +26,19 @@ size_class = lambda d: 0 if d < 4.5 else 1 if d < 7 else 2
 PLANE = "Platanus × acerifolia"
 
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
-name = args[0] if args else "porta"
+label = args[0] if args else "porta"                  # Porta, or any barri run with python -m shade_sponge "<barri>"
+name = slug(label)
+porta = name == "porta"
 kind = "barcelona" if "--palette=barcelona" in sys.argv else "city"
 opt = dict(a[2:].split("=") for a in sys.argv[1:] if a.startswith("--") and "=" in a)
 size_rule, trunk = opt.get("size"), opt.get("trunk")
 ptag = "" if kind == "city" else "_barcelona"
-tag = ptag + (f"_size{size_rule}" if size_rule else "") + (f"_trunk{trunk}" if trunk else "")   # as __main__
+tag = ("" if porta else "_" + name) + ptag + (f"_size{size_rule}" if size_rule else "") + (f"_trunk{trunk}" if trunk else "")   # as __main__
 stage = "" if trunk in (None, "TERCERA") else "-" + trunk.lower()     # growth stage: SEGONA ≈ 10 years after planting
 out = ROOT / "web/public/data" / (name + ptag.replace("_", "-") + stage)
 out.mkdir(parents=True, exist_ok=True)
 site = load_site(name)
+BD = DB / ("" if porta else f"barris/{name}")         # per-barri inputs (scripts/bcn_lidar_barri.py, porta_sidewalk_width.py)
 o = json.load(open(EX / "site_origin.json"))
 to_ll = Transformer.from_crs(25831, 4326, always_xy=True).transform
 day = sorted(glob.glob(str(EX / f"to_gh/positions_tool_v0{tag}_2*.csv")))[-1][-12:-4]
@@ -87,10 +90,11 @@ s0 = L[L.scenario == "S0_current"].set_index("tree_id").loc[P.tree_id]
 # positions, kept trees
 lon, lat = to_ll(pos.x.values, pos.y.values)
 kept = site.trees[~site.trees.is_plane & (site.trees.flag == "ok")]
-sw = pd.read_csv(DB / f"{name}_sidewalk_width.csv").set_index("tree_id")          # scripts/porta_sidewalk_width.py
+sw = pd.read_csv(DB / f"{name}_sidewalk_width.csv" if porta else BD / "sidewalk_width.csv").set_index("tree_id")   # scripts/porta_sidewalk_width.py
 # planting spots (scripts/porta_planting_spots.py): free and conditional ones (scripts/porta_spot_classes.py, user decision
 # 18 Nov) and, since 27 Nov, the blocked ones for the map legend. Still an upper bound, see shade_sponge/README.md "Additions"
-sp_ = pd.read_csv(DB / f"{name}_planting_spots.csv")
+fs = DB / f"{name}_planting_spots.csv"
+sp_ = pd.read_csv(fs) if fs.exists() else pd.DataFrame(columns=["spot_id", "x", "y", "size_class", "width_m", "spot_class"])  # other barris: no spots yet
 if "spot_class" not in sp_:
     sp_["spot_class"] = np.where(sp_.get("excluded_by", pd.Series("", index=sp_.index)).fillna("") == "", "free", "blocked")
 sp_ = pd.concat([sp_[sp_.spot_class != "blocked"], sp_[sp_.spot_class == "blocked"]])   # blocked last: shown on the map (red centre), never planted
@@ -141,10 +145,10 @@ import importlib.util, shapely
 spec = importlib.util.spec_from_file_location("sw_lines", ROOT / "scripts/porta_sidewalk_width.py")
 swl = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(swl)                            # the script's work is under __main__; this only defines functions
-tiles = sorted(swl.SVG.glob("facade_*.svg"))
-xs = sorted({float(f.stem.split("_")[1]) for f in tiles})
-ys = sorted({float(f.stem.split("_")[2]) for f in tiles})
 box = shapely.box(site.x0 - 20, site.y1 - site.domain.shape[0] * site.res - 20, site.x0 + site.domain.shape[1] * site.res + 20, site.y1 + 20)
+bx0, by0, bx1, by1 = box.bounds                         # the 250 m tiles covering this site only (the cache holds the whole city)
+xs = list(np.arange(np.floor(bx0 / swl.TILE) * swl.TILE, bx1, swl.TILE))
+ys = list(np.arange(np.floor(by0 / swl.TILE) * swl.TILE, by1, swl.TILE))
 edges = []
 for kind_, layer in (("facade", "facade"), ("kerb", "road")):
     for g in swl.lines(layer, xs, ys):
@@ -154,6 +158,7 @@ for kind_, layer in (("facade", "facade"), ("kerb", "road")):
                 lo, la = to_ll(*np.asarray(part.coords).T)
                 edges.append(dict(type="Feature", properties=dict(kind=kind_), geometry=dict(type="LineString", coordinates=list(zip(r6(lo), r6(la))))))
 json.dump(dict(type="FeatureCollection", features=edges), open(out / "sidewalks.geojson", "w"), separators=(",", ":"))
+gz = [] if porta else ["buildings.geojson", "sidewalks.geojson"]   # other barris: gzipped GeoJSON (8x smaller), read by web/src/store.js geoJson()
 
 # per-position potentials (palette order) + fit, for live optimisation
 g = [layout.slug(s) for s in pal.species]
@@ -166,10 +171,16 @@ pot = dict(species=list(pal.species), cap=pal.cap.tolist(), n_total=len(site.tre
 json.dump(pot, open(out / "potentials.json", "w"), separators=(",", ":"))
 
 # buildings (local -> UTM -> WGS84), height above ground
-b = gpd.read_file(EX / "to_gh/porta_buildings.geojson").set_crs(None, allow_override=True)
-b = b.set_geometry(b.translate(o["origin_x"], o["origin_y"])).set_crs(25831).to_crs(4326)
+if porta:
+    b = gpd.read_file(EX / "to_gh/porta_buildings.geojson").set_crs(None, allow_override=True)
+    b = b.set_geometry(b.translate(o["origin_x"], o["origin_y"])).set_crs(25831).to_crs(4326)
+else:                                                   # scripts/bcn_lidar_barri.py, EPSG:25831, clipped to the site grid
+    b = gpd.read_file(BD / "buildings.geojson").to_crs(25831).clip(box).to_crs(4326)
 b[["height_m", "geometry"]].assign(height_m=b.height_m.round(1)).to_file(out / "buildings.geojson", driver="GeoJSON",
                                                                           COORDINATE_PRECISION=6)
+for f in gz:
+    (out / (f + ".gz")).write_bytes(gzip.compress((out / f).read_bytes()))
+    (out / f).unlink()
 
 # overlays: RGBA PNGs on the site grid, placed by their four corners
 H, W = site.domain.shape
@@ -208,13 +219,18 @@ model = dict(suns={s: [[round(a, 6), round(z, 6)] for a, z in suns[s]] for s in 
              storms=[[int(m), float(w)] for m, w in season.STORM.items()])
 grid = dict(W=W, H=H, res=site.res, x0=x0, y1=y1, corners=[r6(c) for c in corners], file="grid.bin.gz",
             origin=[o["origin_x"], o["origin_y"]])                  # Grasshopper local origin (exchange/site_origin.json)
-sens = pd.read_csv(DB / "tool_v0_sensitivity.csv") if kind == "city" else pd.DataFrame()   # sensitivity: city palette only
+sens = pd.read_csv(DB / "tool_v0_sensitivity.csv") if kind == "city" and porta else pd.DataFrame()   # sensitivity: Porta, city palette only
 # canopy cover vs the plan's target: today's measured cover (LiDAR CHM > 2 m) is the anchor; layouts add the change of
 # the crown-disc model (canopy_pct), which reads higher than the CHM in absolute terms (shade_sponge/README.md)
-cc = pd.read_csv(DB / f"{name}_canopy_cover.csv").iloc[0]
-cover = dict(measured_pct=round(100 * float(cc.canopy_cover), 2), target_pct=round(100 * float(cc.target), 1),
-             area_m2=round(float(cc.area_ha) * 1e4), s0_disc_pct=float(S.set_index("scenario").loc["S0_current", "canopy_pct"]))
-if kind == "city" and trunk == "TERCERA" and size_rule == "exact":   # the additions run uses this configuration
+cc = pd.read_csv(DB / "porta_canopy_cover.csv").iloc[0]
+s0_disc = float(S.set_index("scenario").loc["S0_current", "canopy_pct"])
+if porta:
+    cover = dict(measured_pct=round(100 * float(cc.canopy_cover), 2), target_pct=round(100 * float(cc.target), 1),
+                 area_m2=round(float(cc.area_ha) * 1e4), s0_disc_pct=s0_disc)
+else:   # other barris: no CHM cover file; the crown-disc model's S0 stands in for the measured cover (ASSUMPTION), same target
+    cover = dict(measured_pct=round(s0_disc, 2), target_pct=round(100 * float(cc.target), 1),
+                 area_m2=round(float(site.domain.sum()) * site.res ** 2), s0_disc_pct=s0_disc)
+if porta and kind == "city" and trunk == "TERCERA" and size_rule == "exact":   # the additions run uses this configuration
     a_ = pd.read_csv(DB / "additions_summary.csv").set_index("scenario")
     cover["additions"] = dict(spots=int(a_.loc["A_Opt", "n_new"]), opt_pts=round(float(a_.loc["A_Opt", "canopy_pct"] - a_.loc["S0_current", "canopy_pct"]), 2),
                               city_pts=round(float(a_.filter(regex="^A_S1a", axis=0).canopy_pct.mean() - a_.loc["S0_current", "canopy_pct"]), 2))
@@ -224,8 +240,10 @@ leaf_by_species = {s: [float(phen.loc[s, f"m{m:02d}"]) for m in range(1, 13)] fo
 oh = pd.read_csv(DB.parent / "traits/leaf_habit_extra.csv").set_index("species").habit
 habit_by_species = {s: oh[s] for s in sorted(set(kept.sp)) if s not in phen.index and s in oh.index}
 meta = dict(palette_kind=kind, run=dict(size_rule=size_rule, trunk_class=trunk), s1a_mix=layout.S1A_MIX, cover=cover,
-            leaf_by_species=leaf_by_species, habit_by_species=habit_by_species, grid=grid, model=model, site=dict(name=name.capitalize(), center=[round(lon_c, 6), round(lat_c, 6)], corners=[r6(c) for c in corners]),
-            palette=palette, scenarios=scen, overlays=overlays, storm="PDISBA T = 2 yr, 1 h (31.9 mm), season-weighted",
+            leaf_by_species=leaf_by_species, habit_by_species=habit_by_species, grid=grid, model=model,
+            site=dict(name="Porta" if porta else label, center=[round(lon_c, 6), round(lat_c, 6)], corners=[r6(c) for c in corners],
+                      validated=porta),   # other barris: tool applied, not validated (the validation is Porta's)
+            palette=palette, scenarios=scen, gz=gz, overlays=overlays, storm="PDISBA T = 2 yr, 1 h (31.9 mm), season-weighted",
             sensitivity=sens.to_dict(orient="records"),
             assumptions=["Leafless crown opacity 0.35 (test 0.25–0.54)", "Design days 15 Jul 12–17 h CEST and 15 Jan 10–15 h CET (summer window = the decided heat-metric window, 12–17 h local clock; the day is an assumption)",
                          "Runoff reaches a hotspot only within 100 m of flow path", "Tipuana half-leafed in April; class-default leaf months for most deciduous species"])

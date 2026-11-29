@@ -65,6 +65,8 @@ watch(
     <header>
       <b>Shade and sponge</b>
       <span class="muted">{{ state.meta.site.name }}, Barcelona</span>
+      <span v-if="state.meta.site.validated === false" class="small" style="color: var(--bad)" title="The method is validated in Porta (back-test and checks); here it is applied with the same rules and data sources">
+        tool applied, not validated (validated in Porta)</span>
       <span class="spacer"></span>
       <span class="seg" role="group" aria-label="Mode">
         <button :class="{ on: ui.mode === 'guided' }" :aria-pressed="ui.mode === 'guided'" title="One step at a time (v0.2.0)" @click="ui.mode = 'guided'">Guided</button>

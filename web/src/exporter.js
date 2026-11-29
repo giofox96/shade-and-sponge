@@ -1,12 +1,12 @@
 // Export of the layout on screen (or of the drawn project area) for CAD (DXF) and GIS (GeoPackage), in EPSG:25831
 // metres. Utility plans are never part of the export.
-import { state, dataUrl, currentLayout, keptReplaced, insidePoly, AREA } from './store.js'
+import { state, dataUrl, currentLayout, keptReplaced, insidePoly, AREA, geoJson } from './store.js'
 import { makeToXY } from './pointpot.js'
 
 export const CONTEXT_M = 20 // ASSUMPTION: buildings and sidewalk edges within 20 m of the project area go out as context
 
 const r2 = (v) => Math.round(v * 100) / 100
-const fetchJson = (f) => fetch(dataUrl(f)).then((r) => r.json())
+const fetchJson = (f) => geoJson(f)
 
 // Everything to export, as plain records with [x, y] in EPSG:25831
 export async function collect() {
