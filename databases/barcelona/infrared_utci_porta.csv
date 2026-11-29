@@ -2,3 +2,5 @@ layout,scenario,n_cells,utci_mean,share_above_32
 S0,S0_current,37037,28.343,0.0
 S1b,S1b_obs_0,37037,28.579,0.0
 method,S4_s0.50_w0.25_r0.25,37037,28.459,0.0
+S1c,S1c_plan,37037,28.525,0.0
+method_plan,S4_plan,37037,28.435,0.0

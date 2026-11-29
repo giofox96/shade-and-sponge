@@ -26,7 +26,10 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from shade_sponge.site import DB, EX, load_site, trees_porta  # noqa: E402
 import infrared_backtest as ib  # noqa: E402  (buildings_of, the EPW, the solid extrusion and the run frame)
 
-LAYOUTS = {"S0": "S0_current", "S1b": "S1b_obs_0", "method": "S4_s0.50_w0.25_r0.25", "S1c": "S1c_plan"}
+LAYOUTS = {"S0": "S0_current", "S1b": "S1b_obs_0", "method": "S4_s0.50_w0.25_r0.25", "S1c": "S1c_plan", "method_plan": "S4_plan"}
+# method on the plan's own positions, same diversity as the plan (9.7 effective species), from the S1c tool run (25 Nov):
+# python -m shade_sponge porta --palette=barcelona --size=exact --trunk=TERCERA --diversity=9.7 --plan=<plan csv>
+PLAN_RUN = "to_gh/layouts_tool_v0_barcelona_div9.7_sizeexact_trunkTERCERA_replporta_plan_planes_2*.csv"
 PLAN = DB / "raw/parcs_jardins/porta_plan_planes.csv"    # scripts/s1c_plan.py; S1c is skipped where it is missing
 NEAR_M, HOT = 4.0, 32.0
 
@@ -63,6 +66,10 @@ def main():
         s0 = L[(L.scenario == "S0_current") & ~L.tree_id.isin(pos_c.tree_id)]
         L = pd.concat([L, pd.concat([s0, new]).assign(scenario="S1c_plan")], ignore_index=True)
         n_removed = int(rm.sum())
+        M = pd.read_csv(sorted(glob.glob(str(EX / PLAN_RUN)))[-1])
+        M = M[M.scenario == "S4_s0.50_w0.25_r0.25"].assign(x=lambda d: d.x + o["origin_x"], y=lambda d: d.y + o["origin_y"])
+        assert set(M.tree_id) == set(pos_c.tree_id), "plan run positions differ from the plan"
+        L = pd.concat([L, pd.concat([s0, M]).assign(scenario="S4_plan")], ignore_index=True)
     t = trees_porta()
     kept = t[(t.flag == "ok") & ~t.tree_id.isin(L.tree_id)][["x", "y", "sp", "height_m", "crown_diam_m"]]
     bld = ib.buildings_of("porta")
