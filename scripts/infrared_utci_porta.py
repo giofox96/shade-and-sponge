@@ -26,7 +26,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from shade_sponge.site import DB, EX, load_site, trees_porta  # noqa: E402
 import infrared_backtest as ib  # noqa: E402  (buildings_of, the EPW, the solid extrusion and the run frame)
 
-LAYOUTS = {"S0": "S0_current", "S1b": "S1b_obs_0", "method": "S4_s0.50_w0.25_r0.25"}
+LAYOUTS = {"S0": "S0_current", "S1b": "S1b_obs_0", "method": "S4_s0.50_w0.25_r0.25", "S1c": "S1c_plan"}
+PLAN = DB / "raw/parcs_jardins/porta_plan_planes.csv"    # scripts/s1c_plan.py; S1c is skipped where it is missing
 NEAR_M, HOT = 4.0, 32.0
 
 
@@ -50,6 +51,18 @@ def main():
     print("layouts:", lay_file, flush=True)
     L = pd.read_csv(lay_file)
     L["x"], L["y"] = L.x + o["origin_x"], L.y + o["origin_y"]
+    n_removed = 0
+    if PLAN.exists():   # S1c: the city's own plan (Parcs i Jardins, confidential, raw/ only): its 513 planes as planned, the rest as today
+        from shade_sponge import layout
+        gone = layout.removed(site.trees, PLAN)
+        pos_c = site.trees[gone].reset_index(drop=True)
+        pal = layout.palette(site, "barcelona", "TERCERA", gone)
+        pal_c, ch, rm = layout.plan_layout(pos_c, pal, PLAN, "TERCERA")
+        new = pd.DataFrame(dict(tree_id=pos_c.tree_id, x=pos_c.x, y=pos_c.y, species=pal_c.species.values[ch],
+                                height_m=pal_c.height_m.values[ch], crown_diam_m=pal_c.crown_diam_m.values[ch]))[~rm]
+        s0 = L[(L.scenario == "S0_current") & ~L.tree_id.isin(pos_c.tree_id)]
+        L = pd.concat([L, pd.concat([s0, new]).assign(scenario="S1c_plan")], ignore_index=True)
+        n_removed = int(rm.sum())
     t = trees_porta()
     kept = t[(t.flag == "ok") & ~t.tree_id.isin(L.tree_id)][["x", "y", "sp", "height_m", "crown_diam_m"]]
     bld = ib.buildings_of("porta")
@@ -98,7 +111,9 @@ def main():
         if only and name not in only[0].split(","):
             continue
         new = L[L.scenario == sc][["x", "y", "species", "height_m", "crown_diam_m"]].rename(columns={"species": "sp"})
-        assert len(new) == len(pos) and new.height_m.gt(0).all(), f"{sc}: {len(new)} of {len(pos)} positions with a tree in {lay_file}" 
+        if new.empty:
+            continue                                         # S1c without the plan file
+        assert len(new) == len(pos) - (n_removed if sc == "S1c_plan" else 0) and new.height_m.gt(0).all(), f"{sc}: {len(new)} of {len(pos)} positions with a tree in {lay_file}" 
         trees = pd.concat([kept, new], ignore_index=True)
         veg = {f"t{i}": {"type": "Feature", "geometry": {"type": "Point", "coordinates": list(ib.to_wgs.transform(r.x, r.y))},
                          "properties": {"genus": r.sp.split()[0].lower(), "height": float(r.height_m), "crownDiameter": float(r.crown_diam_m)}}
