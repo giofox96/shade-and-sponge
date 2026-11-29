@@ -6,7 +6,10 @@ Metric: mean UTCI over the ground cells within NEAR_M of the plane positions, ou
 of those cells above 32 °C (UTCI "strong heat stress").
 ASSUMPTION: run polygon = Porta's site grid bounds; trees passed as genus + height + crown diameter (model default canopy).
 
-Default = free cost preview only. `--run` bills tokens and writes databases/barcelona/infrared_utci_porta.csv.
+Hours: Infrared start 10 / end 15 = the six EPW records of 12–17 h CEST, the Ladybug window (see infrared_utci_andreu_nin.py).
+Default = free cost preview only. `--run` bills tokens and writes databases/barcelona/infrared_utci_porta.csv and, per
+layout, exchange/to_gh/infrared_utci_porta_<layout>.csv (x, y, z local, UTCI) for a coloured mesh in Rhino
+(exchange/gh_scripts/utci_mesh.py).
 Run on the PC (INFRARED_API_KEY, infrared_sdk, the EPW): python scripts/infrared_utci_porta.py [--run]"""
 import glob, json, math, os, sys
 from pathlib import Path
@@ -104,6 +107,15 @@ def main():
         inside = shapely.contains_xy(near_run, ii.ravel() + 0.5, jj.ravel() + 0.5).reshape(grid.shape)
         v = grid[inside & np.isfinite(grid)]
         out.append(dict(layout=name, scenario=sc, n_cells=len(v), utci_mean=float(np.mean(v)), share_above_32=float(np.mean(v > HOT))))
+        # whole grid for Rhino: cell centres in the Grasshopper local frame (site_origin.json), ground z from the site DTM, UTCI °C;
+        # NaN cells and building footprints left out. The run frame is metres east/north of the polygon's SW corner, so a cell
+        # centre is (x0 + i + 0.5, y0 + j + 0.5) in EPSG:25831 (< 0.1 m distortion over 1 km)
+        cx, cy = x0 + ii + 0.5, y0 + jj + 0.5
+        ok = np.isfinite(grid) & ~shapely.contains_xy(shapely.union_all(bld.geometry.values), cx, cy)
+        r_ = ((site.y1 - cy[ok]) / site.res).astype(int).clip(0, H - 1)
+        c_ = ((cx[ok] - site.x0) / site.res).astype(int).clip(0, W - 1)
+        pd.DataFrame(dict(x=(cx[ok] - o["origin_x"]).round(2), y=(cy[ok] - o["origin_y"]).round(2), z=site.dtm[r_, c_].round(2),
+                          utci=grid[ok].round(2))).to_csv(EX / f"to_gh/infrared_utci_porta_{name}.csv", index=False)
         print(f"   mean UTCI near the planes: {out[-1]['utci_mean']:.2f} C; above {HOT:.0f} C: {100 * out[-1]['share_above_32']:.1f}%", flush=True)
     print(f"total preview cost: {total} tokens")
     if out:
