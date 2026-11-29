@@ -14,12 +14,12 @@ for f in glob.glob(str(ROOT / "thesis_layout/Document Fonts/IBMPlexSans-*.ttf"))
     font_manager.fontManager.addfont(f)
 plt.rcParams["font.family"] = ["IBM Plex Sans", "DejaVu Sans"]
 BG, INK, MUTED = "#F2F0EA", "#2A2622", "#665E4F"
-HEAT = LinearSegmentedColormap.from_list("heat", ["#283F66", "#9DB596", "#F2F0EA", "#8C6A24", "#663825"])
+HEAT = LinearSegmentedColormap.from_list("heat", ["#283F66", "#5E8F8A", "#9DB596", "#D9B871", "#8C6A24", "#663825"])
 DIV = LinearSegmentedColormap.from_list("div", ["#283F66", "#F2F0EA", "#663825"])
 EX, DB = ROOT / "exchange", ROOT / "databases/barcelona"
 o = json.load(open(EX / "site_origin.json"))
 NAMES = {"S0": "Today", "S1b": "City practice (S1b)", "method": "Method (balanced)"}
-LO, HI = 30.0, 46.0                                          # fixed scale, °C
+LO, HI = 24.0, 34.0                                          # fixed scale, °C (1st–99th percentile of the three runs)
 
 
 def grid(name):
@@ -40,9 +40,9 @@ for a, (k, label) in zip(ax, NAMES.items()):
     g, ext = G[k]
     im = a.imshow(g, origin="lower", extent=ext, cmap=HEAT, vmin=LO, vmax=HI, interpolation="nearest")
     porta.boundary.plot(ax=a, color=INK, lw=0.8)
-    a.set_title(f"{label}\nmean near the planes {s.loc[k, 'utci_mean']:.2f} °C · above 32 °C {100 * s.loc[k, 'share_above_32']:.0f}%",
+    a.set_title(f"{label}\nmean near the planes {s.loc[k, 'utci_mean']:.2f} °C",
                 fontsize=11, color=INK, loc="left")
-    a.set_axis_off(); a.set_facecolor(BG)
+    a.set_xticks([]); a.set_yticks([]); a.set_xlabel(""); a.set_ylabel(""); a.set_facecolor("#C9C4B8"); [sp.set_visible(False) for sp in a.spines.values()]   # grey = buildings
 cb = fig.colorbar(im, ax=ax, orientation="horizontal", fraction=0.04, pad=0.03, aspect=50)
 cb.set_label("UTCI, mean 12–17 h CEST, 15 July (°C)", color=INK)
 fig.savefig(ROOT / "notes/figures/infrared_utci_porta.png", dpi=200, facecolor=BG, bbox_inches="tight")
@@ -51,7 +51,7 @@ fig.savefig(ROOT / "notes/figures/infrared_utci_porta.png", dpi=200, facecolor=B
 h, w = min(g1.shape[0], g0.shape[0]), min(g1.shape[1], g0.shape[1])
 d = g1[:h, :w] - g0[:h, :w]
 fig, a = plt.subplots(figsize=(7.5, 7.5), facecolor=BG)
-im = a.imshow(d, origin="lower", extent=(ext[0], ext[0] + w, ext[2], ext[2] + h), cmap=DIV, norm=TwoSlopeNorm(0, -3, 3),
+im = a.imshow(d, origin="lower", extent=(ext[0], ext[0] + w, ext[2], ext[2] + h), cmap=DIV, norm=TwoSlopeNorm(0, -1.5, 1.5),
               interpolation="nearest")
 porta.boundary.plot(ax=a, color=INK, lw=0.8)
 a.set_axis_off()
