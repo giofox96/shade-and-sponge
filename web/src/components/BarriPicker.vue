@@ -60,7 +60,8 @@ function pick(name) {
   if (!b) return
   state.barri = name
   if (!b.site) return
-  if (!state.site.startsWith(b.site)) switchSite(b.site)   // keeps the palette / tree-size variant of the same barri
+  // keeps the palette / tree-size variant of the same barri; coming back to Porta from another barri opens the default one
+  if (!state.site.startsWith(b.site)) switchSite(b.site === 'porta' ? 'porta-barcelona' : b.site)
 }
 </script>
 

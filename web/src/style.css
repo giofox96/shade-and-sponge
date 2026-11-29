@@ -136,3 +136,6 @@ main .tabs { left: 24px; } /* clear of the left panel's fold button */
 .inspect-card { position: absolute; top: 14px; right: 66px; width: min(340px, calc(100% - 120px)); max-height: calc(58% - 28px); overflow: auto; z-index: 7;
   background: var(--panel); border: 0.5px solid var(--line); border-radius: 16px; padding: 14px 16px; box-shadow: 0 10px 30px rgba(42, 38, 34, 0.16); }
 .inspect-card .close { position: sticky; top: 0; float: right; border-radius: 50%; width: 28px; height: 28px; padding: 0; }
+
+/* a barri other than Porta: the tool applied, not validated (user 28 Nov) */
+.notval { margin-left: 10px; font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; opacity: 0.8; }
