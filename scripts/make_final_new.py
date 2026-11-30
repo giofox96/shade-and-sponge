@@ -116,12 +116,13 @@ def n_scenarios(s):
     source(s, BCN + " Open Data BCN, arbrat viari 2018–2026; Huangfu & Hall 2018 (HiGHS).")
 
 
-def dumbbell(s, x, y, w, ic, label, city, method, city_lab, lo=90, hi=112, c=HEAT, ref=100):
-    """One metric as two dots on a % of today track: city (blue) and method (green), dashed tick = today (100)."""
+def dumbbell(s, x, y, w, ic, label, city, method, city_lab, lo=90, hi=112, c=HEAT, ref=100, side=False):
+    """One metric as two dots on a % of today track: city (blue) and method (green), dashed tick = today (100).
+    side=True: names beside their numbers and the track closer to the title, to save height (Giovanni 1 Dec, co-benefits)."""
     from pptx.enum.shapes import MSO_SHAPE
     ico(s, ic, c, x, y, 0.38)
     text(s, x + 0.5, y - 0.05, w - 0.5, 0.45, label, 15, c, True)
-    ty = y + 1.05
+    ty = y + (0.95 if side else 1.05)
     px = lambda v: x + 0.15 + (w - 0.3) * (v - lo) / (hi - lo)
     box(s, x + 0.15, ty - 0.02, w - 0.3, 0.04, "#DCD8CE", radius=0)
     if ref is not None:                                    # no "today" tick for a plain share (survival)
@@ -135,6 +136,13 @@ def dumbbell(s, x, y, w, ic, label, city, method, city_lab, lo=90, hi=112, c=HEA
         o = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(px(v) - d / 2), Inches(ty - d / 2), Inches(d), Inches(d))
         o.fill.solid(); o.fill.fore_color.rgb = rgb(col); o.line.fill.background()
         if city == method and col == TREE:
+            continue
+        if side:                                           # city: number above, name on its left; method: below, name on its right
+            yy, nh = (ty - 0.55, 0.38) if up else (ty + 0.16, 0.45)
+            text(s, px(v) - 0.4, yy, 0.8, nh, f"{v:.0f}", 15 if up else 20, col, True, align=PP_ALIGN.CENTER,
+                 anchor=MSO_ANCHOR.MIDDLE)
+            lx = px(v) - 1.85 if up else px(v) + 0.35
+            text(s, lx, yy, 1.5, nh, lab, 11, MUTED, align=PP_ALIGN.RIGHT if up else PP_ALIGN.LEFT, anchor=MSO_ANCHOR.MIDDLE)
             continue
         yy = ty - 0.72 if up else ty + 0.22
         text(s, px(v) - 0.8, yy, 1.6, 0.5, [[(f"{v:.0f}", {"bold": True, "size": 20 if col == TREE else 15, "color": col})],
@@ -477,15 +485,15 @@ def n_cobenefits(s):
     city 83.7%, method (balanced) 86.7%, 97% of method positions covered."""
     head(s, "Co-benefits: reported, not optimised", "Porta, the 832 planes replaced; today = 100, new trees grown to the planes' trunk size")
     w = 7.6
-    dumbbell(s, M, 1.35, w, "trees", "Carbon stored", 45.2, 56.0, "City practice", lo=0, hi=110, c=TREE)
-    dumbbell(s, M, 3.25, w, "heart", "Pollen load (unscored species at the top of the scale)", 43.4, 31.9, "City practice", lo=0, hi=110, c=HEAT)
-    dumbbell(s, M, 5.15, w, "sprout", "Expected survival, % still standing (back-test, 26 groups)", 84, 87, "City practice", lo=0, hi=110,
-             c=WARN, ref=None)
+    dumbbell(s, M, 1.5, w, "trees", "Carbon stored", 45.2, 56.0, "City practice", lo=0, hi=110, c=TREE, side=True)
+    dumbbell(s, M, 3.35, w, "heart", "Pollen load (unscored species at the top of the scale)", 43.4, 31.9, "City practice", lo=0, hi=110, c=HEAT, side=True)
+    dumbbell(s, M, 5.2, w, "sprout", "Expected survival, % still standing (back-test, 26 groups)", 84, 87, "City practice", lo=0, hi=110,
+             c=WARN, ref=None, side=True)
     x = M + w + 0.5
     for k, (big, small, c) in enumerate((("+11 pts", "carbon kept by the method over city practice", TREE),
                                          ("< ½", "today's pollen load with any replacement (8–43%): the planes are highly allergenic", HEAT),
                                          ("87% vs 84%", "survival of the species chosen, from the city's own records: the method does not pick fragile trees", WARN))):
-        y = 1.35 + k * 1.9
+        y = 1.5 + k * 1.85
         box(s, x, y, W - M - x, 1.35, tint(c, 0.10))
         text(s, x + 0.25, y, W - M - x - 0.4, 1.35, [[(big, {"bold": True, "color": c, "size": 26})], small], 13, INK,
              anchor=MSO_ANCHOR.MIDDLE)
