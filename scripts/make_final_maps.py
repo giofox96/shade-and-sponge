@@ -75,16 +75,16 @@ bld = gpd.read_file(D + "buildings.geojson").to_crs(25831)
 bld.plot(ax=a, color="#E2DED5", linewidth=0)
 a.imshow(img, extent=ext, interpolation="nearest", zorder=2)
 x, y = tr.transform(C["p"]["lon"], C["p"]["lat"])
-a.scatter(x, y, s=3, marker="x", color=INK, linewidths=0.4, zorder=4)
-a.scatter([], [], s=25, marker="x", color=INK, linewidths=1, label="the 832 planes")
+a.scatter(x, y, s=7, marker="o", facecolor="white", edgecolor="#22401F", linewidths=0.9, zorder=4)   # green tree dot, white centre
+a.scatter([], [], s=40, marker="o", facecolor="white", edgecolor="#22401F", linewidths=2.2, label="the 832 planes")
 a.legend(loc="upper center", bbox_to_anchor=(0.5, 0.0), frameon=False, fontsize=11)
 a.set_xlim(ext[0], ext[1])
 a.set_ylim(ext[2], ext[3])
 a.set_aspect("equal")
 a.set_axis_off()
 x0 = ext[0] + 40
-a.plot([x0, x0 + 200], [ext[2] + 40] * 2, color=INK, lw=2)
-a.text(x0 + 100, ext[2] + 55, "200 m", ha="center", fontsize=10)
+a.plot([x0, x0 + 100], [ext[2] + 40] * 2, color=INK, lw=2)
+a.text(x0 + 50, ext[2] + 55, "100 m", ha="center", fontsize=10)
 fig.savefig(OUT / "porta_canopy.png", dpi=250, bbox_inches="tight", facecolor=BG)
 print("wrote", OUT / "barri_screening.png", OUT / "porta_canopy.png")
 
@@ -95,13 +95,14 @@ P = [p for p in json.load(open("web/public/data/porta-barcelona/meta.json"))["pa
 P.sort(key=lambda p: -p["crown_diam_m"])
 name = lambda p: p["species"].replace(" x ", " × ").replace(" ", "\n", 1)          # genus on one line, epithet below
 PL = next(p for p in json.load(open("web/public/data/porta-barcelona/meta.json"))["palette"] if p["species"].startswith("Platanus"))
+PERSON = plt.imread(OUT / "person_silhouette.png")
+SIL_W = 1.7 * PERSON.shape[1] / PERSON.shape[0] / 0.85                  # width in metres at 1.7 m height
 for kind in ("top", "elev", "vsplane"):
+    ncol = 15 if kind == "elev" else 10                                # elevations: 2 rows of 15, to fill the slide width
     fig, a = plt.subplots(figsize=(12.2, 4.9), facecolor=BG)
-    cw, ch = 12.0, 23.0 if kind == "elev" else 15.0
-    if kind == "vsplane":
-        a.text(0, 9.5, f"dashed: median plane crown, {PL['crown_diam_m']:.1f} m (same trunk class)", fontsize=10, color=MUTED, va="bottom")                      # cell size in metres
+    cw, ch = (12.0, 23.0) if kind == "elev" else (12.0, 15.0)
     for i, p in enumerate(P):
-        col, row = i % 10, i // 10
+        col, row = i % ncol, i // ncol
         x0, y0 = col * cw, -row * ch
         c, d = p["color"], p["crown_diam_m"]
         if kind in ("top", "vsplane"):
@@ -115,14 +116,21 @@ for kind in ("top", "elev", "vsplane"):
             a.add_patch(Rectangle((cx - 0.2, gy), 0.4, cb, color=MUTED, lw=0))
             a.add_patch(Ellipse((cx, gy + (h + cb) / 2), d, h - cb, color=c, alpha=0.85, lw=0))
             a.plot([x0 + 0.5, x0 + cw - 0.5], [gy, gy], color=MUTED, lw=0.6)
-            px = cx + max(d / 2, 2) + 1.0                                # 1.7 m person
-            a.add_patch(Circle((px, gy + 1.55), 0.15, color=INK, lw=0))
-            a.plot([px, px], [gy + 0.6, gy + 1.4], color=INK, lw=0.8)
-            a.plot([px - 0.2, px, px + 0.2], [gy, gy + 0.6, gy], color=INK, lw=0.8)
-            a.text(x0 + cw / 2, gy - 0.4, name(p), ha="center", va="top", fontsize=8, style="italic", linespacing=1.0)
+            px = cx + max(d / 2, 2) + 1.0                                # 1.7 m person (silhouette given by Giovanni)
+            a.imshow(PERSON, extent=(px - 0.85 * SIL_W / 2, px + 0.85 * SIL_W / 2, gy, gy + 1.7), zorder=3)
+            a.text(x0 + cw / 2, gy - 0.4 - (2.6 if col % 2 else 0), name(p), ha="center", va="top", fontsize=7, style="italic", linespacing=1.0)
     a.set_aspect("equal")
     a.autoscale_view()
     a.set_axis_off()
+    # legend, one horizontal row at the bottom: leaf habit (hue) x crown size (shade; shade_sponge/web_export.py CLASS_COLORS)
+    from matplotlib.patches import Patch
+    from matplotlib.lines import Line2D
+    hs = [Patch(color=c, alpha=0.85, label=l) for c, l in (("#d9b871", "deciduous: small crown"), ("#b08a2e", "medium"), ("#7a5c14", "large"),
+          ("#9dbb8f", "evergreen: small crown"), ("#5e8f55", "medium"), ("#2f5230", "large"), ("#a3a35a", "semi-deciduous"))]
+    if kind == "vsplane":
+        hs.append(Line2D([], [], color=INK, lw=0.8, ls=(0, (3, 2)), label=f"median plane crown, {PL['crown_diam_m']:.1f} m"))
+    a.legend(handles=hs, loc="upper center", bbox_to_anchor=(0.5, -0.2 if kind == "elev" else -0.1), ncol=len(hs), frameon=False, fontsize=9,
+               handlelength=1.2, columnspacing=1.2)
     fig.savefig(OUT / f"species30_{kind}.png", dpi=250, bbox_inches="tight", facecolor=BG)
     plt.close(fig)
 print("wrote species30_top/elev")
@@ -186,10 +194,16 @@ for kind in ("replaced", "planes", "canopy"):
         cimg[C["C"]] = to_rgba(TREE, 0.9)
         a.imshow(cimg, extent=ext, interpolation="nearest", zorder=2)
         a.set_xlim(ext[0], ext[1]); a.set_ylim(ext[2], ext[3])
-        loc = a.inset_axes([0.0, 0.72, 0.28, 0.28])                    # small locator: Porta in Barcelona
-        gb.plot(ax=loc, color="#D6D1C6", edgecolor=BG, linewidth=0.2)
-        porta_g.plot(ax=loc, color=TREE)
-        loc.set_aspect("equal"); loc.set_axis_off()
+        loc = a.inset_axes([0.775, 0.02, 0.215, 0.215])               # locator, bottom right, outside Porta (no trees there)
+        gb.plot(ax=loc, color="#D6D1C6", edgecolor="white", linewidth=0.2)
+        porta_g.plot(ax=loc, color=HEAT)
+        loc.set_aspect("equal"); loc.set_xticks([]); loc.set_yticks([]); loc.set_xlabel(""); loc.set_ylabel("")
+        loc.set_facecolor("white")
+        for sp in loc.spines.values():
+            sp.set_color("#CFC9BC"); sp.set_linewidth(0.6)
+        x0, x1, y0, y1 = *loc.get_xlim(), *loc.get_ylim()
+        loc.set_xlim(x0 - 0.06 * (x1 - x0), x1 + 0.06 * (x1 - x0)); loc.set_ylim(y0 - 0.06 * (y1 - y0), y1 + 0.06 * (y1 - y0))
+        loc.text(0.5, 0.03, "Barcelona", transform=loc.transAxes, ha="center", va="bottom", fontsize=6, color=MUTED)
     a.set_aspect("equal"); a.set_axis_off()
     fig.savefig(OUT / f"context_{kind}.png", dpi=250, bbox_inches="tight", facecolor=BG)
     plt.close(fig)

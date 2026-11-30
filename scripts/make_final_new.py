@@ -334,9 +334,11 @@ def n_porta_site(s):
     pic_h(s, "porta_canopy", M, 1.45, 4.9, 7.6)
     text(s, 8.45, 1.45, W - M - 8.45, 0.9, [[("20%", {"bold": True, "color": HEAT, "size": 30}), ("  canopy today, target 30%", {})]], 15, INK)
     pie(s, 8.4, 2.4, 2.4, 2.4, [46, 3, 6, 45], [TREE, RAIN, WARN, "#9DB596"])
-    text(s, 10.9, 2.4, W - M - 10.9, 2.4, [[("■ ", {"color": TREE}), ("street trees 46%", {})], [("■ ", {"color": RAIN}), ("parks 3%", {})],
-         [("■ ", {"color": WARN}), ("squares, courtyards 6%", {})], [("■ ", {"color": "#9DB596"}), ("not in the inventory 45%", {})]], 13, INK,
-         anchor=MSO_ANCHOR.MIDDLE)
+    for k, (c, lab) in enumerate(((TREE, "street trees 46%"), (RAIN, "parks 3%"), (WARN, "squares, courtyards 6%"),
+                                  ("#9DB596", "not in the inventory 45%"))):
+        y = 2.55 + k * 0.55
+        box(s, 10.95, y + 0.07, 0.2, 0.2, c, radius=0)                # square, text aligned to its right
+        text(s, 11.25, y - 0.05, W - M - 11.25 + 0.3, 0.55, lab, 13, INK)
     text(s, 8.45, 5.0, W - M - 8.45, 1.3, [[("Street trees alone cannot reach 30%: ", {"bold": True}),
          ("the choice of species is what is left.", {})]], 15, INK)
     source(s, "ICGC, LiDAR 2021; Open Data BCN, arbrat viari and parks; Ajuntament de Barcelona, Pla director de l'arbrat 2017–2037.")
