@@ -449,6 +449,8 @@ def n_florence(s):
     head(s, "Transfer: Florence", "Firenze Nova, 10 sites, 133 planes replaced: new trees' summer shade, % of today's planes")
     from pptx.enum.shapes import MSO_SHAPE
     pic_h(s, "florence_sites_map", M, 1.35, 5.55, 5.7)
+    R.picture(s, ROOT / "slides/final/fig/keymap_bcn_fi.png", M + 0.28, 1.42, 1.3, crop_top=0)   # key maps (make_keymaps.py),
+    R.picture(s, ROOT / "slides/final/fig/keymap_firenze_nova.png", M + 0.28, 2.33, 1.3, crop_top=0)  # left strip, no sites
     x = M + 6.1
     text(s, x, 1.45, W - M - x, 1.3, [[("92% vs 74%", {"bold": True, "color": TREE, "size": 44})],
                                       "summer shade of the new trees, method (≥ 9.4 species) vs city practice; wins 10 of 10 sites"], 15, INK)
@@ -644,18 +646,20 @@ def divider(s, title):
 
 
 # Narrative order (26 Nov, after Giovanni's review). NEW N1-N22 = SLIDES above; OLD M1-M15 = midterm; OLD B1-B9 = midterm backup.
-ORDER = ["OLD M1", "NEW N15", "NEW N16", "NEW N17", "NEW N18",               # why: replacements, crowns, why Porta, Porta
+ORDER = ["OLD M1", "NEW N15", "NEW N16",                                   # problem: replacements one by one, crowns differ
          "§The gap", "OLD M4",
          "§The question", "NEW N1", "OLD M6", "NEW N12",                    # question, what is fixed/free, who decides
-         "§The method", "OLD M7", "OLD M8", "OLD B4", "NEW N19", "NEW N23",            # overview, screening, HiGHS, 30 species
-         "OLD M9", "NEW N20", "NEW N24",                                               # rules, spots
-         "NEW N2", "NEW N26", "OLD M11", "OLD M12", "NEW N25", "OLD B1",               # heat, runoff, bucket, hill, trade-off triangle
+         "§The method", "OLD M7", "NEW N17", "NEW N18",                     # overview, then the study area (30 Nov: moved here)
+         "OLD M8", "OLD B4", "NEW N19", "NEW N23",                          # screening, HiGHS, 30 species
+         "OLD M9", "NEW N20", "NEW N24",                                    # rules, spots
+         "NEW N2", "NEW N26", "NEW N25", "OLD M11", "OLD M12", "OLD B1",    # heat, runoff, flow map, bucket, hill, triangle
          "NEW N3", "NEW N21",                                               # scenarios, city practice
-         "§Results", "NEW N4", "NEW N27", "NEW N5", "NEW N29", "NEW N6", "OLD B8",                # Porta, city plan, back-test, Rio de Janeiro
-         "NEW N7", "NEW N8",                                                # diversity explained, its cost
-         "NEW N30", "OLD B5", "NEW N9", "NEW N28",                                              # Mataró: why, result
+         "§Results", "NEW N4", "NEW N5", "NEW N29", "NEW N6", "OLD B8",     # Porta, city plan, UTCI, back-test, Rio de Janeiro
+         "NEW N7", "NEW N8", "NEW N27",                                     # diversity explained, its cost, co-benefits
+         "NEW N30", "OLD B5", "NEW N9", "NEW N28",                          # whole city, Mataró (why, result), Florence
          "§In practice", "NEW N10", "NEW N11",                              # cost, 10 M€
-         "§Conclusions", "NEW N13", "NEW N14", "OLD M15", "NEW N22"]                   # results read, limits, next/thanks
+         "§Conclusions", "NEW N13", "NEW N14", "NEW N22", "OLD M15"]        # results read, limits, further out, next + thanks
+# 30 Nov (Giovanni: "a complete argument"): speaker notes come from slides/final/speech_final.md, one section per tag.
 # Removed in the review (26 Nov): replaced by a new slide, or the appendix.
 DROPPED = {"OLD M2", "OLD M3", "OLD M10", "OLD M13", "OLD M5", "OLD M14", "OLD B2", "OLD B3", "OLD B6", "OLD B7", "OLD B9"}
 
@@ -693,15 +697,19 @@ def build(prs=None, tags=True):
         text(s, 0.75, 6.2, 11.0, 0.4, "Giovanni Volpe · MaCAD, IAAC · Thesis defence", 16, "#CFC9BC", name="Mono")
     old = [(m15_final, t, "Two steps come next: felt temperature inside the tool, so each project can check that more shade means "
             "a cooler street; and the utility plans, to see which spots are really free. Thank you.") if t == "OLD M15" else (f, t, n) for f, t, n in old]
+    speech = {}
+    for sec in re.split(r"^## ", (ROOT / "slides/final/speech_final.md").read_text(encoding="utf-8"), flags=re.M)[1:]:
+        head_, body = sec.split("\n", 1)
+        speech[head_.split(" · ")[0].strip()] = " ".join(body.split())
     pool = {f"NEW N{k + 1}": (f, n) for k, (f, n) in enumerate(SLIDES)}
     pool.update({t: (f, n) for f, t, n in old})
     seq = []
     for item in ORDER:
         if item.startswith("§"):
-            seq.append((lambda s, t=item[1:]: divider(s, t), "", None))
+            seq.append((lambda s, t=item[1:]: divider(s, t), speech.get(item, ""), None))
         else:
             f, n = pool.pop(item)
-            seq.append((f, n, item))
+            seq.append((f, speech.get(item, n), item))
     assert set(pool) == DROPPED, set(pool) ^ DROPPED
     for fn, note, tag in seq:
         s = prs.slides.add_slide(prs.slide_layouts[6])
@@ -717,6 +725,11 @@ def build(prs=None, tags=True):
                 for p in shp.text_frame.paragraphs:
                     for r in p.runs:
                         r.font.name = R.MONO
+        for shp in s.shapes:                                            # the midterm title slide, reused for the defence
+            if shp.has_text_frame and "Thesis midterm" in shp.text_frame.text:
+                for p in shp.text_frame.paragraphs:
+                    for r in p.runs:
+                        r.text = r.text.replace("Thesis midterm", "Thesis defence")
         page_number(s)
         s.notes_slide.notes_text_frame.text = note
     if not own:
