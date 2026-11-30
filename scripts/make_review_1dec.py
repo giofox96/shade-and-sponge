@@ -69,22 +69,23 @@ def r_glance(s):
 def r_new(s):
     """What is new since the midterm (24 Nov feedback, notes/tutor_feedback_24nov.md), one card per point raised."""
     head(s, "New since 24 November", "What you asked at the midterm, and what was done")
-    cards = [("Critical review of the results", "this deck: one result, one question", "circle-check", TREE),
-             ("Why it works", "gain split: palette, species choice, placement", "chart-pie", TREE),
-             ("Generalise: all Barcelona", "67 barris, one city-wide 15% cap; +3 barris with trees added", "map", TREE),
-             ("Generalise: Mataró, Florence", "full tests with each city's own LiDAR: 6 of 6, 10 of 10", "map", TREE),
-             ("Felt temperature", "Infrared City UTCI over all of Porta, and on the city's plan", "sun", HEAT),
-             ("Mock data", "synthetic utilities (7 networks) in the public tool; real plans kept private", "layers", RAIN),
-             ("Cost and feasibility", "cost per action, same cost as the city, 10 M€ ≈ +6 ha of shade", "coins", HEAT),
-             ("Who decides", "stakeholder map; the city's own per-tree plan tested (513 planes)", "users", TREE),
-             ("Guided tool", "v0.2: 8 steps, autosave, project file, report, IFC export; v0.1 kept as expert mode", "route", RAIN),
-             ("Readable numbers", "% of today and m² of shade; 2–3 figures; results on maps", "eye", MUTED)]
+    cards = [("Critical review of the results", "this deck: one result, one question", "circle-check", TREE, "r_glance"),
+             ("Why it works", "gain split: palette, species choice, placement", "chart-pie", TREE, "r_why"),
+             ("Generalise: all Barcelona", "67 barris, one city-wide 15% cap; +3 barris with trees added", "map", TREE, "NEW N30"),
+             ("Generalise: Mataró, Florence", "full tests with each city's own LiDAR: 6 of 6, 10 of 10", "map", TREE, "NEW N9"),
+             ("Felt temperature", "Infrared City UTCI over all of Porta, and on the city's plan", "sun", HEAT, "NEW N29"),
+             ("Mock data", "synthetic utilities (7 networks) in the public tool; real plans kept private", "layers", RAIN, "NEW N24"),
+             ("Cost and feasibility", "cost per action, same cost as the city, 10 M€ ≈ +6 ha of shade", "coins", HEAT, "NEW N10"),
+             ("Who decides", "stakeholder map; the city's own per-tree plan tested (513 planes)", "users", TREE, "NEW N12"),
+             ("Guided tool", "v0.2: 8 steps, autosave, project file, report, IFC export; v0.1 kept as expert mode", "route", RAIN, "OLD B1"),
+             ("Readable numbers", "% of today and m² of shade; 2–3 figures; results on maps", "eye", MUTED, "NEW N4")]
     cw, ch = (W - 2 * M - 0.3) / 2, 0.84
-    for k, (t_, sm, ic, c) in enumerate(cards):
+    for k, (t_, sm, ic, c, target) in enumerate(cards):
         x, y = M + (k % 2) * (cw + 0.3), 1.35 + (k // 2) * (ch + 0.1)
-        box(s, x, y, cw, ch, tint(c, 0.10))
+        link(box(s, x, y, cw, ch, tint(c, 0.10)), target)
         ico(s, ic, c, x + 0.2, y + 0.2, 0.42)
-        text(s, x + 0.8, y, cw - 0.95, ch, [[(t_, {"bold": True, "color": c})], [(sm, {"size": 12})]], 15, INK, anchor=MSO_ANCHOR.MIDDLE)
+        link(text(s, x + 0.8, y, cw - 0.95, ch, [[(t_, {"bold": True, "color": c})], [(sm, {"size": 12})]], 15, INK,
+                  anchor=MSO_ANCHOR.MIDDLE), target)
     text(s, M, 6.15, W - 2 * M, 0.45, [[("Still open: ", {"bold": True, "color": WARN}),
          ("localised sketches (3–6 Dec), demo video (~10 Dec), Parcs i Jardins' answer on the cap per district.", {})]], 14, INK)
 
@@ -226,25 +227,43 @@ def r_all(s):
           "Other barris: a planning layer plus the project tool, or every step city-wide?",
           "Is the contribution the wider palette, or the method that chooses inside it?",
           "“Same cost, more shade”: enough, or price maintenance and lost trees?"]
+    targets = ["r_utci", "r_sure", "r_transfer", "r_plan", "r_winter", "r_scale", "r_why", "r_cost"]
     for k, q in enumerate(qs):
         y = 1.4 + k * 0.62
         text(s, M, y, 0.6, 0.55, str(k + 1), 22, WARN, True)
-        text(s, M + 0.7, y + 0.05, W - 2 * M - 0.7, 0.55, q, 17, INK)
+        link(text(s, M + 0.7, y + 0.05, W - 2 * M - 0.7, 0.55, q, 17, INK), targets[k])
 
 
 SLIDES = [r_title, r_new, r_glance, r_utci, r_sure, r_transfer, r_plan, r_winter, r_scale, r_why, r_cost, r_all]
 
 
-def build():
-    OUT.mkdir(exist_ok=True)
-    prs = Presentation()
-    prs.slide_width, prs.slide_height = Inches(W), Inches(H)
+LINKS = []   # (shape, target): target = a review slide function name or a final-deck tag; resolved in make_combined_1dec.py
+
+
+def link(shape, target):
+    LINKS.append((shape, target))
+
+
+def build(prs=None):
+    """Build the review; with prs, append to it and return {function name: slide} without saving."""
+    own = prs is None
+    if own:
+        OUT.mkdir(exist_ok=True)
+        prs = Presentation()
+        prs.slide_width, prs.slide_height = Inches(W), Inches(H)
+    got = {}
     for fn in SLIDES:
         s = prs.slides.add_slide(prs.slide_layouts[6])
         s.background.fill.solid()
         s.background.fill.fore_color.rgb = rgb(BG)
         fn(s)
         page_number(s)
+        got[fn.__name__] = s
+    if not own:
+        return got
+    for shp, target in LINKS:       # links inside the review only
+        if target in got:
+            shp.click_action.target_slide = got[target]
     out = OUT / "review_1dec.pptx"
     prs.save(out)
     print("wrote", out.relative_to(ROOT), f"({len(prs.slides)} slides)")

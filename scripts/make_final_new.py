@@ -44,7 +44,7 @@ def bars(s, x, y, w, h, cats, vals, colors, axis_min=80, axis_max=110):
     pl = ch.plots[0]
     pl.gap_width = 45
     pl.has_data_labels = True
-    pl.data_labels.number_format, pl.data_labels.number_format_is_linked = '0.0"%"', False
+    pl.data_labels.number_format, pl.data_labels.number_format_is_linked = '0"%"', False
     pl.data_labels.position = XL_LABEL_POSITION.OUTSIDE_END
     pl.data_labels.font.bold, pl.data_labels.font.size = True, Pt(16)
     for pt, c in zip(pl.series[0].points, colors):
@@ -308,7 +308,7 @@ def n_context_maps(s):
     for k, (big, small, name, c) in enumerate((("10,976", "street trees replaced, 2018–2026, one dot each", "context_replaced", WARN),
                                               ("15%", "max per species; planes are 29% of street trees, above 15% in 46 of 73 barris (outlined)",
                                                "context_planes", TREE),
-                                              ("20.1%", "Porta's canopy today; city target 30%", "context_canopy", HEAT))):
+                                              ("20%", "Porta's canopy today; city target 30%", "context_canopy", HEAT))):
         x = M + k * 4.13
         pic_h(s, name, x, 1.4, 3.9, 3.93)
         text(s, x, 5.4, 3.93, 1.1, [[(big, {"bold": True, "color": c, "size": 30})], small], 13, INK)
@@ -332,7 +332,7 @@ def n_barri(s):
 def n_porta_site(s):
     head(s, "Porta in numbers", "Nou Barris: 84 ha, 2,825 street trees, 832 planes (29%)")
     pic_h(s, "porta_canopy", M, 1.45, 4.9, 7.6)
-    text(s, 8.45, 1.45, W - M - 8.45, 0.9, [[("20.1%", {"bold": True, "color": HEAT, "size": 30}), ("  canopy today, target 30%", {})]], 15, INK)
+    text(s, 8.45, 1.45, W - M - 8.45, 0.9, [[("20%", {"bold": True, "color": HEAT, "size": 30}), ("  canopy today, target 30%", {})]], 15, INK)
     pie(s, 8.4, 2.4, 2.4, 2.4, [46, 3, 6, 45], [TREE, RAIN, WARN, "#9DB596"])
     text(s, 10.9, 2.4, W - M - 10.9, 2.4, [[("■ ", {"color": TREE}), ("street trees 46%", {})], [("■ ", {"color": RAIN}), ("parks 3%", {})],
          [("■ ", {"color": WARN}), ("squares, courtyards 6%", {})], [("■ ", {"color": "#9DB596"}), ("not in the inventory 45%", {})]], 13, INK,
@@ -449,7 +449,7 @@ def n_florence(s):
     pic_h(s, "florence_sites_map", M, 1.35, 5.55, 5.7)
     x = M + 6.1
     text(s, x, 1.45, W - M - x, 1.3, [[("92% vs 74%", {"bold": True, "color": TREE, "size": 44})],
-                                      "summer shade of the new trees, method (≥ 9.4 species) vs city practice"], 15, INK)
+                                      "summer shade of the new trees, method (≥ 9.4 species) vs city practice; wins 10 of 10 sites"], 15, INK)
     text(s, x, 3.0, W - M - x, 0.4, "Method, species per tree", 14, MUTED, True)
     for k, (sp, n, c) in enumerate((("Gleditsia triacanthos", 37, TREE), ("Tilia x europaea", 26, RAIN), ("Melia azedarach", 16, HEAT),
                                     ("Tipuana tipu", 11, WARN), ("Grevillea robusta", 8, "#9DB596"), ("other species", 35, GREY))):
@@ -505,8 +505,8 @@ def n_city(s):
                                       ("5.1 vs 6.3", "effective species, method vs city practice"))):
         text(s, x + k * 3.6, 3.6, 3.4, 1.1, [[(big, {"bold": True, "color": TREE, "size": 30})], small], 13, INK)
     box(s, x, 4.85, W - M - x, 1.35, tint(HEAT, 0.10))
-    text(s, x + 0.25, 4.85, W - M - x - 0.4, 1.35, [[("Same cost: 7.4–41.9 M€ ", {"bold": True, "color": HEAT}),
-         ("for 39,133 replacements, as city practice", {})],
+    text(s, x + 0.25, 4.85, W - M - x - 0.4, 1.35, [[("Same cost: 7–42 M€ ", {"bold": True, "color": HEAT}),
+         ("for ≈ 39,000 replacements, as city practice", {})],
          [("10 M€ ≈ 8,500 replacements ≈ +6 ha ", {"bold": True, "color": TREE}), ("shaded on summer afternoons, no extra cost", {})],
          [("Not included: watering, the value of the trees cut.", {"color": MUTED, "size": 12})]], 14, INK, anchor=MSO_ANCHOR.MIDDLE)
     text(s, x, 6.3, W - M - x, 0.5, "Winter shade 105% of today (city practice 96%). No planes in la Clota, Ciutat Meridiana, Torre Baró: 843 trees added in free spots (not in the totals).", 11, MUTED)
@@ -542,7 +542,7 @@ def n_impact(s):
         y = 2.05 + k * 0.75
         text(s, M, y, 3.0, 0.55, name, 14, INK, anchor=MSO_ANCHOR.MIDDLE)
         box(s, M + 3.0, y + 0.12, 2.4 * v / 2.3, 0.32, RAIN, radius=0)
-        text(s, M + 3.1 + 2.4 * v / 2.3, y, 1.2, 0.55, f"{v:.2f} M€".replace(".30", ".3"), 14, RAIN, True, anchor=MSO_ANCHOR.MIDDLE)
+        text(s, M + 3.1 + 2.4 * v / 2.3, y, 1.2, 0.55, f"{v:.2g} M€", 14, RAIN, True, anchor=MSO_ANCHOR.MIDDLE)
     x = 7.0
     for k, (big, small, c) in enumerate((("≈ 1,950 m²", "more shaded ground on summer afternoons in Porta, if the 513 planes the city plans to change followed the method: same cost, same diversity", TREE),
                                          ("≈ 8,500", "replacements with 10 M€ at ~1,170 € each (tree + wider pit)", HEAT),
@@ -554,6 +554,23 @@ def n_impact(s):
     text(s, M, 4.6, 5.9, 1.3, [[("Extra cost per m² of shade gained: ", {"bold": True}), ("≈ 0. ", {"bold": True, "color": TREE}),
          ("The gain comes from the choice of species; shade, not yet felt temperature.", {})]], 15, INK)
     source(s, "Butlletí Oficial de la Província de Barcelona (project approvals, 2025); BIMSA; CYPE; Diputació de Barcelona; Open Data BCN, arbrat viari.")
+
+
+def n_utci(s):
+    """Infrared City UTCI over Porta (PR #217, #219): mean 12-17 h CEST, 15 July, cells within 4 m of the planes.
+    databases/barcelona/infrared_utci_porta.csv: S0 28.343, S1b 28.579, balanced 28.459; vs the city plan (S1c) near its 513
+    positions -0.24 C (plot_infrared_porta.py). Threshold: Ladybug vs ENVI-met UTCI MBE 0.8-2.3 C (Mannucci et al. 2025)."""
+    head(s, "Felt temperature: Porta", "UTCI with Infrared City, mean 12–17 h on 15 July, near the 832 planes")
+    h = 3.55
+    w = h * 2365 / 913
+    x0 = M + (W - 2 * M - w) / 2
+    R.picture(s, ROOT / "slides/review_1dec/fig/infrared_utci_porta.png", x0, 1.3, w, crop_top=0)
+    for k, (big, small, c) in enumerate((("28.3 °C", "  today", MUTED), ("28.6 °C", "  city practice", HEAT), ("28.5 °C", "  method", TREE))):
+        text(s, x0 + k * w / 3, 4.88, w / 3, 0.55, [[(big, {"bold": True, "color": c, "size": 22}), (small, {})]], 14, INK)
+    text(s, M, 5.65, W - 2 * M, 0.8, [[("Method: −0.12 °C ", {"bold": True, "color": TREE}), ("vs city practice;  ", {}),
+         ("−0.24 °C ", {"bold": True, "color": TREE}), ("vs the city's own plan (513 positions). ", {}),
+         ("Below the 0.8 °C gap between two UTCI models: same direction as shade, size not proven.", {"color": MUTED})]], 15, INK)
+    source(s, "Infrared City; Mannucci et al. 2025 (Ladybug vs ENVI-met); ICGC, LiDAR 2021; Open Data BCN, arbrat viari.")
 
 
 def n_limits(s):
@@ -614,6 +631,7 @@ SLIDES = [
     (n_runoff, "The runoff module: the design storm falls on a one-metre grid; crowns hold water, the soil takes some, the rest flows downhill to the flood spots."),
     (n_cobenefits, "The tool also reports co-benefits, without optimising them. Once the new trees are grown, the method stores 56% of today's carbon against 45% for city practice. Pollen falls with any replacement, because the planes are highly allergenic: between 8 and 43% of today, depending on how unscored species count; the ranking between method and practice flips with that choice, so I do not claim it."),
     (n_florence, "And in Florence: in Firenze Nova, ten sites with 133 planes, the method at the city's announced diversity gives 92% of today's planes' summer shade, against 74% for city practice and 63% for Florence's own recent plantings. Without the diversity floor it reaches 97.5%, but almost all one species, so the floor stays. Runoff rises slightly for every option, 0.14% for the method."),
+    (n_utci, "Is more shade a cooler street? Infrared City computed felt temperature over all of Porta. Near the planes, today is 28.3 degrees, the city's practice 28.6, the method 28.5: the method is 0.12 degrees cooler than practice, and 0.24 degrees cooler than the city's own plan where the plan changes the trees. These differences are smaller than the gap between two simulation models, so they confirm the direction, not the size."),
     (n_city, "Then the whole city: every plane in 67 barris replaced, with one fifteen percent cap for the city. With the balanced layout, as in Porta, the method keeps 90% of today's summer shade, against 81% for the city's practice and 83% for its announced mix, and wins in 64 of 67 barris. It uses fewer effective species, 5.1 against 6.3, and casts 5% more winter shade than today. Same replacements, same cost, 7 to 42 million euros; every ten million buys about six hectares more summer shade than the city's practice. Watering and the value of the trees cut are not included."),
 ]
 
@@ -631,19 +649,23 @@ ORDER = ["OLD M1", "NEW N15", "NEW N16", "NEW N17", "NEW N18",               # w
          "OLD M9", "NEW N20", "NEW N24",                                               # rules, spots
          "NEW N2", "NEW N26", "OLD M11", "OLD M12", "NEW N25", "OLD B1",               # heat, runoff, bucket, hill, trade-off triangle
          "NEW N3", "NEW N21",                                               # scenarios, city practice
-         "§Results", "NEW N4", "NEW N27", "NEW N5", "NEW N6", "OLD B8",                # Porta, city plan, back-test, Rio de Janeiro
+         "§Results", "NEW N4", "NEW N27", "NEW N5", "NEW N29", "NEW N6", "OLD B8",                # Porta, city plan, back-test, Rio de Janeiro
          "NEW N7", "NEW N8",                                                # diversity explained, its cost
-         "NEW N29", "OLD B5", "NEW N9", "NEW N28",                                              # Mataró: why, result
+         "NEW N30", "OLD B5", "NEW N9", "NEW N28",                                              # Mataró: why, result
          "§In practice", "NEW N10", "NEW N11",                              # cost, 10 M€
          "§Conclusions", "NEW N13", "NEW N14", "OLD M15", "NEW N22"]                   # results read, limits, next/thanks
 # Removed in the review (26 Nov): replaced by a new slide, or the appendix.
 DROPPED = {"OLD M2", "OLD M3", "OLD M10", "OLD M13", "OLD M5", "OLD M14", "OLD B2", "OLD B3", "OLD B6", "OLD B7", "OLD B9"}
 
 
-def build():
-    OUT.mkdir(exist_ok=True)
-    prs = Presentation()
-    prs.slide_width, prs.slide_height = Inches(W), Inches(H)
+def build(prs=None, tags=True):
+    """Build the deck; with prs, append to it (combined deck, make_combined_1dec.py) and return {tag: slide} without saving."""
+    own = prs is None
+    if own:
+        OUT.mkdir(exist_ok=True)
+        prs = Presentation()
+        prs.slide_width, prs.slide_height = Inches(W), Inches(H)
+    tagmap = {}
     import make_midterm_pechakucha as MT
     import re
     md = (ROOT / "slides/midterm/script.md").read_text(encoding="utf-8")
@@ -664,10 +686,10 @@ def build():
         """OLD M15 (Next / thank you) for the defence: Mataró is done with its own LiDAR (PR #194)."""
         MT.s1_photo(s)
         text(s, 0.75, 1.3, 7.4, 1.0, "Next", 54, BG, True, name="Title")
-        text(s, 0.75, 2.5, 7.2, 2.6, ["Felt temperature (UTCI): Ladybug, Infrared City", "Utility plans: which spots are really free"], 22, BG)
+        text(s, 0.75, 2.5, 7.2, 2.6, ["Felt temperature inside the tool, per project", "Utility plans: which spots are really free"], 22, BG)
         text(s, 0.75, 5.1, 7.2, 0.8, "Thank you.", 22, BG, True)
         text(s, 0.75, 6.2, 11.0, 0.4, "Giovanni Volpe · MaCAD, IAAC · Thesis defence", 16, "#CFC9BC", name="Mono")
-    old = [(m15_final, t, "Two steps come next: felt temperature, with Ladybug and Infrared City, to check that more shade means "
+    old = [(m15_final, t, "Two steps come next: felt temperature inside the tool, so each project can check that more shade means "
             "a cooler street; and the utility plans, to see which spots are really free. Thank you.") if t == "OLD M15" else (f, t, n) for f, t, n in old]
     pool = {f"NEW N{k + 1}": (f, n) for k, (f, n) in enumerate(SLIDES)}
     pool.update({t: (f, n) for f, t, n in old})
@@ -685,6 +707,8 @@ def build():
         s.background.fill.fore_color.rgb = rgb(BG)
         fn(s)
         if tag:
+            tagmap[tag] = s
+        if tag and tags:
             old_tag(s, tag.replace("NEW ", "").replace("OLD ", "OLD "))
         for shp in s.shapes:
             if shp.name in ("Mono", "Sources"):
@@ -693,6 +717,8 @@ def build():
                         r.font.name = R.MONO
         page_number(s)
         s.notes_slide.notes_text_frame.text = note
+    if not own:
+        return tagmap
     out = OUT / "shade_and_sponge_final_new.pptx"
     prs.save(out)
     print("wrote", out.relative_to(ROOT), f"({len(prs.slides)} slides)")
