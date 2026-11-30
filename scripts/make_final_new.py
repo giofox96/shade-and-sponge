@@ -612,13 +612,13 @@ def n_vision(s):
     head(s, "Next steps, further out", "From replacing a tree to planning the whole urban forest")
     rows = [("trees", "Every tree", "not only the replaced ones: all street, park and square trees, kept, moved or added", TREE),
             ("ruler", "Tree pits", "pit size and soil volume: how big each tree can grow and how much water reaches its roots", WARN),
-            ("droplets", "Soil type", "infiltration by soil class instead of one value for all of Porta", RAIN),
+            ("shovel", "Soil type", "infiltration by soil class instead of one value for all of Porta", RAIN),
             ("thermometer-sun", "Evapotranspiration", "cooling from the water trees give back to the air, not only from shade", HEAT)]
     for k, (ic, t, d, c) in enumerate(rows):
         x = M + k * 3.1
         box(s, x, 1.6, 2.9, 4.4, tint(c, 0.10))
         ico(s, ic, c, x + 0.3, 1.9, 0.7)
-        text(s, x + 0.3, 2.8, 2.4, 3.1, [[(t, {"bold": True, "color": c, "size": 20})], d], 15, INK)
+        text(s, x + 0.3, 2.8, 2.55, 3.1, [[(t, {"bold": True, "color": c, "size": 18})], d], 15, INK)   # 18 pt: "Evapotranspiration" on one line
     text(s, M, 6.2, W - 2 * M, 0.5, "Same core, more layers: each one becomes a new input or a new objective for the optimiser.", 16, INK, True)
 
 
