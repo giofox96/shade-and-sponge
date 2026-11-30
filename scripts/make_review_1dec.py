@@ -14,6 +14,7 @@ from make_midterm_pechakucha import page_number
 from make_final_new import pic_h, GREY
 
 OUT = ROOT / "slides/review_1dec"
+FIG = OUT / "fig"
 
 
 def question(s, q, y=5.55, x=M):
@@ -36,14 +37,14 @@ def dot(s, x, y, d, c):
 
 def r_title(s):
     text(s, M, 2.3, W - 2 * M, 1.0, "Critical review of the results", 44, TREE, True, name="Title")
-    text(s, M, 3.4, W - 2 * M, 1.2, "Six questions, one per result. 1 Dec 2026, with Angelos", 22, MUTED)
+    text(s, M, 3.4, W - 2 * M, 1.2, "Eight questions, one per result. 1 Dec 2026, with Angelos", 22, MUTED)
     text(s, M, 6.2, W - 2 * M, 0.4, "Giovanni Volpe · MaCAD, IAAC · Shade and Sponge", 14, MUTED, name="Mono")
 
 
 def r_glance(s):
     head(s, "The results, in one picture", "Summer shade of the new trees, % of today: city practice vs method")
     rows = [("Porta, 832 planes", 97.6, 103.2, ""), ("Porta, the city's own plan (513)", 98.2, 101.4, "same diversity"),
-            ("Mataró, 6 streets", 106, 127, "median, wins 6 of 6"), ("Florence, 10 sites", 74, 92, "≥ 9.4 eff. species"),
+            ("Mataró, 6 streets", 106, 127, "median, wins 6 of 6"), ("Florence, 10 sites", 73.6, 91.7, "wins 10 of 10"),
             ("Whole city, 67 barris", 81.4, 89.9, "wins 64 of 67")]
     x0, x1, lo, hi = M + 4.0, W - M - 2.6, 70, 130
     px = lambda v: x0 + (x1 - x0) * (v - lo) / (hi - lo)
@@ -61,12 +62,12 @@ def r_glance(s):
     dot(s, M + 0.15, 6.15, 0.22, GREY); text(s, M + 0.35, 5.98, 2.0, 0.35, "city practice", 13, MUTED)
     dot(s, M + 2.15, 6.15, 0.26, TREE); text(s, M + 2.35, 5.98, 2.0, 0.35, "method", 13, MUTED)
     text(s, M + 4.0, 5.95, W - 2 * M - 4.0, 0.7, [[("Also: ", {"bold": True}), ("23 of 26 real replacements won (back-test); "
-         "runoff never worse than the city's practice.", {})]], 14, INK)
+         "runoff never worse; felt temperature (UTCI) 0.12 °C cooler than city practice in Porta.", {})]], 14, INK)
     source(s, "Open Data BCN, arbrat viari; ICGC, LiDAR 2021; Ajuntament de Mataró; Comune di Firenze, LiDAR 2023.")
 
 
 def r_why(s):
-    head(s, "1 · Why it works", "Porta: where the method's gain over city practice comes from (summer shade, 20,044 m²·h = 100%)")
+    head(s, "7 · Why it works (if time)", "Porta: where the method's gain over city practice comes from (summer shade, 20,044 m²·h = 100%)")
     parts = [("Wider palette", 13859, TREE, "30 species instead of the city's 7"),
              ("Species choice", 5269, RAIN, "inside the same rules"),
              ("Placement", 916, HEAT, "which one where")]
@@ -86,7 +87,7 @@ def r_why(s):
 
 
 def r_winter(s):
-    head(s, "2 · The whole city: summer wins, winter and diversity pay", "Every plane in 67 barris, city-wide 15% cap, balanced layout (as Porta)")
+    head(s, "5 · The whole city: summer wins, winter and diversity pay", "Every plane in 67 barris, city-wide 15% cap, balanced layout (as Porta)")
     pic_h(s, "city_all_map", M, 1.35, 4.1, 4.2)
     x = M + 4.6
     reading(s, x, 1.4, W - M - x, [("89.9% vs 81.4%", "summer shade, method vs city practice; 2 barris lose by < 1 point, 1 ties", TREE),
@@ -97,36 +98,68 @@ def r_winter(s):
     source(s, "Open Data BCN, arbrat viari and barri outlines; ICGC, LiDAR 2021; Pla director de l'arbrat 2017–2037.")
 
 
+def pic(s, path, x, y, h, w_max):
+    """Picture sized by height, capped at w_max, centred in w_max."""
+    from PIL import Image
+    import make_rm_personal as R
+    iw, ih = Image.open(path).size
+    w = h * iw / ih
+    if w > w_max:
+        w, h = w_max, w_max * ih / iw
+    return R.picture(s, path, x + (w_max - w) / 2, y, w, crop_top=0)
+
+
+def r_utci(s):
+    head(s, "1 · Felt temperature: Infrared City on Porta", "UTCI, mean 12–17 h on 15 July, near the 832 planes: every plane replaced")
+    h = 3.55
+    w = h * 2365 / 913
+    x0 = M + (W - 2 * M - w) / 2
+    pic(s, FIG / "infrared_utci_porta.png", x0, 1.3, h, w)
+    for k, (big, small, c) in enumerate((("28.34 °C", "  today", MUTED), ("28.58 °C", "  city practice", HEAT),
+                                         ("28.46 °C", "  method", TREE))):
+        text(s, x0 + k * w / 3, 4.88, w / 3, 0.55, [[(big, {"bold": True, "color": c, "size": 22}), (small, {})]], 14, INK)
+    question(s, "Can Infrared run inside the tool as an on-demand UTCI check for one project area? "
+             "Terms in a public tool, credits or the user's own key, waiting time?")
+    source(s, "Infrared City (UTCI, Porta); ICGC, LiDAR 2021; Open Data BCN, arbrat viari.")
+
+
 def r_sure(s):
-    head(s, "3 · How sure are the numbers?", "What each module can and cannot say")
-    rows = [("sun", HEAT, "Heat = shade, not felt temperature",
-             "the shade proxy ranks points as Ladybug does: r = −0.73 across points, −0.82 on the change; ≈ −0.5 °C UTCI per hour of full shade"),
-            ("droplets", RAIN, "Runoff barely moves",
-             "differences are below what the model resolves: runoff is a do-no-harm check, not a result"),
-            ("tree-deciduous", TREE, "New trees at today's size",
-             "each species at its median Barcelona crown, at the planes' trunk class; growth and mortality not modelled")]
-    for k, (ic, c, t, sm) in enumerate(rows):
-        y = 1.55 + k * 1.3
-        ico(s, ic, c, M, y + 0.05, 0.5)
-        text(s, M + 0.75, y - 0.05, W - 2 * M - 0.75, 1.2, [[(t, {"bold": True, "color": c})], sm], 17, INK)
-    question(s, "Is the ranking check against Ladybug enough, or do you want felt temperature (UTCI) on the final Porta layouts?")
-    source(s, "Ladybug Tools (UTCI, mesh rerun on Porta); ICGC, LiDAR 2021; Anys and Weiler 2024 (interception).")
+    head(s, "2 · How sure are the degrees?", "Where the method is cooler than city practice (blue)")
+    pic(s, FIG / "infrared_utci_porta_diff.png", M, 1.3, 4.1, 4.2)
+    x = M + 4.6
+    reading(s, x, 1.4, W - M - x, [("−0.12 °C", "method vs city practice, near the 832 planes", TREE),
+                                   ("−0.24 °C", "method vs the city's own plan, near its 513 positions, same diversity", TREE),
+                                   ("< 0.8 °C", "every difference is below the gap between two UTCI models (Ladybug vs ENVI-met): "
+                                    "same direction as the shade proxy, size not proven", MUTED)])
+    question(s, "Is a Ladybug / Honeybee cross-check on one or two Porta streets worth the time, or is Infrared enough?")
+    source(s, "Infrared City; Mannucci et al. 2025 (Ladybug vs ENVI-met, UTCI MBE 0.8–2.3 °C); ICGC, LiDAR 2021.")
 
 
 def r_transfer(s):
-    head(s, "4 · Does it travel?", "Two transfer cities, every plane replaced, same rules")
-    pic_h(s, "florence_sites_map", M, 1.35, 4.1, 4.2)
+    head(s, "3 · Does it travel? Florence", "Firenze Nova, 10 sites, 133 planes replaced: new trees' summer shade, % of today's planes")
+    pic_h(s, "florence_sites_map", M, 1.3, 4.1, 4.2)
     x = M + 4.6
-    reading(s, x, 1.4, W - M - x, [("Mataró 127% vs 106%", "six streets, today's crowns from Mataró's own LiDAR", TREE),
-                                   ("Florence 92% vs 74%", "ten sites, 133 planes, today's crowns from the Comune's LiDAR", TREE),
-                                   ("Critical reading", "new trees take Barcelona's species crowns in both cities, and both are plane "
-                                    "replacements: the transfer tests the rules and the data pipeline, not new species data", MUTED)])
+    reading(s, x, 1.4, W - M - x, [("91.7% vs 73.6%", "method (≥ 9.4 effective species) vs city practice; wins 10 of 10 sites. "
+                                    "Announced mix 70.5%, Florence's own recent plantings 62.6%", TREE),
+                                   ("Mataró 127% vs 106%", "six streets, wins 6 of 6", TREE),
+                                   ("Critical reading", "today's crowns from each city's LiDAR, new trees from Barcelona's species crowns", MUTED)])
     question(s, "Are two cities with borrowed species crowns enough to say the method transfers, or what would convince you?")
-    source(s, "Ajuntament de Mataró, arbrat; Comune di Firenze, LiDAR 2023 and Alberi (CC BY 4.0); ICGC, LiDAR 2021.")
+    source(s, "Comune di Firenze, LiDAR 2023 and Alberi (CC BY 4.0); Ajuntament de Mataró, arbrat; ICGC, LiDAR 2021.")
+
+
+def r_plan(s):
+    head(s, "4 · Real project areas", "One per-tree plan so far: Parcs i Jardins, 513 Porta planes")
+    pic_h(s, "porta_cityplan_species", M, 1.3, 4.1, 5.6)
+    x = M + 6.0
+    reading(s, x, 1.4, W - M - x, [("101.4% vs 98.2%", "summer shade, method vs the city's plan, same diversity (9.7)", TREE),
+                                   ("−0.24 °C", "UTCI near the 513 positions", TREE),
+                                   ("One case", "the only real plan we have; the back-test (23 of 26) uses past works", MUTED)])
+    question(s, "Are there other real project areas with a city species plan we could test on? Who could share them?")
+    source(s, "Parcs i Jardins de Barcelona, planned species for Porta (2026); Infrared City; ICGC, LiDAR 2021.")
 
 
 def r_scale(s):
-    head(s, "5 · How to scale the full tool to the whole city?", "What runs city-wide today, and what still runs only in Porta")
+    head(s, "6 · How to scale the full tool to the other barris?", "What runs city-wide today, and what still runs only in Porta")
     cols = [("Runs city-wide", TREE, ["Species choice on every plane position (67 barris)", "One 15% cap for the whole city",
                                      "Summer shade, winter shade, runoff per position", "Adding trees in the 3 barris without planes"]),
             ("Only in Porta", HEAT, ["The 30-species palette", "Free / conditional / blocked spots, utilities",
@@ -138,13 +171,13 @@ def r_scale(s):
         ico(s, "circle-check" if k == 0 else "circle-dashed", c, x + 0.25, 1.7, 0.42)
         text(s, x + 0.8, 1.65, cw - 1.0, 0.5, t, 18, c, True)
         text(s, x + 0.3, 2.35, cw - 0.5, 2.8, [f"·  {i}" for i in items], 15, INK)
-    question(s, "For the thesis, is the city view a planning layer with the full tool per project, or must every step "
+    question(s, "For the other barris, is the city view a planning layer with the full tool per project, or must every step "
              "(spots, utilities, all four actions) run on the whole city?")
     source(s, "Shade and Sponge, city run (67 barris) and Porta tool; Pla director de l'arbrat 2017–2037.")
 
 
 def r_cost(s):
-    head(s, "6 · Cost and who decides", "The method changes the species, not the works")
+    head(s, "8 · Cost and who decides (if time)", "The method changes the species, not the works")
     reading(s, M, 1.4, 6.0, [("Same cost", "39,133 replacements city-wide: 7.4–41.9 M€, for the method as for city practice", HEAT),
                              ("10 M€ ≈ +6 ha", "≈ 8,500 replacements; more ground shaded on summer afternoons than city practice", TREE),
                              ("Not priced", "four years of watering, the value of the trees cut, moving a lamp or a sign", MUTED)])
@@ -161,20 +194,22 @@ def r_cost(s):
 
 
 def r_all(s):
-    head(s, "The six questions", "One answer each is enough")
-    qs = ["Is the contribution the wider palette, or the method that chooses inside it?",
+    head(s, "The questions", "One answer each is enough")
+    qs = ["Infrared inside the tool as an on-demand UTCI check: terms, credits, waiting time?",
+          "Ladybug / Honeybee cross-check on one or two Porta streets: worth it?",
+          "Two transfer cities with borrowed crowns: enough, or what would convince you?",
+          "Other real project areas with a city species plan: which, and who has them?",
           "Whole city: weights that keep winter shade at today's level, and diversity at 6.3?",
-          "Ladybug ranking check enough, or UTCI on the final Porta layouts?",
-          "Are two transfer cities with borrowed crowns enough?",
-          "Whole city: a planning layer plus the project tool, or every step city-wide?",
+          "Other barris: a planning layer plus the project tool, or every step city-wide?",
+          "Is the contribution the wider palette, or the method that chooses inside it?",
           "“Same cost, more shade”: enough, or price maintenance and lost trees?"]
     for k, q in enumerate(qs):
-        y = 1.45 + k * 0.82
-        text(s, M, y, 0.6, 0.6, str(k + 1), 26, WARN, True)
-        text(s, M + 0.7, y + 0.05, W - 2 * M - 0.7, 0.7, q, 18, INK)
+        y = 1.4 + k * 0.62
+        text(s, M, y, 0.6, 0.55, str(k + 1), 22, WARN, True)
+        text(s, M + 0.7, y + 0.05, W - 2 * M - 0.7, 0.55, q, 17, INK)
 
 
-SLIDES = [r_title, r_glance, r_why, r_winter, r_sure, r_transfer, r_scale, r_cost, r_all]
+SLIDES = [r_title, r_glance, r_utci, r_sure, r_transfer, r_plan, r_winter, r_scale, r_why, r_cost, r_all]
 
 
 def build():
