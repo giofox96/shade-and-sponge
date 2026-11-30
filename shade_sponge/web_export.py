@@ -122,8 +122,10 @@ def sidewalk(ids):
 
 
 def utility_flags(ids):
-    """Pit over a buried service, per spot (scripts/utilities_conditional.py; Porta demo area only), or nothing."""
-    f = DB / f"{name}_spots_utilities.csv"
+    """Pit over a SYNTHETIC buried service, per spot (scripts/synthetic_utilities.py), or nothing. Never the real flags of
+    scripts/utilities_conditional.py (<name>_spots_utilities.csv, from the eWise plans): the public app shows synthetic data
+    only, and scripts/check_public_data.py fails the publish if the flags do not match the synthetic layer."""
+    f = DB / f"{name}_spots_utilities_synthetic.csv"
     if not f.exists():
         return {}
     u = pd.read_csv(f, comment="#").set_index("spot_id").utility_conditional

@@ -43,6 +43,9 @@ jobs:
             (cd "$RUNNER_TEMP/$tag/web" && npm ci && npm run build)
             cp -r "$RUNNER_TEMP/$tag/web/dist" "web/dist/$tag"
           done
+      # last gate: nothing from the real underground-service plans reaches the public site (synthetic layer only)
+      - name: Check the public data
+        run: python3 scripts/check_public_data.py web/dist
       - name: Publish web/dist to gh-pages
         working-directory: web/dist
         run: |

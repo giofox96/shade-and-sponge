@@ -41,3 +41,11 @@ thesis/build/
 
 # City policy PDFs and their extracted text (re-downloadable, see notes/tree_master_plan.md §8)
 databases/policy/
+
+# other barris' web data: published from the data-only branch barri-data (.github/workflows/pages.yml), never from main;
+# the featured ones stay tracked
+web/public/data/*-barcelona/
+!web/public/data/porta-barcelona/
+!web/public/data/la-sagrada-familia-barcelona/
+!web/public/data/sant-andreu-barcelona/
+!web/public/data/el-poble-sec-barcelona/
