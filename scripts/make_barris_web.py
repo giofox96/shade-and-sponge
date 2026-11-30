@@ -9,6 +9,8 @@ import pathlib, re, unicodedata, shapely, pandas as pd, geopandas as gpd
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 RAW, OUT = ROOT / "databases/barcelona/raw", ROOT / "web/public/data/barris.geojson"
 SITES = {"Porta": "porta"}            # barris with exported tool data (python -m shade_sponge.web_export)
+# barris shown in the picker for now (user 29 Nov, option A); the other exported barris stay in web/public/data for later (B)
+FEATURED = {"la Sagrada Família", "Sant Andreu", "el Poble-sec"}
 TOL = 8.0                             # m, simplification tolerance (display only)
 key = lambda n: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", str(n)).encode("ascii", "ignore").decode().lower())
 
@@ -34,7 +36,8 @@ g["street_trees"] = g.k.map(s.street_trees).astype("Int64")
 import sys; sys.path.insert(0, str(ROOT))
 from shade_sponge.site import slug                                       # noqa: E402
 # any other barri whose Barcelona-palette export is in web/public/data/<slug>-barcelona/ (shade_sponge/web_export.py)
-g["site"] = [SITES.get(n) or (f"{slug(n)}-barcelona" if (OUT.parent / f"{slug(n)}-barcelona/meta.json").exists() else None) for n in g.name]
+g["site"] = [SITES.get(n) or (f"{slug(n)}-barcelona" if n in FEATURED and (OUT.parent / f"{slug(n)}-barcelona/meta.json").exists() else None)
+             for n in g.name]
 g["geometry"] = g.simplify(TOL)
 g = g.drop(columns="k").sort_values(["district", "name"]).to_crs(4326)
 g["geometry"] = shapely.set_precision(g.geometry.values, 1e-5)             # ~1 m, enough for a 200 px mini-map

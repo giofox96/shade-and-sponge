@@ -25,6 +25,12 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: web/package-lock.json
+      # barri exports live on the data-only branch barri-data (kept out of main's history); copy them in before the build.
+      # Re-publish after replacing that branch: Actions > Pages > Run workflow
+      - name: Add barri data
+        run: |
+          git fetch -q --depth 1 origin barri-data
+          git archive FETCH_HEAD --format=tar | tar -x -C web/public/data --exclude=README.md
       - run: npm ci && npm run build
         working-directory: web
       # frozen releases stay online at a fixed path (e.g. /shade-and-sponge/v0.1.0/ = "expert mode"); the app uses
