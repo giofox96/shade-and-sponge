@@ -98,9 +98,9 @@ PL = next(p for p in json.load(open("web/public/data/porta-barcelona/meta.json")
 PERSON = plt.imread(OUT / "person_silhouette.png")
 SIL_W = 1.7 * PERSON.shape[1] / PERSON.shape[0] / 0.85                  # width in metres at 1.7 m height
 for kind in ("top", "elev", "vsplane"):
-    ncol = 15 if kind == "elev" else 10                                # elevations: 2 rows of 15, to fill the slide width
+    ncol = 10                                                          # 3 rows of 10 in both views (Giovanni 30 Nov)
     fig, a = plt.subplots(figsize=(12.2, 4.9), facecolor=BG)
-    cw, ch = (12.0, 23.0) if kind == "elev" else (12.0, 15.0)
+    cw, ch = (12.0, 19.5) if kind == "elev" else (12.0, 15.0)
     for i, p in enumerate(P):
         col, row = i % ncol, i // ncol
         x0, y0 = col * cw, -row * ch
@@ -118,19 +118,31 @@ for kind in ("top", "elev", "vsplane"):
             a.plot([x0 + 0.5, x0 + cw - 0.5], [gy, gy], color=MUTED, lw=0.6)
             px = cx + max(d / 2, 2) + 1.0                                # 1.7 m person (silhouette given by Giovanni)
             a.imshow(PERSON, extent=(px - 0.85 * SIL_W / 2, px + 0.85 * SIL_W / 2, gy, gy + 1.7), zorder=3)
-            a.text(x0 + cw / 2, gy - 0.4 - (2.6 if col % 2 else 0), name(p), ha="center", va="top", fontsize=7, style="italic", linespacing=1.0)
+            a.text(x0 + cw / 2, gy - 0.4, name(p), ha="center", va="top", fontsize=8, style="italic", linespacing=1.0)
     a.set_aspect("equal")
     a.autoscale_view()
     a.set_axis_off()
-    # legend, one horizontal row at the bottom: leaf habit (hue) x crown size (shade; shade_sponge/web_export.py CLASS_COLORS)
-    from matplotlib.patches import Patch
+    # legend (Giovanni 30 Nov: shorter): one gradient strip per leaf habit, light to dark = small to large crown
+    # (shade_sponge/web_export.py CLASS_COLORS; semi-deciduous has one class colour)
+    from matplotlib.patches import Patch, Rectangle
     from matplotlib.lines import Line2D
-    hs = [Patch(color=c, alpha=0.85, label=l) for c, l in (("#d9b871", "deciduous: small crown"), ("#b08a2e", "medium"), ("#7a5c14", "large"),
-          ("#9dbb8f", "evergreen: small crown"), ("#5e8f55", "medium"), ("#2f5230", "large"), ("#a3a35a", "semi-deciduous"))]
+    from matplotlib.legend_handler import HandlerBase
+
+    class Strip(HandlerBase):
+        def create_artists(self, legend, h, x0, y0, w, hgt, fs, trans):
+            cs = h.cols
+            return [Rectangle((x0 + k * w / len(cs), y0), w / len(cs), hgt, color=c, alpha=0.85, lw=0, transform=trans)
+                    for k, c in enumerate(cs)]
+    hs = []
+    for cols, lab in ((("#d9b871", "#b08a2e", "#7a5c14"), "deciduous"), (("#a3a35a",), "semi-deciduous"),
+                      (("#9dbb8f", "#5e8f55", "#2f5230"), "evergreen")):
+        h = Patch(label=lab); h.cols = cols; hs.append(h)
+    hs.append(Patch(color="none", label="light to dark: small to large crown"))
+    hmap = {h: Strip() for h in hs[:3]}
     if kind == "vsplane":
         hs.append(Line2D([], [], color=INK, lw=0.8, ls=(0, (3, 2)), label=f"median plane crown, {PL['crown_diam_m']:.1f} m"))
-    a.legend(handles=hs, loc="upper center", bbox_to_anchor=(0.5, -0.2 if kind == "elev" else -0.1), ncol=len(hs), frameon=False, fontsize=9,
-               handlelength=1.2, columnspacing=1.2)
+    a.legend(handles=hs, handler_map=hmap, loc="upper center", bbox_to_anchor=(0.5, -0.1),
+             ncol=len(hs), frameon=False, fontsize=9, handlelength=2.4, columnspacing=1.6)
     fig.savefig(OUT / f"species30_{kind}.png", dpi=250, bbox_inches="tight", facecolor=BG)
     plt.close(fig)
 print("wrote species30_top/elev")
@@ -148,7 +160,7 @@ for kind in ("class", "obstacle"):
     a.scatter(kx, ky, s=2, color=GREY, linewidths=0, label="street trees today")
     a.scatter(x, y, s=3, marker="x", color=INK, linewidths=0.4, label="the 832 planes")
     if kind == "class":
-        for cl, lab, col in (("free", "free spot", TREE), ("conditional", "conditional spot", WARN)):
+        for cl, lab, col in (("free", "free spot", TREE), ("conditional", "conditional spot", WARN), ("blocked", "blocked spot", HEAT)):
             q = sp[sp.spot_class == cl]
             a.scatter(q.x, q.y, s=40, color=col, edgecolor=BG, linewidths=0.6, zorder=5, label=f"{lab} ({len(q)})")
     else:

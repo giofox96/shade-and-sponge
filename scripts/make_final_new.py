@@ -113,7 +113,6 @@ def n_scenarios(s):
         text(s, M + 1.9, y, 2.6, 0.68, name, 16, INK, True, anchor=MSO_ANCHOR.MIDDLE)
         text(s, M + 4.6, y, 5.6, 0.68, what, 15, INK, anchor=MSO_ANCHOR.MIDDLE)
         text(s, M + 10.3, y, 1.9, 0.68, src, 13, MUTED, anchor=MSO_ANCHOR.MIDDLE)
-    text(s, M, 1.55 + 5 * 0.8 + 0.1, W - 2 * M, 0.5, "Note: the city's 2004/05 district × sidewalk table is cited, not run", 13, MUTED)
     source(s, BCN + " Open Data BCN, arbrat viari 2018–2026; Huangfu & Hall 2018 (HiGHS).")
 
 
@@ -362,7 +361,7 @@ def n_spots(s):
 
 def n_species30b(s):
     head(s, "The 30 species", "Side view, one scale, with a 1.7 m person")
-    pic_h(s, "species30_elev", M, 1.5, 4.8, W - 2 * M)
+    pic_h(s, "species30_elev", M, 1.4, 5.5, W - 2 * M)
     source(s, "ICGC, LiDAR 2021 (median height, crown width and crown base per species); Open Data BCN, arbrat viari.")
 
 

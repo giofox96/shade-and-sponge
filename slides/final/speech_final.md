@@ -85,7 +85,7 @@ But position decides whether that water matters. On this terrain, rain on three 
 In the tool, the designer sets the priorities on this triangle: summer shade, winter sun and runoff. Any point re-runs the optimiser in the browser, and every layout becomes a dot on the trade-off chart. The balanced layout I report weighs summer shade by one half, winter sun and runoff by one quarter each. I will show it live.
 
 ## NEW N3 · Scenarios
-To judge the method, every scenario uses the same streets and the same tree positions; only the species change. S0 is today. Then three versions of the city's choice: S1a, the mix the city announced for 2026; S1b, what the city really planted where it removed a tree between 2018 and 2026; and S1c, the species the city has planned for each Porta tree. And the method. The old 2004 district table is cited, not run.
+To judge the method, every scenario uses the same streets and the same tree positions; only the species change. S0 is today. Then three versions of the city's choice: S1a, the mix the city announced for 2026; S1b, what the city really planted where it removed a tree between 2018 and 2026; and S1c, the species the city has planned for each Porta tree. And the method.
 
 ## NEW N21 · City practice, not a rule
 The main reference, city practice, is not a rule but what the city really planted. In twenty-six real replacements, one new tree in five is larger than its sidewalk allows. I apply the same rules to both, and switching a rule off shows what that rule costs.
