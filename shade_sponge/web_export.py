@@ -34,6 +34,11 @@ args = [a for a in sys.argv[1:] if not a.startswith("--")]
 title = args[0] if args else "Porta"
 name = slug(title)
 porta = name == "porta"
+# the picker matches barris by their official name: a slug given on the command line ("la-verneda-i-la-pau") becomes the
+# name in web/public/data/barris.geojson, else the map draws the city view's flat dots under the site's own trees
+_official = {slug(f["properties"]["name"]): f["properties"]["name"]
+             for f in json.load(open(ROOT / "web/public/data/barris.geojson", encoding="utf-8"))["features"]}
+title = _official.get(name, title)
 kind = "barcelona" if "--palette=barcelona" in sys.argv else "city"
 opt = dict(a[2:].split("=") for a in sys.argv[1:] if a.startswith("--") and "=" in a)
 size_rule, trunk = opt.get("size"), opt.get("trunk")
