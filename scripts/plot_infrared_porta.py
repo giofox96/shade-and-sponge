@@ -47,17 +47,34 @@ cb = fig.colorbar(im, ax=ax, orientation="horizontal", fraction=0.04, pad=0.03, 
 cb.set_label("UTCI, mean 12–17 h CEST, 15 July (°C)", color=INK)
 fig.savefig(ROOT / "notes/figures/infrared_utci_porta.png", dpi=200, facecolor=BG, bbox_inches="tight")
 
-(g1, ext), (g0, _) = G["method"], G["S1b"]
-h, w = min(g1.shape[0], g0.shape[0]), min(g1.shape[1], g0.shape[1])
-d = g1[:h, :w] - g0[:h, :w]
-fig, a = plt.subplots(figsize=(7.5, 7.5), facecolor=BG)
-im = a.imshow(d, origin="lower", extent=(ext[0], ext[0] + w, ext[2], ext[2] + h), cmap=DIV, norm=TwoSlopeNorm(0, -1.5, 1.5),
-              interpolation="nearest")
-porta.boundary.plot(ax=a, color=INK, lw=0.8)
-a.set_axis_off()
-a.set_title(f"Method minus city practice: {s.loc['method', 'utci_mean'] - s.loc['S1b', 'utci_mean']:+.2f} °C near the planes",
-            fontsize=12, color=INK, loc="left")
-cb = fig.colorbar(im, ax=a, orientation="horizontal", fraction=0.04, pad=0.02)
-cb.set_label("UTCI difference (°C): blue = cooler with the method", color=INK)
-fig.savefig(ROOT / "notes/figures/infrared_utci_porta_diff.png", dpi=200, facecolor=BG, bbox_inches="tight")
+def near_mean(name, ids):
+    """Mean UTCI of the cells within 4 m of the given plane positions (the run's NEAR_M), from the per-cell export."""
+    from scipy.spatial import cKDTree
+    d = pd.read_csv(EX / f"to_gh/infrared_utci_porta_{name}.csv")
+    L = pd.read_csv(sorted(glob.glob(str(EX / "to_gh/layouts_tool_v0_barcelona_sizeexact_trunkTERCERA_2*.csv")))[-1])
+    P = L[(L.scenario == "S0_current") & L.tree_id.isin(ids)][["x", "y"]].values
+    idx = np.unique(np.concatenate([np.asarray(i, dtype=int) for i in cKDTree(d[["x", "y"]].values).query_ball_point(P, 4.0)]))
+    return float(d.utci.values[idx].mean())
+
+
+def diff(a_, b_, title, out, ids=None):
+    (g1, ext), (g0, _) = grid(a_), grid(b_)
+    h, w = min(g1.shape[0], g0.shape[0]), min(g1.shape[1], g0.shape[1])
+    d = g1[:h, :w] - g0[:h, :w]
+    fig, a = plt.subplots(figsize=(7.5, 7.5), facecolor=BG)
+    im = a.imshow(d, origin="lower", extent=(ext[0], ext[0] + w, ext[2], ext[2] + h), cmap=DIV, norm=TwoSlopeNorm(0, -1.5, 1.5),
+                  interpolation="nearest")
+    porta.boundary.plot(ax=a, color=INK, lw=0.8)
+    a.set_axis_off()
+    dm = near_mean(a_, ids) - near_mean(b_, ids) if ids is not None else s.loc[a_, "utci_mean"] - s.loc[b_, "utci_mean"]
+    a.set_title(f"{title}: {dm:+.2f} °C near the planes", fontsize=12, color=INK, loc="left")
+    cb = fig.colorbar(im, ax=a, orientation="horizontal", fraction=0.04, pad=0.02)
+    cb.set_label("UTCI difference (°C): blue = cooler with the method", color=INK)
+    fig.savefig(ROOT / f"notes/figures/{out}.png", dpi=200, facecolor=BG, bbox_inches="tight")
+
+
+diff("method", "S1b", "Method minus city practice", "infrared_utci_porta_diff")
+if {"S1c", "method_plan"} <= set(s.index):   # the city's plan vs the method on the plan's 513 positions, same diversity
+    plan_ids = pd.read_csv(DB / "raw/parcs_jardins/porta_plan_planes.csv").tree_id
+    diff("method_plan", "S1c", "Method minus the city's plan (same 513 positions)", "infrared_utci_porta_diff_plan", plan_ids)
 print(s.to_string())
