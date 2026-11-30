@@ -25,10 +25,16 @@ INV = Path(sys.argv[1] if len(sys.argv) > 1 else "/mnt/project-files/mataro/mata
 INK, MUTED, GRID, BG = "#2A2622", "#665E4F", "#DCD8CE", "#F2F0EA"
 HEAT, RAIN, TREE, WARN = "#663825", "#283F66", "#3F663E", "#8C6A24"
 SEA = "#DCE3EA"
+from matplotlib import font_manager
+for _f in Path("/mnt/project-files/thesis_layout/Document Fonts").glob("IBMPlexSans-*.ttf"):
+    font_manager.fontManager.addfont(str(_f))
 plt.rcParams.update({"font.family": "IBM Plex Sans", "font.size": 13, "text.color": INK})
 PORTA = (2.178, 41.437)        # Porta (Nou Barris), Barcelona: near the repo's local origin 430800, 4586800 (EPSG:25831)
 MATARO = (2.444, 41.540)       # Mataró centre
 OFFSET = {"ALFONS X EL SAVI, RONDA D'": (-175, 30), "València, Carrer de": (-118, 14), "MIGUEL DE CERVANTES, RONDA DE": (16, -60)}   # label placement, points
+LABEL = {"Jaume Isern, Carrer de": (2.418, 41.556), "ALFONS X EL SAVI, RONDA D'": (2.437, 41.571),   # label centres (lon, lat),
+         "Francesc Layret, Carrer de": (2.414, 41.522), "Foneria, Carrer de la": (2.476, 41.571),   # in the margins, off the trees
+         "València, Carrer de": (2.412, 41.540), "MIGUEL DE CERVANTES, RONDA DE": (2.486, 41.551)}
 KX = 111.32 * np.cos(np.radians(41.45))   # km per degree of longitude at this latitude
 
 
@@ -68,21 +74,34 @@ def locator():
 
 
 def streets():
+    """Buildings and the municipal boundary as in the Barcelona maps (Giovanni 1 Dec), the six test streets' planes in colour,
+    labels in the margins with leader lines, never on the trees. Buildings: Overture Maps release 2026-11-18 (ODbL), local
+    extract databases/mataro/raw/overture_buildings_map_20261118.parquet (gitignored, raw); boundary: Overture divisions,
+    databases/context/mataro_boundary_overture.geojson."""
+    import geopandas as gpd
     d = pd.read_csv(INV)
     d = d[d.icona == "Arbre.png"]
     t = pd.read_csv(ROOT / "databases/mataro/transfer_test.csv")
-    lo0, lo1, la0, la1 = 2.405, 2.482, 41.522, 41.565
+    lo0, lo1, la0, la1 = 2.400, 2.505, 41.515, 41.584
     fig, ax = frame(7.2, 7.2 * (la1 - la0) * 111.32 / ((lo1 - lo0) * KX))
     ax.set_facecolor(BG)
-    ax.scatter(d.lon, d.lat, s=0.6, color="#BDB7A8", lw=0)
+    rd = gpd.read_parquet(ROOT / "databases/mataro/raw/overture_roads_20261118.parquet")     # Overture roads (ODbL), raw
+    for c, lw in {"motorway": 1.6, "trunk": 1.6, "primary": 1.4, "secondary": 1.2, "tertiary": 1.0, "residential": 0.6,
+                  "unclassified": 0.6, "living_street": 0.5, "pedestrian": 0.5}.items():
+        rd[rd["class"] == c].plot(ax=ax, color="#D2CCBF", linewidth=lw, zorder=1)
+    bld = gpd.read_parquet(ROOT / "databases/mataro/raw/overture_buildings_map_20261118.parquet")
+    bld.plot(ax=ax, color="#E2DED5", linewidth=0, zorder=1)
+    gpd.read_file(ROOT / "databases/context/mataro_boundary_overture.geojson").boundary.plot(
+        ax=ax, color=MUTED, linewidth=1.0, linestyle=(0, (4, 2)), zorder=2)
+    ax.scatter(d.lon, d.lat, s=0.4, color="#BDB7A8", lw=0, zorder=2)
     for _, r in t.iterrows():
         m = d[(d.ubicacio == r.street) & (d.barri == r.barri) & d.especie.str.startswith("Platanus")]
         ax.scatter(m.lon, m.lat, s=12, color=TREE, lw=0, zorder=3)
         name = r.street.split(",")[0].title().replace("D'", "d'").replace(" De ", " de ")
         ax.annotate(f"{name}\n{r.summer_pct_method_bal:.0f}% vs {r.summer_pct_S1b:.0f}%", (m.lon.mean(), m.lat.mean()),
-                    xytext=OFFSET.get(r.street, (10, 8)), textcoords="offset points", fontsize=14,
-                    arrowprops=dict(arrowstyle="-", color=TREE, lw=0.8), color=INK, weight="semibold", zorder=4,
-                    bbox=dict(boxstyle="round,pad=0.25", fc="white", ec=TREE, lw=0.8, alpha=0.92))
+                    xytext=LABEL[r.street], textcoords="data", fontsize=12, ha="center", va="center",
+                    arrowprops=dict(arrowstyle="-", color=TREE, lw=0.8, shrinkA=0, shrinkB=4), color=INK, weight="semibold",
+                    zorder=4, bbox=dict(boxstyle="round,pad=0.25", fc="white", ec=TREE, lw=0.8))
     ax.set_xlim(lo0, lo1)
     ax.set_ylim(la0, la1)
     ax.set_aspect(111.32 / KX)

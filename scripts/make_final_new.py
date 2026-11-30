@@ -116,7 +116,7 @@ def n_scenarios(s):
     source(s, BCN + " Open Data BCN, arbrat viari 2018–2026; Huangfu & Hall 2018 (HiGHS).")
 
 
-def dumbbell(s, x, y, w, ic, label, city, method, city_lab, lo=90, hi=112, c=HEAT):
+def dumbbell(s, x, y, w, ic, label, city, method, city_lab, lo=90, hi=112, c=HEAT, ref=100):
     """One metric as two dots on a % of today track: city (blue) and method (green), dashed tick = today (100)."""
     from pptx.enum.shapes import MSO_SHAPE
     ico(s, ic, c, x, y, 0.38)
@@ -124,8 +124,9 @@ def dumbbell(s, x, y, w, ic, label, city, method, city_lab, lo=90, hi=112, c=HEA
     ty = y + 1.05
     px = lambda v: x + 0.15 + (w - 0.3) * (v - lo) / (hi - lo)
     box(s, x + 0.15, ty - 0.02, w - 0.3, 0.04, "#DCD8CE", radius=0)
-    t = s.shapes.add_connector(1, Inches(px(100)), Inches(ty - 0.3), Inches(px(100)), Inches(ty + 0.3))
-    t.line.color.rgb, t.line.dash_style, t.line.width = rgb(MUTED), 4, Pt(1)
+    if ref is not None:                                    # no "today" tick for a plain share (survival)
+        t = s.shapes.add_connector(1, Inches(px(ref)), Inches(ty - 0.3), Inches(px(ref)), Inches(ty + 0.3))
+        t.line.color.rgb, t.line.dash_style, t.line.width = rgb(MUTED), 4, Pt(1)
     if city != method:
         a, b = sorted((px(city), px(method)))
         box(s, a, ty - 0.05, b - a, 0.1, tint(TREE, 0.35), radius=0)
@@ -433,7 +434,7 @@ def old_tag(s, label):
 def n_mataro(s):
     """Transfer test with Mataró's own LiDAR crowns (PR #194: ICGC flight 20 Jul 2021, crowns for 87% of 6,657 trees)."""
     head(s, "Transfer: Mataró", "Six plane streets, every plane replaced: new trees' summer shade, % of today's planes")
-    R.picture(s, ROOT / "slides/midterm/fig/mataro_streets.png", M, 1.45, 6.6, crop_top=0)
+    R.picture(s, ROOT / "slides/midterm/fig/mataro_streets.png", M, 1.4, 5.9, crop_top=0)
     text(s, 7.5, 1.6, 5.3, 1.6, [[("127% vs 106%", {"bold": True, "color": TREE, "size": 40})],
                                  "median over the six streets · the method wins 6 of 6, by 17–35 points"], 16, INK)
     text(s, 7.5, 3.35, 5.3, 0.8, [[("Runoff: ", {"bold": True}), ("never worse (6 of 6)", {})]], 15, INK)
@@ -447,9 +448,9 @@ def n_florence(s):
     Comune di Firenze LiDAR 2023. Headline = method with the 9.4 diversity floor (without it 97.5%, but 94% Gleditsia)."""
     head(s, "Transfer: Florence", "Firenze Nova, 10 sites, 133 planes replaced: new trees' summer shade, % of today's planes")
     from pptx.enum.shapes import MSO_SHAPE
-    pic_h(s, "florence_sites_map", M, 1.35, 5.55, 5.7)
-    R.picture(s, ROOT / "slides/final/fig/keymap_bcn_fi.png", M + 0.28, 1.42, 1.3, crop_top=0)   # key maps (make_keymaps.py),
-    R.picture(s, ROOT / "slides/final/fig/keymap_firenze_nova.png", M + 0.28, 2.33, 1.3, crop_top=0)  # left strip, no sites
+    pic_h(s, "florence_sites_map_roads", M, 1.3, 4.45, 5.7)            # with Overture streets (make_keymaps.py)
+    R.picture(s, ROOT / "slides/final/fig/keymap_bcn_fi.png", M + 0.6, 5.85, 1.75, crop_top=0)       # key maps, in a row below
+    R.picture(s, ROOT / "slides/final/fig/keymap_firenze_nova.png", M + 2.55, 5.85, 1.17, crop_top=0)
     x = M + 6.1
     text(s, x, 1.45, W - M - x, 1.3, [[("92% vs 74%", {"bold": True, "color": TREE, "size": 44})],
                                       "summer shade of the new trees, method (≥ 9.4 species) vs city practice; wins 10 of 10 sites"], 15, INK)
@@ -461,27 +462,35 @@ def n_florence(s):
         o.fill.solid(); o.fill.fore_color.rgb = rgb(c); o.line.fill.background()
         text(s, x + 0.4, y, W - M - x - 0.4, 0.4, [[(sp, {"italic": sp != "other species"}), (f"  {n}", {"color": MUTED})]], 15, INK)
     text(s, x, 5.95, W - M - x, 0.5, "Florence's recent plantings: 63%. Runoff +0.14% for all options.", 12, MUTED)
-    source(s, "Comune di Firenze, LiDAR 2023 and Alberi (CC BY 4.0); Life Escapos tree census (CC BY-NC 4.0); Overture Maps (ODbL).")
+    source(s, "Comune di Firenze, LiDAR 2023 and Alberi (CC BY 4.0); Life Escapos tree census (CC BY-NC 4.0); Overture Maps (ODbL); "
+              "Natural Earth; ISTAT boundaries.")
 
 
 def n_cobenefits(s):
     """Co-benefits of the Porta layouts (cobenefits_porta.csv, PR #198, post-fix crowns): reported, not optimised.
     City practice = S1b_obs_0 (one draw: the co-benefits are computed on that draw only). Method = balanced S4_s0.50_w0.25_r0.25.
     Carbon: Jucker et al. 2017 allometry from height x crown, x0.5. Pollen: Cariñanos et al. 2014 load; lower bound = unscored
-    species count 0, upper bound = top of each scale."""
+    species count 0, upper bound = top of each scale.
+    Survival (Giovanni 30 Nov, from the 17 Nov back-test deck): age-standardised share of each species' city plantings
+    2018-2026 still standing in the 2026 Q3 inventory (backtest_survival_species.csv, species with >= 30 plantings),
+    averaged over the 366 back-test positions, current layouts (backtest_works_guide_capsmall_positions.csv, post-fix):
+    city 83.7%, method (balanced) 86.7%, 97% of method positions covered."""
     head(s, "Co-benefits: reported, not optimised", "Porta, the 832 planes replaced; today = 100, new trees grown to the planes' trunk size")
     w = 7.6
-    dumbbell(s, M, 1.7, w, "trees", "Carbon stored", 45.2, 56.0, "City practice", lo=0, hi=110, c=TREE)
-    dumbbell(s, M, 3.9, w, "heart", "Pollen load (unscored species at the top of the scale)", 43.4, 31.9, "City practice", lo=0, hi=110, c=HEAT)
+    dumbbell(s, M, 1.35, w, "trees", "Carbon stored", 45.2, 56.0, "City practice", lo=0, hi=110, c=TREE)
+    dumbbell(s, M, 3.25, w, "heart", "Pollen load (unscored species at the top of the scale)", 43.4, 31.9, "City practice", lo=0, hi=110, c=HEAT)
+    dumbbell(s, M, 5.15, w, "sprout", "Expected survival, % still standing (back-test, 26 groups)", 84, 87, "City practice", lo=0, hi=110,
+             c=WARN, ref=None)
     x = M + w + 0.5
     for k, (big, small, c) in enumerate((("+11 pts", "carbon kept by the method over city practice", TREE),
                                          ("< ½", "today's pollen load with any replacement (8–43%): the planes are highly allergenic", HEAT),
-                                         ("not goals", "the tool reports these; it optimises shade and runoff", MUTED))):
-        y = 1.6 + k * 1.55
+                                         ("87% vs 84%", "survival of the species chosen, from the city's own records: the method does not pick fragile trees", WARN))):
+        y = 1.35 + k * 1.9
         box(s, x, y, W - M - x, 1.35, tint(c, 0.10))
         text(s, x + 0.25, y, W - M - x - 0.4, 1.35, [[(big, {"bold": True, "color": c, "size": 26})], small], 13, INK,
              anchor=MSO_ANCHOR.MIDDLE)
-    source(s, "Jucker et al. 2017 (carbon from height and crown); Cariñanos et al. 2014 (pollen); ICGC, LiDAR 2021.")
+    source(s, "Jucker et al. 2017 (carbon from height and crown); Cariñanos et al. 2014 (pollen); ICGC, LiDAR 2021; "
+              "Open Data BCN, arbrat viari 2018–2026 (survival).")
 
 
 def n_city(s):
@@ -605,6 +614,37 @@ def n_vision(s):
     text(s, M, 6.2, W - 2 * M, 0.5, "Same core, more layers: each one becomes a new input or a new objective for the optimiser.", 16, INK, True)
 
 
+def n_piquer(s):
+    """Before/after Street View of a documented works group (Giovanni 1 Dec: public deck). Group 4506, C. Piquer, el Poble-sec,
+    11 positions, Robinia -> Pyrus (backtest_works_sources.csv, Betevé 3 Mar 2022). Shares = summer shade of the new trees as %
+    of the removed trees' (backtest_works_guide_capsmall.csv, post-fix): city 44.2%, method balanced 67.5%."""
+    head(s, "Before and after: C. Piquer, Poble-sec", "A real street project, 2022–2024: Robinia removed, Pyrus planted")
+    for k, (f, lab) in enumerate((("before", "Before · Jan 2022"), ("after", "After · Aug 2024"))):
+        x = M + k * 6.2
+        text(s, x, 1.4, 5.9, 0.35, lab, 14, INK, True)
+        R.picture(s, ROOT / f"slides/final/fig/streetview_piquer_{f}.jpg", x, 1.8, 5.9, crop_top=0)
+    text(s, M, 5.1, W - 2 * M, 1.3, [[("Before: ", {"bold": True}), ("mature trees with crowns up to the first-floor balconies.", {})],
+                                     [("After: ", {"bold": True}), ("one row of young Pyrus calleryana, a small species, as the 2011 guide "
+                                                                    "allows on this sidewalk.", {})],
+                                     [("Same 11 positions: ", {"bold": True, "color": TREE}),
+                                      ("the city's trees give 44% of the removed trees' summer shade, the method's 67%.", {"color": TREE})]], 15, INK)
+    source(s, "Google Street View, Jan 2022 / Aug 2024 © Google; Betevé, 3 Mar 2022 (works); Open Data BCN, arbrat viari; ICGC, LiDAR 2021.")
+
+
+def n_utci_sure(s):
+    """From the 1 Dec review (r_sure), added to the full deck (Giovanni 1 Dec). Diff map = method minus city practice
+    (infrared_utci_porta_diff.png, PR #217); the plan comparison is an aggregate number only."""
+    head(s, "Felt temperature: how sure are the degrees?", "Where the method is cooler than city practice (blue)")
+    R.picture(s, ROOT / "slides/review_1dec/fig/infrared_utci_porta_diff.png", M, 1.3, 4.2, crop_top=0)
+    x = M + 4.7
+    for k, (big, small, c) in enumerate((("−0.12 °C", "method vs city practice, near the 832 planes", TREE),
+                                         ("−0.24 °C", "method vs the city's own plan, near its 513 positions, same diversity", TREE),
+                                         ("< 0.8 °C", "every difference is below the gap between two UTCI models (Ladybug vs ENVI-met): "
+                                          "same direction as the shade proxy, size not proven", MUTED))):
+        text(s, x, 1.4 + k * 1.55, W - M - x, 1.4, [[(big, {"bold": True, "color": c, "size": 30})], small], 15, INK)
+    source(s, "Infrared City; Mannucci et al. 2025 (Ladybug vs ENVI-met, UTCI MBE 0.8–2.3 °C); ICGC, LiDAR 2021.")
+
+
 SLIDES = [
     (n_question, "My question: when a project must replace trees, can a method inside the city's rules choose species and positions so that shade and rain interception improve, or at least do not get worse, against the city's practice and against today? H1: no worse than the city, better in summer, and no more winter shade than today. H2: heat and runoff want different species."),
     (n_heat, "The heat module asks where the sun hits the street each hour, how much of it each crown stops, and counts summer shade as a gain and winter shade as a cost, because evergreen crowns that shade in summer also take the winter sun. I checked it against felt temperature with Ladybug and Infrared City."),
@@ -636,6 +676,8 @@ SLIDES = [
     (n_florence, "And in Florence: in Firenze Nova, ten sites with 133 planes, the method at the city's announced diversity gives 92% of today's planes' summer shade, against 74% for city practice and 63% for Florence's own recent plantings. Without the diversity floor it reaches 97.5%, but almost all one species, so the floor stays. Runoff rises slightly for every option, 0.14% for the method."),
     (n_utci, "Is more shade a cooler street? Infrared City computed felt temperature over all of Porta. Near the planes, today is 28.3 degrees, the city's practice 28.6, the method 28.5: the method is 0.12 degrees cooler than practice, and 0.24 degrees cooler than the city's own plan where the plan changes the trees. These differences are smaller than the gap between two simulation models, so they confirm the direction, not the size."),
     (n_city, "Then the whole city: every plane in 67 barris replaced, with one fifteen percent cap for the city. With the balanced layout, as in Porta, the method keeps 90% of today's summer shade, against 81% for the city's practice and 83% for its announced mix, and wins in 64 of 67 barris. It uses fewer effective species, 5.1 against 6.3, and casts 5% more winter shade than today. Same replacements, same cost, 7 to 42 million euros; every ten million buys about six hectares more summer shade than the city's practice. Watering and the value of the trees cut are not included."),
+    (n_piquer, "Before and after on a real street project."),
+    (n_utci_sure, "How sure are the degrees?"),
 ]
 
 
@@ -653,7 +695,7 @@ ORDER = ["OLD M1", "NEW N15", "NEW N16",                                   # pro
          "OLD M9", "NEW N20", "NEW N24",                                    # rules, spots
          "NEW N2", "NEW N26", "NEW N25", "OLD M11", "OLD M12", "OLD B1",    # heat, runoff, flow map, bucket, hill, triangle
          "NEW N3", "NEW N21",                                               # scenarios, city practice
-         "§Results", "NEW N4", "NEW N5", "NEW N29", "NEW N6", "OLD B8",     # Porta, city plan, UTCI, back-test, Rio de Janeiro
+         "§Results", "NEW N4", "NEW N5", "NEW N29", "NEW N32", "NEW N6", "OLD B8", "NEW N31",     # Porta, city plan, UTCI, back-test, Rio de Janeiro
          "NEW N7", "NEW N8", "NEW N27",                                     # diversity explained, its cost, co-benefits
          "NEW N30", "OLD B5", "NEW N9", "NEW N28",                          # whole city, Mataró (why, result), Florence
          "§In practice", "NEW N10", "NEW N11",                              # cost, 10 M€

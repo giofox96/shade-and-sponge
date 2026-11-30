@@ -102,11 +102,17 @@ The city also has its own per-tree plan for 513 Porta planes. At the same divers
 ## NEW N29 · Felt temperature: Porta
 Is more shade really a cooler street? Infrared City computed felt temperature, UTCI, over all of Porta, from noon to five on a hot July day. Near the planes, today is 28.3 degrees, the city's practice 28.6, and the method 28.5. So the method is 0.12 degrees cooler than practice, and 0.24 degrees cooler than the city's own plan where the plan changes the trees. These differences are smaller than the 0.8-degree gap between two simulation models, so they confirm the direction of the shade result, not its size. And on felt temperature, every replacement is still slightly warmer than today, the method included.
 
+## NEW N32 · Felt temperature: how sure are the degrees?
+The map shows where the method is cooler than the city's practice, in blue: along the streets, by up to one degree or more in places. On average near the planes it is 0.12 degrees, and 0.24 degrees against the city's own plan where the plan changes the trees. Every one of these differences is below the 0.8-degree gap between two UTCI models, Ladybug and ENVI-met. So felt temperature confirms the direction of the shade result, but it cannot prove its size.
+
 ## NEW N6 · Back-test: what the city really did
 Then the strongest test: reality. I went back to twenty-six places where the city really replaced a group of trees between 2018 and 2026. Same positions, same trunk sizes. The method gives more summer shade in twenty-three of them, 1.7 times the shade per tree at the median, and never more runoff at the flood spots.
 
 ## OLD B8 · Case study: Av. Rio de Janeiro *(optional)*
 One of them, in Porta: Avinguda Rio de Janeiro. Twenty-two poplars were removed between 2022 and 2024 and replanted in 2025. Per tree, the city's new trees hold 54 litres of rain in a two-year storm; the method's would hold 219, more than the poplars removed. Runoff to the flood spots stays the same.
+
+## NEW N31 · Before and after: C. Piquer
+This is what a replacement looks like on the street. Carrer de Piquer, in Poble-sec, rebuilt in 2022. Before, mature trees with crowns up to the first-floor balconies. After, one row of young pears, a small species, as the guide allows on this sidewalk. On the same eleven positions, the city's new trees give 44% of the removed trees' summer shade; the method's choice gives 67%.
 
 ## NEW N7 · How we count diversity
 One objection is diversity: does the method just plant one good species everywhere? To count diversity I use the effective number of species: how many equally common species a mix is worth. Ten species in equal shares are worth ten. Ten species with one at ninety percent are worth fewer than two. The city's announced mix is worth 9.4; what it really planted, 15.6.
@@ -115,7 +121,7 @@ One objection is diversity: does the method just plant one good species everywhe
 And diversity is cheap. Matching the city's announced diversity costs a fifth of a point of summer shade. At the diversity of the city's practice, the top species falls from 45 to 21 percent of the replacements. Even at twenty effective species, the method still beats the city's practice.
 
 ## NEW N27 · Co-benefits: reported, not optimised
-The tool also reports co-benefits, without optimising them. Once the new trees have grown, the method stores 56% of today's carbon against 45% for city practice. Pollen falls with any replacement, because planes are highly allergenic, but the ranking between method and practice depends on how unscored species are counted, so I do not claim it.
+The tool also reports co-benefits, without optimising them. Once the new trees have grown, the method stores 56% of today's carbon against 45% for city practice. Pollen falls with any replacement, because planes are highly allergenic, but the ranking between method and practice depends on how unscored species are counted, so I do not claim it. And survival, from the city's own records: of the species chosen in the twenty-six back-test groups, 87% of the method's would be expected to still stand, against 84% for the city's. So the method does not buy shade with fragile trees.
 
 ## NEW N30 · The whole city
 Does it hold beyond Porta? I replaced every plane in sixty-seven neighbourhoods, with one fifteen percent cap for the whole city, and the balanced layout as in Porta. The method keeps 90% of today's summer shade, against 81% for the city's practice and 83% for its announced mix, and wins in sixty-four of sixty-seven neighbourhoods. It uses fewer effective species, 5.1 against 6.3. And here it casts 5% more winter shade than today, so at city scale the balanced layout does not meet the winter part of H1. A layout with more weight on winter sun meets that winter part: about 89% summer shade, with winter shade at today's level. Same replacements as the city, so the same cost.

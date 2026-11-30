@@ -18,8 +18,8 @@ C, OUT = Path("databases/context"), Path("slides/final/fig")
 
 def frame(a):
     a.set_xticks([]); a.set_yticks([]); a.set_xlabel(""); a.set_ylabel(""); a.set_facecolor("white")
-    for sp in a.spines.values():
-        sp.set_color("#CFC9BC"); sp.set_linewidth(0.8)
+    for sp in a.spines.values():                      # no frame (Giovanni 1 Dec, as the Porta locator)
+        sp.set_visible(False)
 
 
 # 1. Barcelona and Florence (EPSG:3035, Europe equal-area)
@@ -47,6 +47,9 @@ com = gpd.read_file(C / "firenze_comune.geojson").to_crs(7791)
 area = gpd.read_file("databases/florence/area_lidar_firenze_nova.geojson").to_crs(7791)
 fig, a = plt.subplots(figsize=(3.2, 2.4))
 com.plot(ax=a, color=LAND, edgecolor="#CFC9BC", linewidth=0.6)
+rd = gpd.read_parquet("databases/florence/raw/overture_roads_20261118.parquet").to_crs(7791).clip(com)
+for c, lw in {"motorway": 0.9, "trunk": 0.9, "primary": 0.7, "secondary": 0.5}.items():   # main roads only (Overture, ODbL)
+    rd[rd["class"] == c].plot(ax=a, color="white", linewidth=lw)
 area.plot(ax=a, color=HEAT)
 duomo = gpd.GeoSeries(gpd.points_from_xy([11.2560], [43.7731]), crs=4326).to_crs(7791).iloc[0]
 a.scatter([duomo.x], [duomo.y], s=14, color=INK, zorder=3)
@@ -61,3 +64,37 @@ a.set_aspect("equal"); frame(a)
 fig.savefig(OUT / "keymap_firenze_nova.png", dpi=300, bbox_inches="tight", facecolor="white")
 plt.close(fig)
 print("wrote keymaps")
+
+# 3. Florence sites map with a street layer (Giovanni 1 Dec). The map PNG (florence_sites_map.png) has no script in the repo, so it
+# was georeferenced by cross-correlating its building pixels with Overture buildings (release 2026-11-18): best fit 0.79 m per
+# pixel, top-left corner 678856, 4852976 (EPSG:32632). Roads (Overture transportation, ODbL; local extract in
+# databases/florence/raw/, gitignored) are drawn first and the map is laid on top with its background made transparent,
+# so streets show only in the gaps, under buildings and trees.
+import numpy as np                                    # noqa: E402
+from PIL import Image                                 # noqa: E402
+
+ROAD_W = {"motorway": 2.2, "trunk": 2.2, "primary": 2.0, "secondary": 1.7, "tertiary": 1.4, "residential": 1.0,
+          "unclassified": 1.0, "living_street": 0.9, "pedestrian": 0.8}
+ROAD = "#D2CCBF"
+
+
+def roads_under(png, out, roads, crs, x0, y0, res, bg=(242, 240, 234)):
+    im = np.array(Image.open(png).convert("RGBA"))
+    im[(np.abs(im[..., :3].astype(int) - bg).sum(2) < 6), 3] = 0
+    h, w = im.shape[:2]
+    ext = (x0, x0 + w * res, y0 - h * res, y0)
+    r = gpd.read_parquet(roads).to_crs(crs)
+    r = r[r["class"].isin(ROAD_W)]
+    fig = plt.figure(figsize=(w / 200, h / 200), dpi=200, facecolor="#F2F0EA")
+    a = fig.add_axes([0, 0, 1, 1]); a.set_axis_off(); a.set_facecolor("#F2F0EA")
+    for c, lw in ROAD_W.items():
+        r[r["class"] == c].plot(ax=a, color=ROAD, linewidth=lw, capstyle="round")
+    a.imshow(im, extent=ext, zorder=3, interpolation="nearest")
+    a.set_xlim(ext[0], ext[1]); a.set_ylim(ext[2], ext[3])
+    fig.savefig(out, dpi=200, facecolor="#F2F0EA")
+    plt.close(fig)
+
+
+roads_under(OUT / "florence_sites_map.png", OUT / "florence_sites_map_roads.png",
+            "databases/florence/raw/overture_roads_20261118.parquet", 32632, 678855.9, 4852975.5, 0.79)
+print("wrote florence_sites_map_roads")
