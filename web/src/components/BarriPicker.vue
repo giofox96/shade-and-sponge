@@ -2,7 +2,7 @@
 // Neighbourhood picker: a mini-map of Barcelona's 73 barris (click one) plus a dropdown grouped by district.
 // Only barris where the tool has been run (property `site`, scripts/make_barris_web.py) open on the map.
 import { computed, onMounted, ref } from 'vue'
-import { state, switchSite, city } from '../store.js'
+import { state, switchSite, city, ui } from '../store.js'
 
 const W = 240
 const fc = ref(null)
@@ -52,7 +52,9 @@ function fillOf(name) {
   const t = Math.max(0, Math.min(1, g / 10))                 // 0 → 10+ points
   return `rgb(${Math.round(214 - t * 151)}, ${Math.round(224 - t * 122)}, ${Math.round(205 - t * 143)})`   // pale sage → #3F663E
 }
-const infoRes = computed(() => info.value && res(info.value.name))
+// guided mode (Giovanni 1 Dec): only computed / not computed, no numbers
+const expert = computed(() => ui.mode !== 'guided')
+const infoRes = computed(() => expert.value && info.value && res(info.value.name))
 const pct = (v) => (v == null ? '–' : v.toFixed(1) + '%')
 
 function pick(name) {
@@ -69,9 +71,9 @@ function pick(name) {
   <div v-if="proj">
     <svg :viewBox="`0 0 ${W} ${proj.h.toFixed(0)}`" class="mini" role="img" aria-label="Map of Barcelona's neighbourhoods: click one to select it">
       <path v-for="b in barris" :key="b.name" :d="b.d" :class="{ ready: b.site, on: b.name === state.barri }"
-            :style="fillOf(b.name) && !b.site ? { fill: fillOf(b.name) } : null"
+            :style="expert && fillOf(b.name) && !b.site ? { fill: fillOf(b.name) } : null"
             @click="pick(b.name)" @mouseenter="hover = b.name" @mouseleave="hover = null">
-        <title>{{ b.name }}{{ b.site ? '' : res(b.name) ? (gain(b.name) != null ? ` (method − city practice: ${gain(b.name).toFixed(1)} pts)` : ' (shade added in free spots)') : ' (not computed yet)' }}</title>
+        <title>{{ b.name }}{{ b.site ? '' : !expert ? ' (not computed yet)' : res(b.name) ? (gain(b.name) != null ? ` (method − city practice: ${gain(b.name).toFixed(1)} pts)` : ' (shade added in free spots)') : ' (not computed yet)' }}</title>
       </path>
     </svg>
     <!-- type to search: the browser suggests matching names; Enter or a pick selects it -->
@@ -80,7 +82,7 @@ function pick(name) {
     <datalist id="barri-names"><option v-for="b in barris" :key="b.name" :value="b.name">{{ b.district }}</option></datalist>
     <select :value="state.barri" aria-label="Neighbourhood" @change="pick($event.target.value)">
       <optgroup v-for="[d, list] in districts" :key="d" :label="d">
-        <option v-for="b in list" :key="b.name" :value="b.name">{{ b.name }}{{ b.site || res(b.name) ? '' : ' · not computed yet' }}</option>
+        <option v-for="b in list" :key="b.name" :value="b.name">{{ b.name }}{{ b.site || (expert && res(b.name)) ? '' : ' · not computed yet' }}</option>
       </optgroup>
     </select>
     <p v-if="info" class="small muted">
@@ -104,7 +106,8 @@ function pick(name) {
       Not computed yet. The map still shows {{ state.meta.site.name }}. Running a barri needs its LiDAR crowns, sidewalk widths
       and site bundle (city-wide plan, §6).
     </p>
-    <p class="small muted legend"><span><span class="sw ready"></span> full tool</span><span><span class="sw grad"></span> method − practice, 0 → 10 pts</span><span><span class="sw add"></span> shade added</span><span><span class="sw"></span> not computed</span></p>
+    <p v-if="!expert" class="small muted legend"><span><span class="sw ready"></span> computed</span><span><span class="sw"></span> not computed</span></p>
+    <p v-else class="small muted legend"><span><span class="sw ready"></span> full tool</span><span><span class="sw grad"></span> method − practice, 0 → 10 pts</span><span><span class="sw add"></span> shade added</span><span><span class="sw"></span> not computed</span></p>
     <p class="small muted">Outlines: {{ fc.source }}</p>
   </div>
 </template>
