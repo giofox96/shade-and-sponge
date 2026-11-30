@@ -65,6 +65,7 @@ watch(
     <header>
       <b>Shade and sponge</b>
       <span class="muted">{{ state.meta.site.name }}, Barcelona</span>
+      <span v-if="state.meta.site.validated === false" class="notval" title="The method is validated in Porta only: here it is applied with the same model and the barri's own data">applied, not validated</span>
       <span class="spacer"></span>
       <span class="seg" role="group" aria-label="Mode">
         <button :class="{ on: ui.mode === 'guided' }" :aria-pressed="ui.mode === 'guided'" title="One step at a time (v0.2.0)" @click="ui.mode = 'guided'">Guided</button>
@@ -167,7 +168,7 @@ watch(
         <summary>Data and sources</summary>
         <p class="small muted sources">
           Street trees and neighbourhood outlines: Ajuntament de Barcelona, Open Data BCN (CC BY 4.0) ·
-          LiDAR points, crowns, terrain, building heights: ICGC 2021–2022 (CC BY 4.0) ·
+          LiDAR crowns, terrain, building heights: ICGC 2021–2022 (CC BY 4.0) ·
           Sidewalks and building footprints: 1:1000 base map, Ajuntament de Barcelona (CC BY 4.0) ·
           Basemap: © OpenStreetMap contributors (ODbL); tiles OpenFreeMap (light) and © CARTO (dark) ·
           Aerial photo: orthophoto of Catalonia, ICGC (CC BY 4.0) ·
