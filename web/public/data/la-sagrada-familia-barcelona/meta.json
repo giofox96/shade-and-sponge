@@ -3740,5 +3740,12 @@
   "Design days 15 Jul 12–17 h CEST and 15 Jan 10–15 h CET (summer window = the decided heat-metric window, 12–17 h local clock; the day is an assumption)",
   "Runoff reaches a hotspot only within 100 m of flow path",
   "Tipuana half-leafed in April; class-default leaf months for most deciduous species"
- ]
+ ],
+ "parks": {
+  "file": "parks.json",
+  "n": 571,
+  "park": 12,
+  "zone": 559,
+  "no_canopy": 10
+ }
 }

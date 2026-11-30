@@ -4,12 +4,14 @@ portal's CKAN API and cached in databases/barcelona/raw/) are cut to the Porta s
 LiDAR canopy height model of scripts/bcn_lidar_porta.py (raw/lidar/porta_chm_05m.tif, flown 26 Sept 2021).
 Display only: these trees are not decision rows and are not scored. Their canopy is already in the model as fixed
 background canopy (site.py `background`: CHM >= 2 m outside the street-tree crowns).
-Writes web/public/data/porta*/parks.json and a `parks` entry in each meta.json. Run after python -m shade_sponge.web_export."""
-import sys, json, glob, numpy as np, pandas as pd, requests, rasterio
+Writes web/public/data/porta*/parks.json and a `parks` entry in each meta.json. Run after python -m shade_sponge.web_export.
+Any other barri (user 30 Nov): python scripts/web_export_parks.py "<barri>" [--data=<dir>] -> <dir>/<slug>-barcelona/ (default
+web/public/data), with the barri's own CHM (raw/lidar/<slug>_chm_05m.tif, scripts/bcn_lidar_barri.py)."""
+import sys, json, glob, pathlib, numpy as np, pandas as pd, requests, rasterio
 from pyproj import Transformer
 from scipy.spatial import cKDTree
 sys.path.insert(0, ".")
-from shade_sponge.site import load_site, ROOT
+from shade_sponge.site import load_site, slug, ROOT
 
 RAW = ROOT / "databases/barcelona/raw"
 API = "https://opendata-ajuntament.barcelona.cat/data/api/3/action/package_show?id="
@@ -33,15 +35,18 @@ def inventory(kind, pkg):
     return t[["codi", "x_etrs89", "y_etrs89", "cat_nom_cientific", "espai_verd"]].assign(kind=kind)
 
 
-site = load_site("porta")
+args = [a for a in sys.argv[1:] if not a.startswith("--")]
+SLUG = slug(args[0]) if args else "porta"
+DATA = next((pathlib.Path(a[7:]) for a in sys.argv[1:] if a.startswith("--data=")), ROOT / "web/public/data")
+site = load_site(SLUG)
 H, W = site.domain.shape
 t = pd.concat([inventory(k, p) for k, p in PACKAGES.items()], ignore_index=True).dropna(subset=["x_etrs89", "y_etrs89"])
 col, row = ((t.x_etrs89 - site.x0) / site.res).astype(int), ((site.y1 - t.y_etrs89) / site.res).astype(int)
 ok = (col >= 0) & (col < W) & (row >= 0) & (row < H)
-ok[ok] = site.domain[row[ok], col[ok]]                      # inside Porta
+ok[ok] = site.domain[row[ok], col[ok]]                      # inside the barri
 t = t[ok].reset_index(drop=True)
 
-with rasterio.open(RAW / "lidar/porta_chm_05m.tif") as src:
+with rasterio.open(RAW / f"lidar/{SLUG}_chm_05m.tif") as src:
     chm, T = np.nan_to_num(src.read(1)), src.transform
 cres = T.a
 yy, xx = np.mgrid[0:chm.shape[0], 0:chm.shape[1]]
@@ -68,7 +73,7 @@ out = dict(id=t.codi.astype(str).tolist(), kind=t.kind.tolist(), place=t.espai_v
            height_m=h, crown_diam_m=cd, crown_base_m=[round(BASE_FRAC * v, 1) for v in h])
 entry = dict(file="parks.json", n=len(t), park=int((t.kind == "park").sum()), zone=int((t.kind == "zone").sum()),
              no_canopy=int(sum(none)))
-for f in sorted(glob.glob(str(ROOT / "web/public/data/porta*/meta.json"))):
+for f in sorted(glob.glob(str(DATA / ("porta*" if SLUG == "porta" else f"{SLUG}-barcelona") / "meta.json"))):
     json.dump(out, open(f.replace("meta.json", "parks.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     meta = json.load(open(f, encoding="utf-8"))
     meta["parks"] = entry
