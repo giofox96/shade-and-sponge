@@ -56,8 +56,8 @@ def r_glance(s):
         box(s, px(c), y - 0.03, px(m) - px(c), 0.06, "#CFC9BC", radius=0)
         dot(s, px(c), y, 0.26, GREY)
         dot(s, px(m), y, 0.3, TREE)
-        text(s, px(c) - 1.05, y - 0.25, 0.85, 0.5, f"{c:g}%", 13, MUTED, align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE)
-        text(s, px(m) + 0.15, y - 0.25, 0.9, 0.5, f"{m:g}%", 16, TREE, True, anchor=MSO_ANCHOR.MIDDLE)
+        text(s, px(c) - 1.05, y - 0.25, 0.85, 0.5, f"{c:.0f}%", 13, MUTED, align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE)
+        text(s, px(m) + 0.15, y - 0.25, 0.9, 0.5, f"{m:.0f}%", 16, TREE, True, anchor=MSO_ANCHOR.MIDDLE)
         text(s, x1 + 0.75, y - 0.25, 2.2, 0.5, note, 12, MUTED, anchor=MSO_ANCHOR.MIDDLE)
     dot(s, M + 0.15, 6.15, 0.22, GREY); text(s, M + 0.35, 5.98, 2.0, 0.35, "city practice", 13, MUTED)
     dot(s, M + 2.15, 6.15, 0.26, TREE); text(s, M + 2.35, 5.98, 2.0, 0.35, "method", 13, MUTED)
@@ -66,8 +66,31 @@ def r_glance(s):
     source(s, "Open Data BCN, arbrat viari; ICGC, LiDAR 2021; Ajuntament de Mataró; Comune di Firenze, LiDAR 2023.")
 
 
+def r_new(s):
+    """What is new since the midterm (24 Nov feedback, notes/tutor_feedback_24nov.md), one card per point raised."""
+    head(s, "New since 24 November", "What you asked at the midterm, and what was done")
+    cards = [("Critical review of the results", "this deck: one result, one question", "circle-check", TREE),
+             ("Why it works", "gain split: palette, species choice, placement", "chart-pie", TREE),
+             ("Generalise: all Barcelona", "67 barris, one city-wide 15% cap; +3 barris with trees added", "map", TREE),
+             ("Generalise: Mataró, Florence", "full tests with each city's own LiDAR: 6 of 6, 10 of 10", "map", TREE),
+             ("Felt temperature", "Infrared City UTCI over all of Porta, and on the city's plan", "sun", HEAT),
+             ("Mock data", "synthetic utilities (7 networks) in the public tool; real plans kept private", "layers", RAIN),
+             ("Cost and feasibility", "cost per action, same cost as the city, 10 M€ ≈ +6 ha of shade", "coins", HEAT),
+             ("Who decides", "stakeholder map; the city's own per-tree plan tested (513 planes)", "users", TREE),
+             ("Guided tool", "v0.2: 8 steps, autosave, project file, report, IFC export; v0.1 kept as expert mode", "route", RAIN),
+             ("Readable numbers", "% of today and m² of shade; 2–3 figures; results on maps", "eye", MUTED)]
+    cw, ch = (W - 2 * M - 0.3) / 2, 0.84
+    for k, (t_, sm, ic, c) in enumerate(cards):
+        x, y = M + (k % 2) * (cw + 0.3), 1.35 + (k // 2) * (ch + 0.1)
+        box(s, x, y, cw, ch, tint(c, 0.10))
+        ico(s, ic, c, x + 0.2, y + 0.2, 0.42)
+        text(s, x + 0.8, y, cw - 0.95, ch, [[(t_, {"bold": True, "color": c})], [(sm, {"size": 12})]], 15, INK, anchor=MSO_ANCHOR.MIDDLE)
+    text(s, M, 6.15, W - 2 * M, 0.45, [[("Still open: ", {"bold": True, "color": WARN}),
+         ("localised sketches (3–6 Dec), demo video (~10 Dec), Parcs i Jardins' answer on the cap per district.", {})]], 14, INK)
+
+
 def r_why(s):
-    head(s, "7 · Why it works (if time)", "Porta: where the method's gain over city practice comes from (summer shade, 20,044 m²·h = 100%)")
+    head(s, "7 · Why it works (if time)", "Porta: where the method's gain over city practice comes from (summer shade gained = 100%)")
     parts = [("Wider palette", 13859, TREE, "30 species instead of the city's 7"),
              ("Species choice", 5269, RAIN, "inside the same rules"),
              ("Placement", 916, HEAT, "which one where")]
@@ -90,11 +113,11 @@ def r_winter(s):
     head(s, "5 · The whole city: summer wins, winter and diversity pay", "Every plane in 67 barris, city-wide 15% cap, balanced layout (as Porta)")
     pic_h(s, "city_all_map", M, 1.35, 4.1, 4.2)
     x = M + 4.6
-    reading(s, x, 1.4, W - M - x, [("89.9% vs 81.4%", "summer shade, method vs city practice; 2 barris lose by < 1 point, 1 ties", TREE),
+    reading(s, x, 1.4, W - M - x, [("90% vs 81%", "summer shade, method vs city practice; 2 barris lose by < 1 point, 1 ties", TREE),
                                    ("105% vs 96%", "winter shade, method vs city practice: above today, against H1", HEAT),
                                    ("5.1 vs 6.3", "effective species: the method is less diverse than practice", HEAT)])
-    question(s, "H1 allows no more winter shade than today. Should the city use the weights that meet it (summer 88.9%, "
-             "winter 99.6%), and hold diversity at practice's 6.3?")
+    question(s, "H1 allows no more winter shade than today. Should the city use the weights that meet it (summer 89%, "
+             "winter 100%), and hold diversity at practice's 6.3?")
     source(s, "Open Data BCN, arbrat viari and barri outlines; ICGC, LiDAR 2021; Pla director de l'arbrat 2017–2037.")
 
 
@@ -115,8 +138,8 @@ def r_utci(s):
     w = h * 2365 / 913
     x0 = M + (W - 2 * M - w) / 2
     pic(s, FIG / "infrared_utci_porta.png", x0, 1.3, h, w)
-    for k, (big, small, c) in enumerate((("28.34 °C", "  today", MUTED), ("28.58 °C", "  city practice", HEAT),
-                                         ("28.46 °C", "  method", TREE))):
+    for k, (big, small, c) in enumerate((("28.3 °C", "  today", MUTED), ("28.6 °C", "  city practice", HEAT),
+                                         ("28.5 °C", "  method", TREE))):
         text(s, x0 + k * w / 3, 4.88, w / 3, 0.55, [[(big, {"bold": True, "color": c, "size": 22}), (small, {})]], 14, INK)
     question(s, "Can Infrared run inside the tool as an on-demand UTCI check for one project area? "
              "Terms in a public tool, credits or the user's own key, waiting time?")
@@ -139,8 +162,8 @@ def r_transfer(s):
     head(s, "3 · Does it travel? Florence", "Firenze Nova, 10 sites, 133 planes replaced: new trees' summer shade, % of today's planes")
     pic_h(s, "florence_sites_map", M, 1.3, 4.1, 4.2)
     x = M + 4.6
-    reading(s, x, 1.4, W - M - x, [("91.7% vs 73.6%", "method (≥ 9.4 effective species) vs city practice; wins 10 of 10 sites. "
-                                    "Announced mix 70.5%, Florence's own recent plantings 62.6%", TREE),
+    reading(s, x, 1.4, W - M - x, [("92% vs 74%", "method (≥ 9.4 effective species) vs city practice; wins 10 of 10 sites. "
+                                    "Announced mix 71%, Florence's own recent plantings 63%", TREE),
                                    ("Mataró 127% vs 106%", "six streets, wins 6 of 6", TREE),
                                    ("Critical reading", "today's crowns from each city's LiDAR, new trees from Barcelona's species crowns", MUTED)])
     question(s, "Are two cities with borrowed species crowns enough to say the method transfers, or what would convince you?")
@@ -151,7 +174,7 @@ def r_plan(s):
     head(s, "4 · Real project areas", "One per-tree plan so far: Parcs i Jardins, 513 Porta planes")
     pic_h(s, "porta_cityplan_species", M, 1.3, 4.1, 5.6)
     x = M + 6.0
-    reading(s, x, 1.4, W - M - x, [("101.4% vs 98.2%", "summer shade, method vs the city's plan, same diversity (9.7)", TREE),
+    reading(s, x, 1.4, W - M - x, [("101% vs 98%", "summer shade, method vs the city's plan, same diversity (9.7)", TREE),
                                    ("−0.24 °C", "UTCI near the 513 positions", TREE),
                                    ("One case", "the only real plan we have; the back-test (23 of 26) uses past works", MUTED)])
     question(s, "Are there other real project areas with a city species plan we could test on? Who could share them?")
@@ -178,7 +201,7 @@ def r_scale(s):
 
 def r_cost(s):
     head(s, "8 · Cost and who decides (if time)", "The method changes the species, not the works")
-    reading(s, M, 1.4, 6.0, [("Same cost", "39,133 replacements city-wide: 7.4–41.9 M€, for the method as for city practice", HEAT),
+    reading(s, M, 1.4, 6.0, [("Same cost", "≈ 39,000 replacements city-wide: 7–42 M€, for the method as for city practice", HEAT),
                              ("10 M€ ≈ +6 ha", "≈ 8,500 replacements; more ground shaded on summer afternoons than city practice", TREE),
                              ("Not priced", "four years of watering, the value of the trees cut, moving a lamp or a sign", MUTED)])
     x = M + 6.6
@@ -209,7 +232,7 @@ def r_all(s):
         text(s, M + 0.7, y + 0.05, W - 2 * M - 0.7, 0.55, q, 17, INK)
 
 
-SLIDES = [r_title, r_glance, r_utci, r_sure, r_transfer, r_plan, r_winter, r_scale, r_why, r_cost, r_all]
+SLIDES = [r_title, r_new, r_glance, r_utci, r_sure, r_transfer, r_plan, r_winter, r_scale, r_why, r_cost, r_all]
 
 
 def build():
