@@ -509,7 +509,10 @@ function layers() {
 }
 
 // another barri picked without its own site data: the method's new trees from city.json, flat and light (Porta keeps its full view)
-const otherBarri = () => state.barri !== state.meta?.site.name && city.data?.barris?.[state.barri]?.trees
+// a barri's own export names its site by slug ("la-verneda-i-la-pau"), the picker by name ("la Verneda i la Pau")
+const slug = (n) => (n ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const ownBarri = () => slug(state.barri) === slug(state.meta?.site.name)
+const otherBarri = () => !ownBarri() && city.data?.barris?.[state.barri]?.trees
 function cityTrees() {
   const T = otherBarri()
   return T && new ScatterplotLayer({ id: 'city-trees-' + state.barri, data: T, getPosition: (t) => [t[0], t[1]],
@@ -582,7 +585,7 @@ watch(() => [state.barri, city.data], () => {
   overlay?.setProps({ layers: layers() })
   const T = otherBarri()
   if (!map) return
-  if (!T) { if (state.barri === state.meta?.site.name) map.flyTo({ center: state.meta.site.center, zoom: 15.4, duration: 1200 }); return }
+  if (!T) { if (ownBarri()) map.flyTo({ center: state.meta.site.center, zoom: 15.4, duration: 1200 }); return }
   const lons = T.map((t) => t[0]), lats = T.map((t) => t[1])
   map.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]],
     { padding: 60, pitch: map.getPitch(), bearing: map.getBearing(), duration: 1200, maxZoom: 17 })
