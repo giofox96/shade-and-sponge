@@ -4,6 +4,7 @@ C a score for each of the 30 species (the table HiGHS reads). Parametric: edit a
 Output: slides/midterm/fig/screening_matrix.svg/.png. Run from scripts/: python make_midterm_screening.py
 """
 import make_infographics as mi
+mi.HEAD = mi.HEAD_DECK          # full-bleed slide: title and subtitle at the deck size
 from make_infographics import t, rect, save, ROOT, INK, MUTED, GRID, BG, HEAT, RAIN, TREE, WARN
 
 mi.OUT = ROOT / "slides/midterm/fig"
@@ -68,8 +69,8 @@ def screening():
         x = 90 + k * 478
         b += rect(x, gy + 16, 24, 24, c, rx=5) + t(x + 12, gy + 33, lab, 14, WHITE, "bold", "middle")
         b += t(x + 36, gy + 33, txt, 14, INK)
-    save("screening_matrix", "City screening", "Compute the same indicators once for every street-tree position and free "
-         "spot — one row per position; three groups of columns", b,
+    save("screening_matrix", "City screening", "The same indicators for every street-tree position and free spot: "
+         "one row each, three groups of columns", b,
          "Open Data BCN street-tree inventory; ICGC LiDAR 2021; Ajuntament de Barcelona, Mapa base topogràfic 1:1000, "
          "Gestió de l'arbrat viari 2011; Barcelona Resilience Atlas. Values illustrative.")
 

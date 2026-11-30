@@ -5,6 +5,7 @@ picks up the new PNG. Same grammar and palette as make_flowcharts_v9.py.
 Output: slides/midterm/fig/method_overview.svg/.png. Run from scripts/: python make_midterm_overview.py
 """
 import make_infographics as mi
+mi.HEAD = mi.HEAD_DECK          # full-bleed slide: title and subtitle at the deck size
 from make_infographics import t, rect, save, ROOT, INK, MUTED, GRID, HEAT, RAIN, TREE, WARN
 from make_flowcharts import head, box, outline, curve, caption, i_heat, i_rain, i_layers, i_area, i_check, i_radar
 

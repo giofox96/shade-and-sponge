@@ -68,8 +68,13 @@ def legend_balls(x, y, color=INK):
     return s
 
 
+HEAD = (78, 38, 116, 21)   # title baseline, size, subtitle baseline, size (px on the 1600 px page)
+HEAD_DECK = (95, 50, 146, 28)   # = the deck's native head() (30 pt / 17 pt) for full-bleed slides (Giovanni 1 Dec)
+
+
 def save(name, title, subtitle, body, source):
-    head = t(60, 78, title, 38, weight="bold") + t(60, 116, subtitle, 21, MUTED)
+    ty, ts, sy, ss = HEAD
+    head = t(60, ty, title, ts, weight="bold") + t(60, sy, subtitle, ss, MUTED)
     foot, _ = para(60, 852, "Sources: " + source, W - 120, 13, fill=MUTED)
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{FONT}">'
            f'{FONT_CSS}<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">'
