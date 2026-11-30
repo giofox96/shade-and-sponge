@@ -335,7 +335,7 @@ def n_porta_site(s):
     text(s, 8.45, 1.45, W - M - 8.45, 0.9, [[("20%", {"bold": True, "color": HEAT, "size": 30}), ("  canopy today, target 30%", {})]], 15, INK)
     pie(s, 8.4, 2.4, 2.4, 2.4, [46, 3, 6, 45], [TREE, RAIN, WARN, "#9DB596"])
     for k, (c, lab) in enumerate(((TREE, "street trees 46%"), (RAIN, "parks 3%"), (WARN, "squares, courtyards 6%"),
-                                  ("#9DB596", "not in the inventory 45%"))):
+                                  ("#9DB596", "private or unmapped 45%"))):
         y = 2.55 + k * 0.55
         box(s, 10.95, y + 0.07, 0.2, 0.2, c, radius=0)                # square, text aligned to its right
         text(s, 11.25, y - 0.05, W - M - 11.25 + 0.3, 0.55, lab, 13, INK)

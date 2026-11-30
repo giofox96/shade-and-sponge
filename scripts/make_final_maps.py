@@ -45,7 +45,15 @@ for a, (c, t, sub, col, k, u) in zip(ax, panels):
                        missing_kwds={"color": GRID}, vmin=max(v.min(), 0) if c != "lst_anom_C" else v.min())
     g[v > th].boundary.plot(ax=a, color=INK, linewidth=0.7)
     a.set_title(t, fontsize=16, weight="bold", color=col, loc="left")
-    a.text(0, -0.02, f"{sub}\noutlined: top 40% (> {th:.0f}{u})", transform=a.transAxes, fontsize=11, color=MUTED, va="top")
+    # compact legend, bottom left of each map (Giovanni 1 Dec): colour ramp with its ends, and the outline = top 40%
+    lo_, hi_ = (max(v.min(), 0) if c != "lst_anom_C" else v.min()), v.max()
+    cb = a.inset_axes([0.0, -0.06, 0.26, 0.035])
+    cb.imshow(np.linspace(0, 1, 100)[None, :], cmap=ramp(col), aspect="auto"); cb.set_axis_off()
+    a.text(0.0, -0.075, f"{lo_:.0f}", transform=a.transAxes, fontsize=9, color=MUTED, va="top")
+    a.text(0.26, -0.075, f"{hi_:.0f}{u}", transform=a.transAxes, fontsize=9, color=MUTED, va="top", ha="right")
+    a.text(0.0, -0.01, sub, transform=a.transAxes, fontsize=9, color=MUTED, va="bottom")
+    a.add_patch(plt.Rectangle((0.31, -0.06), 0.035, 0.035, transform=a.transAxes, fill=False, ec=INK, lw=0.8, clip_on=False))
+    a.text(0.355, -0.043, "top 40%", transform=a.transAxes, fontsize=9, color=MUTED, va="center")
 el = g[g.eligible_q60.fillna(False).astype(bool)]
 g.plot(ax=ax[3], color=GRID, edgecolor=BG, linewidth=0.4)
 el.plot(ax=ax[3], color="#9FB39E", edgecolor=BG, linewidth=0.4)
@@ -55,7 +63,9 @@ p = porta.geometry.iloc[0].representative_point()
 ax[3].annotate("Porta", (p.x, p.y), xytext=(p.x + 2500, p.y + 1200), fontsize=14, weight="bold", color=TREE,
                arrowprops={"arrowstyle": "-", "color": TREE})
 ax[3].set_title("All three high", fontsize=16, weight="bold", color=TREE, loc="left")
-ax[3].text(0, -0.02, f"{len(el)} of 72 barris qualify\nPorta ranks first", transform=ax[3].transAxes, fontsize=11, color=MUTED, va="top")
+for k, (cc, lab) in enumerate(((TREE, "Porta, first"), ("#9FB39E", f"qualifies ({len(el)} of 72)"))):
+    ax[3].add_patch(plt.Rectangle((0.0, -0.06 + k * 0.055), 0.035, 0.035, transform=ax[3].transAxes, color=cc, clip_on=False))
+    ax[3].text(0.05, -0.043 + k * 0.055, lab, transform=ax[3].transAxes, fontsize=9, color=MUTED, va="center")
 for a in ax:
     a.set_axis_off()
 fig.savefig(OUT / "barri_screening.png", dpi=250, bbox_inches="tight", facecolor=BG)
