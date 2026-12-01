@@ -147,7 +147,7 @@ for kind in ("top", "elev", "vsplane"):
     for cols, lab in ((("#d9b871", "#b08a2e", "#7a5c14"), "deciduous"), (("#a3a35a",), "semi-deciduous"),
                       (("#9dbb8f", "#5e8f55", "#2f5230"), "evergreen")):
         h = Patch(label=lab); h.cols = cols; hs.append(h)
-    hs.append(Patch(color="none", label="light to dark: small to large crown"))
+    hs.append(Patch(color="none", label="light to dark: median crown of all its trees, young ones included"))   # two sources, said in one line (Giovanni 1 Dec)
     hmap = {h: Strip() for h in hs[:3]}
     if kind == "vsplane":
         hs.append(Line2D([], [], color=INK, lw=0.8, ls=(0, (3, 2)), label=f"median plane crown, {PL['crown_diam_m']:.1f} m"))

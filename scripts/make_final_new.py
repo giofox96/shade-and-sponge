@@ -353,7 +353,7 @@ def n_porta_site(s):
 
 
 def n_species30(s):
-    head(s, "The 30 species", "The palette after the screening: crowns from above, one scale (median Barcelona crown, LiDAR)")
+    head(s, "The 30 species", "The palette after the screening: crowns from above, one scale, at the planes' trunk size (LiDAR)")
     pic_h(s, "species30_top", M, 1.6, 4.6, W - 2 * M)
     source(s, "Open Data BCN, arbrat viari; Ajuntament de Barcelona, Pla director de l'arbrat 2017–2037.")
 
@@ -369,7 +369,7 @@ def n_spots(s):
 
 
 def n_species30b(s):
-    head(s, "The 30 species", "Side view, one scale, with a 1.7 m person")
+    head(s, "The 30 species", "Side view, one scale, at the planes' trunk size, with a 1.7 m person")
     pic_h(s, "species30_elev", M, 1.4, 5.5, W - 2 * M)
     source(s, "ICGC, LiDAR 2021 (median height, crown width and crown base per species); Open Data BCN, arbrat viari.")
 
