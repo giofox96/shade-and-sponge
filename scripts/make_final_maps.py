@@ -56,14 +56,14 @@ for a, (c, t, sub, col, k, u) in zip(ax, panels):
     a.text(0.355, -0.043, "top 40%", transform=a.transAxes, fontsize=9, color=MUTED, va="center")
 el = g[g.eligible_q60.fillna(False).astype(bool)]
 g.plot(ax=ax[3], color=GRID, edgecolor=BG, linewidth=0.4)
-el.plot(ax=ax[3], color="#9FB39E", edgecolor=BG, linewidth=0.4)
+el.plot(ax=ax[3], color="#D6C493", edgecolor=BG, linewidth=0.4)   # the choice in yellow, the one unused colour (Giovanni 1 Dec)
 porta = g[g.barri == "Porta"]
-porta.plot(ax=ax[3], color=TREE, edgecolor=INK, linewidth=0.8)
+porta.plot(ax=ax[3], color=WARN, edgecolor=INK, linewidth=0.8)
 p = porta.geometry.iloc[0].representative_point()
-ax[3].annotate("Porta", (p.x, p.y), xytext=(p.x + 2500, p.y + 1200), fontsize=14, weight="bold", color=TREE,
-               arrowprops={"arrowstyle": "-", "color": TREE})
-ax[3].set_title("All three high", fontsize=16, weight="bold", color=TREE, loc="left")
-for k, (cc, lab) in enumerate(((TREE, "Porta, first"), ("#9FB39E", f"qualifies ({len(el)} of 72)"))):
+ax[3].annotate("Porta", (p.x, p.y), xytext=(p.x + 2500, p.y + 1200), fontsize=14, weight="bold", color=WARN,
+               arrowprops={"arrowstyle": "-", "color": WARN})
+ax[3].set_title("All three high", fontsize=16, weight="bold", color=WARN, loc="left")
+for k, (cc, lab) in enumerate(((WARN, "Porta, first"), ("#D6C493", f"qualifies ({len(el)} of 72)"))):
     ax[3].add_patch(plt.Rectangle((0.0, -0.06 + k * 0.055), 0.035, 0.035, transform=ax[3].transAxes, color=cc, clip_on=False))
     ax[3].text(0.05, -0.043 + k * 0.055, lab, transform=ax[3].transAxes, fontsize=9, color=MUTED, va="center")
 for a in ax:
