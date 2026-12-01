@@ -83,12 +83,11 @@ const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'l
 const geo = ref(null)
 watch(() => [A.value?.version, state.addedVersion, state.scenarioId], async () => { geo.value = A.value ? await collect() : null }, { immediate: true })
 const MARGIN = 25 // m around the area
-const layers = reactive({ under: 'none', trees: true, spots: true })
+const layers = reactive({ under: 'none', trees: true })
 const treeDot = (t) => ({ x: t.xy[0], y: -t.xy[1], r: Math.max(1, t.crown_diam_m / 2), c: t.status === 'existing' ? null : colorOf(t.species), ring: t.status === 'new_added' })
 // street names (user 1 Dec): the city inventory's street of each tree (streets.json); one label per street with 3+ trees
-// in the area, along the trees' main direction and kept upright. The label sits beside its row of trees, not on it
-// (user 1 Dec: "under the trees, aligned to the street as OSM does"): candidate places along the row and on both sides
-// of it, keeping the one that covers the fewest crowns, buildings and other labels
+// in the area, on the axis of its trees and along their main direction, kept upright, over the see-through crowns (user
+// 1 Dec: beside the rows they looked out of line); it slides along the row to keep off buildings and other labels
 const STREET_TYPE = { 'C\\': 'Carrer', Av: 'Avinguda', Pg: 'Passeig', Pl: 'Plaça', Rbla: 'Rambla', Rda: 'Ronda', Ptge: 'Passatge',
   Trav: 'Travessera', Trvs: 'Travessera', Ctra: 'Carretera', 'G.V.': 'Gran Via', Jard: 'Jardins', Plta: 'Placeta', Bda: 'Baixada' }
 const streetName = (s) => { const [t, ...rest] = s.split(' '); return STREET_TYPE[t] ? [STREET_TYPE[t], ...rest].join(' ') : s.replace('\\', '') }
@@ -109,7 +108,6 @@ function streetLabels(g, box, fs) {
     if (!by.has(k)) by.set(k, [])
     by.get(k).push(t)
   }
-  const crowns = g.trees.map((t) => [t.xy[0], t.xy[1], Math.max(1, t.crown_diam_m / 2)])
   const blds = g.buildings.map((b) => b.rings[0]).filter((r) => r.some(([x, y]) => x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3]))
   const placed = [] // sample points of the labels already placed
   // longest rows first: they get the best places
@@ -122,7 +120,6 @@ function streetLabels(g, box, fs) {
     const th = 0.5 * Math.atan2(2 * sxy, sxx - syy) // main direction of the row (y up)
     const u = [Math.cos(th), Math.sin(th)], nv = [-u[1], u[0]]
     const along = p.map(([x, y]) => (x - mx) * u[0] + (y - my) * u[1])
-    const across = Math.max(...ts.map((t, i) => Math.abs((p[i][0] - mx) * nv[0] + (p[i][1] - my) * nv[1]) + t.crown_diam_m / 2))
     const L = 0.55 * fs * name.length // ASSUMPTION: mean glyph width ~0.55 em
     const lo = Math.min(...along), hi = Math.max(...along)
     // sample points of a label centred at c: 9 along x 3 across
@@ -130,19 +127,19 @@ function streetLabels(g, box, fs) {
     let best = null
     for (const t of [0, -0.25, 0.25, -0.45, 0.45]) {
       const s = lo + (0.5 + t) * (hi - lo)
-      for (const off of [0, across + 0.7 * fs, -(across + 0.7 * fs), across + 1.6 * fs, -(across + 1.6 * fs)]) {
-        const c = [mx + s * u[0] + off * nv[0], my + s * u[1] + off * nv[1]]
-        const pts = samples(c)
-        let cost = 0
-        for (const [x, y] of pts) {
-          if (x < box[0] || x > box[2] || y < box[1] || y > box[3]) cost += 5
-          for (const [cx, cy, r] of crowns) if ((x - cx) ** 2 + (y - cy) ** 2 < (r + 0.2 * fs) ** 2) { cost += 3; break }
-          for (const r of blds) if (inRing(x, y, r)) { cost += 2; break }
-          for (const [qx, qy] of placed) if ((x - qx) ** 2 + (y - qy) ** 2 < (0.8 * fs) ** 2) { cost += 4; break }
-        }
-        cost += Math.abs(t) * 2 + (off ? 0.5 : 0) + Math.abs(off) / fs * 0.3 // prefer the middle, close to the row
-        if (!best || cost < best.cost) best = { cost, c, pts }
+      // across the row: the mean offset of the trees under the label, so it follows a staggered or curved row
+      const near = p.map((q, i) => [along[i], (q[0] - mx) * nv[0] + (q[1] - my) * nv[1]]).filter(([a]) => Math.abs(a - s) <= L / 2)
+      const off = near.length ? near.reduce((a, q) => a + q[1], 0) / near.length : 0
+      const c = [mx + s * u[0] + off * nv[0], my + s * u[1] + off * nv[1]]
+      const pts = samples(c)
+      let cost = 0
+      for (const [x, y] of pts) {
+        if (x < box[0] || x > box[2] || y < box[1] || y > box[3]) cost += 5
+        for (const r of blds) if (inRing(x, y, r)) { cost += 2; break }
+        for (const [qx, qy] of placed) if ((x - qx) ** 2 + (y - qy) ** 2 < (0.8 * fs) ** 2) { cost += 4; break }
       }
+      cost += Math.abs(t) * 2 // prefer the middle of the row
+      if (!best || cost < best.cost) best = { cost, c, pts }
     }
     placed.push(...best.pts)
     let ang = (-th * 180) / Math.PI // screen y points down
@@ -167,7 +164,6 @@ const map = computed(() => {
     trees: g.trees.map(treeDot),
     streets: streetLabels(g, box, (box[2] - box[0]) / 55), // font size in metres, ~1/55 of the map width
     planStreets: streetLabels(g, box, (box[2] - box[0]) / 42), // larger on the small comparison maps
-    spots: g.spots.map((s) => ({ x: s.xy[0], y: -s.xy[1] })),
     grid: { x: G.x0, y: -G.y1, w: G.W * G.res, h: G.H * G.res },
     orto: `https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms?REQUEST=GetMap&SERVICE=WMS&VERSION=1.3.0&LAYERS=ortofoto_color_vigent&STYLES=&CRS=EPSG:25831&BBOX=${box.map((v) => v.toFixed(0)).join(',')}&WIDTH=1600&HEIGHT=${Math.round((1600 * (box[3] - box[1])) / (box[2] - box[0]))}&FORMAT=image/jpeg`,
   }
@@ -304,7 +300,6 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
         <div class="layers noprint" role="group" aria-label="Map layers">
           <label>Under the map <select v-model="layers.under"><option v-for="[v, l] in UNDER" :key="v" :value="v">{{ l }}</option></select></label>
           <label><input v-model="layers.trees" type="checkbox" /> Trees</label>
-          <label><input v-model="layers.spots" type="checkbox" /> Free spots</label>
         </div>
         <svg class="bigmap" :viewBox="map.vb" role="img" aria-label="Map of the project area with buildings, sidewalks and trees">
           <defs><clipPath id="rclip"><rect :x="map.box[0]" :y="-map.box[3]" :width="map.w" :height="map.h" /></clipPath></defs>
@@ -315,7 +310,6 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
             <polygon v-for="(b, i) in map.bld" :key="'b' + i" :points="b" class="bld" :class="{ onorto: layers.under === 'orto' }" />
             <polyline v-for="(e, i) in map.edges" :key="'e' + i" :points="e.d" :class="['edge', e.kind]" />
             <polygon :points="map.area" class="area" />
-            <template v-if="layers.spots"><circle v-for="(s, i) in map.spots" :key="'s' + i" :cx="s.x" :cy="s.y" r="1.6" class="spot" /></template>
             <template v-if="layers.trees">
               <circle v-for="(t, i) in map.trees" :key="'t' + i" :cx="t.x" :cy="t.y" :r="t.r" :fill="t.c ?? '#c9c4b8'" :class="['tree', { old: !t.c, ring: t.ring }]" />
             </template>
@@ -328,7 +322,7 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
           </g>
         </svg>
         <p class="legend small"><span><i class="lg new"></i>new tree, colour of its species</span><span><i class="lg old"></i>tree kept</span>
-          <span><i class="lg spot"></i>free spot</span><span><i class="lg area"></i>project area</span></p>
+          <span><i class="lg area"></i>project area</span></p>
         <p><template v-if="areaCover">{{ n(areaCover.area_m2) }} m², </template>{{ A.inPlanes.length + A.keptIdx.length }} street trees
           ({{ A.inPlanes.length }} plane trees), {{ A.spotIdx.length }} planting spots. <b>{{ trees }} trees are replaced</b><template v-if="state.added.length">
           and <b>{{ state.added.length }} new trees are planted</b></template>.</p>
@@ -411,7 +405,7 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
         <h2>Limits</h2>
         <p class="small muted">Estimates from single-tree potentials calibrated on full model runs. Heat is a shade proxy, not UTCI; runoff is
           the season-weighted 2-year, 1-hour design storm. New trees are scored at their established size. Validated for Porta (Barcelona).
-          Free spots are an upper bound: check them on site. Orthophoto © ICGC (CC BY 4.0); barris © Ajuntament de Barcelona (CC BY 4.0).
+          Orthophoto © ICGC (CC BY 4.0); barris © Ajuntament de Barcelona (CC BY 4.0).
           Method and data: github.com/giofox96/shade-and-sponge.</p>
       </section>
     </template>
@@ -451,12 +445,11 @@ figcaption { font-size: 11px; color: var(--muted); text-align: center; }
 .area { fill: none; stroke: #283f66; stroke-width: 2; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
 .tree { fill-opacity: 0.85; stroke: rgba(0, 0, 0, 0.35); stroke-width: 0.6; vector-effect: non-scaling-stroke; }
 .tree.old { fill-opacity: 0.7; } .tree.ring { stroke: #2a2622; stroke-width: 1.6; }
-.spot { fill: #5caa32; stroke: #fff; stroke-width: 1; vector-effect: non-scaling-stroke; }
 .scale rect { fill: #2a2622; } .scale rect.w { fill: #fff; stroke: #2a2622; stroke-width: 0.5; }
 .scale text { font-size: 9px; fill: #2a2622; }
 .legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 6px 0 0; color: var(--muted); }
 .lg { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
-.lg.new { background: #5e8f55; } .lg.old { background: #c9c4b8; } .lg.spot { background: #5caa32; width: 6px; height: 6px; }
+.lg.new { background: #5e8f55; } .lg.old { background: #c9c4b8; }
 .lg.area { border: 1.5px dashed #283f66; border-radius: 2px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--panel); }
