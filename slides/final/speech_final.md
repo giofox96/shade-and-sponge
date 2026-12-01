@@ -67,7 +67,7 @@ The rules come from the city's street-tree guide. No tree on sidewalks under two
 New trees need spots. In Porta I found 267 candidate spots. 153 are free, 103 are conditional, and 11 are blocked.
 
 ## NEW N24 · What stands in the way
-The conditional spots have something in the way. Above ground, signs, lamps, crossings and bollards, which come from the city's open data and which a project can move. Below ground, water, gas and power lines, for which there is no open data, so these spots need a field check before planting.
+The conditional spots have something in the way. Above ground, signs, lamps, crossings and bollards, which come from the city's open data and which a project can move. Each object has a minimum distance from a new tree: three metres from a traffic light or a sign, as the city's 2011 street-tree guide says, and for crossings, driveways and bus stops, where no written rule exists, distances I assumed and mark as such. Below ground, water, gas and power lines, for which there is no open data, so these spots need a field check before planting.
 
 ## NEW N2 · Heat module
 The first module is heat. For each hour of a hot day, it asks where the sun hits the street where people walk, and how much of it each crown stops, using the crown's size and leaf density. Summer shade counts as a benefit. Winter shade counts as a cost, because evergreen crowns that shade in summer also take the winter sun. This is a fast proxy, so the optimiser can test thousands of options; I checked it against felt temperature with Ladybug and with Infrared City.

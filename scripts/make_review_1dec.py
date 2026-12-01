@@ -73,7 +73,7 @@ def r_new(s):
              ("Why it works", "gain split: palette, species choice, placement", "chart-pie", TREE, "r_why"),
              ("Generalise: all Barcelona", "67 barris, one city-wide 15% cap; +3 barris with trees added", "map", TREE, "NEW N30"),
              ("Generalise: Mataró, Florence", "full tests with each city's own LiDAR: 6 of 6, 10 of 10", "map", TREE, "NEW N9"),
-             ("Felt temperature", "Infrared City UTCI over all of Porta, and on the city's plan", "sun", HEAT, "NEW N29"),
+             ("Felt temperature", "Infrared City UTCI: all of Porta, the city's plan, two past projects", "sun", HEAT, "NEW N29"),
              ("Mock data", "synthetic utilities (7 networks) in the public tool; real plans kept private", "layers", RAIN, "NEW N24"),
              ("Cost and feasibility", "cost per action, same cost as the city, 10 M€ ≈ +6 ha of shade", "coins", HEAT, "NEW N10"),
              ("Who decides", "stakeholder map; the city's own per-tree plan tested (513 planes)", "users", TREE, "NEW N12"),
@@ -177,7 +177,8 @@ def r_plan(s):
     x = M + 6.0
     reading(s, x, 1.4, W - M - x, [("101% vs 98%", "summer shade, method vs the city's plan, same diversity (9.7)", TREE),
                                    ("−0.24 °C", "UTCI near the 513 positions", TREE),
-                                   ("One case", "the only real plan we have; the back-test (23 of 26) uses past works", MUTED)])
+                                   ("−0.45 / −0.13 °C", "UTCI, method vs city practice on two past projects "
+                                    "(Av. Rio de Janeiro, C. Piquer); below 0.8 °C", TREE)])
     question(s, "Are there other real project areas with a city species plan we could test on? Who could share them?")
     source(s, "Parcs i Jardins de Barcelona, planned species for Porta (2026); Infrared City; ICGC, LiDAR 2021.")
 
