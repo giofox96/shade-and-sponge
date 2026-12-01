@@ -444,7 +444,7 @@ def n_mataro(s):
     head(s, "Transfer: Mataró", "Six plane streets, every plane replaced: new trees' summer shade, % of today's planes")
     R.picture(s, ROOT / "slides/midterm/fig/mataro_streets.png", M, 1.4, 5.9, crop_top=0)
     text(s, 7.5, 1.6, 5.3, 1.6, [[("127% vs 106%", {"bold": True, "color": TREE, "size": 40})],
-                                 "median over the six streets · the method wins 6 of 6, by 17–35 points"], 16, INK)
+                                 "median over the six streets; the method wins 6 of 6, by 17–35 points"], 16, INK)
     text(s, 7.5, 3.35, 5.3, 0.8, [[("Runoff: ", {"bold": True}), ("never worse (6 of 6)", {})]], 15, INK)
     text(s, 7.5, 4.1, 5.3, 2.0, [[("Mataró's own recent plantings: ", {"bold": True, "color": MUTED}), ("90%. ", {}),
                                   ("Today's crowns from Mataró's LiDAR (87% of trees).", {})]], 14, MUTED)
@@ -628,7 +628,7 @@ def n_piquer(s):
     11 positions, Robinia -> Pyrus (backtest_works_sources.csv, Betevé 3 Mar 2022). Shares = summer shade of the new trees as %
     of the removed trees' (backtest_works_guide_capsmall.csv, post-fix): city 44.2%, method balanced 67.5%."""
     head(s, "Before and after: C. Piquer, Poble-sec", "A real street project, 2022–2024: Robinia removed, Pyrus planted")
-    for k, (f, lab) in enumerate((("before", "Before · Jan 2022"), ("after", "After · Aug 2024"))):
+    for k, (f, lab) in enumerate((("before", "Before, Jan 2022"), ("after", "After, Aug 2024"))):
         x = M + k * 6.2
         text(s, x, 1.4, 5.9, 0.35, lab, 14, INK, True)
         R.picture(s, ROOT / f"slides/final/fig/streetview_piquer_{f}.jpg", x, 1.8, 5.9, crop_top=0)
@@ -744,7 +744,7 @@ def build(prs=None, tags=True):
         text(s, 0.75, 1.3, 7.4, 1.0, "Next", 54, BG, True, name="Title")
         text(s, 0.75, 2.5, 7.2, 2.6, ["Felt temperature inside the tool, per project", "Utility plans: which spots are really free"], 22, BG)
         text(s, 0.75, 5.1, 7.2, 0.8, "Thank you.", 22, BG, True)
-        text(s, 0.75, 6.2, 11.0, 0.4, "Giovanni Volpe · MaCAD, IAAC · Thesis defence", 16, "#CFC9BC", name="Mono")
+        text(s, 0.75, 6.2, 11.0, 0.4, "Giovanni Volpe - MaCAD, IAAC - Thesis defence", 16, "#CFC9BC", name="Mono")
     old = [(m15_final, t, "Two steps come next: felt temperature inside the tool, so each project can check that more shade means "
             "a cooler street; and the utility plans, to see which spots are really free. Thank you.") if t == "OLD M15" else (f, t, n) for f, t, n in old]
     speech = {}

@@ -38,7 +38,7 @@ def dot(s, x, y, d, c):
 def r_title(s):
     text(s, M, 2.3, W - 2 * M, 1.0, "Critical review of the results", 44, TREE, True, name="Title")
     text(s, M, 3.4, W - 2 * M, 1.2, "Eight questions, one per result. 1 Dec 2026, with Angelos", 22, MUTED)
-    text(s, M, 6.2, W - 2 * M, 0.4, "Giovanni Volpe · MaCAD, IAAC · Shade and Sponge", 14, MUTED, name="Mono")
+    text(s, M, 6.2, W - 2 * M, 0.4, "Giovanni Volpe - MaCAD, IAAC - Shade and Sponge", 14, MUTED, name="Mono")
 
 
 def r_glance(s):
@@ -91,7 +91,7 @@ def r_new(s):
 
 
 def r_why(s):
-    head(s, "7 · Why it works (if time)", "Porta: where the method's gain over city practice comes from (summer shade gained = 100%)")
+    head(s, "7. Why it works (if time)", "Porta: where the method's gain over city practice comes from (summer shade gained = 100%)")
     parts = [("Wider palette", 13859, TREE, "30 species instead of the city's 7"),
              ("Species choice", 5269, RAIN, "inside the same rules"),
              ("Placement", 916, HEAT, "which one where")]
@@ -111,7 +111,7 @@ def r_why(s):
 
 
 def r_winter(s):
-    head(s, "5 · The whole city: summer wins, winter and diversity pay", "Every plane in 67 barris, city-wide 15% cap, balanced layout (as Porta)")
+    head(s, "5. The whole city: summer wins, winter and diversity pay", "Every plane in 67 barris, city-wide 15% cap, balanced layout (as Porta)")
     pic_h(s, "city_all_map", M, 1.35, 4.1, 4.2)
     x = M + 4.6
     reading(s, x, 1.4, W - M - x, [("90% vs 81%", "summer shade, method vs city practice; 2 barris lose by < 1 point, 1 ties", TREE),
@@ -134,7 +134,7 @@ def pic(s, path, x, y, h, w_max):
 
 
 def r_utci(s):
-    head(s, "1 · Felt temperature: Infrared City on Porta", "UTCI, mean 12–17 h on 15 July, near the 832 planes: every plane replaced")
+    head(s, "1. Felt temperature: Infrared City on Porta", "UTCI, mean 12–17 h on 15 July, near the 832 planes: every plane replaced")
     h = 3.55
     w = h * 2365 / 913
     x0 = M + (W - 2 * M - w) / 2
@@ -148,7 +148,7 @@ def r_utci(s):
 
 
 def r_sure(s):
-    head(s, "2 · How sure are the degrees?", "Where the method is cooler than city practice (blue)")
+    head(s, "2. How sure are the degrees?", "Where the method is cooler than city practice (blue)")
     pic(s, FIG / "infrared_utci_porta_diff.png", M, 1.3, 4.1, 4.2)
     x = M + 4.6
     reading(s, x, 1.4, W - M - x, [("−0.12 °C", "method vs city practice, near the 832 planes", TREE),
@@ -160,7 +160,7 @@ def r_sure(s):
 
 
 def r_transfer(s):
-    head(s, "3 · Does it travel? Florence", "Firenze Nova, 10 sites, 133 planes replaced: new trees' summer shade, % of today's planes")
+    head(s, "3. Does it travel? Florence", "Firenze Nova, 10 sites, 133 planes replaced: new trees' summer shade, % of today's planes")
     pic_h(s, "florence_sites_map", M, 1.3, 4.1, 4.2)
     x = M + 4.6
     reading(s, x, 1.4, W - M - x, [("92% vs 74%", "method (≥ 9.4 effective species) vs city practice; wins 10 of 10 sites. "
@@ -172,7 +172,7 @@ def r_transfer(s):
 
 
 def r_plan(s):
-    head(s, "4 · Real project areas", "One per-tree plan so far: Parcs i Jardins, 513 Porta planes")
+    head(s, "4. Real project areas", "One per-tree plan so far: Parcs i Jardins, 513 Porta planes")
     pic_h(s, "porta_cityplan_species", M, 1.3, 4.1, 5.6)
     x = M + 6.0
     reading(s, x, 1.4, W - M - x, [("101% vs 98%", "summer shade, method vs the city's plan, same diversity (9.7)", TREE),
@@ -183,7 +183,7 @@ def r_plan(s):
 
 
 def r_scale(s):
-    head(s, "6 · How to scale the full tool to the other barris?", "What runs city-wide today, and what still runs only in Porta")
+    head(s, "6. How to scale the full tool to the other barris?", "What runs city-wide today, and what still runs only in Porta")
     cols = [("Runs city-wide", TREE, ["Species choice on every plane position (67 barris)", "One 15% cap for the whole city",
                                      "Summer shade, winter shade, runoff per position", "Adding trees in the 3 barris without planes"]),
             ("Only in Porta", HEAT, ["The 30-species palette", "Free / conditional / blocked spots, utilities",
@@ -194,14 +194,14 @@ def r_scale(s):
         box(s, x, 1.5, cw, 2.9, tint(c, 0.10))
         ico(s, "circle-check" if k == 0 else "circle-dashed", c, x + 0.25, 1.7, 0.42)
         text(s, x + 0.8, 1.65, cw - 1.0, 0.5, t, 18, c, True)
-        text(s, x + 0.3, 2.35, cw - 0.5, 2.8, [f"·  {i}" for i in items], 15, INK)
+        text(s, x + 0.3, 2.35, cw - 0.5, 2.8, [f"-  {i}" for i in items], 15, INK)
     question(s, "For the other barris, is the city view a planning layer with the full tool per project, or must every step "
              "(spots, utilities, all four actions) run on the whole city?")
     source(s, "Shade and Sponge, city run (67 barris) and Porta tool; Pla director de l'arbrat 2017–2037.")
 
 
 def r_cost(s):
-    head(s, "8 · Cost and who decides (if time)", "The method changes the species, not the works")
+    head(s, "8. Cost and who decides (if time)", "The method changes the species, not the works")
     reading(s, M, 1.4, 6.0, [("Same cost", "≈ 39,000 replacements city-wide: 7–42 M€, for the method as for city practice", HEAT),
                              ("10 M€ ≈ +6 ha", "≈ 8,500 replacements; more ground shaded on summer afternoons than city practice", TREE),
                              ("Not priced", "four years of watering, the value of the trees cut, moving a lamp or a sign", MUTED)])

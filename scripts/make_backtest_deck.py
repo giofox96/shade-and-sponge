@@ -162,7 +162,7 @@ def area_map(row, fname):
         ax.set_ylim(bb[1], bb[3])
         ax.set_aspect("equal")
         ax.set_axis_off()
-        sub = "" if new and k == "before" else f"  ·  {pct:,.0f} m²·h per tree"
+        sub = "" if new and k == "before" else f", {pct:,.0f} m²·h per tree"
         ax.set_title(ttl + sub, loc="left", fontsize=13, color=INK, fontweight="bold")
         cnt = q[f"sp_{k}"].value_counts().iloc[:0] if new and k == "before" else q[f"sp_{k}"].value_counts()
         ax.legend(handles=[Patch(color=col[s], label=f"{short(s)} ({n})") for s, n in cnt.head(4).items()] +
@@ -251,7 +251,7 @@ def sv_slide(pair):
     def build(s):
         street, _, sub = ttl.partition(": ")
         head(s, f"Before and after: {street}", sub)
-        for k, (f, lab) in enumerate(((a, f"Before · {da}"), (b, f"After · {db}"))):
+        for k, (f, lab) in enumerate(((a, f"Before, {da}"), (b, f"After, {db}"))):
             x = M + k * 6.2
             text(s, x, 1.45, 5.9, 0.35, lab, 15, INK, True)
             picture(s, SV / f, x, 1.85, 5.9, crop_top=0.0)
