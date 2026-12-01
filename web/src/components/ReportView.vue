@@ -6,6 +6,10 @@ import { state, areaCover, layoutEff, label, scenario, projectCost, currentLayou
 import { collect } from '../exporter.js'
 import Icon from './Icon.vue'
 import ArcGauge from './ArcGauge.vue'
+import PriorityTriangle from './PriorityTriangle.vue'
+import TradeoffChart from './TradeoffChart.vue'
+import SpeciesStats from './SpeciesStats.vue'
+import personUrl from '../assets/person.png'
 
 const A = computed(() => state.area)
 const s0 = computed(() => state.meta.scenarios.find((s) => s.id === 'S0_current').metrics)
@@ -232,6 +236,64 @@ const pie = computed(() => {
   }) }
 })
 
+// ---- the species planted, with their photos and side views at one scale (user 1 Dec: "tree statistics with the images")
+const photos = ref({})
+onMounted(async () => {
+  state.speciesScope = 'area' // the Species statistics of this report are the area's
+  photos.value = await fetch('./species/photos.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+})
+const planted = computed(() => {
+  const ps = mix.value.map((m) => ({ ...m, p: pal.value.find((q) => q.species === m.s && q.in_palette) })).filter((m) => m.p)
+  const top = Math.max(...ps.map((m) => Math.max(m.p.height_m, m.p.crown_diam_m / 1.4)), 1.7)
+  return ps.map((m) => ({ ...m, photo: photos.value[m.s], u: 70 / top })) // drawing units per metre, one scale for all
+})
+
+// ---- co-benefits of the area's trees, today, this project and the city's mix (user 1 Dec: "if they can be computed").
+// Same indicators as scripts/cobenefits.py: pollen load = sum of ap * pe * ppp * crown area * height class (Cariñanos et
+// al. 2014), unscored species counted 0 (low) or 36 (high); carbon = 0.5 * a * (H * CD)^b (Jucker et al. 2017); diversity
+// = exp(Shannon) over all the area's street trees. New trees at the palette's crowns (the same basis as the shade results).
+const coef = ref(null)
+onMounted(async () => { coef.value = await fetch('./species/cobenefits.json').then((r) => (r.ok ? r.json() : null)).catch(() => null) })
+const H_CLASSES = [2, 6, 10, 14, 18]
+function indicators(ts) {
+  const C = coef.value, n = new Map()
+  let lo = 0, hi = 0, carbon = 0
+  for (const [sp, cd, h] of ts) {
+    const c = C[sp], w = c?.[0] != null ? c[0] * c[1] * c[2] : null, gym = !!c?.[3]
+    const hc = H_CLASSES.reduce((a, v) => (Math.abs(v - h) < Math.abs(a - h) ? v : a)), area = (Math.PI * cd * cd) / 4
+    lo += (w ?? 0) * area * hc
+    hi += (w ?? 36) * area * hc
+    carbon += (0.5 * (gym ? 0.109 : 0.016) * (h * cd) ** (gym ? 1.79 : 2.013)) / 1000
+    n.set(sp, (n.get(sp) ?? 0) + 1)
+  }
+  const N = ts.length
+  const eff = Math.exp(-[...n.values()].reduce((a, k) => a + (k / N) * Math.log(k / N), 0))
+  return { lo, hi, carbon, eff }
+}
+const cobenefits = computed(() => {
+  const g = geo.value
+  if (!g || !coef.value || !A.value) return null
+  const T = state.trees, P = T.positions, K = T.kept
+  const plane = pal.value.find((p) => !p.in_palette)?.species ?? 'Platanus × acerifolia'
+  const today = g.trees.filter((t) => t.ref?.added == null).map((t) => (t.ref?.plane != null
+    ? [plane, P.s0_crown_diam_m[t.ref.plane], P.s0_height_m[t.ref.plane]]
+    : [K.species[t.ref.kept], K.crown_diam_m[t.ref.kept], K.height_m[t.ref.kept]]))
+  const tool = g.trees.map((t) => [t.species, t.crown_diam_m, t.height_m])
+  if (!today.length) return null
+  const out = [['today', 'Today', indicators(today)], ['tool', 'This project', indicators(tool)]]
+  if (A.value.city) {
+    const repl = keptReplaced(true), cityPl = new Map(A.value.idx.map((i, k) => [i, A.value.city.planeLayout?.[k]]))
+    const city = g.trees.map((t) => {
+      const j = t.ref?.plane != null ? cityPl.get(t.ref.plane) : t.ref?.kept != null ? repl.get(t.ref.kept) : null
+      const s = j != null ? pal.value[j] : null
+      return s?.in_palette ? [s.species, s.crown_diam_m, s.height_m] : [t.species, t.crown_diam_m, t.height_m]
+    })
+    out.push(['city', "City's mix", indicators(city)])
+  }
+  const t0 = out[0][2]
+  return out.filter(([k]) => show[k]).map(([k, l, r]) => ({ k, l, ...r, loP: pct(r.lo, t0.lo), hiP: pct(r.hi, t0.hi), cP: pct(r.carbon, t0.carbon) }))
+})
+
 // ---- what the cost is made of ---------------------------------------------------------------------------------------
 const costParts = computed(() => {
   const c = projectCost.value
@@ -247,10 +309,18 @@ function printReport() {
   const w = window.open('', '_blank', 'width=900,height=1200')
   if (!w) return window.print() // pop-ups blocked: print the app view instead
   const styles = [...document.querySelectorAll('style, link[rel=stylesheet]')].map((e) => e.outerHTML).join('')
+  // the ECharts canvases lose their pixels when copied: the printed copy gets them as images
+  const copy = page.value.cloneNode(true), src = page.value.querySelectorAll('canvas')
+  copy.querySelectorAll('canvas').forEach((c, i) => {
+    const img = document.createElement('img')
+    img.src = src[i].toDataURL('image/png')
+    img.style.width = src[i].style.width || src[i].clientWidth + 'px'
+    c.replaceWith(img)
+  })
   w.document.write(`<!doctype html><html data-theme="light"><head><meta charset="utf-8"><title>Project area report</title>${styles}
     <style>body{background:#fff;margin:0}*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
     .report{position:static!important;max-width:none!important;padding:24px 28px!important;overflow:visible!important}
-    .noprint{display:none!important}section{break-inside:avoid}@page{size:A4;margin:12mm}</style></head><body>${page.value.outerHTML}</body></html>`)
+    .noprint{display:none!important}section{break-inside:avoid}@page{size:A4;margin:12mm}</style></head><body>${copy.outerHTML}</body></html>`)
   w.document.close()
   w.onload = () => { w.focus(); w.print() }
 }
@@ -366,6 +436,14 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
         </div>
       </section>
 
+      <section class="wide">
+        <h2>Priorities and options</h2>
+        <div class="prio">
+          <figure class="ro"><PriorityTriangle /><figcaption>The weights this project was optimised with: summer shade, winter sun, runoff</figcaption></figure>
+          <figure class="ro"><TradeoffChart /><figcaption>Every layout the tool scored for the whole neighbourhood: summer shade against winter shade</figcaption></figure>
+        </div>
+      </section>
+
       <section v-if="areaCover">
         <h2>Canopy cover</h2>
         <div class="arcs">
@@ -386,6 +464,46 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
             <text :x="s.lx" :y="s.ly + 4" :text-anchor="s.anchor" class="pl"><tspan font-style="italic">{{ s.s }}</tspan> {{ s.k }}</text>
           </g>
         </svg>
+      </section>
+
+      <section v-if="planted.length">
+        <h2>The species planted</h2>
+        <ul class="gallery">
+          <li v-for="m in planted" :key="m.s">
+            <img v-if="m.photo" :src="`./species/${m.photo.file}`" :alt="`${m.s}, photo`" loading="lazy" />
+            <div v-else class="nophoto small muted">No free photo yet</div>
+            <svg class="side" viewBox="0 0 120 84" role="img" :aria-label="`${m.s}: ${m.p.height_m.toFixed(1)} m tall, crown ${m.p.crown_diam_m.toFixed(1)} m wide`">
+              <line x1="4" y1="80" x2="116" y2="80" class="ground" />
+              <rect :x="49" :y="80 - m.u * m.p.crown_base_m" width="2" :height="m.u * m.p.crown_base_m" class="trunk" />
+              <ellipse cx="50" :cy="80 - (m.u * (m.p.crown_base_m + m.p.height_m)) / 2" :rx="(m.u * m.p.crown_diam_m) / 2"
+                       :ry="Math.max(2, (m.u * (m.p.height_m - m.p.crown_base_m)) / 2)" :fill="m.color" />
+              <image :href="personUrl" :x="Math.min(104, 54 + (m.u * m.p.crown_diam_m) / 2)" :y="80 - m.u * 1.7" :width="(m.u * 1.7 * 113) / 334" :height="m.u * 1.7" />
+            </svg>
+            <p><i>{{ m.s }}</i><br /><b>{{ m.k }}</b> trees<span class="muted">, {{ m.p.height_m.toFixed(1) }} m tall, crown {{ m.p.crown_diam_m.toFixed(1) }} m</span></p>
+            <p v-if="m.photo" class="credit muted">{{ m.photo.author }}, {{ m.photo.licence }}, Wikimedia Commons</p>
+          </li>
+        </ul>
+        <p class="small muted">Side views at one scale, with a 1.7 m person; heights and crowns are the species' medians in Barcelona (LiDAR 2021).</p>
+      </section>
+
+      <section class="wide">
+        <h2>Tree statistics <span class="muted">the street trees of the area with this project</span></h2>
+        <SpeciesStats />
+      </section>
+
+      <section v-if="cobenefits">
+        <h2>Co-benefits <span class="muted">reported, not optimised</span></h2>
+        <table class="cob">
+          <thead><tr><th></th><th v-for="c in cobenefits" :key="c.k">{{ c.l }}</th></tr></thead>
+          <tbody>
+            <tr><td>Tree diversity <span class="muted">effective species</span></td><td v-for="c in cobenefits" :key="c.k">{{ c.eff.toFixed(1) }}</td></tr>
+            <tr><td>Pollen load <span class="muted">% of today</span></td><td v-for="c in cobenefits" :key="c.k">{{ Math.round(c.loP) }}–{{ Math.round(c.hiP) }}</td></tr>
+            <tr><td>Carbon stock <span class="muted">t of carbon</span></td><td v-for="c in cobenefits" :key="c.k">{{ c.carbon.toFixed(1) }} <span class="muted">({{ Math.round(c.cP) }}%)</span></td></tr>
+          </tbody>
+        </table>
+        <p class="small muted">Diversity: exp(Shannon) over all the area's street trees. Pollen: allergenic load after Cariñanos et al. (2014),
+          species without a published score counted as 0 and as the scale maximum, hence a range. Carbon: above-ground, from height and
+          crown width (Jucker et al. 2017), a lower bound. New trees at the palette's crowns, today's at their measured ones.</p>
       </section>
 
       <section v-if="costParts.length">
@@ -468,6 +586,25 @@ figcaption { font-size: 11px; color: var(--muted); text-align: center; }
 .bv { text-align: right; font-variant-numeric: tabular-nums; }
 .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
 .plan { width: 100%; height: auto; background: var(--panel); border-radius: 12px; }
+.gallery { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.gallery li { border: 0.5px solid var(--line); border-radius: 10px; overflow: hidden; break-inside: avoid; }
+.gallery img { width: 100%; height: 110px; object-fit: cover; display: block; }
+.gallery .nophoto { height: 110px; display: grid; place-items: center; }
+.gallery .side { width: 100%; height: auto; display: block; }
+.gallery p { margin: 0 8px 6px; font-size: 12px; line-height: 1.35; }
+.gallery .credit { font-size: 10px; }
+.side .ground { stroke: var(--muted); stroke-width: 0.6; }
+.side .trunk { fill: #6b604f; }
+.prio { display: grid; grid-template-columns: 1fr 1.4fr; gap: 16px; align-items: start; }
+.prio figure { margin: 0; }
+.prio figcaption { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.ro { pointer-events: none; }
+.wide :deep(.row) { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.wide :deep(.mix) { grid-column: 1 / -1; }
+.cob { border-collapse: collapse; width: 100%; font-size: 13px; }
+.cob th, .cob td { padding: 5px 8px; border-bottom: 0.5px solid var(--line); text-align: right; }
+.cob th:first-child, .cob td:first-child { text-align: left; }
+@media (max-width: 700px) { .prio { grid-template-columns: 1fr; } }
 .street { fill: #5d594f; font-style: italic; paint-order: stroke; stroke: rgba(250, 248, 243, 0.9); stroke-width: 0.35em; stroke-linejoin: round; }
 .outline { fill: color-mix(in srgb, var(--accent) 8%, transparent); stroke: var(--accent); stroke-width: 1.5; }
 .arcs { display: flex; gap: 30px; }
