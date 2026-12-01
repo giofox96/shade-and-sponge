@@ -74,7 +74,7 @@ const SCHEDULE_TOUR = [
 ]
 function useSchedule() {
   state.showSchedule = true
-  startCoach('schedule', SCHEDULE_TOUR, true)
+  if (tips.on) startCoach('schedule', SCHEDULE_TOUR, true)   // "No" to tips on the welcome screen means no tour here either
 }
 onMounted(() => tour(ui.step))
 // the area is drawn: the step-1 tips have done their job
@@ -258,8 +258,9 @@ const COSTS = [['tree', 'per new tree', 'New pit on a free spot, planting includ
       <section v-else-if="ui.step === 3 && A" :key="key" class="card">
         <p class="say">Which trees do you change?</p>
         <div class="toggles">
-          <button class="tog" :class="{ on: !A.all }" @click="setAreaAll(false)"><Icon name="swap" /><b>Only the plane trees</b><small>{{ A.inPlanes.length }} trees</small></button>
-          <button class="tog" :class="{ on: A.all }" :disabled="!A.inPlanes.length" @click="setAreaAll(true)"><Icon name="swap" /><b>All street trees</b><small>{{ A.inPlanes.length + A.keptIdx.length }} trees</small></button>
+          <button class="tog" :class="{ on: !A.all && !A.none }" @click="setAreaAll(false)"><Icon name="swap" /><b>Only the plane trees</b><small>{{ A.inPlanes.length }} trees</small></button>
+          <button class="tog" :class="{ on: A.all && !A.none }" :disabled="!A.inPlanes.length" @click="setAreaAll(true)"><Icon name="swap" /><b>All street trees</b><small>{{ A.inPlanes.length + A.keptIdx.length }} trees</small></button>
+          <button class="tog" :class="{ on: A.none }" @click="setAreaAll(A.all, true)"><Icon name="park" /><b>None</b><small>keep every tree, only add</small></button>
         </div>
         <button class="big ghost use-schedule" @click="useSchedule"><Icon name="more" />Decide tree by tree in the table</button>
       </section>
