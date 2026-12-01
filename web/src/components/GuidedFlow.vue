@@ -150,8 +150,12 @@ const head = computed(() => {
 const LEGEND = [['Deciduous', 'Bare in winter', '#b08a2e'], ['Evergreen', 'Green all year', '#5e8f55'], ['Semi-deciduous', 'Loses part of its leaves', '#a3a35a']]
 // the spot discs as drawn on the map (MapView 'spots' and 'spot-centres')
 const SPOT_SIZES = [['Small spot', 'Room for a small tree', '#a8d66e'], ['Medium spot', 'Room for a medium tree', '#5caa32'], ['Large spot', 'Room for a large tree', '#286e14']]
-const SPOT_DOTS = [['White centre', 'Free: plant it', '#ffffff'], ['Amber centre', 'A sign, lamp or bollard to move first', '#eb961e'],
-  ['Orange centre', 'A buried service under the pit', '#e67814'], ['Red centre', 'Blocked: no tree here', '#b22c22']]
+// legend groups (Giovanni 1 Dec): free, conditional (a project can clear it), blocked (scripts/porta_spot_classes.py; other
+// barris: every OSM exclusion counts as blocked, shade_sponge/web_export.py)
+const SPOT_DOTS = [
+  [null, [['White centre', 'Free: nothing in the way, plant it', '#ffffff']]],
+  ['Conditioned spots', [['Amber centre', 'A street sign, lamp, bollard, crossing or bus stop close by: the project can move it (check on site)', '#eb961e'], ['Orange centre', 'A buried service under the pit (synthetic layer in this version)', '#e67814']]],
+  ['Blocked spots', [['Red centre', 'A traffic light or a garage entrance close by: moving them means changing the traffic or private property, so no tree here (outside Porta, any OpenStreetMap exclusion counts as blocked)', '#b22c22']]]]
 
 // a number that counts up to its value when it appears or changes
 const Count = {
@@ -242,9 +246,12 @@ const COSTS = [['tree', 'per new tree', 'New pit on a free spot, planting includ
         <ul class="legend">
           <li v-for="[k, txt, c] in SPOT_SIZES" :key="k"><span class="sw disc" :style="{ background: c }"><i></i></span><div><b>{{ k }}</b><small>{{ txt }}</small></div></li>
         </ul>
-        <ul class="legend">
-          <li v-for="[k, txt, c] in SPOT_DOTS" :key="k"><span class="sw disc" style="background: #5caa32"><i :style="{ background: c }"></i></span><div><b>{{ k }}</b><small>{{ txt }}</small></div></li>
-        </ul>
+        <template v-for="[title, items] in SPOT_DOTS" :key="title ?? 'free'">
+          <p v-if="title" class="lgh">{{ title }}</p>
+          <ul class="legend">
+            <li v-for="[k, txt, c] in items" :key="k"><span class="sw disc" style="background: #5caa32"><i :style="{ background: c }"></i></span><div><b>{{ k }}</b><small>{{ txt }}</small></div></li>
+          </ul>
+        </template>
       </section>
 
       <!-- 3 - replace -->
