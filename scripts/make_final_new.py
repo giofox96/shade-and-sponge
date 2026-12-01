@@ -376,10 +376,20 @@ def n_species30b(s):
 
 def n_obstacles(s):
     head(s, "What stands in the way", "103 conditional spots: a project can move what blocks them")
-    pic_h(s, "porta_spots_obstacle", M, 1.45, 4.9, 9.2)
-    x = M + 9.5
-    text(s, x, 1.45, W - M - x, 4.9, [[("Above ground", {"bold": True})], "signs, lamps, crossings and bollards: from the city's open data",
-         "", [("Below ground", {"bold": True})], "water, gas, power: no open data; a field check before planting"], 14, INK)
+    pic_h(s, "porta_spots_obstacle", M - 1.3, 1.45, 4.9, 9.2)         # left, to free a column for the rules
+    x = M + 7.6
+    # distance rules (Giovanni 1 Dec): porta_spot_exclusions.py, porta_spot_exclusions_city.py, utilities_conditional.py
+    text(s, x, 1.45, W - M - x, 0.35, "Minimum distance from a new tree", 14, INK, True)
+    rules = [("Traffic light, sign", "3 m", ""), ("Street lamp", "1.5 / 2.3 / 3.3 m", "†"), ("Crossing", "3 m", "*"),
+             ("Driveway", "3 m", "*"), ("Bus stop", "8 m", "*"), ("Bollard, bench, fountain", "1 m", "*"),
+             ("Next tree", "7 / 9 / 13 m", ""), ("Pipes, cables", "1 × 1 m pit clear", "*")]
+    for k, (o, d, f) in enumerate(rules):
+        y = 1.9 + k * 0.42
+        text(s, x, y, 2.4, 0.4, o, 13, INK)
+        text(s, x + 2.4, y, W - M - x - 2.4, 0.4, [[(d, {"bold": True}), (f" {f}" if f else "", {"color": MUTED})]], 13, INK)
+    text(s, x, 1.95 + len(rules) * 0.42, W - M - x, 1.3,
+         ["Small / medium / large tree. 2011 guide unless marked.", "† half the guide, as the city plants today.",
+          "* no written rule: assumption."], 11, MUTED)
     source(s, BCN + " Open Data BCN, street furniture; OpenStreetMap.")
 
 
