@@ -663,36 +663,41 @@ def n_piquer_map(s):
               "trunk size from ICGC, LiDAR 2021. Grey = trees kept.")
 
 
-def n_utci_projects(s):
-    """Infrared City on the two deck projects (Giovanni 1 Dec; run on the OMEN, 60 tokens, infrared_backtest.py, grids in
-    databases/barcelona/infrared_backtest/). Mean UTCI 12-17 h CEST, 15 July, ground cells within 4 m of the positions:
-    Rio de Janeiro 27.914 / 27.590 / 27.145, Piquer 26.852 / 27.189 / 27.057 (removed / city / method balanced).
-    Maps: make_infrared_projects.py, method minus city, same scale as the Porta difference map."""
-    head(s, "Felt temperature on the two projects", "Infrared City, method minus city practice, 15 July 12–17 h: blue = cooler")
-    sc = 5.0 / 176                                                    # inches per metre, both maps (one scale bar)
-    text(s, M, 1.4, 3.0, 0.3, "Av. Rio de Janeiro, Porta", 13, INK, True)
-    R.picture(s, ROOT / "slides/final/fig/infrared_6128_diff.png", M, 1.8, 76 * sc, crop_top=0)
-    x2 = M + 76 * sc + 0.45
-    text(s, x2, 1.4, 3.5, 0.3, "C. Piquer, Poble-sec", 13, INK, True)
-    R.picture(s, ROOT / "slides/final/fig/infrared_4506_diff.png", x2, 1.8, 99 * sc, crop_top=0)
-    yl = 1.95 + 55 * sc                                                # legend block under the Piquer map
-    R.picture(s, ROOT / "slides/final/fig/infrared_diff_legend.png", x2, yl, 2.4, crop_top=0)
-    bar = s.shapes.add_connector(1, Inches(x2), Inches(yl + 0.75), Inches(x2 + 20 * sc), Inches(yl + 0.75))
+def utci_site(s, g, title, sub, n, w_m, h_m, vals, delta, note):
+    """One Infrared City slide per project (Giovanni 1 Dec): method minus city map, same colours as the Porta difference map.
+    Run on the OMEN, infrared_backtest.py (60 tokens for both); mean UTCI 12-17 h CEST, 15 July, cells within 4 m of the
+    positions; maps make_infrared_projects.py."""
+    head(s, title, sub)
+    tall = h_m > w_m
+    mw, mh = (5.4 * w_m / h_m, 5.4) if tall else (7.4, 7.4 * h_m / w_m)
+    R.picture(s, ROOT / f"slides/final/fig/infrared_{g}_diff.png", M, 1.4, mw, crop_top=0)
+    sc = mw / w_m
+    lx, ly = (M + mw + 0.4, 5.6) if tall else (M, 1.55 + mh)        # legend: beside a tall map, under a wide one
+    R.picture(s, ROOT / "slides/final/fig/infrared_diff_legend.png", lx, ly, 2.6, crop_top=0)
+    bar = s.shapes.add_connector(1, Inches(lx + 2.9), Inches(ly + 0.2), Inches(lx + 2.9 + 20 * sc), Inches(ly + 0.2))
     bar.line.color.rgb, bar.line.width = rgb(INK), Pt(2.5)
-    text(s, x2 + 20 * sc + 0.1, yl + 0.6, 1.5, 0.3, "20 m, both maps", 11, MUTED)
-    text(s, x2, yl + 0.95, 99 * sc, 0.3, "○ replaced position", 11, MUTED)
-    x = x2 + 99 * sc + 0.5
-    rows = (("Av. Rio de Janeiro, 22 trees", 27.9, 27.6, 27.1, "−0.45 °C"), ("C. Piquer, 11 trees", 26.9, 27.2, 27.1, "−0.13 °C"))
-    for k, (ttl, b, c, m, d) in enumerate(rows):
-        y = 1.35 + k * 1.95
-        text(s, x, y, W - M - x, 0.35, ttl, 14, INK, True)
-        text(s, x, y + 0.4, W - M - x, 0.6, [[(d, {"bold": True, "color": TREE, "size": 28}), ("  method vs city", {"color": MUTED})]], 14, INK)
-        text(s, x, y + 1.05, W - M - x, 0.4, f"removed {b:.1f}   city {c:.1f}   method {m:.1f} °C", 13, MUTED)
-    text(s, x, 5.3, W - M - x, 1.0, [[("< 0.8 °C: ", {"bold": True}), ("below the gap between two UTCI models; "
-                                       "same direction as Porta, size not proven", {})]], 13, INK)
-    source(s, "Infrared City (mean UTCI within 4 m of the positions); Mannucci et al. 2025; Ajuntament de Barcelona, "
-              "Mapa base topogràfic 1:1000; Open Data BCN, arbrat viari; ICGC, LiDAR 2021.")
+    text(s, lx + 2.9, ly + 0.25, 1.2, 0.3, "20 m", 11, MUTED)
+    text(s, lx + 2.9 + 20 * sc + 0.9, ly + 0.05, 2.2, 0.3, "○ replaced position", 11, MUTED)
+    x = M + mw + 0.6 if tall else M + mw + 0.5
+    text(s, x, 1.5, W - M - x, 1.2, [[(delta, {"bold": True, "color": TREE, "size": 44})],
+                                     f"felt temperature, method vs city practice, near the {n} positions"], 15, INK)
+    for k, (lab, v, c) in enumerate(zip(("Removed trees", "City practice", "Method"), vals, (MUTED, RAIN, TREE))):
+        text(s, x, 3.0 + k * 0.45, W - M - x, 0.4, [[(f"{lab}  ", {}), (f"{v:.1f} °C", {"bold": True, "color": c})]], 15, INK)
+    text(s, x, 4.5, W - M - x, 1.0, note, 13, MUTED)
+    source(s, "Infrared City (UTCI, 15 July 12–17 h, mean within 4 m); Mannucci et al. 2025; Mapa base topogràfic 1:1000; "
+              "Open Data BCN; ICGC, LiDAR 2021.")
 
+
+def n_utci_rio(s):
+    utci_site(s, 6128, "Felt temperature: Av. Rio de Janeiro", "Infrared City, method minus city practice: blue = cooler with the method",
+              22, 76, 176, (27.914, 27.590, 27.145), "−0.45 °C",
+              "Below 0.8 °C, the gap between two UTCI models: the direction holds, the size is not proven.")
+
+
+def n_utci_piquer(s):
+    utci_site(s, 4506, "Felt temperature: C. Piquer", "Infrared City, method minus city practice: blue = cooler with the method",
+              11, 99, 55, (26.852, 27.189, 27.057), "−0.13 °C",
+              "Both new plantings are warmer than the trees removed: young, small crowns. Below 0.8 °C: direction, not size.")
 
 def n_piquer(s):
     """Before/after Street View of a documented works group (Giovanni 1 Dec: public deck). Group 4506, C. Piquer, el Poble-sec,
@@ -760,7 +765,8 @@ SLIDES = [
     (n_utci_sure, "How sure are the degrees?"),
     (n_why_replace, "Why a tree is replaced."),
     (n_piquer_map, "The same street on the map."),
-    (n_utci_projects, "Felt temperature on the two projects."),
+    (n_utci_rio, "Felt temperature on Av. Rio de Janeiro."),
+    (n_utci_piquer, "Felt temperature on C. Piquer."),
 ]
 
 
@@ -778,7 +784,7 @@ ORDER = ["OLD M1", "NEW N15", "NEW N33", "NEW N16",                             
          "OLD M9", "NEW N20", "NEW N24",                                    # rules, spots
          "NEW N2", "NEW N26", "NEW N25", "OLD M11", "OLD M12", "OLD B1",    # heat, runoff, flow map, bucket, hill, triangle
          "NEW N3", "NEW N21",                                               # scenarios, city practice
-         "§Results", "NEW N4", "NEW N5", "NEW N29", "NEW N32", "NEW N6", "OLD B8", "NEW N31", "NEW N34", "NEW N35",     # Porta, city plan, UTCI, back-test, Rio de Janeiro
+         "§Results", "NEW N4", "NEW N5", "NEW N29", "NEW N32", "NEW N6", "OLD B8", "NEW N35", "NEW N34", "NEW N36", "NEW N31",     # Porta, city plan, UTCI, back-test, Rio de Janeiro
          "NEW N7", "NEW N8", "NEW N27",                                     # diversity explained, its cost, co-benefits
          "NEW N30", "OLD B5", "NEW N9", "NEW N28",                          # whole city, Mataró (why, result), Florence
          "§In practice", "NEW N10", "NEW N11",                              # cost, 10 M€
