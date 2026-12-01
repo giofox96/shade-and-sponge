@@ -4,6 +4,7 @@
 import { computed, ref, reactive, watch, onMounted, onBeforeUnmount } from 'vue'
 import { state, areaCover, layoutEff, label, scenario, projectCost, currentLayout, keptReplaced, costs, dataUrl } from '../store.js'
 import { collect } from '../exporter.js'
+import { makeToXY } from '../pointpot.js'
 import { summary, scopeIsArea } from '../speciesview.js'
 import Icon from './Icon.vue'
 import ArcGauge from './ArcGauge.vue'
@@ -73,7 +74,7 @@ const better = computed(() => {
   if (areaCover.value) put(areaCover.value.now - areaCover.value.today, 0.05, 1, 'canopy cover')
   return { up, down }
 })
-// the comparison maps (user 1 Dec: same drawing as the big map): buildings, sidewalks, area, real crowns, street names;
+// the comparison maps (user 1 Dec: same drawing as the big map): OpenStreetMap, area, real crowns;
 // only the species of the replaced positions change. City's mix = the most likely species at each position; the added
 // trees are the designer's and stay in both
 function planTrees(kind) {
@@ -95,70 +96,34 @@ const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'l
 const geo = ref(null)
 watch(() => [A.value?.version, state.addedVersion, state.scenarioId], async () => { geo.value = A.value ? await collect() : null }, { immediate: true })
 const MARGIN = 25 // m around the area
-const layers = reactive({ under: 'none', trees: true })
+const layers = reactive({ under: 'osm', trees: true })
 const treeDot = (t) => ({ x: t.xy[0], y: -t.xy[1], r: Math.max(1, t.crown_diam_m / 2), c: t.status === 'existing' ? null : colorOf(t.species), ring: t.status === 'new_added' })
-// street names (user 1 Dec): the city inventory's street of each tree (streets.json); one label per street with 3+ trees
-// in the area, on the axis of its trees and along their main direction, kept upright, over the see-through crowns (user
-// 1 Dec: beside the rows they looked out of line); it slides along the row to keep off buildings and other labels
-const STREET_TYPE = { 'C\\': 'Carrer', Av: 'Avinguda', Pg: 'Passeig', Pl: 'Plaça', Rbla: 'Rambla', Rda: 'Ronda', Ptge: 'Passatge',
-  Trav: 'Travessera', Trvs: 'Travessera', Ctra: 'Carretera', 'G.V.': 'Gran Via', Jard: 'Jardins', Plta: 'Placeta', Bda: 'Baixada' }
-const streetName = (s) => { const [t, ...rest] = s.split(' '); return STREET_TYPE[t] ? [STREET_TYPE[t], ...rest].join(' ') : s.replace('\\', '') }
-const inRing = (x, y, r) => {
-  let c = false
-  for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
-    if ((r[i][1] > y) !== (r[j][1] > y) && x < ((r[j][0] - r[i][0]) * (y - r[i][1])) / (r[j][1] - r[i][1]) + r[i][0]) c = !c
-  }
-  return c
-}
-function streetLabels(g, box, fs) {
-  const S = state.trees.streets
-  if (!S) return []
-  const by = new Map()
-  for (const t of g.trees) {
-    const k = t.ref?.plane != null ? S.positions[t.ref.plane] : t.ref?.kept != null ? S.kept[t.ref.kept] : -1
-    if (k == null || k < 0) continue
-    if (!by.has(k)) by.set(k, [])
-    by.get(k).push(t)
-  }
-  const blds = g.buildings.map((b) => b.rings[0]).filter((r) => r.some(([x, y]) => x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3]))
-  const placed = [] // sample points of the labels already placed
-  // longest rows first: they get the best places
-  return [...by].filter(([, ts]) => ts.length >= 3).sort((a, b) => b[1].length - a[1].length).map(([k, ts]) => {
-    const name = streetName(S.names[k])
-    const p = ts.map((t) => t.xy)
-    const mx = p.reduce((a, q) => a + q[0], 0) / p.length, my = p.reduce((a, q) => a + q[1], 0) / p.length
-    let sxx = 0, syy = 0, sxy = 0
-    for (const [x, y] of p) { sxx += (x - mx) ** 2; syy += (y - my) ** 2; sxy += (x - mx) * (y - my) }
-    const th = 0.5 * Math.atan2(2 * sxy, sxx - syy) // main direction of the row (y up)
-    const u = [Math.cos(th), Math.sin(th)], nv = [-u[1], u[0]]
-    const along = p.map(([x, y]) => (x - mx) * u[0] + (y - my) * u[1])
-    const L = 0.55 * fs * name.length // ASSUMPTION: mean glyph width ~0.55 em
-    const lo = Math.min(...along), hi = Math.max(...along)
-    // sample points of a label centred at c: 9 along x 3 across
-    const samples = (c) => { const o = []; for (let a = -4; a <= 4; a++) for (let b = -1; b <= 1; b++) o.push([c[0] + (a / 8) * L * u[0] + (b / 2) * 0.6 * fs * nv[0], c[1] + (a / 8) * L * u[1] + (b / 2) * 0.6 * fs * nv[1]]); return o }
-    let best = null
-    for (const t of [0, -0.25, 0.25, -0.45, 0.45]) {
-      const s = lo + (0.5 + t) * (hi - lo)
-      // across the row: the mean offset of the trees under the label, so it follows a staggered or curved row
-      const near = p.map((q, i) => [along[i], (q[0] - mx) * nv[0] + (q[1] - my) * nv[1]]).filter(([a]) => Math.abs(a - s) <= L / 2)
-      const off = near.length ? near.reduce((a, q) => a + q[1], 0) / near.length : 0
-      const c = [mx + s * u[0] + off * nv[0], my + s * u[1] + off * nv[1]]
-      const pts = samples(c)
-      let cost = 0
-      for (const [x, y] of pts) {
-        if (x < box[0] || x > box[2] || y < box[1] || y > box[3]) cost += 5
-        for (const r of blds) if (inRing(x, y, r)) { cost += 2; break }
-        for (const [qx, qy] of placed) if ((x - qx) ** 2 + (y - qy) ** 2 < (0.8 * fs) ** 2) { cost += 4; break }
-      }
-      cost += Math.abs(t) * 2 // prefer the middle of the row
-      if (!best || cost < best.cost) best = { cost, c, pts }
+// OpenStreetMap under the maps (user 1 Dec: "put OSM directly under the maps", replacing our street labels): raster tiles
+// of tile.openstreetmap.org, each placed on the EPSG:25831 map by the affine transform of its corners (the site's
+// lon/lat -> metres mapping is affine; within a 100-200 m tile the Mercator stretch is negligible)
+function osmTiles(box) {
+  const f = makeToXY(state.meta.grid)
+  const [x0, y0] = f(0, 0), [xa, ya] = f(1, 0), [xb, yb] = f(0, 1) // affine: xy = o + lon * a + lat * b
+  const det = (xa - x0) * (yb - y0) - (xb - x0) * (ya - y0)
+  const ll = (x, y) => [((x - x0) * (yb - y0) - (xb - x0) * (y - y0)) / det, ((xa - x0) * (y - y0) - (x - x0) * (ya - y0)) / det]
+  const corners = [[box[0], box[1]], [box[2], box[1]], [box[0], box[3]], [box[2], box[3]]].map(([x, y]) => ll(x, y))
+  const lat0 = corners.reduce((a, c) => a + c[1], 0) / 4
+  // ~1,200 px across the map (ASSUMPTION: enough for print), within OSM's zoom 15-19
+  const z = Math.max(15, Math.min(19, Math.round(Math.log2((156543.03 * Math.cos((lat0 * Math.PI) / 180) * 1200) / (box[2] - box[0])))))
+  const N = 2 ** z
+  const tx = (lon) => ((lon + 180) / 360) * N
+  const ty = (lat) => { const r = (lat * Math.PI) / 180; return ((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * N }
+  const lon = (x) => (x / N) * 360 - 180, lat = (y) => (Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / N))) * 180) / Math.PI
+  const xs = corners.map((c) => tx(c[0])), ys = corners.map((c) => ty(c[1]))
+  const out = []
+  for (let x = Math.floor(Math.min(...xs)); x <= Math.floor(Math.max(...xs)); x++)
+    for (let y = Math.floor(Math.min(...ys)); y <= Math.floor(Math.max(...ys)); y++) {
+      const P = (i, j) => { const q = f(lon(x + i), lat(y + j)); return [q[0], -q[1]] } // svg y points down
+      const [tl, tr, bl] = [P(0, 0), P(1, 0), P(0, 1)]
+      const m = [(tr[0] - tl[0]) / 256, (tr[1] - tl[1]) / 256, (bl[0] - tl[0]) / 256, (bl[1] - tl[1]) / 256, tl[0], tl[1]]
+      out.push({ href: `https://tile.openstreetmap.org/${z}/${x}/${y}.png`, m: `matrix(${m.map((v) => v.toFixed(6)).join(' ')})` })
     }
-    placed.push(...best.pts)
-    let ang = (-th * 180) / Math.PI // screen y points down
-    if (ang > 90) ang -= 180
-    if (ang <= -90) ang += 180
-    return { name, x: best.c[0], y: -best.c[1], ang, fs }
-  })
+  return out
 }
 const map = computed(() => {
   const g = geo.value
@@ -174,13 +139,12 @@ const map = computed(() => {
     bld: g.buildings.filter((b) => b.rings[0].some(inBox)).map((b) => P(b.rings[0])),
     edges: g.edges.filter((e) => e.line.some(inBox)).map((e) => ({ d: P(e.line), kind: e.kind })),
     trees: g.trees.map(treeDot),
-    streets: streetLabels(g, box, (box[2] - box[0]) / 55), // font size in metres, ~1/55 of the map width
-    planStreets: streetLabels(g, box, (box[2] - box[0]) / 42), // larger on the small comparison maps
+    osm: osmTiles(box),
     grid: { x: G.x0, y: -G.y1, w: G.W * G.res, h: G.H * G.res },
     orto: `https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms?REQUEST=GetMap&SERVICE=WMS&VERSION=1.3.0&LAYERS=ortofoto_color_vigent&STYLES=&CRS=EPSG:25831&BBOX=${box.map((v) => v.toFixed(0)).join(',')}&WIDTH=1600&HEIGHT=${Math.round((1600 * (box[3] - box[1])) / (box[2] - box[0]))}&FORMAT=image/jpeg`,
   }
 })
-const UNDER = computed(() => [['none', 'Nothing'], ['orto', 'Orthophoto'], ...(state.meta.overlays ?? []).map((o) => [o.id, o.label.replace(/ \(.*\)$/, '')])])
+const UNDER = computed(() => [['osm', 'OpenStreetMap'], ['none', 'Nothing'], ['orto', 'Orthophoto'], ...(state.meta.overlays ?? []).map((o) => [o.id, o.label.replace(/ \(.*\)$/, '')])])
 const underFile = computed(() => state.meta.overlays?.find((o) => o.id === layers.under)?.file)
 // where the area is: its centre, in degrees and in EPSG:25831 metres
 const centre = computed(() => {
@@ -382,17 +346,18 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
         <svg class="bigmap" :viewBox="map.vb" role="img" aria-label="Map of the project area with buildings, sidewalks and trees">
           <defs><clipPath id="rclip"><rect :x="map.box[0]" :y="-map.box[3]" :width="map.w" :height="map.h" /></clipPath></defs>
           <g clip-path="url(#rclip)">
+            <image v-for="(t, i) in layers.under === 'osm' ? map.osm : []" :key="'o' + i" :href="t.href" :transform="t.m" width="256.6" height="256.6" />
             <image v-if="layers.under === 'orto'" :href="map.orto" :x="map.box[0]" :y="-map.box[3]" :width="map.w" :height="map.h" preserveAspectRatio="none" />
             <image v-else-if="underFile" :href="dataUrl(underFile)" :x="map.grid.x" :y="map.grid.y" :width="map.grid.w" :height="map.grid.h"
                    preserveAspectRatio="none" opacity="0.7" style="image-rendering: pixelated" />
-            <polygon v-for="(b, i) in map.bld" :key="'b' + i" :points="b" class="bld" :class="{ onorto: layers.under === 'orto' }" />
-            <polyline v-for="(e, i) in map.edges" :key="'e' + i" :points="e.d" :class="['edge', e.kind]" />
+            <template v-if="layers.under !== 'osm'">
+              <polygon v-for="(b, i) in map.bld" :key="'b' + i" :points="b" class="bld" :class="{ onorto: layers.under === 'orto' }" />
+              <polyline v-for="(e, i) in map.edges" :key="'e' + i" :points="e.d" :class="['edge', e.kind]" />
+            </template>
             <polygon :points="map.area" class="area" />
             <template v-if="layers.trees">
               <circle v-for="(t, i) in map.trees" :key="'t' + i" :cx="t.x" :cy="t.y" :r="t.r" :fill="t.c ?? '#c9c4b8'" :class="['tree', { old: !t.c, ring: t.ring }]" />
             </template>
-            <text v-for="s in map.streets" :key="s.name" :x="s.x" :y="s.y" :font-size="s.fs" class="street" text-anchor="middle" dominant-baseline="middle"
-                  :transform="`rotate(${s.ang.toFixed(1)} ${s.x.toFixed(1)} ${s.y.toFixed(1)})`">{{ s.name }}</text>
           </g>
           <g class="scale" :transform="`translate(${map.box[0] + 6} ${-map.box[1] - 6}) scale(${map.w / 400})`">
             <rect x="0" y="-3" :width="20 * 400 / map.w" height="3" /><rect :x="20 * 400 / map.w" y="-3" :width="20 * 400 / map.w" height="3" class="w" />
@@ -431,12 +396,9 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
           <figure v-for="p in plans" :key="p.k">
             <svg class="plan" :viewBox="map.vb" role="img" :aria-label="`Map of the area, ${p.l}`">
               <g clip-path="url(#rclip)">
-                <polygon v-for="(b, i) in map.bld" :key="'b' + i" :points="b" class="bld" />
-                <polyline v-for="(e, i) in map.edges" :key="'e' + i" :points="e.d" :class="['edge', e.kind]" />
+                <image v-for="(t, i) in map.osm" :key="'o' + i" :href="t.href" :transform="t.m" width="256.6" height="256.6" />
                 <polygon :points="map.area" class="area" />
                 <circle v-for="(t, i) in p.trees" :key="'t' + i" :cx="t.x" :cy="t.y" :r="t.r" :fill="t.c ?? '#c9c4b8'" :class="['tree', { old: !t.c, ring: t.ring }]" />
-                <text v-for="s in map.planStreets" :key="s.name" :x="s.x" :y="s.y" :font-size="s.fs" class="street" text-anchor="middle" dominant-baseline="middle"
-                      :transform="`rotate(${s.ang.toFixed(1)} ${s.x.toFixed(1)} ${s.y.toFixed(1)})`">{{ s.name }}</text>
               </g>
               <g class="scale" :transform="`translate(${map.box[0] + 6} ${-map.box[1] - 6}) scale(${(map.w / 400) * 1.6})`">
                 <rect x="0" y="-3" :width="20 * 400 / map.w" height="3" /><rect :x="20 * 400 / map.w" y="-3" :width="20 * 400 / map.w" height="3" class="w" />
@@ -535,7 +497,7 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
         <h2><SlideIcon name="triangle-alert" :color="C.muted" />Limits</h2>
         <p class="small muted">Estimates from single-tree potentials calibrated on full model runs. Heat is a shade proxy, not UTCI; runoff is
           the season-weighted 2-year, 1-hour design storm. New trees are scored at their established size. Validated for Porta (Barcelona).
-          Orthophoto © ICGC (CC BY 4.0); barris © Ajuntament de Barcelona (CC BY 4.0).
+          Base map © OpenStreetMap contributors (ODbL); orthophoto © ICGC (CC BY 4.0); barris © Ajuntament de Barcelona (CC BY 4.0).
           Method and data: github.com/giofox96/shade-and-sponge.</p>
       </section>
     </template>
@@ -622,7 +584,6 @@ figcaption { font-size: 11px; color: var(--muted); text-align: center; }
 .cob th, .cob td { padding: 5px 8px; border-bottom: 0.5px solid var(--line); text-align: right; }
 .cob th:first-child, .cob td:first-child { text-align: left; }
 @media (max-width: 700px) { .prio { grid-template-columns: 1fr; } }
-.street { fill: #5d594f; font-style: italic; paint-order: stroke; stroke: rgba(250, 248, 243, 0.9); stroke-width: 0.35em; stroke-linejoin: round; }
 .outline { fill: color-mix(in srgb, var(--accent) 8%, transparent); stroke: var(--accent); stroke-width: 1.5; }
 .arcs { display: flex; gap: 30px; }
 .arcs figcaption { font-size: 13px; color: var(--text); margin-top: 4px; } .arcs b { font-size: 20px; }
