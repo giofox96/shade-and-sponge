@@ -67,6 +67,8 @@ export async function load(site = state.site) {
       ['meta.json', 'trees.json', 'potentials.json'].map((f) => fetch(base + f).then((r) => r.json())),
     )
     Object.assign(state, { meta, trees, pot, site, share: pot.max_share })
+    // street of each tree (report labels); optional: sites exported before 1 Dec have none
+    trees.streets = await fetch(base + 'streets.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)
   } catch (e) {
     state.error = `Couldn't load the site data (${e.message}). Run python -m shade_sponge.web_export first.`
   }

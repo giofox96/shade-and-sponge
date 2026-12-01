@@ -3,6 +3,7 @@
 // flow's "Advanced" (step 4); App.vue re-optimises when they change.
 import { computed, ref } from 'vue'
 import { state, layoutEff, habitOf } from '../store.js'
+import personUrl from '../assets/person.png' // the slides' 1.7 m silhouette, same scale as the trees (user 1 Dec)
 
 // species as cards (user 27 Nov): a dot (crown size) or an elevation (trunk, crown base, crown) at one scale for all
 const look = ref('dots')
@@ -55,6 +56,7 @@ const DIV_PRESETS = [[9.4, 'City announced mix 9.4', "Effective species of the c
                 <rect :x="29" :y="57 - k * p.crown_base_m" width="2" :height="k * p.crown_base_m" class="trunk" />
                 <ellipse cx="30" :cy="57 - k * (p.crown_base_m + p.height_m) / 2" :rx="(k * p.crown_diam_m) / 2"
                          :ry="Math.max(2, (k * (p.height_m - p.crown_base_m)) / 2)" :fill="p.color" />
+                <image :href="personUrl" :x="Math.min(52, 32 + (k * p.crown_diam_m) / 2)" :y="57 - k * 1.7" :width="(k * 1.7 * 113) / 334" :height="k * 1.7" />
               </template>
             </svg>
             <span class="tick" aria-hidden="true">{{ state.exclude.includes(p.species) ? '' : '✓' }}</span>

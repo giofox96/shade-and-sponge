@@ -6,11 +6,13 @@ import { computed, ref } from 'vue'
 import { state, MONTHS } from '../store.js'
 import { summary, scopeIsArea } from '../speciesview.js'
 import SpeciesStats from './SpeciesStats.vue'
+import personUrl from '../assets/person.png' // the slides' 1.7 m silhouette (given by Giovanni), user 1 Dec
 
 // Trunk classes of the inventory, 2011 street-tree guide p. 18 (shade_sponge/health.py); diameter = perimeter / π
 const TRUNK = { SEGONA: [41, 80], TERCERA: [81, 110] }
 const SIZE = { small: 'Small', medium: 'Medium', large: 'Large' }
 const PERSON_M = 1.7 // scale figure only
+const PERSON_W = PERSON_M * 113 / 334 // silhouette width in metres (113 x 334 px image)
 
 const photos = ref({})
 fetch('./species/photos.json').then((r) => (r.ok ? r.json() : {})).then((j) => (photos.value = j)).catch(() => {})
@@ -94,10 +96,7 @@ const evergreen = (h) => h.startsWith('evergreen')
                 <rect class="trunk" :x="d.cx - 1.2" :y="d.base - 2" width="2.4" :height="d.g - d.base + 2" />
                 <ellipse :cx="d.cx" :cy="d.cy" :rx="d.rx" :ry="d.ry" :fill="p.color" :fill-opacity="0.35 + 0.15 * p.lai" />
                 <line class="tick" :x1="d.cx - d.rx" :y1="d.cy" :x2="d.cx + d.rx" :y2="d.cy" />
-                <g class="person" :transform="`translate(${d.cx + Math.max(d.rx, 8) + 6} ${d.g}) scale(${(PERSON_M * d.s) / 10})`">
-                  <circle cx="0" cy="-9" r="1" /><line x1="0" y1="-8" x2="0" y2="-4" /><line x1="0" y1="-4" x2="-1.2" y2="0" />
-                  <line x1="0" y1="-4" x2="1.2" y2="0" /><line x1="-1.4" y1="-6.8" x2="1.4" y2="-6.8" />
-                </g>
+                <image class="person" :href="personUrl" :x="d.cx + Math.max(d.rx, 8) + 6" :y="d.g - PERSON_M * d.s" :width="PERSON_W * d.s" :height="PERSON_M * d.s" />
               </template>
             </svg>
 
@@ -177,8 +176,6 @@ const evergreen = (h) => h.startsWith('evergreen')
 .profile .tick { stroke: var(--muted); stroke-width: 0.6; }
 .profile .lbl { font-size: 7px; fill: var(--muted); font-family: var(--mono); }
 .profile .trunk { fill: var(--muted); }
-.profile .person { stroke: var(--text); fill: none; stroke-width: 0.5; }
-.profile .person circle { fill: var(--text); }
 .kpis { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; }
 .kpis li { display: flex; gap: 6px; align-items: center; min-width: 0; }
 .kpis li.wide { grid-column: 1 / -1; }

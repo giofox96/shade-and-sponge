@@ -16,27 +16,28 @@ export async function collect() {
   const poly = area?.poly
   const inside = (lon, lat) => !poly || insidePoly(lon, lat, poly)
   const out = { trees: [], spots: [], buildings: [], edges: [], area: poly ? poly.map(([lon, lat]) => toXY(lon, lat)) : null }
-  const tree = (id, lon, lat, species, status, d, h, b) =>
-    inside(lon, lat) && out.trees.push({ id, xy: toXY(lon, lat), species, status, crown_diam_m: r2(d), height_m: r2(h), crown_base_m: r2(b) })
+  // ref: which position the record is (plane index, other street tree, added), for the report; the exports do not write it
+  const tree = (id, lon, lat, species, status, d, h, b, ref) =>
+    inside(lon, lat) && out.trees.push({ id, xy: toXY(lon, lat), species, status, crown_diam_m: r2(d), height_m: r2(h), crown_base_m: r2(b), ref })
 
   // plane positions: today's plane (measured crown) or the new species (palette crown)
   const p = trees.positions, lay = currentLayout()
   p.lon.forEach((lon, i) => {
     const s = pal[lay[i]]
-    if (s.in_palette) tree(p.tree_id[i], lon, p.lat[i], s.species, 'new_replacement', s.crown_diam_m, s.height_m, s.crown_base_m)
-    else tree(p.tree_id[i], lon, p.lat[i], s.species, 'existing', p.s0_crown_diam_m[i], p.s0_height_m[i], p.s0_crown_base_m[i])
+    if (s.in_palette) tree(p.tree_id[i], lon, p.lat[i], s.species, 'new_replacement', s.crown_diam_m, s.height_m, s.crown_base_m, { plane: i })
+    else tree(p.tree_id[i], lon, p.lat[i], s.species, 'existing', p.s0_crown_diam_m[i], p.s0_height_m[i], p.s0_crown_base_m[i], { plane: i })
   })
   // other street trees: kept, or replaced when the project area replaces all trees
   const k = trees.kept, repl = scenarioId === AREA ? keptReplaced() : new Map()
   k.lon.forEach((lon, i) => {
     const s = repl.has(i) && pal[repl.get(i)]
-    if (s) tree(`kept_${i}`, lon, k.lat[i], s.species, 'new_replacement', s.crown_diam_m, s.height_m, s.crown_base_m)
-    else tree(`kept_${i}`, lon, k.lat[i], k.species[i], 'existing', k.crown_diam_m[i], k.height_m[i], k.crown_base_m[i])
+    if (s) tree(`kept_${i}`, lon, k.lat[i], s.species, 'new_replacement', s.crown_diam_m, s.height_m, s.crown_base_m, { kept: i })
+    else tree(`kept_${i}`, lon, k.lat[i], k.species[i], 'existing', k.crown_diam_m[i], k.height_m[i], k.crown_base_m[i], { kept: i })
   })
   // added trees (designer clicks or filled free spots)
   state.added.forEach((t, n) => {
     const s = pal[t.species]
-    if (s) tree(t.spot ?? `new_${n + 1}`, t.lon, t.lat, s.species, 'new_added', s.crown_diam_m, s.height_m, s.crown_base_m)
+    if (s) tree(t.spot ?? `new_${n + 1}`, t.lon, t.lat, s.species, 'new_added', s.crown_diam_m, s.height_m, s.crown_base_m, { added: n })
   })
   // free planting spots not used by an added tree
   const used = new Set(state.added.map((t) => t.spot))
