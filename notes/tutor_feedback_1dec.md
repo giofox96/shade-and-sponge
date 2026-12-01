@@ -75,7 +75,7 @@ Angelos steered the session to the presentation, so none of (a)–(e) got an ans
 
 | # | Question | Recommendation |
 |---|---|---|
-| D1 | Length: 15 min or 7? | 15 min, with a 7-minute cut prepared (the jury slot is not confirmed) |
+| D1 | Length: 15 min or 7? | **Decided (Giovanni, 1 Dec): two versions, max 15 min and 7 min, each with a 1-min tool demo.** The thesis booklet follows the presentation structure, so the structure is agreed first |
 | D2 | Revise H1? | Yes, minimally: keep "no worse than city practice and better on summer shade" (holds everywhere tested) and move "no more winter shade than today" to a stated trade-off, since the city-wide balanced layout is at 105% |
 | D3 | What does "validate" mean? | Read it as "show the validation", i.e. step 7 of the storyline; ask Angelos by email in one line if unsure |
 | D4 | Structure by scenarios? | Yes, it holds: each scenario really was a response to a data gap, so it gives "difficulty → fix → result" for free |
