@@ -75,15 +75,15 @@ const better = computed(() => {
   return { up, down }
 })
 // the comparison maps (user 1 Dec: same drawing as the big map): OpenStreetMap, area, real crowns;
-// only the species of the replaced positions change. City's mix = the most likely species at each position; the added
-// trees are the designer's and stay in both
+// the species of the replaced positions and of the added trees change. City's mix = the most likely species at each position
+// (the added spots too, store.js areaCity)
 function planTrees(kind) {
   const g = geo.value
   if (!g || !A.value) return []
   if (kind !== 'city') return map.value.trees
   const repl = keptReplaced(true), cityPl = new Map(A.value.idx.map((i, k) => [i, A.value.city?.planeLayout?.[k]]))
   return g.trees.map((t) => {
-    const j = t.ref?.plane != null ? cityPl.get(t.ref.plane) : t.ref?.kept != null ? repl.get(t.ref.kept) : null
+    const j = t.ref?.plane != null ? cityPl.get(t.ref.plane) : t.ref?.kept != null ? repl.get(t.ref.kept) : t.ref?.added != null ? A.value.city?.addedLayout?.[t.ref.added] : null
     const s = j != null ? pal.value[j] : null
     return s?.in_palette ? { ...treeDot(t), r: Math.max(1, s.crown_diam_m / 2), c: s.color } : treeDot(t)
   })
@@ -256,7 +256,7 @@ const cobenefits = computed(() => {
   if (A.value.city) {
     const repl = keptReplaced(true), cityPl = new Map(A.value.idx.map((i, k) => [i, A.value.city.planeLayout?.[k]]))
     const city = g.trees.map((t) => {
-      const j = t.ref?.plane != null ? cityPl.get(t.ref.plane) : t.ref?.kept != null ? repl.get(t.ref.kept) : null
+      const j = t.ref?.plane != null ? cityPl.get(t.ref.plane) : t.ref?.kept != null ? repl.get(t.ref.kept) : t.ref?.added != null ? A.value.city?.addedLayout?.[t.ref.added] : null
       const s = j != null ? pal.value[j] : null
       return s?.in_palette ? [s.species, s.crown_diam_m, s.height_m] : [t.species, t.crown_diam_m, t.height_m]
     })

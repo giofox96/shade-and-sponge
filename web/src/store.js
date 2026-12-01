@@ -513,9 +513,13 @@ function keptAfter(rows) {
 // species if none of the mix fits), with capped species scaled down to their room, as the exact draws. Weights = the species
 // counts summed over the site's 10 S1b layouts (the observed mix as the palette and the sizing rule let it land; an
 // approximation of layout.s1b_mix); S1a's announced mix if the data has no S1b
-function areaCity(rows) {
+function areaCity(rows0) {
   const pot = state.pot
-  const cap = caps({ ...pot, kept: keptAfter(rows) }, state.share, state.exclude)
+  // the added trees get the city's mix too (user 1 Dec: with the designer's species in both layouts, an area that only adds
+  // trees compared equal to the city, 0 m²·h): the same spots, the species the city would most likely plant there
+  const added = state.added.filter((t) => t.pot?.fit)
+  const rows = [...rows0, ...added.map((t) => ({ kind: 'added', fit: t.pot.fit, shade_summer: t.pot.summer, shade_winter: t.pot.winter, water: t.pot.water }))]
+  const cap = caps({ ...pot, kept: keptAfter(rows0) }, state.share, state.exclude)
   const s1b = state.meta.scenarios.filter((s) => s.group === 'S1b')
   let w = pot.species.map((s) => (s1b.length ? s1b.reduce((a, x) => a + (x.counts?.[s] ?? 0), 0) : state.meta.s1a_mix?.[s] ?? 0))
   const probs = () => rows.map((r) => {
@@ -539,11 +543,8 @@ function areaCity(rows) {
     for (const k in sums) sums[k] += v * rows[r][k][j]
     counts[pot.species[j]] += v
   }))
-  // the added trees are the designer's, the same in both layouts: without them here the area's comparison with the city
-  // credited the tool with every added tree (runArea counts them since 1 Dec)
-  state.added.forEach((t) => { if (t.species >= 0) for (const k in sums) sums[k] += t.pot[POT_KEY[k]][t.species] })
   const mostLikely = P.map((p) => p.indexOf(Math.max(...p))) // for drawing the kept trees the rule would replace
-  return { metrics: areaMetrics(rows, sums), counts: Object.fromEntries(Object.entries(counts).map(([s, n]) => [s, Math.round(n)])),
+  return { metrics: areaMetrics(rows0, sums), addedLayout: state.added.map((t) => { const n = added.indexOf(t); return n < 0 ? null : mostLikely[rows0.length + n] }), // state.added order counts: Object.fromEntries(Object.entries(counts).map(([s, n]) => [s, Math.round(n)])),
     keptLayout: rows.map((r, n) => (r.kind === 'kept' ? mostLikely[n] : null)).filter((j) => j != null),
     planeLayout: rows.map((r, n) => (r.kind === 'plane' ? mostLikely[n] : null)).filter((j) => j != null) } // A.idx order, for the report
 }
