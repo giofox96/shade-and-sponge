@@ -2,7 +2,9 @@
 // Neighbourhood picker: a mini-map of Barcelona's 73 barris (click one) plus a dropdown grouped by district.
 // Only barris where the tool has been run (property `site`, scripts/make_barris_web.py) open on the map.
 import { computed, onMounted, ref } from 'vue'
-import { state, switchSite, city } from '../store.js'
+import { state, switchSite, city, ui } from '../store.js'
+// guided mode: only computed / not computed (user 30 Nov: the numbers were too much there); expert mode keeps them
+const simple = computed(() => ui.mode === 'guided')
 
 const W = 240
 const fc = ref(null)
@@ -45,6 +47,7 @@ const info = computed(() => barris.value.find((b) => b.name === (hover.value ?? 
 const res = (name) => city.data?.barris?.[name]
 const gain = (name) => { const r = res(name); return r && r.summer_pct_method != null && r.summer_pct_s1b != null ? r.summer_pct_method - r.summer_pct_s1b : null }
 function fillOf(name) {
+  if (simple.value) return null
   const r = res(name)
   if (r?.add_only) return 'var(--accent, #283F66)'
   const g = gain(name)
@@ -71,7 +74,7 @@ function pick(name) {
       <path v-for="b in barris" :key="b.name" :d="b.d" :class="{ ready: b.site, on: b.name === state.barri }"
             :style="fillOf(b.name) && !b.site ? { fill: fillOf(b.name) } : null"
             @click="pick(b.name)" @mouseenter="hover = b.name" @mouseleave="hover = null">
-        <title>{{ b.name }}{{ b.site ? '' : res(b.name) ? (gain(b.name) != null ? ` (method − city practice: ${gain(b.name).toFixed(1)} pts)` : ' (shade added in free spots)') : ' (not computed yet)' }}</title>
+        <title>{{ b.name }}{{ b.site ? '' : simple ? ' (not computed yet)' : res(b.name) ? (gain(b.name) != null ? ` (method − city practice: ${gain(b.name).toFixed(1)} pts)` : ' (shade added in free spots)') : ' (not computed yet)' }}</title>
       </path>
     </svg>
     <!-- type to search: the browser suggests matching names; Enter or a pick selects it -->
@@ -80,13 +83,14 @@ function pick(name) {
     <datalist id="barri-names"><option v-for="b in barris" :key="b.name" :value="b.name">{{ b.district }}</option></datalist>
     <select :value="state.barri" aria-label="Neighbourhood" @change="pick($event.target.value)">
       <optgroup v-for="[d, list] in districts" :key="d" :label="d">
-        <option v-for="b in list" :key="b.name" :value="b.name">{{ b.name }}{{ b.site || res(b.name) ? '' : ' · not computed yet' }}</option>
+        <option v-for="b in list" :key="b.name" :value="b.name">{{ b.name }}{{ b.site || (!simple && res(b.name)) ? '' : ', not computed yet' }}</option>
       </optgroup>
     </select>
     <p v-if="info" class="small muted">
       <b class="ink">{{ info.name }}</b><template v-if="info.district"> · {{ info.district }}</template>
-      <template v-if="info.planes != null"> · {{ info.planes.toLocaleString('en') }} planes of {{ info.street_trees.toLocaleString('en') }} street trees</template>
+      <template v-if="info.planes != null && !simple"> · {{ info.planes.toLocaleString('en') }} planes of {{ info.street_trees.toLocaleString('en') }} street trees</template>
     </p>
+    <template v-if="!simple">
     <table v-if="infoRes && !infoRes.add_only" class="small res">
       <tr><td>Method (own barri)</td><td>{{ pct(infoRes.summer_pct_method) }}</td></tr>
       <tr><td>City practice (S1b)</td><td>{{ pct(infoRes.summer_pct_s1b) }}</td></tr>
@@ -100,11 +104,13 @@ function pick(name) {
       <tr><td>City practice (S1b)</td><td>+{{ pct(infoRes.summer_added_pct_s1b) }}</td></tr>
       <tr><td>City announced mix (S1a)</td><td>+{{ pct(infoRes.summer_added_pct_s1a) }}</td></tr>
     </table>
-    <p v-else-if="!barris.find((b) => b.name === state.barri)?.site" class="small warn">
-      Not computed yet. The map still shows {{ state.meta.site.name }}. Running a barri needs its LiDAR crowns, sidewalk widths
-      and site bundle (city-wide plan, §6).
+    </template>
+    <p v-if="!barris.find((b) => b.name === state.barri)?.site && (simple || !infoRes)" class="small warn">
+      Not computed yet.<template v-if="!simple"> The map still shows {{ state.meta.site.name }}. Running a barri needs its LiDAR crowns, sidewalk widths
+      and site bundle (city-wide plan, §6).</template>
     </p>
-    <p class="small muted legend"><span><span class="sw ready"></span> full tool</span><span><span class="sw grad"></span> method − practice, 0 → 10 pts</span><span><span class="sw add"></span> shade added</span><span><span class="sw"></span> not computed</span></p>
+    <p v-if="simple" class="small muted legend"><span><span class="sw ready"></span> computed</span><span><span class="sw"></span> not computed</span></p>
+    <p v-else class="small muted legend"><span><span class="sw ready"></span> full tool</span><span><span class="sw grad"></span> method − practice, 0 → 10 pts</span><span><span class="sw add"></span> shade added</span><span><span class="sw"></span> not computed</span></p>
     <p class="small muted">Outlines: {{ fc.source }}</p>
   </div>
 </template>
