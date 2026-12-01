@@ -328,7 +328,8 @@ export function removeAdded(k) {
 const DELTA = { shade_summer_m2h: 'summer', shade_winter_m2h: 'winter', runoff_hot_m3: 'water', runoff_m3: 'water', interception_m3: 'water' }
 export const shownMetrics = computed(() => {
   const base = scenario.value?.metrics
-  if (!base || !state.added.length) return base
+  // a project area's metrics already hold its added trees (runArea, since 1 Dec): adding them here again counted them twice
+  if (!base || !state.added.length || state.scenarioId === AREA) return base
   state.addedVersion // dependency
   return Object.fromEntries(Object.entries(base).map(([m, v]) => {
     const k = DELTA[m]
@@ -535,6 +536,9 @@ function areaCity(rows) {
     for (const k in sums) sums[k] += v * rows[r][k][j]
     counts[pot.species[j]] += v
   }))
+  // the added trees are the designer's, the same in both layouts: without them here the area's comparison with the city
+  // credited the tool with every added tree (runArea counts them since 1 Dec)
+  state.added.forEach((t) => { if (t.species >= 0) for (const k in sums) sums[k] += t.pot[POT_KEY[k]][t.species] })
   const mostLikely = P.map((p) => p.indexOf(Math.max(...p))) // for drawing the kept trees the rule would replace
   return { metrics: areaMetrics(rows, sums), counts: Object.fromEntries(Object.entries(counts).map(([s, n]) => [s, Math.round(n)])),
     keptLayout: rows.map((r, n) => (r.kind === 'kept' ? mostLikely[n] : null)).filter((j) => j != null),
