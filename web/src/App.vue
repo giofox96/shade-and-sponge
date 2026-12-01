@@ -84,7 +84,7 @@ watch(
         <section><BarriPicker /></section>
       </details>
       <section>
-        <h3>1 · Scenario</h3>
+        <h3>1. Scenario</h3>
         <div class="btns">
           <button :class="{ on: state.scenarioId === 'S0_current' }" @click="state.scenarioId = 'S0_current'">Today</button>
           <button :class="{ on: state.scenarioId === 'S1b_obs_0' }" @click="state.scenarioId = 'S1b_obs_0'">City practice</button>
@@ -96,7 +96,7 @@ watch(
       </section>
 
       <section>
-        <h3>2 · Project area <span class="muted">{{ state.area ? `${state.area.all ? state.area.idx.length + state.area.keptIdx.length + ' trees' : state.area.idx.length + ' planes'}` : 'whole site' }}</span></h3>
+        <h3>2. Project area <span class="muted">{{ state.area ? `${state.area.all ? state.area.idx.length + state.area.keptIdx.length + ' trees' : state.area.idx.length + ' planes'}` : 'whole site' }}</span></h3>
         <div class="btns">
           <button v-if="!state.drawing && !state.editing" @click="startDrawing">{{ state.area ? 'Redraw' : 'Draw an area' }}</button>
           <button v-if="state.area && !state.drawing" class="ico" :class="{ on: state.editing }" :aria-pressed="state.editing"
@@ -133,7 +133,7 @@ watch(
       </section>
 
       <section>
-        <h3>3 · Add trees <span class="muted">{{ state.added.length ? `${state.added.length} added` : '' }}</span></h3>
+        <h3>3. Add trees <span class="muted">{{ state.added.length ? `${state.added.length} added` : '' }}</span></h3>
         <div class="btns">
           <button class="ico" :class="{ on: state.addMode }" :aria-pressed="state.addMode" :disabled="state.drawing || state.editing"
                   :title="state.area ? 'Click inside the project area to add trees' : 'Click on the map to add trees'"
@@ -148,7 +148,7 @@ watch(
       </section>
 
       <section>
-        <h3>4 · Export <span class="muted">{{ state.area ? 'project area' : 'whole site' }}</span></h3>
+        <h3>4. Export <span class="muted">{{ state.area ? 'project area' : 'whole site' }}</span></h3>
         <div class="btns">
           <button :disabled="exporting" title="AutoCAD R12 DXF: crowns, labels, free spots, buildings extruded to their height"
                   @click="exportAs('dxf')">CAD (DXF)</button>
@@ -160,20 +160,20 @@ watch(
       </section>
 
       <details class="group">
-        <summary>Rules and species <span class="muted">{{ Math.round(state.share * 100) }}% cap{{ state.minEff ? ` · ≥ ${state.minEff.toFixed(1)} species` : '' }}{{ state.exclude.length ? ` · ${state.exclude.length} excluded` : '' }}</span></summary>
+        <summary>Rules and species <span class="muted">{{ Math.round(state.share * 100) }}% cap{{ state.minEff ? `, ≥ ${state.minEff.toFixed(1)} species` : '' }}{{ state.exclude.length ? ` - ${state.exclude.length} excluded` : '' }}</span></summary>
         <RulesPanel />
       </details>
 
       <details class="group">
         <summary>Data and sources</summary>
         <p class="small muted sources">
-          Street trees and neighbourhood outlines: Ajuntament de Barcelona, Open Data BCN (CC BY 4.0) ·
-          LiDAR crowns, terrain, building heights: ICGC 2021–2022 (CC BY 4.0) ·
-          Sidewalks and building footprints: 1:1000 base map, Ajuntament de Barcelona (CC BY 4.0) ·
-          Basemap: © OpenStreetMap contributors (ODbL); tiles OpenFreeMap (light) and © CARTO (dark) ·
-          Aerial photo: orthophoto of Catalonia, ICGC (CC BY 4.0) ·
-          Flood-hazard index: Barcelona Resilience Atlas, Barcelona Regional (derived threshold; licence not stated) ·
-          Design storms: PDISBA rainfall study · Storm months: Esbrí, Rigo and Llasat ·
+          Street trees and neighbourhood outlines: Ajuntament de Barcelona, Open Data BCN (CC BY 4.0);
+          LiDAR crowns, terrain, building heights: ICGC 2021–2022 (CC BY 4.0);
+          Sidewalks and building footprints: 1:1000 base map, Ajuntament de Barcelona (CC BY 4.0);
+          Basemap: © OpenStreetMap contributors (ODbL); tiles OpenFreeMap (light) and © CARTO (dark);
+          Aerial photo: orthophoto of Catalonia, ICGC (CC BY 4.0);
+          Flood-hazard index: Barcelona Resilience Atlas, Barcelona Regional (derived threshold; licence not stated);
+          Design storms: PDISBA rainfall study; Storm months: Esbrí, Rigo and Llasat;
           Interception calibration: Anys and Weiler 2024 data (CC BY-NC 4.0).
           Thesis prototype (MaCAD, IAAC); heat is a shade proxy, not UTCI.
           <a href="https://github.com/giofox96/shade-and-sponge" target="_blank" rel="noopener">Code and method</a>
@@ -210,7 +210,7 @@ watch(
       <!-- priorities and the trade-off chart together: the triangle steers the optimiser, the chart shows where the result lands -->
       <section>
         <h3>Trade-off</h3>
-        <p class="sub">Priorities <span class="muted">· click to re-optimise</span></p>
+        <p class="sub">Priorities <span class="muted">- click to re-optimise</span></p>
         <PriorityTriangle />
         <p v-if="state.busy" class="small accent">Optimising…</p>
         <p v-if="state.liveError" class="small danger">{{ state.liveError }}</p>

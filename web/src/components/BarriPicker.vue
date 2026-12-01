@@ -87,8 +87,8 @@ function pick(name) {
       </optgroup>
     </select>
     <p v-if="info" class="small muted">
-      <b class="ink">{{ info.name }}</b><template v-if="info.district"> · {{ info.district }}</template>
-      <template v-if="info.planes != null && !simple"> · {{ info.planes.toLocaleString('en') }} planes of {{ info.street_trees.toLocaleString('en') }} street trees</template>
+      <b class="ink">{{ info.name }}</b><template v-if="info.district"> - {{ info.district }}</template>
+      <template v-if="info.planes != null && !simple"> - {{ info.planes.toLocaleString('en') }} planes of {{ info.street_trees.toLocaleString('en') }} street trees</template>
     </p>
     <template v-if="!simple">
     <table v-if="infoRes && !infoRes.add_only" class="small res">

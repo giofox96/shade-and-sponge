@@ -20,7 +20,7 @@ const card = computed(() => {
         ...(K.pit_min_m2?.[n] ? [['Pit', pitText(K.pit_min_m2[n], K.pit_basis[n])]] : [])] }
   }
   const S = state.trees.spots
-  return { title: `Planting spot ${S.id[n]}`, sub: `${spotClass(n)} · ${S.size_class[n]} tree`,
+  return { title: `Planting spot ${S.id[n]}`, sub: `${spotClass(n)} - ${S.size_class[n]} tree`,
     rows: [['Sidewalk', `${S.width_m[n]} m`], ['In the way', spotWhy(n) || 'nothing mapped']] }
 })
 const lay = computed(() => (state.live?.version, currentLayout()))
@@ -76,9 +76,9 @@ const pit = computed(() => { const p = state.trees.positions; return i.value == 
     <div class="head">
       <span class="dot" :style="{ background: sp.color }"></span>
       <b>{{ sp.species }}</b>
-      <span v-if="t" class="badge">{{ t.auto ? 'added · recommended' : 'added · your choice' }}</span>
+      <span v-if="t" class="badge">{{ t.auto ? 'added - recommended' : 'added - your choice' }}</span>
     </div>
-    <div class="muted">{{ t ? 'New tree' : 'Position' }} {{ ctx.id }} · {{ sp.leaf_habit }}</div>
+    <div class="muted">{{ t ? 'New tree' : 'Position' }} {{ ctx.id }} - {{ sp.leaf_habit }}</div>
     <p v-for="w in t?.warn ?? []" :key="w" class="warn">{{ w }}</p>
     <dl>
       <dt>Summer sun</dt><dd>{{ pc(ctx.sun_summer) }} of 12–17 h</dd>

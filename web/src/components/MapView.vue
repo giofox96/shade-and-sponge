@@ -556,14 +556,14 @@ onMounted(() => {
       if (layer?.id === 'added') return { text: `${state.meta.palette[object.species].species} (added)` }
       if (layer?.id === 'spots') {
         const S = state.trees.spots, c = spotClass(index) === 'conditional'
-        return { text: `${c ? 'Conditional' : 'Free'} planting spot · ${S.size_class[index]} tree · sidewalk ${S.width_m[index]} m` +
+        return { text: `${c ? 'Conditional' : 'Free'} planting spot - ${S.size_class[index]} tree - sidewalk ${S.width_m[index]} m` +
           (c ? `\nMove first: ${spotWhy(index)}` : '') +
           (S.utility_conditional?.[index] ? `\nThe pit would sit on a buried ${state.meta.utilities?.synthetic ? 'SYNTHETIC ' : ''}line (PTEV 2024 p. 31)` : '') }
       }
       if (layer?.id === 'utilities') return { text: `SYNTHETIC ${object.properties.network} line, not real data\n(random, drawn from how the real networks sit in the street)` }
       if (layer?.id === 'parks') { const P = state.parks; return { text: `${P.species[index]} (${P.kind[index]} tree, context only)${P.place[index] ? '\n' + P.place[index] : ''}` } }
       if (layer?.id === 'kept') return { text: `${state.trees.kept.species[object]} (existing)` }
-      if (layer?.id?.startsWith('city-trees')) return { text: `${city.data.species[object[2]]} · crown ${object[3]} m\n(method, ${state.barri}; whole-city view)` }
+      if (layer?.id?.startsWith('city-trees')) return { text: `${city.data.species[object[2]]} - crown ${object[3]} m\n(method, ${state.barri}; whole-city view)` }
       if (layer?.id !== 'positions' || index < 0) return null
       return { text: state.meta.palette[currentLayout()[index]].species }
     },

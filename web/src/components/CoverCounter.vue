@@ -13,7 +13,7 @@ const width = (v) => `${Math.max(0, Math.min(100, (100 * v) / c.value.target_pct
   <div v-if="c" class="cover">
     <div class="row">
       <span class="big">{{ c.approx ? '≈ ' : '' }}{{ c.pct.toFixed(1) }}%</span>
-      <span class="muted small">canopy cover · plan target {{ c.target_pct }}%</span>
+      <span class="muted small">canopy cover - plan target {{ c.target_pct }}%</span>
     </div>
     <div class="bar" role="meter" :aria-valuenow="c.pct.toFixed(1)" aria-valuemin="0" :aria-valuemax="c.target_pct"
          :aria-label="`Canopy cover ${c.pct.toFixed(1)} percent of a ${c.target_pct} percent target`">
@@ -22,7 +22,7 @@ const width = (v) => `${Math.max(0, Math.min(100, (100 * v) / c.value.target_pct
     </div>
     <p class="small">
       <b :class="c.vsToday > 0.005 ? 'good' : c.vsToday < -0.005 ? 'bad' : ''">{{ sign(c.vsToday) }} pts</b> vs today ({{ c.measured_pct.toFixed(1) }}%)
-      <template v-if="c.addedN"> · {{ c.addedN }} added tree{{ c.addedN > 1 ? 's' : '' }}: {{ sign(c.added) }} pts</template>
+      <template v-if="c.addedN"> - {{ c.addedN }} added tree{{ c.addedN > 1 ? 's' : '' }}: {{ sign(c.added) }} pts</template>
       <br>{{ c.gap > 0 ? `${c.gap.toFixed(1)} pts to the target, about ${c.gapHa.toFixed(1)} ha of crowns` : 'Target reached' }}
     </p>
     <p v-if="a" class="small area">

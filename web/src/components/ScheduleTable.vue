@@ -28,7 +28,7 @@ const treeRows = computed(() => {
   const kept = A ? A.keptIdx : [...K.lon.keys()]
   const sched = state.schedule.trees
   return [ // new trees first: the whole site has more rows than are drawn
-    ...state.added.map((t, k) => ({ key: `a${k}`, sel: `a${k}`, id: t.spot ? `New tree · spot ${t.spot}` : `New tree ${k + 1}`, lon: t.lon, lat: t.lat,
+    ...state.added.map((t, k) => ({ key: `a${k}`, sel: `a${k}`, id: t.spot ? `New tree - spot ${t.spot}` : `New tree ${k + 1}`, lon: t.lon, lat: t.lat,
       today: '', next: pal[t.species]?.species ?? '', size: t.spot ? T.spots.size_class[T.spots.id.indexOf(t.spot)] : '', isNew: true, added: k })),
     ...planes.map((i) => {
       const id = P.tree_id[i], e = sched[id] ?? {}, s = pal[lay[i]]
@@ -258,7 +258,7 @@ async function openCfg(ev) {
         </table>
       </template>
       <p v-if="rows.length > shownN" class="small more">
-        {{ shownN }} of {{ rows.length }} rows · <button @click="limit = rows.length">Show all</button>
+        {{ shownN }} of {{ rows.length }} rows - <button @click="limit = rows.length">Show all</button>
         <span class="muted"> or draw a project area</span></p>
       <p class="small muted foot">{{ state.area
         ? 'Inside the project area the actions change the result: Keep leaves a tree out of the optimisation, Replace or Move puts it in (a moved tree is scored as replaced at its position; where it goes is not modelled), Add plants a spot and Leave empty keeps "Fill spots" off it.'

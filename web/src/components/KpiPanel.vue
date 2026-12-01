@@ -73,7 +73,7 @@ const winterRange = computed(() => {
     </tbody>
   </table>
   <template v-if="local">
-    <p class="sub">In the project area <span class="u">· its {{ local.n }} replaced trees on their own</span></p>
+    <p class="sub">In the project area <span class="u">- its {{ local.n }} replaced trees on their own</span></p>
     <table class="kpi">
       <thead><tr><th></th><th>today</th><th>after</th><th>change</th></tr></thead>
       <tbody>

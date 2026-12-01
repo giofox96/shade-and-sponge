@@ -11,7 +11,7 @@ function toggleBuildings() {
   if (state.buildingOpacity > 0) { lastOpacity = state.buildingOpacity; state.buildingOpacity = 0 } else state.buildingOpacity = lastOpacity
 }
 const OVERLAY_ICON = { sun_summer: 'sun', sun_winter: 'sunlow', water: 'drop', hotspots: 'alert' }
-const hint = (on) => (on ? 'Visible on map · click to hide' : 'Hidden · click to show')
+const hint = (on) => (on ? 'Visible on map - click to hide' : 'Hidden - click to show')
 </script>
 
 <template>
@@ -19,13 +19,13 @@ const hint = (on) => (on ? 'Visible on map · click to hide' : 'Hidden · click 
     <div class="pill">
       <button v-if="state.meta.terrain" class="tb" :aria-pressed="state.ground3d" aria-label="3D ground" @click="setGround3d(!state.ground3d)">
         <Icon name="terrain" /><i v-if="state.ground3d" class="dot"></i>
-        <span class="tt"><b>3D ground</b>{{ state.ground3d ? 'Relief on · click for the flat map' : 'Flat map · click for the relief' }}
+        <span class="tt"><b>3D ground</b>{{ state.ground3d ? 'Relief on - click for the flat map' : 'Flat map - click for the relief' }}
           <em>The ground model from the LiDAR flight (ICGC), true scale: the same one that routes the storm water. Trees and buildings sit on it.</em></span>
       </button>
       <button class="tb" :aria-pressed="state.basemap === 'satellite'" aria-label="Aerial photo"
               @click="state.basemap = state.basemap === 'satellite' ? 'map' : 'satellite'">
         <Icon name="satellite" /><i v-if="state.basemap === 'satellite'" class="dot"></i>
-        <span class="tt"><b>Aerial photo</b>{{ state.basemap === 'satellite' ? 'On · click for the street map' : 'Street map · click for the aerial photo' }}
+        <span class="tt"><b>Aerial photo</b>{{ state.basemap === 'satellite' ? 'On - click for the street map' : 'Street map - click for the aerial photo' }}
           <em>Orthophoto of Catalonia, ICGC.</em></span>
       </button>
     </div>
@@ -43,13 +43,13 @@ const hint = (on) => (on ? 'Visible on map · click to hide' : 'Hidden · click 
       <button v-if="state.meta.utilities" class="tb" :aria-pressed="state.showUtilities" aria-label="Underground services (synthetic)"
               @click="setUtilities(!state.showUtilities)">
         <Icon name="pipe" /><i v-if="state.showUtilities" class="dot"></i>
-        <span class="tt"><b>Underground services · SYNTHETIC</b>{{ hint(state.showUtilities) }}
+        <span class="tt"><b>Underground services (SYNTHETIC)</b>{{ hint(state.showUtilities) }}
           <em>Random lines drawn from how the real networks sit in Porta's streets (eWise plans, aggregates only): not the real
             services. A free spot whose pit would sit on a line gets an orange centre.</em></span>
       </button>
       <button class="tb" :aria-pressed="state.buildingOpacity > 0" aria-label="Buildings" @click="toggleBuildings">
         <Icon name="building" /><i v-if="state.buildingOpacity > 0" class="dot"></i>
-        <span class="tt"><b>Buildings</b>{{ state.buildingOpacity > 0 ? `${Math.round(state.buildingOpacity * 100)}% opaque · click to hide` : 'Hidden · click to show' }}</span>
+        <span class="tt"><b>Buildings</b>{{ state.buildingOpacity > 0 ? `${Math.round(state.buildingOpacity * 100)}% opaque - click to hide` : 'Hidden - click to show' }}</span>
       </button>
     </div>
     <!-- the legend of the services layer, while it is on (user 27 Nov) -->
@@ -72,7 +72,7 @@ const hint = (on) => (on ? 'Visible on map · click to hide' : 'Hidden · click 
       </button>
       <div v-if="more" class="row">
         <div class="tool">
-          <span class="lbl">Month <span class="muted">{{ MONTHS[state.month - 1] }} · crowns follow each species' leaf calendar</span></span>
+          <span class="lbl">Month <span class="muted">{{ MONTHS[state.month - 1] }} - crowns follow each species' leaf calendar</span></span>
           <span class="months" role="group" aria-label="Month">
             <button v-for="(m, i) in MONTHS" :key="m" :class="{ on: state.month === i + 1 }" :aria-pressed="state.month === i + 1"
                     :aria-label="m" :title="m" @click="state.month = i + 1">{{ m[0] }}</button>

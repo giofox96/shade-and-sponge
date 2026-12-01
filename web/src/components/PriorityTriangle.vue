@@ -44,13 +44,13 @@ function weightsAt(evt) {
     <text :x="V.w[0]" :y="V.w[1] + 16">winter sun</text>
     <text :x="V.r[0]" :y="V.r[1] + 16" text-anchor="end">runoff</text>
     <g v-for="pt in points" :key="pt.id" class="pt" @click.stop="state.area ? runArea(pt.w) : (state.scenarioId = pt.id)">
-      <title>summer {{ pt.w[0] }} · winter {{ pt.w[1] }} · runoff {{ pt.w[2] }} (exact)</title>
+      <title>summer {{ pt.w[0] }} - winter {{ pt.w[1] }} - runoff {{ pt.w[2] }} (exact)</title>
       <circle :cx="pt.p[0]" :cy="pt.p[1]" r="9" class="hit" />
       <circle :cx="pt.p[0]" :cy="pt.p[1]" :r="isOn(pt) ? 7 : 4.5"
               :class="{ on: isOn(pt), front: pt.pareto }" />
     </g>
     <g v-if="live" class="live" @click.stop="state.scenarioId = state.area ? AREA : LIVE">
-      <title>live estimate: summer {{ liveW[0] }} · winter {{ liveW[1] }} · runoff {{ liveW[2] }}</title>
+      <title>live estimate: summer {{ liveW[0] }} - winter {{ liveW[1] }} - runoff {{ liveW[2] }}</title>
       <polygon :points="`${live[0]},${live[1] - 8} ${live[0] - 7},${live[1] + 5} ${live[0] + 7},${live[1] + 5}`"
                :class="{ on: state.scenarioId === LIVE || state.scenarioId === AREA }" />
     </g>
