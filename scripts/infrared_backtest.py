@@ -1,7 +1,9 @@
 """Infrared City UTCI on three documented works of the back-test (scripts/backtest_works.py): the city's planting vs the
 method's, same positions, same day and hours as the Andreu Nin runs (15 July, 12-17 h CEST, plain TMYx).
 
-Areas: Av. Rio de Janeiro (Porta, group 6128), Gran Via (el Clot, 6687), C. Piquer (el Poble-sec, 4504).
+Areas (Giovanni 1 Dec: the two projects in the final deck): Av. Rio de Janeiro (Porta, group 6128) and C. Piquer
+(el Poble-sec, group 4506, the Street View pair). Layouts: the removed trees, the city's planting, the method (balanced),
+from the post-fix guide run (backtest_works_guide_capsmall_positions.csv) used by the slides. Grids saved for maps.
 Geometry from the repo only: buildings (1:1000 map, LiDAR heights), the barri's LiDAR street trees within CONTEXT_M, minus
 the trees at the group's positions, plus the layout's trees. Layout trees take the crown and height of their species at
 trunk class TERCERA (backtest_works.traits_lookup, city LiDAR pool), as in the back-test.
@@ -33,8 +35,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from shade_sponge.site import DB, BARRIS, trees_porta, trees_barri, city_trees  # noqa: E402
 from backtest_works import traits_lookup  # noqa: E402
 
-GROUPS = {6128: "Av. Rio de Janeiro", 6687: "Gran Via", 4504: "C. Piquer"}
-LAYOUTS = ("city", "method_bal")
+GROUPS = {6128: "Av. Rio de Janeiro", 4506: "C. Piquer"}
+LAYOUTS = ("before", "city", "method_bal")
 PAD_M, CONTEXT_M, BLD_M, NEAR_M, R_MATCH = 10.0, 30.0, 60.0, 4.0, 2.0     # ASSUMPTION, see docstring
 R = 6_371_000.0
 to_wgs = Transformer.from_crs(25831, 4326, always_xy=True)
@@ -74,7 +76,7 @@ def main():
     client = InfraredClient(api_key=key)
     rows_epw = parse_epw(str(EPW))
     window = TimePeriod(start_month=7, start_day=15, start_hour=10, end_month=7, end_day=15, end_hour=15)  # see andreu_nin
-    p = pd.read_csv(DB / "backtest_works_positions.csv")
+    p = pd.read_csv(DB / "backtest_works_guide_capsmall_positions.csv")
     get = traits_lookup(pd.DataFrame(columns=["species"]), city_trees())
     out, total = [], 0
     for g, name in GROUPS.items():
@@ -124,6 +126,9 @@ def main():
             if "--run" not in sys.argv:
                 continue
             grid = client.run_area_and_wait(req, polygon, buildings=buildings, vegetation=veg).physical_grid()
+            gdir = DB / "infrared_backtest"; gdir.mkdir(exist_ok=True)                 # raw grid for the slide maps
+            np.save(gdir / f"{g}_{lay}.npy", grid)
+            json.dump(dict(bounds_25831=[x0, y0, x1, y1], cell_m=1.0, row0="south"), open(gdir / f"{g}_{lay}.json", "w"))
             near = shapely.union_all([Point(x, y).buffer(NEAR_M) for x, y in zip(pos.x, pos.y)]).difference(
                 shapely.union_all(bld.geometry.values))
             near_run = shapely.ops.transform(lambda x, y, z=None: run_xy(x, y), near)     # 1 m cells, row 0 = south
