@@ -61,26 +61,22 @@ const better = computed(() => {
   if (areaCover.value) put(areaCover.value.now - areaCover.value.today, 0.05, 1, 'canopy cover')
   return { up, down }
 })
-// small plans of one version: the area outline and its trees (new ones in their species colour, kept ones grey)
-function planOf(kind) {
-  if (!A.value) return null
-  const P = state.trees.positions, K = state.trees.kept, lay = currentLayout(), city = kind === 'city'
-  const repl = keptReplaced(city), cityPl = new Map(A.value.idx.map((i, k) => [i, A.value.city?.planeLayout?.[k]]))
-  const pts = A.value.poly
-  const lat0 = pts[0][1], kx = Math.cos((lat0 * Math.PI) / 180)
-  const xs = pts.map((q) => q[0] * kx), ys = pts.map((q) => q[1])
-  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]
-  const s = Math.min(300 / (x1 - x0), 220 / (y1 - y0))
-  const f = (lon, lat) => [(lon * kx - x0) * s + (300 - (x1 - x0) * s) / 2, (y1 - lat) * s + (220 - (y1 - y0) * s) / 2]
-  const planeSp = (i) => (city ? (cityPl.has(i) ? cityPl.get(i) : lay[i]) : lay[i])
-  const dots = [
-    ...A.value.inPlanes.map((i) => ({ q: f(P.lon[i], P.lat[i]), c: pal.value[planeSp(i)]?.in_palette ? pal.value[planeSp(i)].color : '#9a968b', r: 3.2 })),
-    ...A.value.keptIdx.map((k) => ({ q: f(K.lon[k], K.lat[k]), c: repl.has(k) ? pal.value[repl.get(k)].color : '#c9c4b8', r: 2.6 })),
-    ...(city ? [] : state.added.map((t) => ({ q: f(t.lon, t.lat), c: pal.value[t.species]?.color ?? '#3F663E', r: 3.2, ring: true }))),
-  ]
-  return { d: 'M' + pts.map((q) => f(...q).map((v) => v.toFixed(1)).join(',')).join('L') + 'Z', dots }
+// the comparison maps (user 1 Dec: same drawing as the big map): buildings, sidewalks, area, real crowns, street names;
+// only the species of the replaced positions change. City's mix = the most likely species at each position; the added
+// trees are the designer's and stay in both
+function planTrees(kind) {
+  const g = geo.value
+  if (!g || !A.value) return []
+  if (kind !== 'city') return map.value.trees
+  const repl = keptReplaced(true), cityPl = new Map(A.value.idx.map((i, k) => [i, A.value.city?.planeLayout?.[k]]))
+  return g.trees.map((t) => {
+    const j = t.ref?.plane != null ? cityPl.get(t.ref.plane) : t.ref?.kept != null ? repl.get(t.ref.kept) : null
+    const s = j != null ? pal.value[j] : null
+    return s?.in_palette ? { ...treeDot(t), r: Math.max(1, s.crown_diam_m / 2), c: s.color } : treeDot(t)
+  })
 }
-const plans = computed(() => VERSIONS.filter(([k]) => k !== 'today' && show[k] && (k !== 'city' || A.value?.city)).map(([k, l]) => ({ k, l, p: planOf(k) })))
+const plans = computed(() => (map.value ? VERSIONS.filter(([k]) => k !== 'today' && show[k] && (k !== 'city' || A.value?.city))
+  .map(([k, l]) => ({ k, l, trees: planTrees(k) })) : []))
 const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 
 // ---- the big map, in EPSG:25831 metres (the exporter's own records): buildings, sidewalk edges, trees, spots ----------
@@ -88,6 +84,33 @@ const geo = ref(null)
 watch(() => [A.value?.version, state.addedVersion, state.scenarioId], async () => { geo.value = A.value ? await collect() : null }, { immediate: true })
 const MARGIN = 25 // m around the area
 const layers = reactive({ under: 'none', trees: true, spots: true })
+const treeDot = (t) => ({ x: t.xy[0], y: -t.xy[1], r: Math.max(1, t.crown_diam_m / 2), c: t.status === 'existing' ? null : colorOf(t.species), ring: t.status === 'new_added' })
+// street names (user 1 Dec): the city inventory's street of each tree (streets.json); one label per street with 3+ trees
+// in the area, at the trees' centre (between the two sidewalks), along their main direction, kept upright
+const STREET_TYPE = { 'C\\': 'Carrer', Av: 'Avinguda', Pg: 'Passeig', Pl: 'Plaça', Rbla: 'Rambla', Rda: 'Ronda', Ptge: 'Passatge',
+  Trav: 'Travessera', Trvs: 'Travessera', Ctra: 'Carretera', 'G.V.': 'Gran Via', Jard: 'Jardins', Plta: 'Placeta', Bda: 'Baixada' }
+const streetName = (s) => { const [t, ...rest] = s.split(' '); return STREET_TYPE[t] ? [STREET_TYPE[t], ...rest].join(' ') : s.replace('\\', '') }
+function streetLabels(trees, box) {
+  const S = state.trees.streets
+  if (!S) return []
+  const by = new Map()
+  for (const t of trees) {
+    const k = t.ref?.plane != null ? S.positions[t.ref.plane] : t.ref?.kept != null ? S.kept[t.ref.kept] : -1
+    if (k == null || k < 0) continue
+    if (!by.has(k)) by.set(k, [])
+    by.get(k).push(t.xy)
+  }
+  const fs = (box[2] - box[0]) / 55 // font size in metres, ~1/55 of the map width
+  return [...by].filter(([, p]) => p.length >= 3).map(([k, p]) => {
+    const mx = p.reduce((a, q) => a + q[0], 0) / p.length, my = p.reduce((a, q) => a + q[1], 0) / p.length
+    let sxx = 0, syy = 0, sxy = 0
+    for (const [x, y] of p) { sxx += (x - mx) ** 2; syy += (y - my) ** 2; sxy += (x - mx) * (y - my) }
+    let ang = (-0.5 * Math.atan2(2 * sxy, sxx - syy) * 180) / Math.PI // screen y points down
+    if (ang > 90) ang -= 180
+    if (ang < -90) ang += 180
+    return { name: streetName(S.names[k]), x: mx, y: -my, ang, fs }
+  })
+}
 const map = computed(() => {
   const g = geo.value
   if (!g?.area) return null
@@ -101,7 +124,8 @@ const map = computed(() => {
     area: P(g.area),
     bld: g.buildings.filter((b) => b.rings[0].some(inBox)).map((b) => P(b.rings[0])),
     edges: g.edges.filter((e) => e.line.some(inBox)).map((e) => ({ d: P(e.line), kind: e.kind })),
-    trees: g.trees.map((t) => ({ x: t.xy[0], y: -t.xy[1], r: Math.max(1, t.crown_diam_m / 2), c: t.status === 'existing' ? null : colorOf(t.species), ring: t.status === 'new_added' })),
+    trees: g.trees.map(treeDot),
+    streets: streetLabels(g.trees, box),
     spots: g.spots.map((s) => ({ x: s.xy[0], y: -s.xy[1] })),
     grid: { x: G.x0, y: -G.y1, w: G.W * G.res, h: G.H * G.res },
     orto: `https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms?REQUEST=GetMap&SERVICE=WMS&VERSION=1.3.0&LAYERS=ortofoto_color_vigent&STYLES=&CRS=EPSG:25831&BBOX=${box.map((v) => v.toFixed(0)).join(',')}&WIDTH=1600&HEIGHT=${Math.round((1600 * (box[3] - box[1])) / (box[2] - box[0]))}&FORMAT=image/jpeg`,
@@ -254,6 +278,8 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
             <template v-if="layers.trees">
               <circle v-for="(t, i) in map.trees" :key="'t' + i" :cx="t.x" :cy="t.y" :r="t.r" :fill="t.c ?? '#c9c4b8'" :class="['tree', { old: !t.c, ring: t.ring }]" />
             </template>
+            <text v-for="s in map.streets" :key="s.name" :x="s.x" :y="s.y" :font-size="s.fs" class="street" text-anchor="middle" dominant-baseline="middle"
+                  :transform="`rotate(${s.ang.toFixed(1)} ${s.x.toFixed(1)} ${s.y.toFixed(1)})`">{{ s.name }}</text>
           </g>
           <g class="scale" :transform="`translate(${map.box[0] + 6} ${-map.box[1] - 6}) scale(${map.w / 400})`">
             <rect x="0" y="-3" :width="20 * 400 / map.w" height="3" /><rect :x="20 * 400 / map.w" y="-3" :width="20 * 400 / map.w" height="3" class="w" />
@@ -284,11 +310,21 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
         </div>
         <p class="small muted">{{ n(-1000 * rows.hot.d) }} litres {{ rows.hot.d <= 0 ? 'less' : 'more' }} water reach the flood hotspots in the
           2-year, 1-hour design storm<template v-if="rows.hot.c != null">; {{ n(-1000 * rows.hot.c) }} litres {{ rows.hot.c <= 0 ? 'less' : 'more' }} than the city's mix</template>.</p>
-        <div v-if="plans.length" class="plans">
+        <div v-if="map && plans.length" class="plans">
           <figure v-for="p in plans" :key="p.k">
-            <svg class="plan" viewBox="0 0 300 220" role="img" :aria-label="`Plan of the area, ${p.l}`">
-              <path :d="p.p.d" class="outline" />
-              <circle v-for="(t, i) in p.p.dots" :key="i" :cx="t.q[0]" :cy="t.q[1]" :r="t.r" :fill="t.c" :stroke="t.ring ? '#2A2622' : 'none'" stroke-width="1" />
+            <svg class="plan" :viewBox="map.vb" role="img" :aria-label="`Map of the area, ${p.l}`">
+              <g clip-path="url(#rclip)">
+                <polygon v-for="(b, i) in map.bld" :key="'b' + i" :points="b" class="bld" />
+                <polyline v-for="(e, i) in map.edges" :key="'e' + i" :points="e.d" :class="['edge', e.kind]" />
+                <polygon :points="map.area" class="area" />
+                <circle v-for="(t, i) in p.trees" :key="'t' + i" :cx="t.x" :cy="t.y" :r="t.r" :fill="t.c ?? '#c9c4b8'" :class="['tree', { old: !t.c, ring: t.ring }]" />
+                <text v-for="s in map.streets" :key="s.name" :x="s.x" :y="s.y" :font-size="s.fs * 1.3" class="street" text-anchor="middle" dominant-baseline="middle"
+                      :transform="`rotate(${s.ang.toFixed(1)} ${s.x.toFixed(1)} ${s.y.toFixed(1)})`">{{ s.name }}</text>
+              </g>
+              <g class="scale" :transform="`translate(${map.box[0] + 6} ${-map.box[1] - 6}) scale(${(map.w / 400) * 1.6})`">
+                <rect x="0" y="-3" :width="20 * 400 / map.w" height="3" /><rect :x="20 * 400 / map.w" y="-3" :width="20 * 400 / map.w" height="3" class="w" />
+                <text x="0" y="-6">0</text><text :x="40 * 400 / map.w" y="-6" text-anchor="end">40 m</text>
+              </g>
             </svg>
             <figcaption>{{ p.l }}<template v-if="p.k === 'city'">, the most likely species at each position</template></figcaption>
           </figure>
@@ -398,6 +434,7 @@ figcaption { font-size: 11px; color: var(--muted); text-align: center; }
 .bv { text-align: right; font-variant-numeric: tabular-nums; }
 .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
 .plan { width: 100%; height: auto; background: var(--panel); border-radius: 12px; }
+.street { fill: #5d594f; font-style: italic; paint-order: stroke; stroke: rgba(250, 248, 243, 0.9); stroke-width: 0.35em; stroke-linejoin: round; }
 .outline { fill: color-mix(in srgb, var(--accent) 8%, transparent); stroke: var(--accent); stroke-width: 1.5; }
 .arcs { display: flex; gap: 30px; }
 .arcs figcaption { font-size: 13px; color: var(--text); margin-top: 4px; } .arcs b { font-size: 20px; }
