@@ -153,9 +153,9 @@ const SPOT_SIZES = [['Small spot', 'Room for a small tree', '#a8d66e'], ['Medium
 // legend groups (Giovanni 1 Dec): free, conditional (a project can clear it), blocked (scripts/porta_spot_classes.py; other
 // barris: every OSM exclusion counts as blocked, shade_sponge/web_export.py)
 const SPOT_DOTS = [
-  [null, [['White centre', 'Free: plant it', '#ffffff']]],
-  ['Conditional spots', [['Amber centre', 'A sign, lamp or bollard to move first', '#eb961e'], ['Orange centre', 'A buried service under the pit', '#e67814']]],
-  ['Blocked spots', [['Red centre', 'Too close to a traffic light or a car-park entrance (outside Porta, also a crossing or bus stop). Moving them changes traffic or private access, so no tree here', '#b22c22']]]]
+  [null, [['White centre', 'Free: nothing in the way, plant it', '#ffffff']]],
+  ['Conditioned spots', [['Amber centre', 'A street sign, lamp, bollard, crossing or bus stop close by: the project can move it (check on site)', '#eb961e'], ['Orange centre', 'A buried service under the pit (synthetic layer in this version)', '#e67814']]],
+  ['Blocked spots', [['Red centre', 'A traffic light or a garage entrance close by: moving them means changing the traffic or private property, so no tree here (outside Porta, any OpenStreetMap exclusion counts as blocked)', '#b22c22']]]]
 
 // a number that counts up to its value when it appears or changes
 const Count = {
