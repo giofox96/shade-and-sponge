@@ -35,7 +35,7 @@ const option = computed(() => {
     tooltip: {
       formatter: (p) => {
         const s = p.data.id === LIVE ? scenario.value : sc.find((x) => x.id === p.data.id)
-        return `${label(s)}<br>summer ${Math.round(p.value[0])}k · winter ${Math.round(p.value[1])}k m²·h`
+        return `${label(s)}<br>summer ${Math.round(p.value[0])}k - winter ${Math.round(p.value[1])}k m²·h`
       },
     },
     xAxis: { name: 'summer shade (k m²·h) →', nameLocation: 'middle', nameGap: 24, scale: true, ...axis },

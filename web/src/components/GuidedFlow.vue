@@ -128,7 +128,7 @@ async function pickAdd(c) {
   await fillAreaSpots()
 }
 
-// priorities as four big choices (weights summer shade · winter sun · runoff); the triangle stays for anything in between
+// priorities as four big choices (weights summer shade - winter sun - runoff); the triangle stays for anything in between
 const GOALS = [
   ['Balanced', 'a bit of everything', 'sun', [0.5, 0.25, 0.25]],
   ['Cooler summers', 'as much shade as possible', 'sun', [1, 0, 0]],
@@ -185,7 +185,7 @@ const COSTS = [['tree', 'per new tree', 'New pit on a free spot, planting includ
 <template>
   <div class="guide" :class="{ full: ui.step === 0, slimside: ui.step === 8, above: state.showSchedule && ui.step !== 0 }">
     <Transition :name="dir" mode="out-in">
-      <!-- 0 · welcome: centred, big -->
+      <!-- 0 - welcome: centred, big -->
       <section v-if="ui.step === 0" :key="key" class="card hero">
         <div class="sprout" aria-hidden="true"><b></b><span></span><i></i><i></i><i></i><i></i></div>
         <h1>Which trees for this street?</h1>
@@ -205,7 +205,7 @@ const COSTS = [['tree', 'per new tree', 'New pit on a free spot, planting includ
         </div>
       </section>
 
-      <!-- 1 · where -->
+      <!-- 1 - where -->
       <section v-else-if="ui.step === 1" :key="key" class="card">
         <p class="say">Where are you working?</p>
         <BarriPicker class="barri" />
@@ -221,7 +221,7 @@ const COSTS = [['tree', 'per new tree', 'New pit on a free spot, planting includ
         <p v-if="A?.metrics" class="pop good">Got it: {{ A.inPlanes.length + A.keptIdx.length }} street trees in your area.</p>
       </section>
 
-      <!-- 2 · today: numbers, then how to read the map -->
+      <!-- 2 - today: numbers, then how to read the map -->
       <section v-else-if="ui.step === 2 && A && sub === 0" :key="key" class="card">
         <p class="say">Here is what grows there today</p>
         <div class="stats">
@@ -247,7 +247,7 @@ const COSTS = [['tree', 'per new tree', 'New pit on a free spot, planting includ
         </ul>
       </section>
 
-      <!-- 3 · replace -->
+      <!-- 3 - replace -->
       <section v-else-if="ui.step === 3 && A" :key="key" class="card">
         <p class="say">Which trees do you change?</p>
         <div class="toggles">
@@ -257,7 +257,7 @@ const COSTS = [['tree', 'per new tree', 'New pit on a free spot, planting includ
         <button class="big ghost use-schedule" @click="useSchedule"><Icon name="more" />Decide tree by tree in the table</button>
       </section>
 
-      <!-- 4 · add -->
+      <!-- 4 - add -->
       <section v-else-if="ui.step === 4 && A" :key="key" class="card">
         <p class="say">Where do you want to add trees?</p>
         <div class="toggles">
@@ -271,7 +271,7 @@ const COSTS = [['tree', 'per new tree', 'New pit on a free spot, planting includ
         <button class="big ghost use-schedule" @click="useSchedule"><Icon name="more" />Choose spot by spot in the table</button>
       </section>
 
-      <!-- 5 · priorities: goal, triangle, rules -->
+      <!-- 5 - priorities: goal, triangle, rules -->
       <section v-else-if="ui.step === 5 && A && sub === 0" :key="key" class="card">
         <p class="say">What matters most on this street?</p>
         <div class="toggles">
@@ -291,7 +291,7 @@ const COSTS = [['tree', 'per new tree', 'New pit on a free spot, planting includ
         <RulesPanel />
       </section>
 
-      <!-- 6 · result -->
+      <!-- 6 - result -->
       <section v-else-if="ui.step === 6 && A && head" :key="key" class="card">
         <p class="say">Here is the street with the new trees<InfoTip>Against today's trees in the area: one hot summer day for shade, one 2-year, 1-hour storm for water.</InfoTip></p>
         <div class="stats">
@@ -302,7 +302,7 @@ const COSTS = [['tree', 'per new tree', 'New pit on a free spot, planting includ
         </div>
       </section>
 
-      <!-- 7 · compare: city, every number, cost -->
+      <!-- 7 - compare: city, every number, cost -->
       <section v-else-if="ui.step === 7 && A && head && sub === 0" :key="key" class="card">
         <p class="say">And against what the city would plant?<InfoTip>The city's mix: the species it actually planted in place of plane trees in recent years, on the same positions.</InfoTip></p>
         <div class="stats">
@@ -328,13 +328,13 @@ const COSTS = [['tree', 'per new tree', 'New pit on a free spot, planting includ
         </div>
       </section>
 
-      <!-- 8 · report (the page itself fills the main view) -->
+      <!-- 8 - report (the page itself fills the main view) -->
       <section v-else-if="ui.step === 8 && A" :key="key" class="card slim">
         <p class="say">Your one-page report</p>
         <div class="row"><button class="big primary" @click="printReport">Print or save as PDF</button></div>
       </section>
 
-      <!-- 9 · save -->
+      <!-- 9 - save -->
       <section v-else-if="ui.step === 9 && A" :key="key" class="card">
         <p class="say">Take it with you</p>
         <div class="toggles">

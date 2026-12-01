@@ -42,7 +42,7 @@ function donut(title, rows, colors) {
     title,
     rows: rows.map((r) => ({ ...r, color: colors[r.name] ?? C.other })),
     option: {
-      tooltip: { trigger: 'item', formatter: (p) => `${p.name}<br/><b>${p.value.toLocaleString('en')}</b> trees · ${p.percent}%` },
+      tooltip: { trigger: 'item', formatter: (p) => `${p.name}<br/><b>${p.value.toLocaleString('en')}</b> trees - ${p.percent}%` },
       series: [{
         type: 'pie', radius: ['52%', '82%'], center: ['50%', '50%'], label: { show: false }, avoidLabelOverlap: true,
         itemStyle: { borderColor: getComputedStyle(document.documentElement).getPropertyValue('--panel').trim() || '#fff', borderWidth: 2, borderRadius: 3 },
