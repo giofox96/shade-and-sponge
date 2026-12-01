@@ -640,8 +640,8 @@ def n_why_replace(s):
         text(s, x[0] + 0.45, y + 0.1, cw - 0.9, 0.4, [[(f"{k + 1}  ", {"bold": True, "color": HEAT if last else MUTED}),
                                                        (o, {"bold": last})]], 14, INK)
     text(s, x[0] + 0.3, 5.75, cw - 0.6, 0.5, "A project is an occasion to replace a tree that already qualifies.", 13, MUTED)
-    for k, (big, small) in enumerate((("46.8%", "of 10,976 replacements stand alone"),
-                                      ("8.1%", "in groups of ten or more: 57 groups in 8.5 years"),
+    for k, (big, small) in enumerate((("47%", "of 11k replacements stand alone"),
+                                      ("8%", "in groups of ten or more: 57 groups in 8.5 years"),
                                       ("53%", "of the trees around those groups are kept (median, an upper bound)"))):
         y = 2.35 + k * 1.2
         text(s, x[1] + 0.3, y, cw - 0.6, 0.6, big, 32, TREE, True)
