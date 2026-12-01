@@ -86,29 +86,69 @@ const MARGIN = 25 // m around the area
 const layers = reactive({ under: 'none', trees: true, spots: true })
 const treeDot = (t) => ({ x: t.xy[0], y: -t.xy[1], r: Math.max(1, t.crown_diam_m / 2), c: t.status === 'existing' ? null : colorOf(t.species), ring: t.status === 'new_added' })
 // street names (user 1 Dec): the city inventory's street of each tree (streets.json); one label per street with 3+ trees
-// in the area, at the trees' centre (between the two sidewalks), along their main direction, kept upright
+// in the area, along the trees' main direction and kept upright. The label sits beside its row of trees, not on it
+// (user 1 Dec: "under the trees, aligned to the street as OSM does"): candidate places along the row and on both sides
+// of it, keeping the one that covers the fewest crowns, buildings and other labels
 const STREET_TYPE = { 'C\\': 'Carrer', Av: 'Avinguda', Pg: 'Passeig', Pl: 'Plaça', Rbla: 'Rambla', Rda: 'Ronda', Ptge: 'Passatge',
   Trav: 'Travessera', Trvs: 'Travessera', Ctra: 'Carretera', 'G.V.': 'Gran Via', Jard: 'Jardins', Plta: 'Placeta', Bda: 'Baixada' }
 const streetName = (s) => { const [t, ...rest] = s.split(' '); return STREET_TYPE[t] ? [STREET_TYPE[t], ...rest].join(' ') : s.replace('\\', '') }
-function streetLabels(trees, box) {
+const inRing = (x, y, r) => {
+  let c = false
+  for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+    if ((r[i][1] > y) !== (r[j][1] > y) && x < ((r[j][0] - r[i][0]) * (y - r[i][1])) / (r[j][1] - r[i][1]) + r[i][0]) c = !c
+  }
+  return c
+}
+function streetLabels(g, box, fs) {
   const S = state.trees.streets
   if (!S) return []
   const by = new Map()
-  for (const t of trees) {
+  for (const t of g.trees) {
     const k = t.ref?.plane != null ? S.positions[t.ref.plane] : t.ref?.kept != null ? S.kept[t.ref.kept] : -1
     if (k == null || k < 0) continue
     if (!by.has(k)) by.set(k, [])
-    by.get(k).push(t.xy)
+    by.get(k).push(t)
   }
-  const fs = (box[2] - box[0]) / 55 // font size in metres, ~1/55 of the map width
-  return [...by].filter(([, p]) => p.length >= 3).map(([k, p]) => {
+  const crowns = g.trees.map((t) => [t.xy[0], t.xy[1], Math.max(1, t.crown_diam_m / 2)])
+  const blds = g.buildings.map((b) => b.rings[0]).filter((r) => r.some(([x, y]) => x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3]))
+  const placed = [] // sample points of the labels already placed
+  // longest rows first: they get the best places
+  return [...by].filter(([, ts]) => ts.length >= 3).sort((a, b) => b[1].length - a[1].length).map(([k, ts]) => {
+    const name = streetName(S.names[k])
+    const p = ts.map((t) => t.xy)
     const mx = p.reduce((a, q) => a + q[0], 0) / p.length, my = p.reduce((a, q) => a + q[1], 0) / p.length
     let sxx = 0, syy = 0, sxy = 0
     for (const [x, y] of p) { sxx += (x - mx) ** 2; syy += (y - my) ** 2; sxy += (x - mx) * (y - my) }
-    let ang = (-0.5 * Math.atan2(2 * sxy, sxx - syy) * 180) / Math.PI // screen y points down
+    const th = 0.5 * Math.atan2(2 * sxy, sxx - syy) // main direction of the row (y up)
+    const u = [Math.cos(th), Math.sin(th)], nv = [-u[1], u[0]]
+    const along = p.map(([x, y]) => (x - mx) * u[0] + (y - my) * u[1])
+    const across = Math.max(...ts.map((t, i) => Math.abs((p[i][0] - mx) * nv[0] + (p[i][1] - my) * nv[1]) + t.crown_diam_m / 2))
+    const L = 0.55 * fs * name.length // ASSUMPTION: mean glyph width ~0.55 em
+    const lo = Math.min(...along), hi = Math.max(...along)
+    // sample points of a label centred at c: 9 along x 3 across
+    const samples = (c) => { const o = []; for (let a = -4; a <= 4; a++) for (let b = -1; b <= 1; b++) o.push([c[0] + (a / 8) * L * u[0] + (b / 2) * 0.6 * fs * nv[0], c[1] + (a / 8) * L * u[1] + (b / 2) * 0.6 * fs * nv[1]]); return o }
+    let best = null
+    for (const t of [0, -0.25, 0.25, -0.45, 0.45]) {
+      const s = lo + (0.5 + t) * (hi - lo)
+      for (const off of [0, across + 0.7 * fs, -(across + 0.7 * fs), across + 1.6 * fs, -(across + 1.6 * fs)]) {
+        const c = [mx + s * u[0] + off * nv[0], my + s * u[1] + off * nv[1]]
+        const pts = samples(c)
+        let cost = 0
+        for (const [x, y] of pts) {
+          if (x < box[0] || x > box[2] || y < box[1] || y > box[3]) cost += 5
+          for (const [cx, cy, r] of crowns) if ((x - cx) ** 2 + (y - cy) ** 2 < (r + 0.2 * fs) ** 2) { cost += 3; break }
+          for (const r of blds) if (inRing(x, y, r)) { cost += 2; break }
+          for (const [qx, qy] of placed) if ((x - qx) ** 2 + (y - qy) ** 2 < (0.8 * fs) ** 2) { cost += 4; break }
+        }
+        cost += Math.abs(t) * 2 + (off ? 0.5 : 0) + Math.abs(off) / fs * 0.3 // prefer the middle, close to the row
+        if (!best || cost < best.cost) best = { cost, c, pts }
+      }
+    }
+    placed.push(...best.pts)
+    let ang = (-th * 180) / Math.PI // screen y points down
     if (ang > 90) ang -= 180
-    if (ang < -90) ang += 180
-    return { name: streetName(S.names[k]), x: mx, y: -my, ang, fs }
+    if (ang <= -90) ang += 180
+    return { name, x: best.c[0], y: -best.c[1], ang, fs }
   })
 }
 const map = computed(() => {
@@ -125,7 +165,8 @@ const map = computed(() => {
     bld: g.buildings.filter((b) => b.rings[0].some(inBox)).map((b) => P(b.rings[0])),
     edges: g.edges.filter((e) => e.line.some(inBox)).map((e) => ({ d: P(e.line), kind: e.kind })),
     trees: g.trees.map(treeDot),
-    streets: streetLabels(g.trees, box),
+    streets: streetLabels(g, box, (box[2] - box[0]) / 55), // font size in metres, ~1/55 of the map width
+    planStreets: streetLabels(g, box, (box[2] - box[0]) / 42), // larger on the small comparison maps
     spots: g.spots.map((s) => ({ x: s.xy[0], y: -s.xy[1] })),
     grid: { x: G.x0, y: -G.y1, w: G.W * G.res, h: G.H * G.res },
     orto: `https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms?REQUEST=GetMap&SERVICE=WMS&VERSION=1.3.0&LAYERS=ortofoto_color_vigent&STYLES=&CRS=EPSG:25831&BBOX=${box.map((v) => v.toFixed(0)).join(',')}&WIDTH=1600&HEIGHT=${Math.round((1600 * (box[3] - box[1])) / (box[2] - box[0]))}&FORMAT=image/jpeg`,
@@ -318,7 +359,7 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
                 <polyline v-for="(e, i) in map.edges" :key="'e' + i" :points="e.d" :class="['edge', e.kind]" />
                 <polygon :points="map.area" class="area" />
                 <circle v-for="(t, i) in p.trees" :key="'t' + i" :cx="t.x" :cy="t.y" :r="t.r" :fill="t.c ?? '#c9c4b8'" :class="['tree', { old: !t.c, ring: t.ring }]" />
-                <text v-for="s in map.streets" :key="s.name" :x="s.x" :y="s.y" :font-size="s.fs * 1.3" class="street" text-anchor="middle" dominant-baseline="middle"
+                <text v-for="s in map.planStreets" :key="s.name" :x="s.x" :y="s.y" :font-size="s.fs" class="street" text-anchor="middle" dominant-baseline="middle"
                       :transform="`rotate(${s.ang.toFixed(1)} ${s.x.toFixed(1)} ${s.y.toFixed(1)})`">{{ s.name }}</text>
               </g>
               <g class="scale" :transform="`translate(${map.box[0] + 6} ${-map.box[1] - 6}) scale(${(map.w / 400) * 1.6})`">
