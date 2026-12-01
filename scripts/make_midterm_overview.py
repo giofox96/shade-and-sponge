@@ -85,8 +85,9 @@ def flow_overview():
     b += (f'<rect x="852" y="444" width="384" height="182" rx="12" fill="none" stroke="{MUTED}" '
           'stroke-width="1.6" stroke-dasharray="7 5"/>')
     b += t(1044, 648, "Optimisation · HiGHS (one exact solve)", 14, INK, "bold", "middle")   # centred on the frame
-    b += i_check(X[6], ye) + caption(X[6], ye + 65, "Porta") + t(X[6], ye + 87, "→ Sant Antoni", 14, MUTED, anchor="middle")
-    b += t(X[6], ye + 105, "Mataró · Florence", 14, MUTED, anchor="middle")
+    b += i_check(X[6], ye) + caption(X[6], ye + 65, "Porta") + t(X[6], ye + 87, "26 city projects", 14, MUTED, anchor="middle")
+    b += t(X[6], ye + 105, "whole city (67 barris)", 14, MUTED, anchor="middle")   # Sant Antoni dropped: never run (Giovanni 1 Dec)
+    b += t(X[6], ye + 123, "Mataró · Florence", 14, MUTED, anchor="middle")
     b += curve(RX + 40, ye, X[6] - 40, ye, GRID)
     b += t(800, 815, "The designer sets an action per tree; the optimiser picks the species for every Replace and Add, within the city's rules.",
            17, MUTED, anchor="middle")

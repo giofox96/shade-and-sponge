@@ -8,6 +8,7 @@ from pathlib import Path
 import geopandas as gpd
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
+from PIL import Image
 
 INK, MUTED, HEAT, LAND = "#2A2622", "#665E4F", "#663825", "#E2DED5"
 for f in Path("/mnt/project-files/thesis_layout/Document Fonts").glob("IBMPlexSans-*.ttf"):
@@ -35,7 +36,7 @@ a.plot([xb, xf], [yb, yf], color=MUTED, linewidth=0.8, linestyle=(0, (3, 2)))
 a.scatter([xb], [yb], s=40, color=INK, zorder=3)
 a.scatter([xf], [yf], s=40, color=HEAT, zorder=3)
 a.annotate("Barcelona", (xb, yb), xytext=(4, -7), textcoords="offset points", ha="left", va="top", fontsize=14)
-a.annotate("Florence", (xf, yf), xytext=(6, 4), textcoords="offset points", ha="left", va="bottom", fontsize=14,
+a.annotate("Florence", (xf, yf), xytext=(-7, 4), textcoords="offset points", ha="right", va="bottom", fontsize=14,
            color=HEAT, fontweight="bold")
 a.set_xlim(xb - 280e3, xf + 300e3); a.set_ylim(yb - 330e3, yf + 260e3)
 a.set_aspect("equal"); frame(a)
@@ -51,18 +52,28 @@ rd = gpd.read_parquet("databases/florence/raw/overture_roads_20261118.parquet").
 for c, lw in {"motorway": 0.9, "trunk": 0.9, "primary": 0.7, "secondary": 0.5}.items():   # main roads only (Overture, ODbL)
     rd[rd["class"] == c].plot(ax=a, color="white", linewidth=lw)
 area.plot(ax=a, color=HEAT)
-duomo = gpd.GeoSeries(gpd.points_from_xy([11.2560], [43.7731]), crs=4326).to_crs(7791).iloc[0]
-a.scatter([duomo.x], [duomo.y], s=14, color=INK, zorder=3)
-a.annotate("centre", (duomo.x, duomo.y), xytext=(5, -3), textcoords="offset points", va="top", fontsize=11, color=MUTED)
 c = area.geometry.iloc[0].centroid
 a.annotate("Firenze Nova", (c.x, c.y), xytext=(0, 9), textcoords="offset points", ha="center", va="bottom",
            fontsize=14, color=HEAT, fontweight="bold")
 x0, y0, x1, y1 = com.total_bounds
 a.set_xlim(x0 - 500, x1 + 500); a.set_ylim(y0 - 500, y1 + 500)
-a.text(0.03, 0.04, "Florence", transform=a.transAxes, fontsize=12, color=MUTED)
 a.set_aspect("equal"); frame(a)
 fig.savefig(OUT / "keymap_firenze_nova.png", dpi=300, bbox_inches="tight", facecolor="white")
 plt.close(fig)
+
+
+def even_margin(png, pad=14):
+    """Crop to the drawn content and add the same thin white margin on all four sides (Giovanni 1 Dec)."""
+    im = Image.open(png).convert("RGB")
+    box_ = Image.eval(im.convert("L"), lambda v: 255 if v < 250 else 0).getbbox()
+    im = im.crop(box_)
+    out = Image.new("RGB", (im.width + 2 * pad, im.height + 2 * pad), "white")
+    out.paste(im, (pad, pad))
+    out.save(png)
+
+
+for n in ("keymap_bcn_fi", "keymap_firenze_nova"):
+    even_margin(OUT / f"{n}.png")
 print("wrote keymaps")
 
 # 3. Florence sites map with a street layer (Giovanni 1 Dec). The map PNG (florence_sites_map.png) has no script in the repo, so it
@@ -71,7 +82,6 @@ print("wrote keymaps")
 # databases/florence/raw/, gitignored) are drawn first and the map is laid on top with its background made transparent,
 # so streets show only in the gaps, under buildings and trees.
 import numpy as np                                    # noqa: E402
-from PIL import Image                                 # noqa: E402
 
 ROAD_W = {"motorway": 2.2, "trunk": 2.2, "primary": 2.0, "secondary": 1.7, "tertiary": 1.4, "residential": 1.0,
           "unclassified": 1.0, "living_street": 0.9, "pedestrian": 0.8}
@@ -90,6 +100,11 @@ def roads_under(png, out, roads, crs, x0, y0, res, bg=(242, 240, 234)):
     for c, lw in ROAD_W.items():
         r[r["class"] == c].plot(ax=a, color=ROAD, linewidth=lw, capstyle="round")
     a.imshow(im, extent=ext, zorder=3, interpolation="nearest")
+    sx, sy = ext[1] - 60 * res - 200, ext[2] + 45 * res       # 200 m scale bar, bottom right (clear of the trees)
+    a.plot([sx, sx + 200], [sy, sy], color=INK, linewidth=3, solid_capstyle="butt", zorder=4)
+    for xx in (sx, sx + 200):
+        a.plot([xx, xx], [sy - 6, sy + 6], color=INK, linewidth=1.5, zorder=4)
+    a.text(sx + 100, sy + 14, "200 m", ha="center", va="bottom", fontsize=14, color=INK, zorder=4)
     a.set_xlim(ext[0], ext[1]); a.set_ylim(ext[2], ext[3])
     fig.savefig(out, dpi=200, facecolor="#F2F0EA")
     plt.close(fig)

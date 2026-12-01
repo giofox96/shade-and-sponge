@@ -456,9 +456,10 @@ def n_florence(s):
     Comune di Firenze LiDAR 2023. Headline = method with the 9.4 diversity floor (without it 97.5%, but 94% Gleditsia)."""
     head(s, "Transfer: Florence", "Firenze Nova, 10 sites, 133 planes replaced: new trees' summer shade, % of today's planes")
     from pptx.enum.shapes import MSO_SHAPE
-    pic_h(s, "florence_sites_map_roads", M, 1.3, 4.45, 5.7)            # with Overture streets (make_keymaps.py)
-    R.picture(s, ROOT / "slides/final/fig/keymap_bcn_fi.png", M + 0.6, 5.85, 1.75, crop_top=0)       # key maps, in a row below
-    R.picture(s, ROOT / "slides/final/fig/keymap_firenze_nova.png", M + 2.55, 5.85, 1.17, crop_top=0)
+    mh = 5.55; mw = mh * 1650 / 1760                                    # map as large as the slide allows (Giovanni 1 Dec)
+    pic_h(s, "florence_sites_map_roads", M, 1.3, mh)                    # with Overture streets and a 200 m bar (make_keymaps.py)
+    R.picture(s, ROOT / "slides/final/fig/keymap_bcn_fi.png", M + mw - 1.6, 1.36, 1.54, crop_top=0)   # key maps over empty
+    R.picture(s, ROOT / "slides/final/fig/keymap_firenze_nova.png", M + 0.06, 1.3 + mh - 1.06, 1.2, crop_top=0)   # corners
     x = M + 6.1
     text(s, x, 1.45, W - M - x, 1.3, [[("92% vs 74%", {"bold": True, "color": TREE, "size": 44})],
                                       "summer shade of the new trees, method (≥ 9.4 species) vs city practice; wins 10 of 10 sites"], 15, INK)
