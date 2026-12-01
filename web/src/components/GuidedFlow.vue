@@ -7,6 +7,7 @@ import { download, downloadAll } from '../exporter.js'
 import { state, ui, startDrawing, finishArea, cancelDrawing, setAreaAll, fillAreaSpots, fillableSpots, spotClass, areaCover,
   layoutEff, configJson, savedProject, loadConfig, costs, projectCost, runArea, setAddMode, AREA } from '../store.js'
 import { startCoach, coach, stop as stopCoach, tips, setTips } from '../coach.js'
+import { summary, scopeIsArea } from '../speciesview.js'
 import BarriPicker from './BarriPicker.vue'
 import PriorityTriangle from './PriorityTriangle.vue'
 import KpiPanel from './KpiPanel.vue'
@@ -139,6 +140,9 @@ const goalOn = (w) => A.value?.weights && w.every((v, i) => Math.abs(v - A.value
 const pickGoal = (w) => A.value && runArea(w)
 
 // the area's headline numbers (the trees it replaces, on their own)
+// effective species of the area's street trees after the project, added trees included (user 1 Dec: an add-only area showed 1.0,
+// the planes' value); the Species tab's summary, scoped to the area
+const areaEff = computed(() => (A.value && scopeIsArea.value && summary.value?.n ? summary.value.eff : null))
 const head = computed(() => {
   const L = A.value?.local
   if (!L) return null
@@ -306,7 +310,7 @@ const COSTS = [['tree', 'per new tree', 'New pit on a free spot, planting includ
           <div :class="head.summer >= 0 ? 'up' : 'down'"><Icon name="sun" /><b><Count :to="head.summer" sign />%</b><span class="lbl">summer shade</span></div>
           <div :class="head.litres >= 0 ? 'up' : 'down'"><Icon name="drop" /><b><Count :to="Math.abs(head.litres)" /> L</b><span class="lbl">{{ head.litres >= 0 ? 'less' : 'more' }} water to flood spots</span></div>
           <div v-if="areaCover" :class="areaCover.now >= areaCover.today ? 'up' : 'down'"><ArcGauge class="gauge" :value="areaCover.now" /><b><Count :to="areaCover.now" :digits="1" />%</b><span class="lbl">canopy (was {{ areaCover.today.toFixed(1) }}%)</span></div>
-          <div><Icon name="park" /><b><Count :to="layoutEff ?? 0" :digits="1" /></b><span class="lbl">effective species</span></div>
+          <div><Icon name="park" /><b><Count :to="areaEff ?? layoutEff ?? 0" :digits="1" /></b><span class="lbl">effective species</span></div>
         </div>
       </section>
 

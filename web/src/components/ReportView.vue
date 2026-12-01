@@ -4,6 +4,7 @@
 import { computed, ref, reactive, watch, onMounted, onBeforeUnmount } from 'vue'
 import { state, areaCover, layoutEff, label, scenario, projectCost, currentLayout, keptReplaced, costs, dataUrl } from '../store.js'
 import { collect } from '../exporter.js'
+import { summary, scopeIsArea } from '../speciesview.js'
 import Icon from './Icon.vue'
 import ArcGauge from './ArcGauge.vue'
 import SlideIcon from './SlideIcon.vue'
@@ -52,7 +53,10 @@ const trees = computed(() => (A.value ? A.value.idx.length + A.value.keptRows.le
 const pal = computed(() => state.meta.palette)
 const colorOf = (sp) => pal.value.find((p) => p.species === sp && p.in_palette)?.color
 const mix = computed(() => {
-  const c = A.value?.counts ?? {}
+  // the replaced positions and the added trees: both are planted by the project (user 1 Dec: an add-only area showed nothing)
+  const c = { ...(A.value?.counts ?? {}) }
+  void state.addedVersion
+  state.added.forEach((t) => { const sp = pal.value[t.species]?.species; if (sp) c[sp] = (c[sp] ?? 0) + 1 })
   const tot = Object.values(c).reduce((a, b) => a + b, 0) || 1
   return Object.entries(c).filter(([, k]) => k > 0).sort((a, b) => b[1] - a[1])
     .map(([s, k]) => ({ s, k, w: (100 * k) / tot, color: colorOf(s) ?? '#999' }))
@@ -462,7 +466,7 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
       </section>
 
       <section v-if="pie">
-        <h2><SlideIcon name="chart-pie" :color="C.tree" />Species planted <span class="muted">{{ layoutEff?.toFixed(1) }} effective species</span></h2>
+        <h2><SlideIcon name="chart-pie" :color="C.tree" />Species planted <span class="muted">{{ (scopeIsArea && summary?.n ? summary.eff : layoutEff)?.toFixed(1) }} effective species in the area</span></h2>
         <svg class="pie" viewBox="0 0 520 244" role="img" aria-label="Species planted, as a donut chart">
           <path v-for="s in pie.slices" :key="s.s" :d="s.d" :fill="s.color" class="slice"><title>{{ s.s }}: {{ s.k }}</title></path>
           <text :x="pie.cx" :y="pie.cy - 2" text-anchor="middle" class="pc">{{ mix.reduce((a, m) => a + m.k, 0) }}</text>
