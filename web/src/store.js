@@ -485,15 +485,17 @@ function areaMetrics(rows, newSums) {
     [m, PROXY[m] ? s0[m] + calibration.value[m].b * (newSums[PROXY[m]] - k[m] * today[PROXY[m]]) : null]))
 }
 
-// The area on its own (Angelos's street-segment scale): today's contribution of the trees it replaces and the change, in
-// absolute units. Today = the calibrated share of those trees (b × scale × potential); change = the site metric minus today.
-function areaLocal(rows, metrics) {
+// The area on its own (Angelos's street-segment scale): today's contribution of ALL the area's street trees (the replaced
+// ones and those it keeps) and the change, in absolute units. Today = the calibrated share of those trees (b × scale ×
+// potential); change = the site metric minus today. User 1 Dec: an area that only adds trees had no base (0 replaced
+// trees), so its gain showed as 0%; the base is now the street as it is today.
+function areaLocal(A, metrics) {
   const s0 = state.meta.scenarios.find((s) => s.id === 'S0_current').metrics
   const k = planeScales()
   const today = { shade_summer: 0, shade_winter: 0, water: 0 }
-  rows.forEach((r) => {
-    for (const key in today) today[key] += r.today[POT_KEY[key]]
-  })
+  const add = (q) => { for (const key in today) today[key] += q[POT_KEY[key]] }
+  A.inPlanes.forEach((i) => add(planePot(i)))
+  A.keptIdx.forEach((j) => add(keptToday(j)))
   return Object.fromEntries(Object.keys(PROXY).filter((m) => s0[m] != null)
     .map((m) => [m, { today: calibration.value[m].b * k[m] * today[PROXY[m]], delta: metrics[m] - s0[m] }]))
 }
@@ -676,7 +678,7 @@ export async function runArea(weights) {
   state.added.forEach((t) => { if (t.species >= 0) for (const key in sums) sums[key] += t.pot[P_[key]][t.species] })
   const counts = Object.fromEntries(pot.species.map((s, j) => [s, lay.filter((x) => x === j).length]))
   const metrics = areaMetrics(rows, sums)
-  Object.assign(A, { weights, layout: lay.slice(0, A.idx.length), keptLayout: lay.slice(A.idx.length), metrics, local: areaLocal(rows, metrics),
+  Object.assign(A, { weights, layout: lay.slice(0, A.idx.length), keptLayout: lay.slice(A.idx.length), metrics, local: areaLocal(A, metrics),
     counts, city: areaCity(rows), ms: res.ms, version: (A.version ?? 0) + 1 })
   state.addedVersion++
   state.scenarioId = AREA
