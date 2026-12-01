@@ -120,6 +120,9 @@ This is what a replacement looks like on the street. Carrer de Piquer, in Poble-
 ## NEW N34 · C. Piquer on the map
 The same street on the map. On the left, the eleven trees removed, mostly Robinia. In the middle, the city's choice: ten Pyrus and one Jacaranda, 12 square-metre-hours of summer shade per tree against 28 before. On the right, the method on the same positions and within the same rules: five Pyrus, four Citrus, one Melia and one Gleditsia, 19 per tree.
 
+## NEW N35 · Felt temperature on the two projects
+Is the extra shade a cooler street here too? Infrared City computed felt temperature on both projects, at the hottest hours of a July day. Blue is where the method is cooler than the city's choice. On Avenida Rio de Janeiro the method is 0.45 degrees cooler near the 22 positions; on Carrer Piquer 0.13 degrees, where both new plantings are still warmer than the trees removed. Both differences are below the gap between two simulation models, so, as in Porta, they confirm the direction, not the size.
+
 ## NEW N7 · How we count diversity
 One objection is diversity: does the method just plant one good species everywhere? To count diversity I use the effective number of species: how many equally common species a mix is worth. Ten species in equal shares are worth ten. Ten species with one at ninety percent are worth fewer than two. The city's announced mix is worth 9.4; what it really planted, 15.6.
 
