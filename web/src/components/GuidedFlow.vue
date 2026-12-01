@@ -316,7 +316,7 @@ const COSTS = [['tree', 'per new tree', 'New pit on a free spot, planting includ
 
       <!-- 7 - compare: city, every number, cost -->
       <section v-else-if="ui.step === 7 && A && head && sub === 0" :key="key" class="card">
-        <p class="say">And against what the city would plant?<InfoTip>The city's mix: the species it actually planted in place of plane trees in recent years, on the same positions.</InfoTip></p>
+        <p class="say">And against what the city would plant?<InfoTip>The city's mix: the species it actually planted in place of plane trees in recent years, on the same positions and on the same added spots.</InfoTip></p>
         <div class="stats">
           <div v-if="head.city != null" :class="head.city >= 0 ? 'up' : 'down'"><Icon name="sun" /><b><Count :to="head.city / 1000" :digits="1" sign />k</b><span class="lbl">m²·h summer shade vs the city's mix</span></div>
           <div v-if="head.cityLitres != null" :class="head.cityLitres >= 0 ? 'up' : 'down'"><Icon name="drop" /><b><Count :to="Math.abs(head.cityLitres)" /> L</b><span class="lbl">{{ head.cityLitres >= 0 ? 'less' : 'more' }} water than the city's mix</span></div>
