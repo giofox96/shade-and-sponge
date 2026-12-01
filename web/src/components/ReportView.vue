@@ -6,6 +6,7 @@ import { state, areaCover, layoutEff, label, scenario, projectCost, currentLayou
 import { collect } from '../exporter.js'
 import Icon from './Icon.vue'
 import ArcGauge from './ArcGauge.vue'
+import SlideIcon from './SlideIcon.vue'
 import PriorityTriangle from './PriorityTriangle.vue'
 import TradeoffChart from './TradeoffChart.vue'
 import SpeciesStats from './SpeciesStats.vue'
@@ -31,6 +32,9 @@ const rows = computed(() => {
 })
 // the versions compared (user 27 Nov: "the three versions, and dynamic": pick which ones the report shows)
 const VERSIONS = [['today', 'Today'], ['tool', 'This project'], ['city', "City's mix"]]
+// the slides' palette (scripts/make_infographics.py): ink, muted, heat, rain, tree, warn
+const C = { ink: '#2A2622', muted: '#665E4F', heat: '#663825', rain: '#283F66', tree: '#3F663E', warn: '#8C6A24' }
+const BAR_ICON = { 'Summer shade': ['sun', C.heat], 'Winter shade': ['snowflake', C.rain], 'Rain held by the crowns': ['cloud-rain', C.rain] }
 const show = reactive({ today: true, tool: true, city: true })
 // bars: today, the tool, the city's mix, for the trees of the area on their own
 const bars = computed(() => {
@@ -298,8 +302,8 @@ const cobenefits = computed(() => {
 const costParts = computed(() => {
   const c = projectCost.value
   if (!c?.known || !c.total) return []
-  return [['New trees', c.n.replace + c.n.add, costs.tree, '#5e8f55'], ['Transplants', c.n.move, costs.move, '#b08a2e'],
-    ['Objects moved', c.n.object, costs.object, '#7A776E']]
+  return [['New trees', c.n.replace + c.n.add, costs.tree, C.tree], ['Transplants', c.n.move, costs.move, C.warn],
+    ['Objects moved', c.n.object, costs.object, C.muted]]
     .filter(([, k, u]) => k && u).map(([l, k, u, color]) => ({ l, k, u, color, v: k * u, w: (100 * k * u) / c.total }))
 })
 
@@ -359,14 +363,14 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
       </div>
 
       <section class="tiles">
-        <div :class="rows.summer.d >= 0 ? 'up' : 'down'"><Icon name="sun" /><b>{{ rows.summer.d >= 0 ? '+' : '−' }}{{ n(rows.summer.p) }}%</b><span>summer shade</span></div>
-        <div :class="rows.winter.d <= 0 ? 'up' : 'down'"><Icon name="sunlow" /><b>{{ rows.winter.d >= 0 ? '+' : '−' }}{{ n(rows.winter.p) }}%</b><span>winter shade</span></div>
-        <div :class="rows.hot.d <= 0 ? 'up' : 'down'"><Icon name="drop" /><b>{{ short(1000 * rows.hot.d) }} L</b><span>{{ rows.hot.d <= 0 ? 'less' : 'more' }} water to flood spots</span></div>
+        <div :class="rows.summer.d >= 0 ? 'up' : 'down'"><SlideIcon name="sun" :color="C.heat" /><b>{{ rows.summer.d >= 0 ? '+' : '−' }}{{ n(rows.summer.p) }}%</b><span>summer shade</span></div>
+        <div :class="rows.winter.d <= 0 ? 'up' : 'down'"><SlideIcon name="snowflake" :color="C.rain" /><b>{{ rows.winter.d >= 0 ? '+' : '−' }}{{ n(rows.winter.p) }}%</b><span>winter shade</span></div>
+        <div :class="rows.hot.d <= 0 ? 'up' : 'down'"><SlideIcon name="droplets" :color="C.rain" /><b>{{ short(1000 * rows.hot.d) }} L</b><span>{{ rows.hot.d <= 0 ? 'less' : 'more' }} water to flood spots</span></div>
         <div v-if="areaCover" :class="areaCover.now >= areaCover.today ? 'up' : 'down'"><ArcGauge class="tg" :value="areaCover.now" /><b>{{ areaCover.now.toFixed(1) }}%</b><span>canopy, was {{ areaCover.today.toFixed(1) }}%</span></div>
       </section>
 
       <section v-if="map">
-        <h2>The area</h2>
+        <h2><SlideIcon name="map-pin" :color="C.warn" />The area</h2>
         <div class="layers noprint" role="group" aria-label="Map layers">
           <label>Under the map <select v-model="layers.under"><option v-for="[v, l] in UNDER" :key="v" :value="v">{{ l }}</option></select></label>
           <label><input v-model="layers.trees" type="checkbox" /> Trees</label>
@@ -400,17 +404,21 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
       </section>
 
       <section>
-        <h2>The versions compared</h2>
+        <h2><SlideIcon name="git-compare" :color="C.muted" />The versions compared</h2>
         <div class="vers noprint" role="group" aria-label="Versions in the report">
           <button v-for="[k, l] in VERSIONS" :key="k" :class="['chip', k, { on: show[k] }]" :aria-pressed="show[k]"
                   :disabled="k === 'city' && !A.city" @click="show[k] = !show[k]">{{ l }}</button>
         </div>
         <div v-for="b in bars" :key="b.name" class="bars">
-          <p class="bname"><b>{{ b.name }}</b> <span class="muted">{{ b.unit }}, {{ b.good }}</span></p>
+          <p class="bname"><SlideIcon v-if="BAR_ICON[b.name]" :name="BAR_ICON[b.name][0]" :color="BAR_ICON[b.name][1]" :size="18" />
+            <b>{{ b.name }}</b> <span class="muted">{{ b.unit }}, {{ b.good }}</span></p>
           <div v-for="[name, v, kind] in b.vals" :key="name" class="bar">
-            <span class="bl">{{ name }}</span>
-            <span class="track"><span :class="['fill', kind]" :style="{ width: (100 * v) / b.max + '%' }"></span></span>
-            <span class="bv">{{ short(v) }}</span>
+            <span class="bl" :class="kind">{{ name }}</span>
+            <span class="track">
+              <span :class="['fill', kind]" :style="{ width: (78 * v) / b.max + '%' }"></span>
+              <b :class="['bv', kind]" :style="{ left: `calc(${(78 * v) / b.max}% + 8px)` }">{{ short(v) }}</b>
+              <span v-if="b.vals[0][2] === 'today'" class="ref" :style="{ left: (78 * b.vals[0][1]) / b.max + '%' }"></span>
+            </span>
           </div>
         </div>
         <p class="small muted">{{ n(-1000 * rows.hot.d) }} litres {{ rows.hot.d <= 0 ? 'less' : 'more' }} water reach the flood hotspots in the
@@ -437,7 +445,7 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
       </section>
 
       <section class="wide">
-        <h2>Priorities and options</h2>
+        <h2><SlideIcon name="sliders-horizontal" :color="C.tree" />Priorities and options</h2>
         <div class="prio">
           <figure class="ro"><PriorityTriangle /><figcaption>The weights this project was optimised with: summer shade, winter sun, runoff</figcaption></figure>
           <figure class="ro"><TradeoffChart /><figcaption>Every layout the tool scored for the whole neighbourhood: summer shade against winter shade</figcaption></figure>
@@ -445,7 +453,7 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
       </section>
 
       <section v-if="areaCover">
-        <h2>Canopy cover</h2>
+        <h2><SlideIcon name="percent" :color="C.tree" />Canopy cover</h2>
         <div class="arcs">
           <figure><ArcGauge :value="areaCover.today" :size="170" /><figcaption><b>{{ areaCover.today.toFixed(1) }}%</b> today</figcaption></figure>
           <figure><ArcGauge :value="areaCover.now" :size="170" /><figcaption><b>{{ areaCover.now.toFixed(1) }}%</b> with this project</figcaption></figure>
@@ -454,7 +462,7 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
       </section>
 
       <section v-if="pie">
-        <h2>Species planted <span class="muted">{{ layoutEff?.toFixed(1) }} effective species</span></h2>
+        <h2><SlideIcon name="chart-pie" :color="C.tree" />Species planted <span class="muted">{{ layoutEff?.toFixed(1) }} effective species</span></h2>
         <svg class="pie" viewBox="0 0 520 244" role="img" aria-label="Species planted, as a donut chart">
           <path v-for="s in pie.slices" :key="s.s" :d="s.d" :fill="s.color" class="slice"><title>{{ s.s }}: {{ s.k }}</title></path>
           <text :x="pie.cx" :y="pie.cy - 2" text-anchor="middle" class="pc">{{ mix.reduce((a, m) => a + m.k, 0) }}</text>
@@ -467,7 +475,7 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
       </section>
 
       <section v-if="planted.length">
-        <h2>The species planted</h2>
+        <h2><SlideIcon name="tree-deciduous" :color="C.tree" />The species planted</h2>
         <ul class="gallery">
           <li v-for="m in planted" :key="m.s">
             <img v-if="m.photo" :src="`./species/${m.photo.file}`" :alt="`${m.s}, photo`" loading="lazy" />
@@ -487,12 +495,12 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
       </section>
 
       <section class="wide">
-        <h2>Tree statistics <span class="muted">the street trees of the area with this project</span></h2>
+        <h2><SlideIcon name="trees" :color="C.tree" />Tree statistics <span class="muted">the street trees of the area with this project</span></h2>
         <SpeciesStats />
       </section>
 
       <section v-if="cobenefits">
-        <h2>Co-benefits <span class="muted">reported, not optimised</span></h2>
+        <h2><SlideIcon name="heart" :color="C.heat" />Co-benefits <span class="muted">reported, not optimised</span></h2>
         <table class="cob">
           <thead><tr><th></th><th v-for="c in cobenefits" :key="c.k">{{ c.l }}</th></tr></thead>
           <tbody>
@@ -507,7 +515,7 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
       </section>
 
       <section v-if="costParts.length">
-        <h2>Cost</h2>
+        <h2><SlideIcon name="euro" :color="C.warn" />Cost</h2>
         <p class="big">€ {{ eur(projectCost.total) }}</p>
         <div class="cbar"><span v-for="c in costParts" :key="c.l" :style="{ width: c.w + '%', background: c.color }" :title="c.l"></span></div>
         <ul class="clist">
@@ -520,7 +528,7 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
       </section>
 
       <section>
-        <h2>Limits</h2>
+        <h2><SlideIcon name="triangle-alert" :color="C.muted" />Limits</h2>
         <p class="small muted">Estimates from single-tree potentials calibrated on full model runs. Heat is a shade proxy, not UTCI; runoff is
           the season-weighted 2-year, 1-hour design storm. New trees are scored at their established size. Validated for Porta (Barcelona).
           Orthophoto © ICGC (CC BY 4.0); barris © Ajuntament de Barcelona (CC BY 4.0).
@@ -537,6 +545,7 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
 .top { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
 h1 { font-size: 30px; margin: 0 0 4px; letter-spacing: -0.02em; }
 h2 { font-size: 16px; margin: 26px 0 8px; }
+h2 :deep(.sicon), .bname :deep(.sicon) { margin-right: 8px; }
 h2 .muted { font-weight: 400; margin-left: 6px; }
 .coords { display: grid; grid-template-columns: auto 1fr; gap: 0 10px; font-size: 12px; margin: 10px 0 0; }
 .coords dt { color: var(--muted); } .coords dd { margin: 0; font-variant-numeric: tabular-nums; }
@@ -549,7 +558,7 @@ figcaption { font-size: 11px; color: var(--muted); text-align: center; }
 .karea { fill: #b22c22; fill-opacity: 0.7; stroke: #b22c22; stroke-width: 1; }
 .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
 .tiles > div { position: relative; background: var(--panel); border-radius: 14px; padding: 14px; }
-.tiles :deep(svg) { position: absolute; top: 12px; right: 12px; width: 20px; height: 20px; opacity: 0.55; }
+.tiles :deep(svg) { position: absolute; top: 12px; right: 12px; width: 22px; height: 22px; }
 .tiles :deep(svg.tg) { width: 40px; height: 25px; opacity: 1; }
 .tiles b { display: block; font-size: 28px; letter-spacing: -0.02em; }
 .tiles span { font-size: 12px; color: var(--muted); }
@@ -575,15 +584,19 @@ figcaption { font-size: 11px; color: var(--muted); text-align: center; }
 .vers { display: flex; gap: 6px; margin-bottom: 10px; }
 .vers .chip { border: 1px solid var(--line); opacity: 0.55; }
 .vers .chip.on { opacity: 1; border-color: currentColor; }
-.vers .today { color: #6f6b61; } .vers .tool { color: var(--good); } .vers .city { color: #8C6A24; }
+.vers .today { color: #2A2622; } .vers .tool { color: #3F663E; } .vers .city { color: #8C6A24; }
 .bars { margin-bottom: 12px; }
 .bname { margin: 0 0 4px; font-size: 14px; }
 .bname .muted { margin-left: 6px; }
-.bar { display: grid; grid-template-columns: 120px 1fr 70px; align-items: center; gap: 10px; font-size: 13px; margin: 3px 0; }
-.track { height: 14px; background: var(--panel); border-radius: 7px; overflow: hidden; }
-.fill { display: block; height: 100%; border-radius: 7px; }
-.fill.today { background: #9a968b; } .fill.tool { background: var(--good); } .fill.city { background: #8C6A24; }
-.bv { text-align: right; font-variant-numeric: tabular-nums; }
+.bar { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 12px; font-size: 13px; margin: 6px 0; }
+.bl { font-weight: 600; } .bl.today { color: #2A2622; } .bl.tool { color: #3F663E; } .bl.city { color: #8C6A24; }
+/* the slides' bar charts: thick rounded bars, the value in bold after the bar, a dashed line at today's value */
+.track { position: relative; height: 22px; }
+.fill { position: absolute; left: 0; top: 0; height: 100%; border-radius: 5px; }
+.fill.today { background: #48423C; } .fill.tool { background: #5B7A57; } .fill.city { background: #B08A3E; }
+.bv { position: absolute; top: 50%; transform: translateY(-50%); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bv.today { color: #2A2622; } .bv.tool { color: #3F663E; } .bv.city { color: #8C6A24; }
+.ref { position: absolute; top: -4px; bottom: -4px; border-left: 1.5px dashed #2A2622; }
 .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
 .plan { width: 100%; height: auto; background: var(--panel); border-radius: 12px; }
 .gallery { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
