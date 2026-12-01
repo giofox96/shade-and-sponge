@@ -36,9 +36,10 @@ const local = computed(() => {
   const A = state.scenarioId === AREA ? state.area : null
   if (!A?.local) return null
   const n = A.idx.length + A.keptRows.length
-  return { n, rows: LOCAL.filter(([k]) => A.local[k]).map(([k, name, unit, sign, own]) => {
+  const added = state.added.filter((t) => t.species >= 0).length   // counted in the area's numbers too (runArea)
+  return { n, added, rows: LOCAL.filter(([k]) => A.local[k]).map(([k, name, unit, sign, own]) => {
     const { today, delta } = A.local[k]
-    return { name, unit, sign, own, today, after: today + delta, delta, pct: own && today ? (100 * delta) / today : null, perTree: n ? (1000 * delta) / n : 0 }
+    return { name, unit, sign, own, today, after: today + delta, delta, pct: own && today ? (100 * delta) / today : null, perTree: n + added ? (1000 * delta) / (n + added) : 0 }
   }) }
 })
 // the headline for a designer: how much less water reaches the flood hotspots in the design storm, in litres
@@ -73,7 +74,7 @@ const winterRange = computed(() => {
     </tbody>
   </table>
   <template v-if="local">
-    <p class="sub">In the project area <span class="u">- its {{ local.n }} replaced trees on their own</span></p>
+    <p class="sub">In the project area <span class="u">- its {{ local.n }} replaced trees{{ local.added ? ` and ${local.added} added trees` : '' }} on their own</span></p>
     <table class="kpi">
       <thead><tr><th></th><th>today</th><th>after</th><th>change</th></tr></thead>
       <tbody>
