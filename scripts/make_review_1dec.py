@@ -180,7 +180,7 @@ def r_plan(s):
                                    ("−0.45 / −0.13 °C", "UTCI, method vs city practice on two past projects "
                                     "(Av. Rio de Janeiro, C. Piquer); below 0.8 °C", TREE)])
     question(s, "Are there other real project areas with a city species plan we could test on? Who could share them?")
-    source(s, "Parcs i Jardins de Barcelona, planned species for Porta (2026); Infrared City; ICGC, LiDAR 2021.")
+    source(s, "Parcs i Jardins de Barcelona, Institut Municipal. Ajuntament de Barcelona, planned species for Porta (2026); Infrared City; ICGC, LiDAR 2021.")
 
 
 def r_scale(s):

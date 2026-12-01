@@ -172,7 +172,7 @@ def n_cityplan(s):
     head(s, "The city's own plan", "513 Porta planes the city plans to change, at the same diversity")
     pic_h(s, "porta_cityplan_species", M, 1.45, 4.9, 7.3)
     results_panel(s, [("sun", "Summer shade", 98.2, 101.4, HEAT), ("snowflake", "Winter shade", 104.4, 98.1, RAIN)], "City plan")
-    source(s, "Parcs i Jardins, planned species for Porta (2026); ICGC, LiDAR 2021; " + BCN)
+    source(s, "Parcs i Jardins de Barcelona, Institut Municipal. Ajuntament de Barcelona, plan for Porta (2026); ICGC, LiDAR 2021; Pla director de l'arbrat 2017–2037.")
 
 
 def n_backtest(s):
@@ -308,7 +308,7 @@ def n_contribution(s):
         text(s, M + 0.25, y, 1.9, 0.85, t, 17, c, True, anchor=MSO_ANCHOR.MIDDLE)
         text(s, M + 2.2, y, 4.8, 0.85, res, 14, INK, anchor=MSO_ANCHOR.MIDDLE)
         text(s, M + 7.2, y, W - 2 * M - 7.4, 0.85, mean, 14, INK, True, anchor=MSO_ANCHOR.MIDDLE)
-    source(s, "ICGC, LiDAR 2021; Open Data BCN, arbrat viari 2018–2026; Parcs i Jardins (2026); Ajuntament de Mataró; Comune di Firenze.")
+    source(s, "ICGC, LiDAR 2021; Open Data BCN, arbrat viari 2018–2026; Parcs i Jardins de Barcelona, Institut Municipal (2026); Ajuntament de Mataró; Comune di Firenze.")
 
 
 def n_context_maps(s):
