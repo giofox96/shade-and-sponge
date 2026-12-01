@@ -623,6 +623,37 @@ def n_vision(s):
     text(s, M, 6.2, W - 2 * M, 0.5, "Same core, more layers: each one becomes a new input or a new objective for the optimiser.", 16, INK, True)
 
 
+def n_why_replace(s):
+    """Why a tree is replaced (Giovanni 1 Dec: recovered from the 17 Nov methodology deck, make_deck_method_17nov.why_replace).
+    Order: Parcs i Jardins 2004 §2.4.2 and Pla de gestió 2005 §3.4.2; shares from replacement_clusters.py (35 inventories)."""
+    head(s, "Why a tree is replaced", "The city's own order: street works come last, and most trees are replaced one by one")
+    cw = (W - 2 * M - 2 * 0.35) / 3
+    x = [M + k * (cw + 0.35) for k in range(3)]
+    for k, (hd, c) in enumerate((("The city's order (plane, elm)", INK), ("What the city did, 2018–2026", TREE),
+                                 ("So the tool", WARN))):
+        box(s, x[k], 1.55, cw, 4.75, tint(c, 0.08))
+        text(s, x[k] + 0.3, 1.72, cw - 0.6, 0.5, hd, 16, c, True)
+    for k, o in enumerate(["Road-safety problems", "Dead", "Unrecoverable or declining", "To unify a stretch",
+                           "Street works"]):
+        y, last = 2.35 + k * 0.68, k == 4
+        box(s, x[0] + 0.3, y, cw - 0.6, 0.55, tint(HEAT, 0.18) if last else "#FFFFFF", line=HEAT if last else None)
+        text(s, x[0] + 0.45, y + 0.1, cw - 0.9, 0.4, [[(f"{k + 1}  ", {"bold": True, "color": HEAT if last else MUTED}),
+                                                       (o, {"bold": last})]], 14, INK)
+    text(s, x[0] + 0.3, 5.75, cw - 0.6, 0.5, "A project is an occasion to replace a tree that already qualifies.", 13, MUTED)
+    for k, (big, small) in enumerate((("46.8%", "of 10,976 replacements stand alone"),
+                                      ("8.1%", "in groups of ten or more: 57 groups in 8.5 years"),
+                                      ("53%", "of the trees around those groups are kept (median, an upper bound)"))):
+        y = 2.35 + k * 1.2
+        text(s, x[1] + 0.3, y, cw - 0.6, 0.6, big, 32, TREE, True)
+        text(s, x[1] + 0.3, y + 0.6, cw - 0.6, 0.5, small, 14, INK)
+    text(s, x[2] + 0.3, 2.35, cw - 0.6, 3.6,
+         [[("Takes the trees that must go as an input: ", {"bold": True}), ("it does not choose them.", {})],
+          [("Each tree: ", {"bold": True}), ("keep (default), move, replace; plus new trees in free spots.", {})],
+          [("“Replace all” ", {"bold": True}), ("is the worst case, not the rule.", {})]], 15, INK)
+    source(s, "Parcs i Jardins, Arbrat viari: selecció d'espècies (rev. 2004) §2.4.2; Pla de gestió de l'arbrat viari de Barcelona "
+              "(2005) §3.4.2; Open Data BCN, 35 quarterly street-tree inventories 2018–2026.")
+
+
 def n_piquer(s):
     """Before/after Street View of a documented works group (Giovanni 1 Dec: public deck). Group 4506, C. Piquer, el Poble-sec,
     11 positions, Robinia -> Pyrus (backtest_works_sources.csv, Betevé 3 Mar 2022). Shares = summer shade of the new trees as %
@@ -687,6 +718,7 @@ SLIDES = [
     (n_city, "Then the whole city: every plane in 67 barris replaced, with one fifteen percent cap for the city. With the balanced layout, as in Porta, the method keeps 90% of today's summer shade, against 81% for the city's practice and 83% for its announced mix, and wins in 64 of 67 barris. It uses fewer effective species, 5.1 against 6.3, and casts 5% more winter shade than today. Same replacements, same cost, 7 to 42 million euros; every ten million buys about six hectares more summer shade than the city's practice. Watering and the value of the trees cut are not included."),
     (n_piquer, "Before and after on a real street project."),
     (n_utci_sure, "How sure are the degrees?"),
+    (n_why_replace, "Why a tree is replaced."),
 ]
 
 
@@ -696,7 +728,7 @@ def divider(s, title):
 
 
 # Narrative order (26 Nov, after Giovanni's review). NEW N1-N22 = SLIDES above; OLD M1-M15 = midterm; OLD B1-B9 = midterm backup.
-ORDER = ["OLD M1", "NEW N15", "NEW N16",                                   # problem: replacements one by one, crowns differ
+ORDER = ["OLD M1", "NEW N15", "NEW N33", "NEW N16",                                   # problem: replacements one by one, crowns differ
          "§The gap", "OLD M4",
          "§The question", "NEW N1", "OLD M6", "NEW N12",                    # question, what is fixed/free, who decides
          "§The method", "OLD M7", "NEW N17", "NEW N18",                     # overview, then the study area (30 Nov: moved here)

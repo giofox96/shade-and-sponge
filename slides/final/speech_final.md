@@ -12,6 +12,9 @@ Good afternoon. My thesis is called Shade and Sponge. It starts from a sentence 
 ## NEW N15 · Context: replacing trees one at a time
 First, the problem. Barcelona replaced almost eleven thousand street trees between 2018 and 2026; each dot on the first map is one of them. Most were replaced one at a time. The city's tree master plan caps any species at fifteen percent, and the plane tree, at twenty-nine percent of street trees, is above that cap in most neighbourhoods. So planes will be replaced. But the plan says how much of each species, not which species where. And the canopy gap is real: Porta, my study area, has twenty percent canopy against a target of thirty.
 
+## NEW N33 · Why a tree is replaced
+Why is a tree replaced at all? The city's own documents give an order for replacing a plane or an elm: road safety first, then dead trees, trees that cannot recover, unifying a stretch, and street works last. A project is an occasion to replace a tree that already qualifies. The inventory agrees: of almost eleven thousand replacements since 2018, almost half stand alone, and only eight percent come in groups of ten or more. So the tool does not decide which trees go. It takes them as an input, keeps every other tree by default, and chooses what comes next.
+
 ## NEW N16 · Same trunk, different crowns
 Why does the choice matter? Because at the same trunk size, the thirty species the city can plant cast very different shade. Each circle is a species' crown at the plane's trunk size; the dashed circle is today's median plane. Some crowns are much larger, some much smaller, some are evergreen. Every replacement is a choice between these, and today that choice is not measured for heat or for rain.
 
