@@ -654,6 +654,15 @@ def n_why_replace(s):
               "(2005) §3.4.2; Open Data BCN, 35 quarterly street-tree inventories 2018–2026.")
 
 
+def n_piquer_map(s):
+    """C. Piquer on the map (Giovanni 1 Dec): group 4506, removed / city / method (balanced), area_map() in make_backtest_deck.py.
+    Per tree 28 / 12 / 19 m2h summer shade = 44% and 67% of the removed trees (backtest_works_guide_capsmall.csv)."""
+    head(s, "C. Piquer on the map", "The same 11 positions: what was removed, what the city planted, what the method picks")
+    R.picture(s, ROOT / "slides/fig_backtest/map_piquer.png", M, 1.4, W - 2 * M, crop_top=0)
+    source(s, "Buildings: Ajuntament de Barcelona, Mapa base topogràfic 1:1000. Trees: Open Data BCN, arbrat viari; crowns at equal "
+              "trunk size from ICGC, LiDAR 2021. Grey = trees kept.")
+
+
 def n_piquer(s):
     """Before/after Street View of a documented works group (Giovanni 1 Dec: public deck). Group 4506, C. Piquer, el Poble-sec,
     11 positions, Robinia -> Pyrus (backtest_works_sources.csv, Betevé 3 Mar 2022). Shares = summer shade of the new trees as %
@@ -719,6 +728,7 @@ SLIDES = [
     (n_piquer, "Before and after on a real street project."),
     (n_utci_sure, "How sure are the degrees?"),
     (n_why_replace, "Why a tree is replaced."),
+    (n_piquer_map, "The same street on the map."),
 ]
 
 
@@ -736,7 +746,7 @@ ORDER = ["OLD M1", "NEW N15", "NEW N33", "NEW N16",                             
          "OLD M9", "NEW N20", "NEW N24",                                    # rules, spots
          "NEW N2", "NEW N26", "NEW N25", "OLD M11", "OLD M12", "OLD B1",    # heat, runoff, flow map, bucket, hill, triangle
          "NEW N3", "NEW N21",                                               # scenarios, city practice
-         "§Results", "NEW N4", "NEW N5", "NEW N29", "NEW N32", "NEW N6", "OLD B8", "NEW N31",     # Porta, city plan, UTCI, back-test, Rio de Janeiro
+         "§Results", "NEW N4", "NEW N5", "NEW N29", "NEW N32", "NEW N6", "OLD B8", "NEW N31", "NEW N34",     # Porta, city plan, UTCI, back-test, Rio de Janeiro
          "NEW N7", "NEW N8", "NEW N27",                                     # diversity explained, its cost, co-benefits
          "NEW N30", "OLD B5", "NEW N9", "NEW N28",                          # whole city, Mataró (why, result), Florence
          "§In practice", "NEW N10", "NEW N11",                              # cost, 10 M€

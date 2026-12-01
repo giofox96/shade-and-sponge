@@ -432,6 +432,7 @@ def build():
     rest = r[(r.group != home.group) & DOC]               # examples only from groups with documented works
     best, worst = rest.sort_values("gain").iloc[-1], rest.sort_values(["gain", "n"], ascending=[True, False]).iloc[0]
     ex = [("home", home), ("best", best), ("worst", worst)]
+    area_map(r[r.group == 4506].iloc[0], "map_piquer.png")   # C. Piquer, the Street View pair in the final deck (Giovanni 1 Dec)
     for k, row in ex:
         area_map(row, f"map_{k}.png")
         SAY[f"map_{k}"] = (f"{row.label}: a street pedestrianised in 2018-19, so a new planting, not a replacement: before the works "

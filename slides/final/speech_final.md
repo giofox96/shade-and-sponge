@@ -117,6 +117,9 @@ One of them, in Porta: Avinguda Rio de Janeiro. Twenty-two poplars were removed 
 ## NEW N31 · Before and after: C. Piquer
 This is what a replacement looks like on the street. Carrer de Piquer, in Poble-sec, rebuilt in 2022. Before, mature trees with crowns up to the first-floor balconies. After, one row of young pears, a small species, as the guide allows on this sidewalk. On the same eleven positions, the city's new trees give 44% of the removed trees' summer shade; the method's choice gives 67%.
 
+## NEW N34 · C. Piquer on the map
+The same street on the map. On the left, the eleven trees removed, mostly Robinia. In the middle, the city's choice: ten Pyrus and one Jacaranda, 12 square-metre-hours of summer shade per tree against 28 before. On the right, the method on the same positions and within the same rules: five Pyrus, four Citrus, one Melia and one Gleditsia, 19 per tree.
+
 ## NEW N7 · How we count diversity
 One objection is diversity: does the method just plant one good species everywhere? To count diversity I use the effective number of species: how many equally common species a mix is worth. Ten species in equal shares are worth ten. Ten species with one at ninety percent are worth fewer than two. The city's announced mix is worth 9.4; what it really planted, 15.6.
 
