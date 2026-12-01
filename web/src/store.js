@@ -557,7 +557,7 @@ async function applyArea(poly, keep = {}) {
   state.addMsg = 'Loading the site grid…'
   await ensureGrid()
   Object.assign(state, { drawing: false, editing: false, draft: [], addMsg: null })
-  state.area = { poly, inPlanes, keptIdx, spotIdx, all: !!keep.all || !inPlanes.length, weights: keep.weights ?? weightsNow(), layout: [],
+  state.area = { poly, inPlanes, keptIdx, spotIdx, all: !!keep.all || !inPlanes.length, none: !!keep.none, weights: keep.weights ?? weightsNow(), layout: [],
     keptLayout: [], metrics: null, counts: {}, edited: !!keep.weights }
   areaSets(state.area)
   await runArea(state.area.weights)
@@ -567,8 +567,10 @@ async function applyArea(poly, keep = {}) {
 // or when marked Replace or Move. A moved tree is scored as replaced at its position (where it goes is not modelled).
 function areaSets(A) {
   const act = (key) => state.schedule.trees[key]?.action
-  A.idx = A.inPlanes.filter((i) => act(state.trees.positions.tree_id[i]) !== 'keep')
-  A.keptRows = A.keptIdx.filter((k) => (A.all ? act(`k${k}`) !== 'keep' : ['replace', 'move'].includes(act(`k${k}`))))
+  const chosen = (key) => ['replace', 'move'].includes(act(key))
+  // "replace nothing" (user 1 Dec): every tree stays unless the table says Replace or Move; new trees can still be added
+  A.idx = A.inPlanes.filter((i) => (A.none ? chosen(state.trees.positions.tree_id[i]) : act(state.trees.positions.tree_id[i]) !== 'keep'))
+  A.keptRows = A.keptIdx.filter((k) => (A.all && !A.none ? act(`k${k}`) !== 'keep' : chosen(`k${k}`)))
 }
 
 // Edit the project area: drag corners, click a midpoint to add a corner, right-click a corner to remove it
@@ -578,15 +580,15 @@ export function startEditArea() {
 }
 export async function finishEditArea() {
   if (state.draft.length < 3) return void (state.addMsg = 'An area needs at least three corners.')
-  await applyArea(state.draft, { all: state.area.all, weights: state.area.weights })
+  await applyArea(state.draft, { all: state.area.all, none: state.area.none, weights: state.area.weights })
 }
 export function cancelEditArea() {
   Object.assign(state, { editing: false, draft: [], addMsg: null })
 }
 
 // "Replace all trees": the other street trees in the area become decision rows too
-export async function setAreaAll(on) {
-  state.area.all = on
+export async function setAreaAll(on, none = false) {
+  Object.assign(state.area, { all: on, none })
   areaSets(state.area)
   await runArea(state.area.weights)
 }
@@ -652,7 +654,9 @@ export async function runArea(weights) {
   for (const k of ['shade_summer', 'shade_winter', 'water']) sub[k] = rows.map((r) => r[k])
   state.busy = true
   state.liveError = null
-  const res = await optimise(sub, weights, { share: state.share, exclude: state.exclude, minEff: state.minEff, extra: state.added })
+  // nothing replaced and nothing added ("None" + "Nowhere"): today's trees, no optimisation to run
+  const res = rows.length || state.added.length
+    ? await optimise(sub, weights, { share: state.share, exclude: state.exclude, minEff: state.minEff, extra: state.added }) : { layout: [] }
   state.busy = false
   if (res.error) return void (state.liveError = res.error)
   res.layout.slice(rows.length).forEach((j, k) => Object.assign(state.added[k], { species: j, auto: true }))
@@ -661,6 +665,9 @@ export async function runArea(weights) {
   lay.forEach((j, r) => {
     for (const key in sums) sums[key] += rows[r][key][j]
   })
+  // the added trees count too (an area that only adds trees changed nothing before)
+  const P_ = { shade_summer: 'summer', shade_winter: 'winter', water: 'water' }
+  state.added.forEach((t) => { if (t.species >= 0) for (const key in sums) sums[key] += t.pot[P_[key]][t.species] })
   const counts = Object.fromEntries(pot.species.map((s, j) => [s, lay.filter((x) => x === j).length]))
   const metrics = areaMetrics(rows, sums)
   Object.assign(A, { weights, layout: lay.slice(0, A.idx.length), keptLayout: lay.slice(A.idx.length), metrics, local: areaLocal(rows, metrics),
@@ -717,7 +724,7 @@ export function configJson() {
   return JSON.stringify({ tool: 'shade-and-sponge', version: 1, site: state.site, saved: new Date().toISOString(),
     schedule: state.schedule, rules: { share: state.share, exclude: state.exclude, minEff: state.minEff },
     weights: scenario.value?.weights ?? null, scenarioId: state.scenarioId,
-    area: A ? { poly: A.poly, all: A.all, weights: A.weights } : null,
+    area: A ? { poly: A.poly, all: A.all, none: A.none, weights: A.weights } : null,
     added: state.added.map((t) => ({ lon: t.lon, lat: t.lat, spot: t.spot ?? null, species: state.meta.palette[t.species]?.species ?? null, auto: t.auto })),
   }, null, 1)
 }
@@ -753,7 +760,7 @@ export async function loadConfig(cfg) {
     }
     state.addedVersion++
     state.selected = null
-    if (cfg.area) await applyArea(cfg.area.poly, { all: cfg.area.all, weights: cfg.area.weights })
+    if (cfg.area) await applyArea(cfg.area.poly, { all: cfg.area.all, none: cfg.area.none, weights: cfg.area.weights })
     else if (cfg.scenarioId === LIVE && cfg.weights) await runLive(cfg.weights)
     else if (state.trees.layouts[cfg.scenarioId]) state.scenarioId = cfg.scenarioId
   } finally {
