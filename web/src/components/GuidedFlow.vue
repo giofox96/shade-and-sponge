@@ -150,8 +150,11 @@ const head = computed(() => {
 const LEGEND = [['Deciduous', 'Bare in winter', '#b08a2e'], ['Evergreen', 'Green all year', '#5e8f55'], ['Semi-deciduous', 'Loses part of its leaves', '#a3a35a']]
 // the spot discs as drawn on the map (MapView 'spots' and 'spot-centres')
 const SPOT_SIZES = [['Small spot', 'Room for a small tree', '#a8d66e'], ['Medium spot', 'Room for a medium tree', '#5caa32'], ['Large spot', 'Room for a large tree', '#286e14']]
-const SPOT_DOTS = [['White centre', 'Free: plant it', '#ffffff'], ['Amber centre', 'A sign, lamp or bollard to move first', '#eb961e'],
-  ['Orange centre', 'A buried service under the pit', '#e67814'], ['Red centre', 'Blocked: no tree here', '#b22c22']]
+// the centre dot = the spot's class (scripts/porta_spot_classes.py): objects within 3 m of the pit (1 m for bollards)
+const SPOT_DOTS = [['White centre', 'Free: nothing in the way, plant it', '#ffffff'],
+  ['Amber centre', 'A street sign, lamp, bollard, crossing or bus stop close by: the project can move it (check on site)', '#eb961e'],
+  ['Orange centre', 'A buried service under the pit (synthetic layer in this version)', '#e67814'],
+  ['Red centre', 'Blocked: a traffic light or a garage entrance close by. Moving them means changing the traffic or private property', '#b22c22']]
 
 // a number that counts up to its value when it appears or changes
 const Count = {
@@ -242,6 +245,7 @@ const COSTS = [['tree', 'per new tree', 'New pit on a free spot, planting includ
         <ul class="legend">
           <li v-for="[k, txt, c] in SPOT_SIZES" :key="k"><span class="sw disc" :style="{ background: c }"><i></i></span><div><b>{{ k }}</b><small>{{ txt }}</small></div></li>
         </ul>
+        <p class="lgh">Conditioned spots</p>
         <ul class="legend">
           <li v-for="[k, txt, c] in SPOT_DOTS" :key="k"><span class="sw disc" style="background: #5caa32"><i :style="{ background: c }"></i></span><div><b>{{ k }}</b><small>{{ txt }}</small></div></li>
         </ul>
