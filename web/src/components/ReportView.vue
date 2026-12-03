@@ -536,8 +536,9 @@ figcaption { font-size: 11px; color: var(--muted); text-align: center; }
 .bld.onorto { fill: none; stroke: rgba(255, 255, 255, 0.7); }
 .edge { fill: none; stroke: #8d887c; stroke-width: 0.7; vector-effect: non-scaling-stroke; } .edge.kerb { stroke: #b9b4a8; }
 .area { fill: none; stroke: #283f66; stroke-width: 2; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
-.tree { fill-opacity: 0.85; stroke: rgba(0, 0, 0, 0.35); stroke-width: 0.6; vector-effect: non-scaling-stroke; }
-.tree.old { fill-opacity: 0.7; } .tree.ring { stroke: #2a2622; stroke-width: 1.6; }
+/* see-through crowns so the OpenStreetMap streets underneath stay readable (user 1 Dec) */
+.tree { fill-opacity: 0.5; stroke: rgba(0, 0, 0, 0.45); stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+.tree.old { fill-opacity: 0.35; } .tree.ring { stroke: #2a2622; stroke-width: 1.6; }
 .scale rect { fill: #2a2622; } .scale rect.w { fill: #fff; stroke: #2a2622; stroke-width: 0.5; }
 .scale text { font-size: 9px; fill: #2a2622; }
 .legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 6px 0 0; color: var(--muted); }
