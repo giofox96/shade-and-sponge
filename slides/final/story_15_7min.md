@@ -1,0 +1,126 @@
+# Shade and Sponge: the story (15 and 7 minutes)
+
+*Draft of 6 Dec 2026, built on the agreed outline (`scaletta_15_7min`, v2). The talk text is in English. The assessment of the narrative logic is in Italian, at the end.*
+
+*Numbers are taken from the current result files (Porta: run of 27 Nov after the needle fix). `thesis/results_numbers.md` still has the 26 Nov values for Porta (106.7% vs 99.0%) and has to be updated to 103.2% vs 97.6%.*
+
+---
+
+## Version 15 minutes (about 1,850 words of talk + 1 minute of demo)
+
+### 1. Hook (0:30)
+Between 2018 and 2026, Barcelona replaced 10,976 street trees. Each one was a choice that will shape a street for decades: how much shade it gets, how much rain it holds. Today, nobody measures that choice. What if every replacement were the best one possible?
+
+### 2. Problem: one tree at a time (0:45)
+The city does not replace trees street by street. Almost half of the replacements, 47%, are a single tree on its own: one tree dies or a works project removes it, and a new one goes in the same pit. So the real decision in Barcelona is small and constant: which species goes into this pit, here, now.
+
+### 3. Problem: same trunk, different shade (0:45)
+And that choice matters. Here are trees with the same trunk size, from the city's own LiDAR scan. Same pit, same age, and yet some crowns cast twice the shade of others. The species decides how cool the sidewalk will be.
+
+### 4. The gap (0:45)
+Barcelona has a tree master plan, and it is a good one. It says how much of each species the city may have: no species above 15%, for pests, climate and diversity. But it does not say which species goes where. And it measures neither heat nor rainwater. So a designer who must replace a tree has rules, but no way to compare options.
+
+### 5. Question and hypotheses (1:00)
+So my question is: when a street project must replace trees, can a method choose the species and positions, inside the city's own rules, so that the street gets cooler and holds more rain, or at least does not get worse, than what the city does today?
+Two hypotheses. One: the method is never worse than the city's practice, and better on summer shade. Two: the best species for heat and the best species for rain are different ones, so the method has to trade one against the other.
+
+### 6. The method (1:00)
+The method works in four steps. First, it reads the street: every tree, every pit, every free spot, the sidewalks, the buildings, the slope, from open data and LiDAR. Second, it checks the city's rules for each spot: sidewalk width, distance from lamps, signs and crossings. Third, it scores every species in every spot: how much summer shade it gives, how much winter sun it takes, how much rain it holds. Fourth, an exact optimiser, HiGHS, picks the best combination in one solve, never breaking the 15% cap. It does not guess and it does not try at random: it finds the best answer.
+
+### 7. The menu: 30 species (0:45)
+The method chooses from 30 species, all of them already planted in Barcelona's streets, all of them allowed by the city. Each has a measured crown: height, width and leaf density, taken from the trees the city already has.
+
+### 8. What it measures (0:45)
+It measures two things. Heat: for every hour of a hot afternoon, where the sun hits the sidewalk and how much of it each crown stops. Summer shade is a gain; winter shade is a cost, because in winter people want the sun. And rain: how much water each crown holds and where the rest flows. For rain, the rule is simple: never make it worse.
+
+### 9. Who do we compare with? (1:00)
+Now the hardest part was not the method. It was the question: better than what? Barcelona does not publish a rule that says which species replaces which. So the comparison grew with the data I found.
+First, a replacement table from 2004 for Nou Barris: too old, and Porta mostly does not follow it.
+Then, in October, the mix the city announced: scenario S1a.
+Then, in November, what the city really plants, rebuilt from its own tree inventory: scenario S1b, city practice.
+And finally, at the end of November, the city's own plan, tree by tree, for Porta: scenario S1c.
+Every result I show you says which of these it is compared with.
+
+### 10. Fix 1: the announced mix (0:45)
+I tested the method in Porta, a neighbourhood of Nou Barris where 832 plane trees will have to be replaced. Against the announced mix, the method wins: 103% of today's summer shade, against 98%. But an announcement is not what happens in the street.
+
+### 11. Fix 2: what the city really does (0:45)
+So I rebuilt what the city really plants. From the inventory, 1,444 plane trees replaced between 2018 and 2026, and the species that took their place. That is city practice. Against it, the method still wins: 103% of today's summer shade, against 98%. More shade in summer, and more sun in winter: 98% of today's winter shade, against 106%. And the rain stays the same.
+
+### 12. Fix 3: the city's own plan (0:45)
+Then Parcs i Jardins shared the plan they have for Porta: the species planned for every tree. Five hundred and thirteen planes change. On exactly those trees, at exactly the same diversity, the method gives 101% of today's summer shade. The city's plan gives 98%.
+
+### 13. Fix 4: real projects (1:00)
+But Porta is one place. So I went back in time. Twenty-six real projects where the city replaced trees, and I asked: what would the method have chosen there? It wins in 23 of 26. Here is one of them, Avenida Rio de Janeiro. Infrared City, a microclimate simulator, shows the street with the method's trees is cooler for people walking there than with the city's: almost half a degree.
+
+### 14. Demo (1:00)
+*[Recorded demo, preloaded area: draw the project, see the species, see the gain.]*
+
+### 15. The whole city (0:45)
+Then the whole city. Every plane tree in 67 neighbourhoods, almost 40,000 trees, one 15% cap for all of Barcelona. The method keeps 90% of today's summer shade, the city's practice 81%. It wins in 64 of 67 neighbourhoods.
+
+### 16. Beyond Barcelona (0:45)
+Does it only work in Barcelona? I took it to Mataró, with its own LiDAR: it wins on 6 of 6 streets. And to Florence, a different country, different rules: it wins on 10 of 10 sites, 92% of today's summer shade against 74% for Barcelona's practice.
+
+### 17. Is more shade really cooler? (0:45)
+Shade is not temperature. So I checked Porta with Infrared City, which computes how hot it feels to a person. The method's street is cooler than the city's practice, and cooler than the city's own plan. The differences are small, a few tenths of a degree, and different simulation models disagree by more than that. So this confirms the direction, not the size.
+
+### 18. Back to the question (0:45)
+So, can a method choose better trees inside the city's rules? Yes. It beats what the city announces, what it really does, and what it plans, in Porta, in 23 of 26 real projects, in 64 of 67 neighbourhoods, and in two other cities. Hypothesis one holds.
+Hypothesis two surprised me: the best tree for heat and the best tree for rain are the same tree, a big dense crown. The real trade-off is another one: summer shade against winter sun. And that is the trade-off the method lets the designer choose.
+
+### 19. Honest limits (0:30)
+Three limits. The new trees are young, so on the first day every option, mine included, is a little hotter than today's adult planes. At city scale, my balanced layout gives 5% more winter shade than today; a layout that keeps winter at today's level exists, and costs one point of summer shade. And in Florence and Mataró, I borrowed Barcelona's crowns for the new species.
+
+### 20. What it buys (0:30)
+And the best part: it costs nothing extra. The method changes the species, not the works. With ten million euros, about 8,500 replacements, the city would get about six more hectares of shade on summer afternoons, for the same money. And every year, as the trees grow, that gain grows with them. Thank you.
+
+---
+
+## Version 7 minutes (about 780 words of talk + 1 minute of demo)
+
+### 1. Hook (0:30)
+Between 2018 and 2026, Barcelona replaced 10,976 street trees, each a choice that shapes a street for decades. Nobody measures that choice. What if every one were the best possible?
+
+### 2. Problem (0:30)
+Almost half of these replacements are one tree on its own. The city's master plan says how much of each species it may have, but not which species goes where, and it measures neither heat nor rain.
+
+### 3. Question (0:30)
+So: can a method choose the species and positions, inside the city's own rules, so that streets get cooler and hold more rain, or at least no worse, than the city does today? My hypothesis: yes, never worse than the city's practice, and better on summer shade.
+
+### 4. Method (0:45)
+The method reads the street from open data and LiDAR, checks the city's rules for every spot, scores 30 allowed species in each spot for summer shade, winter sun and rain, and an exact optimiser picks the best combination in one solve, never breaking the city's 15% cap.
+
+### 5. Better than what? (0:45)
+The hard part was the comparison: Barcelona publishes no rule for which species replaces which. So the comparison grew with the data: first the mix the city announces, then what the city really plants, rebuilt from 1,444 replacements, and finally the city's own plan for Porta, tree by tree.
+
+### 6. Porta (0:45)
+In Porta, 832 plane trees to replace. The method gives 103% of today's summer shade; what the city really plants gives 98%. On the 513 trees of the city's own plan, 101% against 98%. Same rain, more winter sun.
+
+### 7. Demo (1:00)
+*[Recorded demo.]*
+
+### 8. It works everywhere (0:45)
+It wins in 23 of 26 real past projects, in 64 of 67 Barcelona neighbourhoods, on 6 of 6 streets in Mataró and on 10 of 10 sites in Florence, always against what the city really does.
+
+### 9. Answer (0:30)
+So, yes. The method chooses better trees inside the city's own rules. And one surprise: the best tree for heat is also the best for rain; the real choice is summer shade against winter sun.
+
+### 10. Close (0:15)
+Same works, same money, more shade, and it grows every year with the trees. Thank you.
+
+---
+
+## Valutazione della logica narrativa
+
+**In sintesi: la progressione regge.** L'arco problema, domanda, metodo, "contro chi?", poi quattro fix, scala, risposta è chiaro, e gli scenari funzionano davvero come "difficoltà → fix → risultato". Ho trovato cinque punti da sistemare. Per ognuno dico cosa propongo.
+
+1. **Infrared arriva troppo tardi (slide 17).** "Più ombra vuol dire più fresco?" è il dubbio che il pubblico ha subito dopo il primo risultato di Porta. Messo dopo Mataró e Firenze sembra un'aggiunta. **Proposta:** spostarlo subito dopo S1c (slide 12). Così la storia di Porta si chiude intera (S1a, S1b, S1c, sentito davvero) prima di uscire da Porta. Il back-test con Rio, che usa la stessa misura, diventa allora la naturale continuazione.
+2. **Fix 1 (S1a) e Fix 2 (S1b) danno lo stesso numero, 98%.** Contro il mix annunciato la città fa 98,3%, con la pratica 97,6%: a voce sembrano uguali e la "svolta" di Fix 2 perde forza. **Proposta:** in Fix 2 la svolta non è il numero ma il fatto che il confronto ora è con quello che la città fa davvero. Lo dico così ("the result holds against reality"), e aggiungo il dato che cambia davvero, l'inverno (106%). In alternativa unisco 10 e 11 in una slide e risparmio 45 secondi.
+3. **H2 non è confermata.** Angelos ha detto che le ipotesi si possono rivedere. Nel testo l'ho usata come colpo di scena ("hypothesis two surprised me"). Funziona bene in un talk e resta onesto, ma va deciso con te: tenerla come sorpresa, oppure riformulare H2 come "il trade-off vero è estate contro inverno" (decisione D2 del feedback).
+4. **Non chiudere sui limiti.** Nella scaletta i limiti erano l'ultima slide. Per un talk che "vende" è meglio chiudere sull'impatto. **Già fatto nel testo:** limiti (19) prima, poi il budget (20) come chiusura con il "thank you".
+5. **La demo a metà (slide 14) spezza la serie dei fix**, ma dà una pausa e mostra lo strumento subito dopo che il pubblico ha capito cosa fa. La tengo lì. Alternativa: subito dopo il metodo (slide 8), se vuoi che si veda prima dei risultati.
+
+**Durate.** Il 15 minuti ha circa 1.850 parole: a un ritmo tranquillo (130 al minuto) sono 14 minuti, più la demo, quindi siamo al limite. Se alle prove sfora, il primo taglio è unire 10 e 11. Il 7 minuti ha circa 780 parole, cioè 6 minuti più la demo.
+
+**Numeri.** Uso tutti quelli attuali. Porta: 103,2% metodo, 97,6% pratica, 98,3% mix annunciato. Tutta la città: 64 di 67. Budget: 8.500 sostituzioni.
