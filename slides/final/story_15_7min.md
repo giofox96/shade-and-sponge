@@ -50,29 +50,32 @@ So I rebuilt what the city really plants. From the inventory, 1,444 plane trees 
 ### 12. Fix 3: the city's own plan (0:45)
 Then Parcs i Jardins shared the plan they have for Porta: the species planned for every tree. Five hundred and thirteen planes change. On exactly those trees, at exactly the same diversity, the method gives 101% of today's summer shade. The city's plan gives 98%.
 
-### 13. Fix 4: real projects (1:00)
-But Porta is one place. So I went back in time. Twenty-six real projects where the city replaced trees, and I asked: what would the method have chosen there? It wins in 23 of 26. Here is one of them, Avenida Rio de Janeiro. Infrared City, a microclimate simulator, shows the street with the method's trees is cooler for people walking there than with the city's: almost half a degree.
-
-### 14. Demo (1:00)
-*[Recorded demo, preloaded area: draw the project, see the species, see the gain.]*
-
-### 15. The whole city (0:45)
-Then the whole city. Every plane tree in 67 neighbourhoods, almost 40,000 trees, one 15% cap for all of Barcelona. The method keeps 90% of today's summer shade, the city's practice 81%. It wins in 64 of 67 neighbourhoods.
-
-### 16. Beyond Barcelona (0:45)
-Does it only work in Barcelona? I took it to Mataró, with its own LiDAR: it wins on 6 of 6 streets. And to Florence, a different country, different rules: it wins on 10 of 10 sites, 92% of today's summer shade against 74% for Barcelona's practice.
-
-### 17. Is more shade really cooler? (0:45)
+### 13. Is more shade really cooler? (0:45)
 Shade is not temperature. So I checked Porta with Infrared City, which computes how hot it feels to a person. The method's street is cooler than the city's practice, and cooler than the city's own plan. The differences are small, a few tenths of a degree, and different simulation models disagree by more than that. So this confirms the direction, not the size.
 
-### 18. Back to the question (0:45)
+### 14. Fix 4: real projects (0:30)
+But Porta is one place. So I went back in time. Twenty-six real projects where the city replaced trees, and I asked: what would the method have chosen there? It wins in 23 of 26.
+
+### 15. Av. Rio de Janeiro (0:30)
+Here is one of them, Avenida Rio de Janeiro. With the same simulator, the street with the method's trees feels almost half a degree cooler to people walking there than with the city's choice.
+
+### 16. Demo (1:00)
+*[Recorded demo, preloaded area: draw the project, see the species, see the gain.]*
+
+### 17. The whole city (0:45)
+Then the whole city. Every plane tree in 67 neighbourhoods, almost 40,000 trees, one 15% cap for all of Barcelona. The method keeps 90% of today's summer shade, the city's practice 81%. It wins in 64 of 67 neighbourhoods.
+
+### 18. Beyond Barcelona (0:45)
+Does it only work in Barcelona? I took it to Mataró, with its own LiDAR: it wins on 6 of 6 streets. And to Florence, a different country, different rules: it wins on 10 of 10 sites, 92% of today's summer shade against 74% for Barcelona's practice.
+
+### 19. Back to the question (0:45)
 So, can a method choose better trees inside the city's rules? Yes. It beats what the city announces, what it really does, and what it plans, in Porta, in 23 of 26 real projects, in 64 of 67 neighbourhoods, and in two other cities. Hypothesis one holds.
 Hypothesis two surprised me: the best tree for heat and the best tree for rain are the same tree, a big dense crown. The real trade-off is another one: summer shade against winter sun. And that is the trade-off the method lets the designer choose.
 
-### 19. Honest limits (0:30)
+### 20. Honest limits (0:30)
 Three limits. The new trees are young, so on the first day every option, mine included, is a little hotter than today's adult planes. At city scale, my balanced layout gives 5% more winter shade than today; a layout that keeps winter at today's level exists, and costs one point of summer shade. And in Florence and Mataró, I borrowed Barcelona's crowns for the new species.
 
-### 20. What it buys (0:30)
+### 21. What it buys (0:30)
 And the best part: it costs nothing extra. The method changes the species, not the works. With ten million euros, about 8,500 replacements, the city would get about six more hectares of shade on summer afternoons, for the same money. And every year, as the trees grow, that gain grows with them. Thank you.
 
 ---
