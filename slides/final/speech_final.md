@@ -151,7 +151,7 @@ And Florence, in another country, with its own LiDAR and its own inventory. In F
 What would this mean in practice?
 
 ## NEW N10 · Cost of each action
-Each action has a price. Keeping a tree costs about 44 euros, adding one about 260, replacing one between 190 and 1,070, and moving a young tree 700 to about 3,000. The method replaces the same trees as the city, so the works and the cost are the same: the gain comes from the choice of species.
+Each action has a price. Keeping a tree costs about 44 euros, adding one about 260, replacing one between 185 and 1,070, and moving a young tree 700 to about 3,000. The method replaces the same trees as the city, so the works and the cost are the same: the gain comes from the choice of species.
 
 ## NEW N11 · What a budget buys
 Real street projects the city approved cost between half a million and two million euros. If the 513 planes the city plans to change in Porta followed the method, about 1,950 square metres more ground would be shaded on summer afternoons, for the same money. With ten million euros, about 8,500 replacements, and, at the whole city's gain per tree, about six hectares more shade than the city's practice, at no extra cost.

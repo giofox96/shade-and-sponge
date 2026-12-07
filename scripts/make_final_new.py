@@ -514,7 +514,7 @@ def n_cobenefits(s):
 def n_city(s):
     """Whole city (PR #212, city_lp.py --all): every plane in 67 barris replaced, one city-wide 15% cap, city palette.
     Balanced layout S4_s0.50_w0.25_r0.25 (user, 28 Nov): citylp_city_balanced.csv (citylp_balanced.py); map make_citywide_all.py --balanced.
-    Costs: 39,133 trees, 190-1,070 EUR each (cost_per_layout.csv, PR #214); gain (16,927,244 - 15,321,828) m2h / 6 / 39,133 = 6.8 m2 per tree."""
+    Costs: 39,133 trees, 185-1,070 EUR each (cost_per_layout.csv, PR #239); gain (16,927,244 - 15,321,828) m2h / 6 / 39,133 = 6.8 m2 per tree."""
     from pptx.enum.shapes import MSO_SHAPE
     head(s, "The whole city", "Every plane in 67 barris replaced, one city-wide 15% cap, balanced layout")
     pic_h(s, "city_all_map", M, 1.3, 4.75, 4.6)
@@ -546,7 +546,7 @@ def n_city(s):
 def n_cost(s):
     head(s, "Cost of each action", "Direct cost per tree; the method changes the species, not the number of works")
     rows = [("circle-check", "Keep", 44, 44, "~44 €", TREE), ("circle-plus", "Add", 260, 260, "~260 €", TREE),
-            ("refresh-ccw", "Replace", 190, 1070, "190–1,070 €", HEAT), ("move", "Move a young tree", 700, 3060, "700–3,060 €", WARN)]
+            ("refresh-ccw", "Replace", 185, 1070, "185–1,070 €", HEAT), ("move", "Move a young tree", 700, 3060, "700–3,060 €", WARN)]
     x0, x1, vmax = M + 3.4, W - M - 1.9, 3200
     px = lambda v: x0 + (x1 - x0) * v / vmax
     for k, (ic, lab, lo, hi, txt, c) in enumerate(rows):
@@ -562,7 +562,7 @@ def n_cost(s):
          anchor=MSO_ANCHOR.MIDDLE)
     text(s, M, 5.85, W - 2 * M, 0.7, [[("Same trees replaced as the city: same works, same cost. ", {"bold": True}),
          ("Not yet priced: four years of watering, moving a lamp.", {"color": MUTED})]], 15, INK)
-    source(s, "CYPE, Generador de precios; Diputació de Barcelona, Catàleg 2024–2027 (500 € subsidy cap per replacement); Ajuntament d'Arenys de Mar.")
+    source(s, "Parcs i Jardins de Barcelona, pers. comm. (7 Dec 2026); CYPE, Generador de precios; Diputació de Barcelona, Catàleg 2024–2027; Ajuntament d'Arenys de Mar.")
 
 
 def n_impact(s):
@@ -749,7 +749,7 @@ SLIDES = [
     (n_effective, "To count diversity I use the effective number of species: how many equally common species a mix is worth. Ten species in equal shares are worth ten; ten species with one at ninety percent are worth fewer than two."),
     (n_diversity,"Diversity is cheap: matching the city's announced mix costs a fifth of a point of shade; at the city's practice diversity the top species falls from 45% to 21% of the replacements; and even at twenty effective species the method stays above the city's practice."),
     (n_mataro, "Does it travel? In Mataró, replacing every plane on six streets, the method gives 127% of today's planes' summer shade against 106% for the city's practice (median of the six streets), and wins all six streets by 17 to 35 points. Mataró's own recent plantings would give 90%. Today's crowns come from Mataró's own LiDAR. Florence follows."),
-    (n_cost, "Each action has a price: keeping a tree about 44 euros, adding one about 260, replacing one 190 to 1,070, moving a young tree 700 to 3,000. The method replaces the same trees as the city, so the works and the cost are the same."),
+    (n_cost, "Each action has a price: keeping a tree about 44 euros, adding one about 260, replacing one 185 to 1,070, moving a young tree 700 to 3,000. The method replaces the same trees as the city, so the works and the cost are the same."),
     (n_impact, "Real projects cost one to two million euros. If the 513 planes the city plans to change in Porta followed the method, about 1,950 square metres more ground would be shaded on summer afternoons, for the same money. With ten million euros, about 8,500 replacements and, at the whole city's gain per tree, about six hectares more shaded ground on summer afternoons than the city's practice, at no extra cost."),
     (n_stakeholders,"Who does what in a Barcelona street project. The Ajuntament pays and approves, the District promotes, BIMSA runs the investment and commissions the design. The designer uses the tool, with the utilities' service plans. Parcs i Jardins decides the species and checks every project with trees: 93 green technicians, 21 senior and 72 mid-level. So the agronomists are already in the process. The tool does not replace them: it gives them and the designer the same rules and numbers to compare. The neighbours comment during the public exhibition and get the shade."),
     (n_contribution, "What the results say: in Porta, same spots and same works, two thirds of the gain come from the wider palette and a quarter from choosing species; at the city's own diversity the method still gains; it holds in 23 of 26 real replacements, in Mataró and in Florence; runoff does not move, so it stays a do-no-harm check."),
