@@ -52,7 +52,7 @@ const sidewalk = computed(() => {
   const f = p.sw_flag[i.value]
   if (f === 'ok') {
     const c = p.sw_size_class[i.value]
-    return `${p.sw_width_m[i.value].toFixed(1)} m façade to kerb (city 1:1000 map) → ${c === 'none' ? 'too narrow for a tree' : c + ' tree'} (2011 guide)`
+    return `${p.sw_width_m[i.value].toFixed(1)} m façade to kerb (city 1:1000 map) → ${c === 'none' ? 'too narrow for a tree' : c + ' tree'} (Plec 2024)`
   }
   return `not measured: ${WHY[f] ?? 'no data'}; no size filter applied`
 })

@@ -1,7 +1,7 @@
 """Run the tool on a site: python -m shade_sponge [site] [--palette=barcelona] [--diversity=N] [--size=exact|at_most]
 [--keep-meridiana] [--trunk=TERCERA] [--scenario=R|A|RA] [--area=FILE] [--priority=N] [--replace=FILE|all] (default: porta; any barri by name or slug, e.g. "Sant Antoni", once scripts/bcn_lidar_barri.py has run; first run builds cache/site_<site>.npz). --diversity=N: optimised layouts keep at
 least N effective species (exp of Shannon H) among the planted positions; off by default. --size: sidewalk-width sizing
-rule of the 2011 guide (layout.size_fits); off by default. --keep-meridiana: the planes of Av. Meridiana are kept by the
+rule of Plec 2024 §5.3.6 (layout.size_fits); off by default. --keep-meridiana: the planes of Av. Meridiana are kept by the
 city ("large avenue", guide p. 17) and leave the decision set. --trunk=CLASS: species traits at equal trunk size
 (layout.palette). --scenario: R = replace the planes (default), A = add trees in the free spots (planes kept),
 RA = both (notes/topic_decision.md §10.6; cap recomputed on the larger stock, layout.add_cap). --area=FILE: only the

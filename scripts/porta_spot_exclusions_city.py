@@ -9,7 +9,7 @@ databases/barcelona/porta_street_objects.csv (type, x, y in EPSG:25831, source, 
   lamp          1:1000 topographic base map WMS, layer Punts_energia, 250 m SVG tiles as in scripts/porta_sidewalk_width.py;
                 each point is typed by GetFeatureInfo and only INSPIRE_SUBCONJUNT 02-Fanal is a lamp (the layer also
                 holds 01-Suports / 06-Pal poles; cached as energy_point_other, not applied). Clearance by the spot's size_class: 3 m small, 4.5 m medium, 6.5 m large
-                (2011 street-tree guide pp. 22-23, "minimum distance to lamp"; notes/tree_master_plan.md §5 point 4)
+                (Plec 2024 §5.3.6 p.108, as the 2011 street-tree guide pp. 22-23; notes/tree_master_plan.md §5 point 4)
   traffic_light Open Data BCN infraestructures-inventari-semafors, ground-standing elements only (columns Col800/Col2400/
                 Col4000, Baculo, Mastil); heads, boxes (arquetes) and cabinets are left out. 3 m (same guide: > 3 m from
                 traffic lights and signs)
@@ -37,9 +37,9 @@ import porta_sidewalk_width as psw  # noqa: E402  reuse the WMS tile fetch (fetc
 RAW = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "databases/barcelona/raw"
 SPOTS, OBJ = ROOT / "databases/barcelona/porta_planting_spots.csv", ROOT / "databases/barcelona/porta_street_objects.csv"
 O = json.load(open(ROOT / "exchange/site_origin.json"))
-LAMP = {"small": 3.0, "medium": 4.5, "large": 6.5}                       # 2011 guide pp. 22-23
+LAMP = {"small": 3.0, "medium": 4.5, "large": 6.5}                       # Plec 2024 §5.3.6 p.108 (= 2011 guide pp. 22-23)
 LAMP_K = 0.5                                                             # ASSUMPTION, user decision 11 Nov (docstring)
-FIXED = {"traffic_light": 3.0, "sign_support": 3.0}                      # 2011 guide
+FIXED = {"traffic_light": 3.0, "sign_support": 3.0}                      # Plec 2024 §5.3.6 p.108
 SMALL = {"bollard": 1.0, "bench": 1.0, "fountain": 1.0}                  # ASSUMPTION
 BUS = 8.0                                                                # as the OSM rule (ASSUMPTION there)
 B = "https://opendata-ajuntament.barcelona.cat/data/dataset/"

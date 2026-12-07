@@ -124,6 +124,7 @@ Source: `notes/tutor_feedback_17nov.md` §9d, `porta_planting_spots.csv`.
 ## 10. Cost and scale (deck, `scripts/make_final_new.py`)
 - Replacement: up to 500 € per tree (DIBA subsidy cap). Moving a tree with a tree spade: 502 / 1,451 / 2,867 € (CYPE, 90 / 200 / 300 cm root balls). Widening a pit from 1 to 1.5 m²: ≈100 € (CYPE).
 - 10 M€ ≈ up to 20,000 replacements (500 € is a subsidy cap, so an upper bound) ≈ 15 years of the city's replacements with a change of species (~1,300 a year). The method gives 1.7× the summer shade per new tree at the same cost (back-test median).
+- Planting a street tree: **185 €** excl. VAT, the average price of Parcs i Jardins' latest planting contract (pers. comm. 7 Dec 2026; scope not stated, no transplant). Replacing every plane with one tree, same cost for the method and city practice (`scripts/cost_per_layout.py`, low 185 € / high 1,070 € with a large stump): **Porta 832 trees, 0.15–0.89 M€; whole city 39,133 trees, 7.2–41.9 M€** (45.8 M€ with every pit widened). The method's extra cost over city practice is 0.
 - City replacements 2018–2026: 10,976 observed, 13% of them planes (`notes/topic_decision.md` §11).
 
 ## 11. Added by ch.6–7 (26 Nov 2026)

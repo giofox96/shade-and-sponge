@@ -9,13 +9,15 @@ Input:  exchange/to_gh/porta_trees_lidar.csv (tree positions, local coords; orig
 Output: databases/barcelona/porta_sidewalk_width.csv or barris/<slug>/sidewalk_width.csv; raw SVG tiles cached in databases/barcelona/raw/topo_1000/svg/
 Width = distance from the nearest facade, through the tree, to the first long road line beyond it (the kerb).
 For "ok" trees the two ends of that measuring ray are written too: facade foot (ray_x0, ray_y0) and kerb point (ray_x1, ray_y1), EPSG:25831.
-Size class from the 2011 street-tree guide pp. 22-23 (one class per sidewalk type).
+Size class per sidewalk type: Parcs i Jardins, Plec de prescripcions tècniques per al disseny, l'execució i la recepció
+d'espais verds, rev. May 2024 ("Plec 2024"), §5.3.6 p.108 (same classes as the 2011 street-tree guide pp. 22-23).
 Trees not bounded by a facade (flags median / no_facade / no_kerb) keep size_class "check"; for them strip_width_m is
 the distance between the two road lines on either side of the tree, along the perpendicular to the nearest one.
 It is provisional: a visual check of 16 cases found it plausible on wide medians and boulevards (Meridiana) but wrong
 where the tree stands on a road line inside a narrow band (notes/sidewalk_width.md, QA section).
 pit_min_m2 = minimum tree-pit area for that sidewalk class, 2011 guide p.25 ("El disseny dels escocells"): narrow and
-medium street 1 m2, wide street 1.5 m2 (printed as "1,5 m2 (1,2 x 1,2 m)"). A regulation minimum, not a measured pit:
+medium street 1 m2, wide street 1.5 m2 (printed as "1,5 m2 (1,2 x 1,2 m)"). Plec 2024 §5.3.9 p.116 sets 1 x 1 m as the
+minimum for every street and 1.5 x 1.5 m as the optimum where possible, with no class split; the 2011 split is kept here. A regulation minimum, not a measured pit:
 no open source gives pit size per tree (Open Data inventory and the 1:1000 map checked, 22 Nov 2026).
 Trees with no sidewalk class (size_class "check" or "none") get 1 m2, the minimum the guide sets for every street type
 (pit_basis "floor"); classed trees have pit_basis "class".
