@@ -86,3 +86,15 @@ Angelos steered the session to the presentation, so none of (a)–(e) got an ans
 - ⬜ Deck thread: rebuild the speech and slide order on §2, after the 6 Dec freeze for numbers.
 - ⬜ Tool thread: bigger fonts (A1); ready-made project file for the demo area (A3).
 - ⬜ Find one sourced hook number (S2).
+
+## 5. Addendum 7 Dec: Parcs i Jardins answers that touch these items
+
+Source: Parcs i Jardins written answers of 7 Dec (summary `/mnt/project-files/parcs_jardins/answers_7dec.md`). Giovanni decides the changes in the institutions thread; this only marks which 1 Dec items they affect.
+
+| 1 Dec item | What the 7 Dec answer changes |
+|---|---|
+| §2 step 4, Fix 3 (S1c) and §3 "planned, not approved" | The per-tree Excel is the city's **official reference**; NOM_SUBST is firm in principle, applied when a tree dies, while whole-stretch works may consider other options. S1c can be called the city's official replacement plan for Porta, keeping that nuance |
+| §2 step 2 (problem) and the user of the tool | In street reforms a **consultancy drafts** the project and Parcs i Jardins **reviews the species**: this names the user (the designer) and the decision maker (Parcs i Jardins) |
+| T3 (budget sentence) | Planting cost **185 € excl. VAT per tree** (latest contract) replaces the 500 € subsidy cap as the unit cost; the "10 M€ ≈ N replacements" sentence must be recomputed from it |
+| 15% cap in the method slide | Cap is **city-level** (maybe per district later, never per barri): the tool's Porta-local cap stays a stated local reading |
+| Sources on slides | Cite the Parcs i Jardins *Plec de prescripcions tècniques* for green spaces, rev. May 2024 (§5.3.6 p.108; §5.3.9 p.116, pits 1×1 m minimum, 1.5×1.5 m optimum). The 2013 diversification document is internal and unpublished: do not cite it as a public source |
