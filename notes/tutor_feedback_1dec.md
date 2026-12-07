@@ -98,3 +98,9 @@ Source: Parcs i Jardins written answers of 7 Dec (summary `/mnt/project-files/pa
 | T3 (budget sentence) | Planting cost **185 € excl. VAT per tree** (latest contract) replaces the 500 € subsidy cap as the unit cost; the "10 M€ ≈ N replacements" sentence must be recomputed from it |
 | 15% cap in the method slide | Cap is **city-level** (maybe per district later, never per barri): the tool's Porta-local cap stays a stated local reading |
 | Sources on slides | Cite the Parcs i Jardins *Plec de prescripcions tècniques* for green spaces, rev. May 2024 (§5.3.6 p.108; §5.3.9 p.116, pits 1×1 m minimum, 1.5×1.5 m optimum). The 2013 diversification document is internal and unpublished: do not cite it as a public source |
+
+**Decided (Giovanni, 7 Dec, all four points approved in the institutions thread):**
+- **Budget:** 185 € per tree replaces only the **low** cost bound (tool thread reruns the cost per layout).
+- **Sources:** cite the 2024 Plec; cite the 2013 document as internal and unpublished.
+- **Story and user:** whole-stretch works, with the consultancy that drafts the project as the user and Parcs i Jardins reviewing species.
+- **Cap:** the per-barri 15% cap is kept and stated as a limitation (the city's cap is city-level).
