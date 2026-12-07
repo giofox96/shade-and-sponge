@@ -34,7 +34,7 @@ When a street project in Barcelona must replace trees, can a trait-based method,
 The method works inside a real project. The project fixes the street layout. The city fixes the fifteen percent cap, and the sidewalk width fixes the tree size. What stays free are four actions per tree: keep, move, replace or add, and never remove without replacing. The tool advises; the designer decides.
 
 ## NEW N12 · Who decides, who uses it, who benefits
-And who decides in a real Barcelona project? The Ajuntament pays and approves, the District promotes the works, and BIMSA runs the investment and commissions the design. The designer works with the utilities' service plans. Parcs i Jardins chooses the species of every pit and checks every project with trees: ninety-three green technicians. So the agronomists are already there, and the tool does not replace them. It gives them and the designer the same rules and the same numbers to compare. The neighbours comment in the public exhibition, and they get the shade.
+And who decides in a real Barcelona project? The Ajuntament pays and approves, the District promotes the works, and BIMSA runs the investment and commissions the design. A consultancy drafts the project, with architects, agronomists and biologists, and works with the utilities' service plans. Parcs i Jardins' technicians review every project with trees and orient the species choice: ninety-three green technicians. So the agronomists are already there, and the tool does not replace them. It gives them and the designer the same rules and the same numbers to compare. The neighbours comment in the public exhibition, and they get the shade.
 
 ## §The method
 Now the method.
@@ -100,7 +100,7 @@ Now the results.
 In Porta, replacing the 832 planes, the city's practice keeps 98% of today's summer shade. The method gives 103%. In winter, the method casts 98% of today's shade, against 106% for practice, so more winter sun. Runoff is the same. In Porta, H1 holds on the shade proxy.
 
 ## NEW N5 · The city's own plan
-The city also has its own per-tree plan for 513 Porta planes. At the same diversity as that plan, the method gives 101% of today's summer shade against the plan's 98%, with more winter sun and the same runoff.
+The city also has its own per-tree plan for 513 Porta planes. At the same diversity as that plan, the method gives 101% of today's summer shade against the plan's 98%, with more winter sun and the same runoff. This list is the city's official reference today, applied when a tree dies; when works redo a whole stretch, the city says other options may be considered. That is where the method fits.
 
 ## NEW N29 · Felt temperature: Porta
 Is more shade really a cooler street? Infrared City computed felt temperature, UTCI, over all of Porta, from noon to five on a hot July day. Near the planes, today is 28.3 degrees, the city's practice 28.6, and the method 28.5. So the method is 0.12 degrees cooler than practice, and 0.24 degrees cooler than the city's own plan where the plan changes the trees. These differences are smaller than the 0.8-degree gap between two simulation models, so they confirm the direction of the shade result, not its size. And on felt temperature, every replacement is still slightly warmer than today, the method included.

@@ -12,7 +12,7 @@ from make_flowcharts import head, box, outline, curve, caption, i_heat, i_rain, 
 mi.OUT = ROOT / "slides/midterm/fig"
 mi.OUT.mkdir(parents=True, exist_ok=True)
 EXT_SRC = ("Ajuntament de Barcelona: Open Data BCN street-tree inventory, Mapa base topogràfic 1:1000, Pla director de l'arbrat "
-           "2017–2037, Gestió de l'arbrat viari 2011; ICGC LiDAR 2021; Barcelona Resilience Atlas; PDISBA design storms.")
+           "2017–2037, Plec d'espais verds 2024; ICGC LiDAR 2021; Barcelona Resilience Atlas; PDISBA design storms.")
 
 
 def flow_overview():

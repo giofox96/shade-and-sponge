@@ -18,7 +18,7 @@ The city does not replace trees street by street. Almost half of the replacement
 And that choice matters. Here are trees with the same trunk size, from the city's own LiDAR scan. Same pit, same age, and yet some crowns cast twice the shade of others. The species decides how cool the sidewalk will be.
 
 ### 4. The gap (0:45)
-Barcelona has a tree master plan, and it is a good one. It says how much of each species the city may have: no species above 15%, for pests, climate and diversity. But it does not say which species goes where. And it measures neither heat nor rainwater. So a designer who must replace a tree has rules, but no way to compare options.
+Barcelona has a tree master plan, and it is a good one. It says how much of each species the city may have: no species above 15%, for pests, climate and diversity. But it does not say which species goes where. And it measures neither heat nor rainwater. So the team that drafts a street project, and the Parcs i Jardins technicians who review it, have rules, but no way to compare options.
 
 ### 5. Question and hypotheses (1:00)
 So my question is: when a street project must replace trees, can a method choose the species and positions, inside the city's own rules, so that the street gets cooler and holds more rain, or at least does not get worse, than what the city does today?
@@ -48,7 +48,7 @@ I tested the method in Porta, a neighbourhood of Nou Barris where 832 plane tree
 So I rebuilt what the city really plants. From the inventory, 1,444 plane trees replaced between 2018 and 2026, and the species that took their place. That is city practice. Against it, the method still wins: 103% of today's summer shade, against 98%. More shade in summer, and more sun in winter: 98% of today's winter shade, against 106%. And the rain stays the same.
 
 ### 12. Fix 3: the city's own plan (0:45)
-Then Parcs i Jardins shared the plan they have for Porta: the species planned for every tree. Five hundred and thirteen planes change. On exactly those trees, at exactly the same diversity, the method gives 101% of today's summer shade. The city's plan gives 98%.
+Then Parcs i Jardins shared the plan they have for Porta: the species planned for every tree. Five hundred and thirteen planes change. On exactly those trees, at exactly the same diversity, the method gives 101% of today's summer shade. The city's plan gives 98%. This list is the city's official reference today, applied when a tree dies. But when works redo a whole stretch, the city says other options may be considered. That is exactly where the method fits.
 
 ### 13. Is more shade really cooler? (0:45)
 Shade is not temperature. So I checked Porta with Infrared City, which computes how hot it feels to a person. The method's street is cooler than the city's practice, and cooler than the city's own plan. The differences are small, a few tenths of a degree, and different simulation models disagree by more than that. So this confirms the direction, not the size.

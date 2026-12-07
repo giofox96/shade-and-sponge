@@ -255,7 +255,7 @@ def curve(s, x1, y1, x2, y2, label=None, lx=None, ly=None, orient="h", line="#CF
 
 
 def n_stakeholders(s):
-    head(s, "Who decides, who uses it, who benefits", "Species are chosen by the city's green technicians; the tool gives them numbers to compare")
+    head(s, "Who decides, who uses it, who benefits", "A consultancy proposes, the city's technicians orient the species: the tool serves both")
     def actor(x, y, w, h, ic, t, sub, c, fs=11):
         box(s, x, y, w, h, tint(c, 0.10))
         ico(s, ic, c, x + 0.18, y + 0.2, 0.4)
@@ -266,15 +266,14 @@ def n_stakeholders(s):
     actor(c1, 2.6, w1, 0.95, "map-pin", "District", "promotes the works", RAIN)
     actor(c1, 3.7, w1, 0.95, "building-2", "BIMSA", "runs the investment, commissions the design", RAIN)
     actor(c1, 5.25, w1, 0.95, "plug", "Utilities", "water, sewer, power, gas, telecom", MUTED)
-    actor(c2, 1.5, w2, 1.2, "ruler", "Street designer", "a firm or city staff: section, pits, trees", WARN)
+    actor(c2, 1.5, w2, 1.2, "ruler", "Project team", "a consultancy: architect, agronomist, biologist", WARN)
     actor(c2, 3.55, w2, 1.2, "sliders-horizontal", "The tool", "species + position per tree; shade, winter sun, runoff", WARN)
     actor(c2, 5.25, w2, 0.95, "users", "Neighbours", "comment in the public exhibition; get the shade", HEAT)
     box(s, c3, 1.5, w3, 4.7, tint(TREE, 0.10))
     ico(s, "sprout", TREE, c3 + 0.2, 1.65, 0.5)
     text(s, c3 + 0.85, 1.58, w3 - 1.0, 0.4, "Parcs i Jardins", 18, TREE, True)
     text(s, c3 + 0.85, 1.95, w3 - 1.0, 0.35, "Institut Municipal", 12, MUTED)
-    text(s, c3 + 0.25, 2.45, w3 - 0.5, 1.2, ["decides the species of each pit", "maintains the street trees",
-                                             "checks every urban project with trees"], 13, INK)
+    text(s, c3 + 0.25, 2.45, w3 - 0.5, 1.2, ["reviews every project with trees", "orients the species choice", "maintains the street trees"], 13, INK)
     text(s, c3 + 0.25, 3.6, w3 - 0.5, 1.4, [[("93", {"bold": True, "color": TREE, "size": 40}), ("  green technicians", {"bold": True, "color": TREE})],
                                            "21 senior + 72 mid-level, of 919 staff;", "plus a call for 9 agricultural technicians (2017)"], 13, INK)
     box(s, c3, 5.3, w3, 0.9, tint(TREE, 0.22))
@@ -291,7 +290,7 @@ def n_stakeholders(s):
     curve(s, c2 + w2, 2.45, c3, 2.45, "project to check", lx=c2 + w2 - 0.15, ly=2.5)
     curve(s, c2 + w2, 4.15, c3, 4.15, "same numbers", lx=c2 + w2 - 0.15, ly=4.2)
     curve(s, c2 + w2 / 2, 4.75, c2 + w2 / 2, 5.25, None, orient="v")
-    source(s, "Ajuntament de Barcelona, BOPB (2025); BIMSA, Pressupost 2018; Parcs i Jardins, institut page and staff list (30 Nov 2022); "
+    source(s, "Ajuntament de Barcelona, BOPB (2025); BIMSA, Pressupost 2018; Parcs i Jardins, institut page and staff list (30 Nov 2022), pers. comm. (7 Dec 2026); "
               "Parcs i Jardins, call for agricultural technicians (2017).")
 
 
@@ -388,8 +387,8 @@ def n_obstacles(s):
         text(s, x, y, 2.4, 0.4, o, 13, INK)
         text(s, x + 2.4, y, W - M - x - 2.4, 0.4, [[(d, {"bold": True}), (f" {f}" if f else "", {"color": MUTED})]], 13, INK)
     text(s, x, 1.95 + len(rules) * 0.42, W - M - x, 1.3,
-         ["Small / medium / large tree. 2011 guide unless marked.", "† half the guide, as the city plants today.",
-          "* no written rule: assumption."], 11, MUTED)
+         ["Small / medium / large tree. Plec 2024 unless marked.", "† half the Plec, as the city plants today.",
+          "* our assumption (driveway: the Plec asks 1 m)."], 11, MUTED)
     source(s, BCN + " Open Data BCN, street furniture; OpenStreetMap.")
 
 
@@ -411,7 +410,7 @@ def n_practice(s):
         box(s, x, y, W - M - x, 1.5, tint(c, 0.10))
         ico(s, ic, c, x + 0.25, y + 0.2, 0.45)
         text(s, x + 0.85, y + 0.1, W - M - x - 1.0, 1.3, [[(b, {"bold": True, "color": c, "size": 17})], t], 14, INK)
-    source(s, "Open Data BCN, arbrat viari 2018–2026; Parcs i Jardins, Gestió de l'arbrat viari (2011).")
+    source(s, "Open Data BCN, arbrat viari 2018–2026; Parcs i Jardins, Plec d'espais verds (rev. 2024).")
 
 
 def pie(s, x, y, w, h, vals, colors):
@@ -611,7 +610,7 @@ def n_limits(s):
             ("droplets", "One interception rate", "1.75 mm per unit of leaf area; species rates do not change the ranking", RAIN),
             ("cloud-rain", "Runoff barely moves", "differences are below what the model resolves: runoff is a do-no-harm check", RAIN),
             ("map-pin", "Free spots are an upper bound", "no open data on underground services; conditional spots need a field check", WARN),
-            ("chart-pie", "15% cap on street trees only", "the city's plan also counts squares", MUTED)]
+            ("chart-pie", "15% cap read locally", "the city applies it city-wide, maybe per district later; street trees only", MUTED)]
     for k, (ic, b, t, c) in enumerate(rows):
         x, y = M + (k % 2) * 6.2, 1.6 + (k // 2) * 1.6
         ico(s, ic, c, x + 0.05, y + 0.1, 0.5)
@@ -719,8 +718,8 @@ def n_piquer(s):
         text(s, x, 1.4, 5.9, 0.35, lab, 14, INK, True)
         R.picture(s, ROOT / f"slides/final/fig/streetview_piquer_{f}.jpg", x, 1.8, 5.9, crop_top=0)
     text(s, M, 5.1, W - 2 * M, 1.3, [[("Before: ", {"bold": True}), ("mature trees with crowns up to the first-floor balconies.", {})],
-                                     [("After: ", {"bold": True}), ("one row of young Pyrus calleryana, a small species, as the 2011 guide "
-                                                                    "allows on this sidewalk.", {})],
+                                     [("After: ", {"bold": True}), ("one row of young Pyrus calleryana, a small species, as the city's rules "
+                                                                    "allow on this sidewalk.", {})],
                                      [("Same 11 positions: ", {"bold": True, "color": TREE}),
                                       ("the city's trees give 44% of the removed trees' summer shade, the method's 67%.", {"color": TREE})]], 15, INK)
     source(s, "Google Street View, Jan 2022 / Aug 2024 © Google; Betevé, 3 Mar 2022 (works); Open Data BCN, arbrat viari; ICGC, LiDAR 2021.")

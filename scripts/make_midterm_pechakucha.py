@@ -13,7 +13,7 @@ from make_rm_personal import ico, s1_photo, ROOT, INK, MUTED, BG, HEAT, RAIN, TR
 
 OUT = ROOT / "slides/midterm"
 FIG = OUT / "fig"
-BCN = "Ajuntament de Barcelona, Pla director de l'arbrat 2017–2037; Parcs i Jardins, Gestió de l'arbrat viari (2011)."
+BCN = "Ajuntament de Barcelona, Pla director de l'arbrat 2017–2037; Parcs i Jardins, Plec d'espais verds (rev. 2024)."
 
 
 def fig(s, name, y=1.5, w=None):
@@ -140,7 +140,7 @@ def s13(s):
         box(s, x, 3.95, 3.9, 2.2, tint(c, 0.10))
         ico(s, ic, c, x + 0.3, 4.2, 0.55)
         text(s, x + 0.3, 4.9, 3.4, 1.2, [[(b, {"bold": True, "color": c, "size": 20})], t], 15, INK)
-    source(s, "Open Data BCN, arbrat viari 2018–2026; Parcs i Jardins, Gestió de l'arbrat viari (2011).")
+    source(s, "Open Data BCN, arbrat viari 2018–2026; Parcs i Jardins, Plec d'espais verds (rev. 2024).")
 
 
 def s14(s):
