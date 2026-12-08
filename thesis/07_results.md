@@ -103,7 +103,7 @@ Most of the gain comes from **which** species are planted, not from **where** th
 
 ## The city's own plan (S1c) {#sec:res-s1c}
 
-Parcs i Jardins keeps an internal per-tree replacement plan for Porta, which it shared for this thesis. It names a new species for 513 of the 832 planes. Parcs i Jardins describes it as the city's official reference today: firm in principle, applied when a tree dies, while works that rebuild a whole stretch may consider other options (pers. comm., 7 December 2026). It is the most direct baseline there is: what the city intends to plant, tree by tree.
+Parcs i Jardins keeps an internal per-tree replacement plan for Porta, which it shared for this thesis. It names a new species for 513 of the 832 planes. Parcs i Jardins describes it as the city's official reference today: firm in principle, applied when a tree dies, while works that rebuild a whole stretch may consider other options (pers. comm., 7 December 2026). It is the most direct baseline there is: what the city intends to plant, tree by tree. We obtained such a list for Porta only; whether Parcs i Jardins keeps similar lists for other barris is not known, so this comparison is made in Porta alone.
 
 | Scenario | Summer % | Winter % | Runoff at hotspots (m³) | Effective species |
 |---|---|---|---|---|

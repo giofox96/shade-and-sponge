@@ -93,7 +93,7 @@ Equal trunk size is a fair comparison between species, not a forecast of how lar
 
 ![The 30 species of the method palette, drawn from above at one scale: the median LiDAR crown at the method's equal trunk size, the values the optimiser uses; the dashed circle is the median plane crown, 8.7 m. Colour shows the leaf habit](fig/ch5_species_palette.png){#fig:palette}
 
-![The 30 palette species in elevation, at one scale, beside a 1.7 m person: median height, crown base and crown diameter at the method's equal trunk size, the values the optimiser uses. Colour: leaf habit (deciduous, semi-deciduous, evergreen), light to dark from small to large crown](fig/ch5_species_elevations.png){#fig:species-elev}
+![The 30 palette species in elevation, at one scale, beside a 1.7 m person, with today's plane (*Platanus × hispanica*) on the left for comparison: median height, crown base and crown diameter at the method's equal trunk size, the values the optimiser uses. Colour: leaf habit (deciduous, semi-deciduous, evergreen), light to dark from small to large crown](fig/ch5_species_elevations.png){#fig:species-elev}
 
 ## Topography and flood hotspots {#sec:method-topo}
 
@@ -255,7 +255,7 @@ A weighted sum can miss parts of a front that is not convex. NSGA-II is the fall
 
 : Scenarios for the plane positions. {#tbl:scenarios}
 
-Each baseline rests on a different kind of source, and which sources exist decides which comparison can be made: an old district guideline that is not visible in today's plantings (Chapter 3), a public announcement (S1a), the open inventory of what was actually planted (S1b) and, for Porta only, the city's internal per-tree list (S1c, Chapter 7). S1b is the reference because the inventory covers every barri. City practice is a practice, not a written rule: no published document sets which species replaces a plane, outside per-tree lists such as Porta's (S1c, Chapter 3). S1a reads the 2026 press figures as one weight per species (`ASSUMPTION`; Chapter 3).
+Each baseline rests on a different kind of source, and which sources exist decides which comparison can be made: an old district guideline that is not visible in today's plantings (Chapter 3), a public announcement (S1a), the open inventory of what was actually planted (S1b) and the city's internal per-tree list (S1c, Chapter 7), which we obtained for Porta only. S1b is the reference because the inventory covers every barri. City practice is a practice, not a written rule: no published document sets which species replaces a plane, outside per-tree lists such as Porta's (S1c, Chapter 3). S1a reads the 2026 press figures as one weight per species (`ASSUMPTION`; Chapter 3).
 
 The scenarios are combined with three planting options:
 
