@@ -28,7 +28,7 @@ Two hypotheses. One: the method is never worse than the city's practice, and bet
 The method works in four steps. First, it reads the street: every tree, every pit, every free spot, the sidewalks, the buildings, the slope, from open data and LiDAR. Second, it checks the city's rules for each spot: sidewalk width, distance from lamps, signs and crossings. Third, it scores every species in every spot: how much summer shade it gives, how much winter sun it takes, how much rain it holds. Fourth, an exact optimiser, HiGHS, picks the best combination in one solve, never breaking the 15% cap. It does not guess and it does not try at random: it finds the best answer.
 
 ### 7. The menu: 30 species (0:45)
-The method chooses from 30 species, all of them already planted in Barcelona's streets, all of them allowed by the city. Each has a measured crown: height, width and leaf density, taken from the trees the city already has.
+The method chooses from 30 species, all of them already planted in Barcelona's streets, all of them allowed by the city. Here they are from the side, at one scale, next to a person: each has a measured crown, height, width and leaf density, taken from the trees the city already has.
 
 ### 8. What it measures (0:45)
 It measures two things. Heat: for every hour of a hot afternoon, where the sun hits the sidewalk and how much of it each crown stops. Summer shade is a gain; winter shade is a cost, because in winter people want the sun. And rain: how much water each crown holds and where the rest flows. For rain, the rule is simple: never make it worse.

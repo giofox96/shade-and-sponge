@@ -168,7 +168,7 @@ def with_vs(fn, *keys):
 
 N = {k + 1: fn for k, (fn, _) in enumerate(F.SLIDES)}       # NEW N<k> of the full deck
 TITLE, GAP, METHOD = MT.SLIDES[0], MT.SLIDES[5], MT.SLIDES[6]  # OLD M1, M6, M7
-ORDER15 = [TITLE, t_hook, N[15], N[16], GAP, N[1], METHOD, N[19], t_measure, t_timeline, t_fix1, t_fix2, t_fix3,
+ORDER15 = [TITLE, t_hook, N[15], N[16], GAP, N[1], METHOD, N[23], t_measure, t_timeline, t_fix1, t_fix2, t_fix3,
            with_vs(N[29], "S0", "S1b", "S1c"), with_vs(N[6], "S1b"), with_vs(N[35], "S1b"), t_demo,
            with_vs(N[30], "S1b"), t_transfer, N[13], N[14], with_vs(N[11], "S1b")]
 ORDER7 = [TITLE, t_hook, N[15], N[1], METHOD, t_timeline, t_porta_both, t_demo, t_everywhere, N[13], with_vs(N[11], "S1b")]
