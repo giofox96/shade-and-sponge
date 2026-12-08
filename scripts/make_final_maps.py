@@ -107,10 +107,10 @@ name = lambda p: p["species"].replace(" x ", " × ").replace(" ", "\n", 1)      
 PL = next(p for p in json.load(open("web/public/data/porta-barcelona/meta.json"))["palette"] if p["species"].startswith("Platanus"))
 PERSON = plt.imread(OUT / "person_silhouette.png")
 SIL_W = 1.7 * PERSON.shape[1] / PERSON.shape[0] / 0.85                  # width in metres at 1.7 m height
-for kind in ("top", "elev", "vsplane"):
+for kind in ("top", "elev", "vsplane", "elevplane"):
     ncol = 10                                                          # 3 rows of 10 in both views (Giovanni 30 Nov)
-    fig, a = plt.subplots(figsize=(12.2, 4.9), facecolor=BG)
-    cw, ch = (12.0, 19.5) if kind == "elev" else (12.0, 15.0)
+    fig, a = plt.subplots(figsize=(15.0 if kind.startswith("elev") else 12.2, 4.9), facecolor=BG)
+    cw, ch = (14.0, 19.5) if kind.startswith("elev") else (12.0, 15.0)   # wider cells: long names do not touch (8 Dec)
     for i, p in enumerate(P):
         col, row = i % ncol, i // ncol
         x0, y0 = col * cw, -row * ch
@@ -128,7 +128,19 @@ for kind in ("top", "elev", "vsplane"):
             a.plot([x0 + 0.5, x0 + cw - 0.5], [gy, gy], color=MUTED, lw=0.6)
             px = cx + max(d / 2, 2) + 1.0                                # 1.7 m person (silhouette given by Giovanni)
             a.imshow(PERSON, extent=(px - 0.85 * SIL_W / 2, px + 0.85 * SIL_W / 2, gy, gy + 1.7), zorder=3)
-            a.text(x0 + cw / 2, gy - 0.4, name(p), ha="center", va="top", fontsize=8, style="italic", linespacing=1.0)
+            a.text(x0 + cw / 2, gy - 0.4, name(p), ha="center", va="top", fontsize=7, style="italic", linespacing=1.0)
+    if kind == "elevplane":                                            # variant (Giovanni 8 Dec): today's plane on the left, same scale
+        x0, gy = -1.45 * cw, -ch + 1.5
+        h, cb, d = PL["height_m"], PL["crown_base_m"], PL["crown_diam_m"]
+        cx = x0 + cw / 2 - 1
+        a.add_patch(Rectangle((cx - 0.2, gy), 0.4, cb, color=MUTED, lw=0))
+        a.add_patch(Ellipse((cx, gy + (h + cb) / 2), d, h - cb, color=GREY, alpha=0.85, lw=0))
+        a.plot([x0 + 0.5, x0 + cw - 0.5], [gy, gy], color=MUTED, lw=0.6)
+        px = cx + max(d / 2, 2) + 1.0
+        a.imshow(PERSON, extent=(px - 0.85 * SIL_W / 2, px + 0.85 * SIL_W / 2, gy, gy + 1.7), zorder=3)
+        a.text(x0 + cw / 2, gy - 0.4, "Platanus ×\nhispanica", ha="center", va="top", fontsize=7, style="italic", linespacing=1.0)
+        a.text(x0 + cw / 2, gy - 4.6, "today", ha="center", va="top", fontsize=8, weight="bold", color=INK)
+        a.plot([-0.2 * cw] * 2, [-2.3 * ch, ch * 0.95], color=GRID, lw=0.8)
     a.set_aspect("equal")
     a.autoscale_view()
     a.set_axis_off()
@@ -155,7 +167,7 @@ for kind in ("top", "elev", "vsplane"):
              ncol=len(hs), frameon=False, fontsize=9, handlelength=2.4, columnspacing=1.6)
     fig.savefig(OUT / f"species30_{kind}.png", dpi=250, bbox_inches="tight", facecolor=BG)
     plt.close(fig)
-print("wrote species30_top/elev")
+print("wrote species30_top/elev/vsplane/elevplane")
 
 # 4. Porta spots: (a) by class, (b) conditional spots by what is in the way (street furniture from Open Data BCN / OSM)
 T = json.load(open(D + "trees.json"))
@@ -210,6 +222,14 @@ for kind in ("replaced", "planes", "canopy"):
     elif kind == "planes":
         gb.plot(ax=a, column="share", cmap=ramp(TREE), edgecolor=BG, linewidth=0.4, vmin=0, vmax=50)
         gb[gb.share > 15].boundary.plot(ax=a, color=INK, linewidth=0.5)
+        from matplotlib.cm import ScalarMappable                     # mini legend, small, bottom right over the sea (Giovanni 8 Dec)
+        cax = a.inset_axes([0.73, 0.15, 0.25, 0.022])
+        cb = plt.colorbar(ScalarMappable(cmap=ramp(TREE), norm=plt.Normalize(0, 50)), cax=cax, orientation="horizontal")
+        cb.set_ticks([0, 15, 50]); cb.set_ticklabels(["0", "15", "50%"]); cb.outline.set_visible(False)
+        cax.tick_params(labelsize=6.5, length=2, colors=MUTED)
+        cax.set_title("planes, share\nof street trees", fontsize=6.5, color=MUTED, loc="left", pad=3)
+        a.plot([0.73, 0.77], [0.06, 0.06], transform=a.transAxes, color=INK, lw=0.6)
+        a.text(0.785, 0.06, "outlined: > 15%", transform=a.transAxes, fontsize=6.5, color=MUTED, va="center")
     else:
         bld.plot(ax=a, color="#E2DED5", linewidth=0)                  # Porta itself fills the panel: canopy today
         cimg = np.zeros((gr["H"], gr["W"], 4))
@@ -221,12 +241,12 @@ for kind in ("replaced", "planes", "canopy"):
         porta_g.plot(ax=loc, color=HEAT)
         loc.set_aspect("equal"); loc.set_xticks([]); loc.set_yticks([]); loc.set_xlabel(""); loc.set_ylabel("")
         loc.set_facecolor(BG)                                     # page colour, not white (Giovanni 1 Dec)
-        for sp in loc.spines.values():                                # no frame (Giovanni 30 Nov)
-            sp.set_visible(False)
+        for sp in loc.spines.values():                                # very thin frame (Giovanni 8 Dec)
+            sp.set_color("#CFC9BC"); sp.set_linewidth(0.3)   # light grey (Giovanni 8 Dec)
         x0, x1, y0, y1 = *loc.get_xlim(), *loc.get_ylim()
         loc.set_xlim(x0 - 0.06 * (x1 - x0), x1 + 0.06 * (x1 - x0)); loc.set_ylim(y0 - 0.06 * (y1 - y0), y1 + 0.06 * (y1 - y0))
     a.set_aspect("equal"); a.set_axis_off()
-    fig.savefig(OUT / f"context_{kind}.png", dpi=250, bbox_inches="tight", facecolor=BG)
+    fig.savefig(OUT / f"context_{kind}.png", dpi=600, bbox_inches="tight", facecolor=BG)   # 600: the hook shows it large
     plt.close(fig)
 print("wrote context maps; barris with planes > 15% of street trees:", int((gb.share > 15).sum()), "of", len(gb),
       "; city plane share", round(100 * gb.planes.sum() / gb.street_trees.sum(), 1))

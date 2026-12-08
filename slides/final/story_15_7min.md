@@ -15,7 +15,7 @@ Between 2018 and 2026, Barcelona replaced 10,976 street trees. Each one was a ch
 The city does not replace trees street by street. Almost half of the replacements, 47%, are a single tree on its own: one tree dies or a works project removes it, and a new one goes in the same pit. So the real decision in Barcelona is small and constant: which species goes into this pit, here, now.
 
 ### 3. Problem: same trunk, different shade (0:45)
-And that choice matters. Here are trees with the same trunk size, from the city's own LiDAR scan. Same pit, same age, and yet some crowns cast twice the shade of others. The species decides how cool the sidewalk will be.
+And that choice matters. Here are trees with the same trunk size, from the city's own LiDAR scan. Same trunk size, and yet their crowns are very different: some wide and dense, some narrow and light. The species decides how cool the sidewalk will be.
 
 ### 4. The gap (0:45)
 Barcelona has a tree master plan, and it is a good one. It says how much of each species the city may have: no species above 15%, for pests, climate and diversity. Its public text does not say which species goes where, and gives no numbers for heat or rainwater. So the team that drafts a street project, and the Parcs i Jardins technicians who review it, have rules and experience, but no tool that puts a number on each option.
@@ -38,7 +38,7 @@ Now the hardest part was not the method. It was the question: better than what? 
 An old guideline, like the 2004 replacement table for Nou Barris, is qualitative, and Porta mostly does not follow it.
 A public announcement gives the mix the city says it will plant: scenario S1a.
 An open tree inventory shows what the city really plants: scenario S1b, city practice. Any city with an open inventory allows this comparison.
-And the city's own internal list, tree by tree, is the closest comparison of all: scenario S1c. In Barcelona it exists for Porta.
+And the city's own internal list, tree by tree, is the closest comparison of all: scenario S1c. In Barcelona we have it for Porta.
 Every result I show you says which of these it is compared with.
 
 ### 10. Fix 1: the announced mix (0:45)
@@ -95,7 +95,7 @@ So: can a method choose the species and positions, inside the city's own rules, 
 The method reads the street from open data and LiDAR, checks the city's rules for every spot, scores 30 allowed species in each spot for summer shade, winter sun and rain, and an exact optimiser picks the best combination in one solve, never breaking the city's 15% cap.
 
 ### 5. Better than what? (0:45)
-The hard part was the comparison: better than what? Each answer needs its own data. A public announcement gives the mix the city says it will plant; an open inventory shows what it really plants, rebuilt from 1,444 replacements; and the city's own list, tree by tree, exists for Porta. What a city makes available decides which comparison we can make.
+The hard part was the comparison: better than what? Each answer needs its own data. A public announcement gives the mix the city says it will plant; an open inventory shows what it really plants, rebuilt from 1,444 replacements; and the city's own list, tree by tree, we have for Porta. What a city makes available decides which comparison we can make.
 
 ### 6. Porta (0:45)
 In Porta, 832 plane trees to replace. The method gives 103% of today's summer shade; what the city really plants gives 98%. On the 513 trees of the city's own plan, 101% against 98%. Same rain, more winter sun.
