@@ -47,11 +47,6 @@ def t_hook(s):
     source(s, "Ajuntament de Barcelona, Open Data BCN, arbrat viari 2018–2026.")
 
 
-def arrow(s, up, c, x, y, w=0.5, h=0.7):
-    a = s.shapes.add_shape(MSO_SHAPE.UP_ARROW if up else MSO_SHAPE.DOWN_ARROW, Inches(x), Inches(y), Inches(w), Inches(h))
-    a.fill.solid(); a.fill.fore_color.rgb = rgb(c); a.line.fill.background()
-
-
 GAIN, LOSS = TREE, "#B0563C"                                   # green up = gain, red down = cost (Giovanni 8 Dec)
 
 
@@ -68,11 +63,11 @@ def t_measure(s):
     x = M
     for k, (up, col, big, small) in enumerate(((True, GAIN, "Summer shade", "a gain"), (False, LOSS, "Winter shade", "a cost"))):
         y = 3.55 + k * 1.2
-        arrow(s, up, col, x + 0.5, y, 0.55, 0.8)
+        ico(s, "arrow-up" if up else "arrow-down", col, x + 0.4, y, 0.8)   # lucide icons, as every other icon (Giovanni 8 Dec)
         text(s, x + 1.35, y, cw - 1.6, 0.8, [[(big, {"bold": True, "size": 24}), ("  " + small, {"color": col, "bold": True})]], 20, INK,
              anchor=MSO_ANCHOR.MIDDLE)
     x = M + cw + 0.4
-    text(s, x + 0.35, 3.45, 0.9, 1.0, "=", 54, RAIN, True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    ico(s, "equal", RAIN, x + 0.4, 3.55, 0.8)
     text(s, x + 1.35, 3.4, cw - 1.6, 1.1, [[("Runoff", {"bold": True, "size": 24})], [("never worse than today", {"color": RAIN, "bold": True})]],
          20, INK, anchor=MSO_ANCHOR.MIDDLE)
     source(s, "ICGC, LiDAR 2021; Anys & Weiler 2024 (interception); USDA SCS curve number; Barcelona, PDISBA design storms.")
@@ -95,9 +90,9 @@ def t_timeline(s):
         text(s, x, y - 0.45, cw, 0.45, when, 15, MUTED, True, align=PP_ALIGN.CENTER)
         box(s, x + 0.1, y + 0.75, cw - 0.2, 3.05, tint(c, 0.12))      # one box per scenario (Giovanni 8 Dec)
         text(s, x + 0.2, y + 0.9, cw - 0.4, 0.5, name, 20, c, True, align=PP_ALIGN.CENTER)
-        text(s, x + 0.25, y + 1.5, cw - 0.5, 1.3, what, 15, INK, align=PP_ALIGN.CENTER)
+        text(s, x + 0.25, y + 1.4, cw - 0.5, 1.45, what, 15, INK, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)   # centred in the space
         box(s, x + 0.25, y + 2.85, cw - 0.5, 0.02, tint(c, 0.4), radius=0)
-        text(s, x + 0.25, y + 2.95, cw - 0.5, 0.8, limit, 13, MUTED, align=PP_ALIGN.CENTER)
+        text(s, x + 0.25, y + 2.87, cw - 0.5, 0.93, limit, 13, MUTED, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
     text(s, M, 6.05, W - 2 * M, 0.45, "Same streets, same tree positions: only the species change. More specific data, a closer comparison.",
          15, INK, True)
     source(s, "Parcs i Jardins, Arbrat viari: selecció d'espècies (2004); Open Data BCN, arbrat viari 2018–2026; "
