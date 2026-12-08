@@ -255,7 +255,7 @@ A weighted sum can miss parts of a front that is not convex. NSGA-II is the fall
 
 : Scenarios for the plane positions. {#tbl:scenarios}
 
-Each baseline rests on a different kind of source, and which sources exist decides which comparison can be made: an old district guideline that is not visible in today's plantings (Chapter 3), a public announcement (S1a), the open inventory of what was actually planted (S1b) and, for Porta only, the city's internal per-tree list (S1c, Chapter 7). S1b is the reference because the inventory covers every barri. City practice is a practice, not a written rule: no published document sets which species replaces a plane, outside per-tree lists such as Porta's (S1c, Chapter 3). S1a reads the 2026 press figures as one weight per species (`ASSUMPTION`; Chapter 3).
+Each baseline rests on a different kind of source, and which sources exist decides which comparison can be made: an old district guideline that is not visible in today's plantings (Chapter 3), a public announcement (S1a), the open inventory of what was actually planted (S1b) and the city's internal per-tree list (S1c, Chapter 7), which we obtained for Porta only. S1b is the reference because the inventory covers every barri. City practice is a practice, not a written rule: no published document sets which species replaces a plane, outside per-tree lists such as Porta's (S1c, Chapter 3). S1a reads the 2026 press figures as one weight per species (`ASSUMPTION`; Chapter 3).
 
 The scenarios are combined with three planting options:
 
