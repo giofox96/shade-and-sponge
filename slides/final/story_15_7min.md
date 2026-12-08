@@ -34,7 +34,7 @@ The method chooses from 30 species, all of them already planted in Barcelona's s
 It measures two things. Heat: for every hour of a hot afternoon, where the sun hits the sidewalk and how much of it each crown stops. Summer shade is a gain; winter shade is a cost, because in winter people want the sun. And rain: how much water each crown holds and where the rest flows. For rain, the rule is simple: never make it worse.
 
 ### 9. Who do we compare with? (1:00)
-Now the hardest part was not the method. It was the question: better than what? Barcelona does not publish a rule that says which species replaces which. So the comparison grew with the data I found.
+Now the hardest part was not the method. It was the question: better than what? At the start I had no rule for which species replaces which, so the comparison grew with the data I found, until the city sent its own list, tree by tree.
 First, a replacement table from 2004 for Nou Barris: too old, and Porta mostly does not follow it.
 Then, in October, the mix the city announced: scenario S1a.
 Then, in November, what the city really plants, rebuilt from its own tree inventory: scenario S1b, city practice.
@@ -95,7 +95,7 @@ So: can a method choose the species and positions, inside the city's own rules, 
 The method reads the street from open data and LiDAR, checks the city's rules for every spot, scores 30 allowed species in each spot for summer shade, winter sun and rain, and an exact optimiser picks the best combination in one solve, never breaking the city's 15% cap.
 
 ### 5. Better than what? (0:45)
-The hard part was the comparison: Barcelona publishes no rule for which species replaces which. So the comparison grew with the data: first the mix the city announces, then what the city really plants, rebuilt from 1,444 replacements, and finally the city's own plan for Porta, tree by tree.
+The hard part was the comparison: at the start there was no rule for which species replaces which, so the comparison grew with the data: first the mix the city announces, then what the city really plants, rebuilt from 1,444 replacements, and finally the city's own plan for Porta, tree by tree.
 
 ### 6. Porta (0:45)
 In Porta, 832 plane trees to replace. The method gives 103% of today's summer shade; what the city really plants gives 98%. On the 513 trees of the city's own plan, 101% against 98%. Same rain, more winter sun.

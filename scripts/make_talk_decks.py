@@ -62,7 +62,7 @@ def t_measure(s):
 
 
 def t_timeline(s):
-    head(s, "Better than what?", "No published rule says which species replaces which: the comparison grew with the data")
+    head(s, "Better than what?", "The comparison grew with the data, up to the city's own list for each tree")
     steps = [("2004", "Old table", "Nou Barris replacement table", "qualitative, Porta mostly does not follow it: cited only", MUTED),
              ("Oct", "S1a: announced", "the mix the city says it will plant", "an announcement, not what happens", GREY),
              ("Nov", "S1b: practice", "what the city really planted: 1,444 planes replaced, 2018–2026", "the main comparison", RAIN),
