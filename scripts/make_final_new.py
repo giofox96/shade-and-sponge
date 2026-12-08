@@ -616,7 +616,8 @@ def n_utci(s):
         text(s, M + k * 5.0, y, 5.0 + k * 2.2, 0.55, [[(big, {"bold": True, "color": TREE, "size": 24}), ("  " + small, {})]], 14, INK,
              anchor=MSO_ANCHOR.MIDDLE)
     text(s, M, y + 0.6, W - 2 * M, 0.4, "Below the 0.8 °C gap between two UTCI models: same direction as shade, size not proven.", 14, MUTED)
-    source(s, "Infrared City; Mannucci et al. 2025 (Ladybug vs ENVI-met); ICGC, LiDAR 2021; Open Data BCN, arbrat viari.")
+    source(s, "Infrared City; Mannucci et al. 2025 (Ladybug vs ENVI-met); ICGC, LiDAR 2021; Open Data BCN, arbrat viari; "
+              "city plan: Parcs i Jardins de Barcelona, Institut Municipal. Ajuntament de Barcelona.")
 
 
 def n_limits(s):
