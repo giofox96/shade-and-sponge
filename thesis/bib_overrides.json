@@ -693,5 +693,32 @@
   "url": "https://www.3cat.cat/3catinfo/barcelona-vol-diversificar-els-arbres-i-reduir-el-platan-al-15-del-total-en-cinc-anys/noticia/3166944/",
   "langid": "catalan",
   "_check": "WEB"
+ },
+ "parcsjardins2024plec": {
+  "type": "misc",
+  "author": "{Parcs i Jardins de Barcelona, Institut Municipal}",
+  "year": "2024",
+  "title": "Plec de prescripcions tècniques per al disseny, l'execució i la recepció d'espais verds",
+  "note": "Second revision, May 2024. Ajuntament de Barcelona",
+  "_check": "PDF (sent by Parcs i Jardins, 7 Dec 2026)",
+  "langid": "catalan"
+ },
+ "parcsjardins2013diversificacio": {
+  "type": "misc",
+  "author": "{Parcs i Jardins de Barcelona, Institut Municipal}",
+  "year": "2013",
+  "title": "Diversificació de l'arbrat viari de Barcelona",
+  "note": "Unpublished internal management document",
+  "_check": "PDF (sent by Parcs i Jardins)",
+  "langid": "catalan"
+ },
+ "comunefirenze2023lidar": {
+  "type": "misc",
+  "author": "{Comune di Firenze}",
+  "year": "2023",
+  "title": "Rilievo LiDAR del territorio comunale, maggio/giugno 2023",
+  "note": "Point cloud provided on request",
+  "_check": "licence of the point cloud not verified",
+  "langid": "italian"
  }
 }

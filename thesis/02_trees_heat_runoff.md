@@ -140,7 +140,7 @@ The method in this thesis does not represent it, for five reasons:
 
 1. **The heat engine cannot see it.** Ladybug Tools, the Tier 1 heat model, treats trees as shade only. It probably underestimates vegetation cooling by about 2–3 °C UTCI [@mannucci2025].
 2. **The runoff model is per event.** Transpiration acts between storms, not within a one-hour storm.
-3. **The effect is smallest in this setting.** In the meta-analysis above, transpiration per leaf area was lowest in Mediterranean climates (0.55 against 6.96 g m⁻² min⁻¹ in Oceanic ones). It was also about ten times lower for trees in cut-out pits in pavement than for trees over grass [@rahman2020meta]. Porta's street trees stand in paved pits over asphalt.
+3. **The effect is smallest in this setting.** In the meta-analysis above, transpiration per leaf area was lowest in Mediterranean climates (0.55 against 6.96 g m^−2^ min^−1^ in Oceanic ones). It was also about ten times lower for trees in cut-out pits in pavement than for trees over grass [@rahman2020meta]. Porta's street trees stand in paved pits over asphalt.
 4. **The data are missing.** The planned proxy, wood porosity, has no measured or classified value for the palette species yet.
 5. **The trade-off it was meant to explain cannot act.** An earlier hypothesis of this thesis attributed the heat–runoff trade-off to leaf habit and transpiration capacity. As modelled, that mechanism cannot change either objective, so the hypothesis was restated in terms of crown size and the leaf-on calendar (Chapter 1).
 

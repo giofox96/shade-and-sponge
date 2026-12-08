@@ -1,10 +1,6 @@
 # Validation {#sec:validation}
 
-<!-- Draft 1, 26 Nov 2026. All numbers from thesis/results_numbers.md (§5, §7, §9, §11), after the needle-tree fix (PR #184).
-Sources behind the sheet: notes/methodology.md §4b, §5, §5b; notes/method_heat_validation.md §6;
-notes/decisions/runoff_metric_sensitivity.md §8, §10; study/guide.md (routing vs RESCCUE);
-scripts/backtest_works.py (docstring) and databases/barcelona/backtest_works_guide.csv; notes/mataro_transfer_test.md.
-Feedback integrated: notes/tutor_feedback_24nov.md (W1 critical review, P1 readable units, P2 results in space). -->
+<!-- Draft 2, 8 Dec 2026. Numbers from thesis/results_numbers.md (8 Dec): §6 back-test, §9 Mataró (LiDAR crowns), §10 Florence, §11 Infrared City, §13 validation. -->
 
 A method that chooses trees has to be checked in two ways:
 
@@ -29,23 +25,24 @@ No field data exist that would measure a layout before it is planted. Validation
 | Flood hotspots from flow routing | RESCCUE flood model maps | Cross-model | [Routing](#sec:val-routing) |
 | Runoff differences | Error of the calibration | Resolution | [Resolution](#sec:val-resolution) |
 | The whole method | What the city planted, 26 groups | Back-test | [Back-test](#sec:val-backtest) |
-| The whole method elsewhere | Mataró's streets and its practice | Transfer test | [Transfer](#sec:val-transfer) |
+| Shade as felt temperature | Infrared City UTCI, Porta and two back-test streets | Cross-model | [Felt temperature](#sec:val-infrared) |
+| The whole method elsewhere | Mataró and Florence, their streets and their practice | Transfer test | [Transfer](#sec:val-transfer) |
 
 : What each part of the method is validated against. {#tbl:val-strategy}
-
-![Validation strategy: each module, what it is checked against, and the back-test on the whole method](fig/ch6_validation_strategy.png){#fig:val-strategy}
 
 The back-test is the main validation. It is the only check that compares the method with real decisions, made by the city, in real streets. The other checks say how far each number can be trusted.
 
 ## Interception: calibration on field data {#sec:val-interception}
 
-The runoff model stores rain on each crown up to a depth of s · LAI (Chapter 5). The parameter s was fitted on open field data from Freiburg [@anys2024]:
+The runoff model stores rain on each crown up to a depth of s × LAI (Chapter 5). The parameter s was fitted on open field data from Freiburg [@anys2024]:
 
 - 16 urban trees, small-leaved lime and Norway maple;
 - April to September 2021, leaf-on;
 - 51 events of at least 1 mm.
 
 The pooled median is **s = 1.75 mm per unit of LAI** (lime 1.85, maple 1.60). Per event, the error of the fitted model is 0.9–3.2 mm (RMSE, from the best to the worst tree).
+
+![Calibration of canopy storage on the Freiburg field data of Anys and Weiler (2024). Left: fitted storage S of each tree against its measured LAI, with the least-squares line through the origin (1.73 mm per unit of LAI; the method uses the pooled median of the per-tree ratios, 1.75). Right: the bucket model against observed interception for one tree](fig/ch6_interception_calibration.png){#fig:interception}
 
 **Is 1.75 mm plausible?** At an LAI of 2.3, a crown then holds about 4 mm. That is within the first 2–4 mm of a storm that leafy crowns are reported to hold [@kuehler2017]. The fitted value includes the evaporation during an event. For Barcelona's short, intense storms the true value may be lower. Two lower values were therefore tested:
 
@@ -68,19 +65,35 @@ The optimiser cannot run a UTCI simulation for each of thousands of layouts. It 
 
 So the proxy ranks points and layout changes the way Ladybug does. Its correlation is close to the rank agreement of a published UTCI surrogate (Kendall 0.84) [@tanliu2026]. A different measure, though, so the two numbers are not directly comparable.
 
-**A second chain.** The Ladybug chain was rebuilt in Python, so that crowns could pass light through τ = exp(−0.5 · LAI), as proposed by @peng2026. Against the Grasshopper run, the Python chain has a bias of −0.01 °C and r = 0.999 over 4,271 points in Porta. It reproduces Ladybug, and it can be run on all of Porta without opening Rhino.
+**A second chain.** The Ladybug chain was rebuilt in Python, so that crowns could pass light through τ = exp(−0.5 × LAI), as proposed by @peng2026. Against the Grasshopper run, the Python chain has a bias of −0.01 °C and r = 0.999 over 4,271 points in Porta. It reproduces Ladybug, and it can be run on all of Porta without opening Rhino.
 
 **All of Porta.** Over the 21,352 points of Porta's plane streets, the optimised layout differs from today by −0.04 °C of UTCI with opaque crowns and −0.11 °C with porous crowns. A Honeybee run with porous crowns on Passeig d'Andreu Nin (Tier 2) gives −0.15 °C. Per point, the change ranges over about ±1 °C.
 
 **What this allows us to say.** The method's heat claim is about **shade**, not degrees:
 
 - The proxy ranks points and layout changes as the simulation does. That supports a ranking, not a claim in degrees: on Passeig d'Andreu Nin, with opaque crowns, the optimised layout was 0.12 °C warmer than today, and the sign of the change flips between opaque and porous crowns. The defensible statement is "no worse within model uncertainty", not "cooler".
-- The difference between layouts, averaged over a district, is a tenth of a degree. That is within the error of Ladybug against ENVI-met (UTCI bias 0.8–2.3 °C) [@mannucci2025].
+- The difference between layouts, averaged over a district, is a tenth of a degree. That is below the lower end of the error of Ladybug against ENVI-met (UTCI bias 0.8–2.3 °C) [@mannucci2025].
 - Ladybug treats trees as shade only. The cooling from transpiration is missing from both tools [@mannucci2025].
 
 The thesis therefore reports summer shade as the heat result, and says "cooler" only where the simulation shows it.
 
-**TO UPDATE.** The UTCI runs above used the earlier, seven-species layouts from before the crown fix of 26 November. The runs on the final layouts, and the Infrared City check, are still to come.
+**Two engines on one street.** With today's trees on Passeig d'Andreu Nin, Infrared City gives a mean UTCI of 30.00 °C and Honeybee, with opaque crowns, 30.81 °C (15 July, 12 to 17 h): a gap of 0.81 °C, at the lower end of the 0.8–2.3 °C bias between Ladybug and ENVI-met reported by @mannucci2025 (@fig:ir-hb). Point by point the two agree at r = 0.88. This Infrared run may sit one hour later than the Honeybee window, so part of the gap may be timing. Absolute degrees therefore depend on the engine; differences between layouts computed with one engine are what the thesis compares.
+
+![Passeig d'Andreu Nin, today's trees: mean UTCI from 12 to 17 h on 15 July from Infrared City and from Honeybee with opaque crowns, and their difference. Weather: El Prat TMYx 2011–2025](fig/ch6_infrared_vs_honeybee.png){#fig:ir-hb}
+
+These Ladybug runs used the seven-species layouts from before the crown fix of 26 November. The final layouts were checked with a second, independent engine, Infrared City, in the next section.
+
+## Felt temperature: Infrared City {#sec:val-infrared}
+
+Infrared City computes UTCI on a 1 m grid [@chronis2020] from the same buildings and terrain; each tree is given by its genus, height and crown diameter, with the engine's default canopy (no LAI). Its terms of use do not allow its results to train a surrogate model, so it is used here only as a check on finished layouts, never inside the optimiser.
+
+**Porta.** The mean UTCI from 12 to 17 h on 15 July, over the 37,037 cells near the planes, is 28.34 °C today, 28.58 °C with city practice and 28.46 °C with the method (@fig:infrared-porta). The method is **0.12 °C cooler than city practice**, the direction the shade proxy predicts. It is also **0.12 °C warmer than today**: the new trees are compared at a smaller trunk size than today's mature planes, and their crowns are younger. On the 513 positions of the city's own plan (S1c), the method is 0.24 °C cooler than the plan near the changed trees, and 0.09 °C cooler over the whole area.
+
+![Porta, mean UTCI from 12 to 17 h on 15 July (Infrared City): today, city practice (S1b) and the method (balanced layout)](fig/ch6_infrared_porta.png){#fig:infrared-porta}
+
+**Two back-test streets.** On Av. Rio de Janeiro (group 6128) the mean UTCI near the replaced trees is 27.59 °C with the city's choice and 27.15 °C with the method's, **0.45 °C cooler** (@fig:rio-utci). On Carrer de Piquer (group 4506) the method is 0.13 °C cooler than the city's choice; there, both replacements are warmer than the trees they replaced.
+
+**Reading.** Every difference is below 0.8 °C, the lower end of the UTCI bias between Ladybug and ENVI-met (0.8–2.3 °C) [@mannucci2025]. Infrared City confirms the **direction** of the shade result against city practice and against the city's plan. It does not prove its size, and it shows that no replacement at equal trunk size reaches today's mature planes on felt temperature in the first years.
 
 ## Flood hotspots: routing against RESCCUE {#sec:val-routing}
 
@@ -88,6 +101,8 @@ The runoff objective counts water at flood hotspots. The method finds where wate
 
 - **Overall,** upstream area barely separates wet from dry cells: ROC AUC 0.52, close to chance.
 - **At the top,** the top 0.5% of open ground by upstream area is wet in 58–80% of cases. That is 1.7–2.6 times what chance would give.
+
+![Porta: surface-water routing (no sewer) against the RESCCUE 1D/2D flood depth. Left: for the 10-year storm today, RESCCUE wet cells against the same area of highest upstream area. Right: share of picked cells that RESCCUE floods, as more open ground is picked, for four storms (dotted: random pick). Source: PDISBA'19-RESCCUE, Barcelona Regional and Ajuntament de Barcelona](fig/ch6_routing_vs_resccue.png){#fig:routing}
 
 The routing finds the main points where water converges. It is not a flood map. A likely reason, not yet tested, is that the sewer network, which RESCCUE models and the routing does not, decides much of where water ends up. The hotspots used in the objective therefore stay tied to the city's Resilience Atlas index, and the routing only says which trees drain towards them.
 
@@ -117,11 +132,15 @@ This gives **26 groups and 366 positions** across Barcelona (@fig:backtest-map).
 
 ![The 26 back-test groups across Barcelona: dot size is the number of trees, colour the method's summer shade gain over what the city planted (%)](fig/ch6_backtest_map.png){#fig:backtest-map}
 
+**City practice is not a rule.** In the 26 groups, about one new tree in five is of a larger size class than its sidewalk allows under the 2011 guide (36 of 171 trees with a known class on both sides, @fig:practice-rule). The method is held to the sizing rule, so the back-test compares it with a city that does not always follow it; the comparison is conservative for the method.
+
+![The 26 back-test groups: share of the city's new trees that are larger than the sidewalk allows (green: all within the rule; terracotta: all larger). Dot size is the number of trees. Sources: Open Data BCN, street-tree inventory 2018–2026; Parcs i Jardins, sizing rule](fig/ch6_practice_vs_rule.png){#fig:practice-rule}
+
 **The test.** In each group, every other tree is kept as measured. The same positions are then given three answers:
 
 - **before:** the species the city removed;
 - **city:** the species it planted;
-- **method:** the species the method chooses, with the balanced weights and the city's rules (the 15% cap, the 2011 guide's sizing rule, and the Barcelona palette).
+- **method:** the species the method chooses, with the balanced weights and the city's rules (the 15% cap, the sizing rule by sidewalk width of the 2011 street-tree guide, unchanged in the Plec of 2024 [@parcsjardins2024plec], and the Barcelona palette).
 
 All species are compared at the same trunk size (`ASSUMPTION`). The comparison is therefore between species, not between young trees and old ones. Shade is scored within 40 m of the positions (`ASSUMPTION`), which holds every summer shadow in the 12–17 h window.
 
@@ -130,13 +149,13 @@ All species are compared at the same trunk size (`ASSUMPTION`). The comparison i
 | Measure | City | Method |
 |---|---|---|
 | Groups with more summer shade (gain > 1%) | — | 23 of 26 |
-| Summer shade per new tree, median (m²·h) | 76 | 130 |
-| The same as average shaded area per tree (m²) | 12.6 | 21.6 |
+| Summer shade per new tree, median (m² h) | 76 | [130]{custom-style="Better"} |
+| The same as average shaded area per tree (m²) | 12.6 | [21.6]{custom-style="Better"} |
 | All 366 positions together | — | +45% |
 | Groups with more runoff at the flood hotspots | — | 0 of 26 |
 | Groups with less winter shade (more winter sun) | — | 14 of 26 |
 
-: Back-test on 26 groups the city replaced between 2018 and 2026, same positions, same trunk size. Average shaded area = m²·h over the six hourly sun positions from 12:00 to 17:00, divided by six. {#tbl:backtest}
+: Back-test on 26 groups the city replaced between 2018 and 2026, same positions, same trunk size. Average shaded area = m² h over the six hourly sun positions from 12:00 to 17:00, divided by six. Green: better than the city's choice; terracotta: worse. {#tbl:backtest}
 
 Read as an area: each new tree chosen by the city shades, on average over a summer afternoon, about 13 m² of open ground. The same tree chosen by the method shades about 22 m². That is **1.7 times** as much, for the same works and the same cost (Chapter 7).
 
@@ -151,11 +170,17 @@ The three losses have different causes:
 - **el Camp de l'Arpa del Clot (unmeasured positions):** all 20 positions lack a façade-bounded sidewalk width, so only the façade test applies to the method.
 - **el Parc i la Llacuna del Poblenou (rule asymmetry):** the city planted large *Gleditsia* on medium sidewalks. The city's choice is not held to the sizing rule, while the method's is. The largest wins are where large species fit. In Sant Andreu, the city planted *Fraxinus ornus* where the method chooses *Celtis australis*, and the method gives more than six times the shade per tree.
 
+**Two streets as people see them.** On Carrer de Piquer the works and the change of species are both on record, and the street can be seen before and after (@fig:piquer). On Av. Rio de Janeiro, the largest group with a felt-temperature check, the method's trees keep the pavement cooler than the city's along the whole row (@fig:rio-utci).
+
+![Carrer de Piquer, el Poble-sec, before (left) and after (right) the replacement recorded in the inventory. Images: Google Street View](fig/ch6_piquer_before_after.jpg){#fig:piquer}
+
+![Av. Rio de Janeiro (group 6128): mean UTCI from 12 to 17 h, method minus the city's choice, Infrared City. Blue is cooler with the method; circles are the replaced positions](fig/ch6_rio_utci.png){#fig:rio-utci}
+
 **Does it depend on how the rules are read?** The test was run under three readings of the sizing rules (@tbl:backtest-rules).
 
-| Reading of the rules | Groups won | Median per tree, city → method (m²·h) | All positions |
+| Reading of the rules | Groups won | Median per tree, city → method (m² h) | All positions |
 |---|---|---|---|
-| 2011 guide sizing (headline) | 23 of 26 | 76 → 130 | +45% |
+| Sizing by sidewalk width (headline) | 23 of 26 | 76 → 130 | +45% |
 | Guide sizing, small species held to the guide's adult size | 20 of 26 | 76 → 129 | +44% |
 | Façade test only (crown radius ≤ distance to façade) | 15 of 26 | 76 → 110 | +36% |
 
@@ -170,58 +195,87 @@ The façade-only reading is stricter than the city's own practice. On narrow str
 - Trees removed without replacement, or added at new spots, are not in the test.
 - The groups were selected by rule, not at random. They represent group replacements, not the one-by-one replacements that make up most of the city's work.
 
-## Transfer test: Mataró {#sec:val-transfer}
+## Transfer tests: Mataró and Florence {#sec:val-transfer}
 
-A method built in one district could fit that district alone. The transfer test asks whether it travels. Mataró, a coastal Catalan city, was chosen because it publishes a full design storm and its tree inventory could be obtained, and because its LiDAR comes from the same regional survey as Barcelona's.
+A method built in one district could fit that district alone. The transfer tests ask whether it travels: first to another Catalan city with the same regional data, then to a city in another country, with other rules and other data.
 
-**What was tested.** A forward what-if, not a back-test. Mataró has one inventory snapshot, so no replacement can be replayed. Instead, on Mataró's six streets with the most plane trees, every plane was replaced by:
+Both are **forward what-ifs**, not back-tests. Neither city has a series of inventories from which a replacement could be replayed. Instead, on each test site, every plane is replaced at the same positions, with the new species at the method's equal trunk size, by:
 
 - **the method:** the same core as in Barcelona, with the 30-species palette, the 15% cap, façade clearance and the balanced weights;
 - **S1a and S1b:** Barcelona's announced mix and Barcelona's city practice;
-- **S1m, Mataró's own practice:** the species mix of its smallest trees (girth below 30 cm, about 3,400 trees), read as recent plantings (`ASSUMPTION`);
+- **the city's own practice:** the species mix of its youngest trees (trunk girth below 30 cm), read as recent plantings (`ASSUMPTION`): S1m in Mataró, S1f in Florence;
 - **a random palette.**
 
-Each practice and the random palette were drawn five times.
+Each practice and the random palette are drawn five times. Summer shade is given as a share of the shade of today's planes as measured by LiDAR, pooled over the sites and weighted by the number of trees.
 
-**Result.** The method keeps a median of **83%** of the planes' summer shade, against **63%** for Barcelona's city practice (S1b) and 50% for Mataró's own recent plantings (@tbl:mataro). It wins on **all six streets**.
+### Mataró {#sec:val-mataro}
 
-| Median of 6 streets | Method | S1a | S1b | S1m (Mataró) | Random |
+Mataró, a coastal city 30 km north-east of Barcelona, was chosen because it publishes a full design storm, its tree inventory could be obtained, and its LiDAR comes from the same regional survey as Barcelona's (ICGC, flight of 20 July 2021, leaf-on). Every existing tree takes its own LiDAR crown, and buildings take their LiDAR roof heights. The test sites are the six streets with the most plane trees, 640 positions in five barris.
+
+| Street (barri, planes) | Method | S1a | S1b | S1m (Mataró) | Random |
 |---|---|---|---|---|---|
-| Summer shade, % of the planes' | 83 | 61 | 63 | 50 | 49 |
+| Jaume Isern (Eixample, 76) | [179]{custom-style="Better"} | [145]{custom-style="Worse"} | 150 | [121]{custom-style="Worse"} | [124]{custom-style="Worse"} |
+| Ronda Alfons X el Savi (Eixample, 124) | [94]{custom-style="Better"} | [75]{custom-style="Better"} | 74 | [62]{custom-style="Worse"} | [60]{custom-style="Worse"} |
+| Francesc Layret (Pla d'en Boet, 137) | [131]{custom-style="Better"} | [111]{custom-style="Better"} | 107 | [89]{custom-style="Worse"} | [82]{custom-style="Worse"} |
+| Foneria (Vista Alegre, 150) | [90]{custom-style="Better"} | [71]{custom-style="Worse"} | 72 | [56]{custom-style="Worse"} | [57]{custom-style="Worse"} |
+| València (Cerdanyola, 89) | [123]{custom-style="Better"} | [98]{custom-style="Worse"} | 106 | [91]{custom-style="Worse"} | [88]{custom-style="Worse"} |
+| Ronda Miguel de Cervantes (Palau-Escorxador, 64) | [176]{custom-style="Better"} | [123]{custom-style="Worse"} | 141 | [114]{custom-style="Worse"} | [116]{custom-style="Worse"} |
+| **All six streets, pooled** | [**123**]{custom-style="Better"} | [**98**]{custom-style="Worse"} | **101** | [**83**]{custom-style="Worse"} | [**81**]{custom-style="Worse"} |
 
-: Mataró transfer test: summer shade of the new trees as a share of the planes' shade, at the same trunk size. {#tbl:mataro}
+: Mataró transfer test: summer shade of the new trees as a % of the shade of today's planes, as measured by Mataró's LiDAR. Green: better than S1b, city practice; terracotta: worse. {#tbl:mataro}
 
 ![Mataró: the six streets with the most plane trees, summer shade of the method against Barcelona's city practice (S1b), as a share of the planes' shade](fig/ch6_mataro_map.png){#fig:mataro-map}
 
-- **Runoff:** the method is never worse than any practice (6 of 6). It is 0.3–1.2% above today's planes, as every practice is.
+- **Summer shade:** the method wins on **all six streets**, with 123% of the planes' shade against 101% for Barcelona's city practice and 83% for Mataró's own recent plantings. Several streets exceed 100%: there the new trees cast more shade than today's planes as LiDAR measures them.
+- **Runoff:** the method's runoff is below Barcelona's city practice on all six streets, and within ±1.3% of today's planes.
 - **Winter shade:** the method casts less winter shade than S1b on all six streets.
-- **The weak case** is València, a narrow street: 57% of its positions fit no palette species that clears the façades. There the method reaches 42% against 35% for Barcelona's city practice.
 
-**Approximations.** This first run carries six approximations, which must be stated whenever it is shown:
+### Florence {#sec:val-florence}
 
-1. **Crowns.** No Mataró LiDAR was processed yet, so every tree takes the median crown of its species in Barcelona. The method is not limited by this, because its palette has the same crowns in both cities.
-2. **Buildings** come from Overture Maps. Where no height is given, 9 m is assumed. The ground is taken as flat.
-3. **Runoff.** No Mataró pluvial hazard map exists, so runoff counts all open ground. Barcelona's T2-60 storm is used only to rank layouts.
-4. **Sidewalk sizing.** Mataró's sidewalk widths are not measured, so only façade clearance applies, to the method and to the practices alike.
-5. **The 15% cap is per barri.** It is the method's rule; Mataró has no such rule.
-6. **Mataró's practice (S1m)** is inferred from trunk girth, not from planting dates.
+Florence is the harder test: another country, no species cap, no sizing rule by sidewalk width, and a different inventory. The test area is Firenze Nova, where the Life Escapos census records every public tree and the Comune's LiDAR of 2023 gives each one a crown [@comunefirenze2023lidar]. The test sites are the plane groups in a 200 m grid, with at least five planes each: ten sites, 133 planes.
 
-**Diversity.** The diversity floor was not used. Where the cap does not bind, one species dominates, as in Barcelona. The species choices must not be shown before a rerun with the floor.
+**Crowns from LiDAR.** In Florence the census records height and crown width, so the LiDAR crowns can be checked tree by tree (@fig:florence-lidar). Over 1,420 trees, LiDAR height has r = 0.97 against the census (bias +1.08 m, RMSE 1.55 m) and crown width r = 0.81 (bias +0.22 m, RMSE 2.15 m). The census values are themselves most likely derived from remote sensing, so this is agreement between two remote-sensing methods, not accuracy against field measurement.
 
-**TO UPDATE.** Two things are missing:
+![Firenze Nova: LiDAR 2023 against the Life Escapos census, for height (left) and crown width (right), 1,420 trees; agreement between two remote-sensing sources, not field accuracy. LiDAR data provided by the Comune di Firenze, from the aerial survey of May–June 2023](fig/ch6_florence_lidar_check.png){#fig:florence-lidar}
 
-- the rerun with Mataró's own LiDAR crowns (ICGC flight of 20 July 2021) and the diversity floor;
-- the full transfer test in Florence, which uses the city's 2023 LiDAR and was confirmed as a full test, not a lighter check, at the review of 24 November.
+| Pooled over 10 sites | Summer shade, % of the planes' |
+|---|---|
+| **Method, diversity floor 9.4 (headline)** | [**91.7**]{custom-style="Better"} |
+| Method, no floor | [97.5]{custom-style="Better"} |
+| S1b, Barcelona's city practice | 73.6 |
+| S1a, Barcelona's announced mix | [70.5]{custom-style="Worse"} |
+| S1f, Florence's recent plantings | [62.6]{custom-style="Worse"} |
+| Random palette | [59.2]{custom-style="Worse"} |
+
+: Florence transfer test, Firenze Nova: summer shade of the new trees as a % of the shade of today's planes, as measured by the Comune's LiDAR. Green: better than S1b, Barcelona's city practice; terracotta: worse. {#tbl:florence}
+
+![Florence, Firenze Nova: the ten test sites](fig/ch6_florence_map.png){#fig:florence-map}
+
+- **Summer shade:** the method wins on **all ten sites**, with or without the diversity floor. With the floor at the announced mix's level (9.4 effective species over the pooled project), it keeps 91.7% of the planes' shade against 73.6% for Barcelona's city practice and 62.6% for Florence's own recent plantings.
+- **Runoff and winter:** the method's runoff is below S1b on all ten sites, with or without the floor. Its winter shade is lower than S1b on all ten sites without the floor, and on seven of ten with the floor at 9.4.
+
+### What the transfer tests carry {#sec:val-transfer-limits}
+
+The two tests share a set of approximations, which must be stated whenever they are shown:
+
+1. **New trees take Barcelona's crowns.** The palette species are given their Barcelona LiDAR medians in both cities. In Florence, the LAI of every tree is also taken from Barcelona, because the Florence point cloud is unclassified and its LAI proxy is about twice Porta's for the same species.
+2. **Buildings.** Mataró uses its LiDAR roof heights; Florence uses Overture Maps, with 9 m where no height is given. The ground is flat in both.
+3. **Runoff.** Neither city has a pluvial hazard map usable here, so runoff counts all open ground, and Barcelona's T2-60 storm is used only to rank layouts.
+4. **Sizing.** Sidewalk widths are not measured in either city, so only façade clearance applies, to the method and to the practices alike.
+5. **The 15% cap** is the method's rule, applied in both cities; neither has such a rule.
+6. **Local practice** (S1m, S1f) is inferred from trunk girth, not from planting dates. In Florence it comes from all public trees, parks included.
 
 ## What the validation supports {#sec:val-summary}
 
 | Claim | Evidence | Verdict |
 |---|---|---|
-| The method chooses species that give more summer shade than the city's choice | Back-test 23 of 26; Mataró 6 of 6 | Supported, at equal trunk size |
-| The proxy ranks points and layout changes as UTCI does | Proxy vs Ladybug r = −0.73 (points), −0.82 (change) | Supported for ranking; °C differences are within model error and can change sign |
-| The method does not increase runoff against city practice | Back-test 0 of 26 worse; Mataró 6 of 6 not worse | Supported as do-no-harm |
+| The method chooses species that give more summer shade than the city's choice | Back-test 23 of 26; 68 of 68 barris; Mataró 6 of 6; Florence 10 of 10 | Supported, at equal trunk size |
+| The proxy ranks points and layout changes as UTCI does | Proxy vs Ladybug r = −0.73 (points), −0.82 (change) | Supported for ranking |
+| More shade is cooler to stand in | Infrared City: −0.12 °C vs city practice in Porta, −0.45 °C on Av. Rio de Janeiro | Direction supported; size within model error |
+| The method is no warmer than today | Infrared City: +0.12 °C in Porta | Not supported in the first years |
+| The method does not increase runoff against city practice | Back-test 0 of 26 worse; Mataró and Florence never worse | Supported as do-no-harm |
 | The method reduces runoff | All total-runoff differences in Porta below Δmin = 91 m³ | Not resolved |
-| The method transfers to another city | Mataró, approximate crowns | Partly supported; Florence pending |
+| The method transfers to another city | Mataró 6 of 6, Florence 10 of 10 | Supported, with Barcelona's crowns for the new trees |
 
 : What the validation supports, and how strongly. {#tbl:val-summary}
 
@@ -229,7 +283,7 @@ Each practice and the random palette were drawn five times.
 FIGURES TO PRODUCE (ch. 6)
 - fig/ch6_validation_strategy.png  flowchart: module → check → section (from @tbl:val-strategy); rendered image, not native shapes (Giovanni's slide rule).
 - fig/ch6_backtest_map.png  Barcelona map, 26 group centroids (backtest_works_guide.csv x,y), dot size = n, colour = gain % method vs city (clip ±100), barri boundaries. Existing deck map in scripts/make_backtest_deck.py can be reused.
-- optional: per-group bar pairs (city vs method m²·h per tree), as in the back-test deck slide "Summer shade per new tree".
+- optional: per-group bar pairs (city vs method m² h per tree), as in the back-test deck slide "Summer shade per new tree".
 - optional: one localised group (Av. Rio de Janeiro or Piquer) before / city / method, aerial + crowns (tutor P2–P3; Street View stays private).
 
 PROVISIONAL CITATION KEYS (new in this chapter; others as in chapters 2–5)
