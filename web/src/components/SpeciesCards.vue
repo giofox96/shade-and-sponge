@@ -145,7 +145,7 @@ const evergreen = (h) => h.startsWith('evergreen')
     </div>
     <p class="small muted foot">Height, crown width, clear trunk (crown base) and LAI: medians of the LiDAR-measured Porta trees of the
       trunk class shown (the thesis compares species at equal trunk size); the LAI is a LiDAR proxy, not a measured value. Trunk
-      classes and sidewalk size classes: Barcelona street-tree guide 2011. Photos: Wikimedia Commons, each under the licence shown.</p>
+      classes: Barcelona street-tree guide 2011; sidewalk size classes: Parcs i Jardins Plec 2024. Photos: Wikimedia Commons, each under the licence shown.</p>
   </div>
 </template>
 

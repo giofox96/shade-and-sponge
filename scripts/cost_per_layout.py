@@ -1,5 +1,5 @@
 """Cost per layout: direct cost and summer shade of the method vs city practice (S1b), Porta and the whole city.
-Unit costs from notes/costs_stakeholders.md §1 (direct costs, no VAT, no watering): replace a street tree ~190 € (small)
+Unit costs from notes/costs_stakeholders.md §1 (direct costs, no VAT, no watering): replace a street tree 185 € (Parcs i Jardins average planting price, pers. comm. 7 Dec 2026)
 to ~1,070 € (large stump); widen a pit 1 -> 1.5 m² ~100 € (make_final_new.py cost slide, CYPE items). Every layout replaces
 the same planes with one tree each, so the direct cost is the same for the method and for city practice; pit size follows
 the sidewalk class, not the species (scripts/porta_sidewalk_width.py), so widening does not change between layouts either.
@@ -10,7 +10,8 @@ Output: databases/barcelona/cost_per_layout.csv. Run from the repo root: python 
 import pathlib, pandas as pd
 
 DB = pathlib.Path(__file__).resolve().parents[1] / "databases/barcelona"
-REPLACE = (190, 1070)          # € per replaced tree, low / high (costs_stakeholders.md §1)
+REPLACE = (185, 1070)          # € per replaced tree, low (Parcs i Jardins pers. comm. 7 Dec 2026: average planting price of the latest
+                               # planting contract, excl. VAT, scope not stated) / high (stump, costs_stakeholders.md §1)
 WIDEN = 100                    # € per pit widened 1 -> 1.5 m² (optional add-on, every position, ASSUMPTION)
 BUDGET = 10e6
 

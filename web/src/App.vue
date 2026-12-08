@@ -127,7 +127,7 @@ watch(
         <details class="how"><summary>How it works</summary>
           <p class="small muted">Trees are replaced where a dead tree, a project or a street rebuild opens the ground. Draw that place: only the
             trees inside are replaced and compared, today's trees stay everywhere else. Free spots are sidewalks of at least 2.5 m with room
-            for a tree by the 2011 guide's spacing, away from the crossings, traffic signals, parking entrances and bus stops mapped in OpenStreetMap (still an upper bound: driveways, lamps and services are not in the data); each gets
+            for a tree by the city's spacing rule (Plec 2024), away from the crossings, traffic signals, parking entrances and bus stops mapped in OpenStreetMap (still an upper bound: driveways, lamps and services are not in the data); each gets
             its sidewalk's size class.</p>
         </details>
       </section>

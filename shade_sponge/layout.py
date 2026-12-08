@@ -136,7 +136,7 @@ def palette(site, kind="city", trunk=None, gone=None):
 
 
 def size_fits(pos_class, species, rule="exact"):
-    """Sizing rule of the 2011 guide: "exact" = one tree class per sidewalk class, as the guide reads literally;
+    """Sizing rule of Plec 2024 §5.3.6 p.108 (as the 2011 guide): "exact" = one tree class per sidewalk class, as the guide reads literally;
     "at_most" = smaller classes also allowed on wider sidewalks (ASSUMPTION). Positions classed "check" (no facade-bounded
     sidewalk: medians, boulevards, plaza edges) and species without a class are not filtered (ASSUMPTION)."""
     p = np.array([RANK.get(c, np.nan) for c in pos_class])[:, None]

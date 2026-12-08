@@ -2,7 +2,7 @@
 Input: databases/barcelona/porta_planting_spots.csv (scripts/porta_planting_spots.py) and the OSM cut raw/osm/porta.osm
 (scripts/osmnx_street_width.py), read with OSMnx. Writes the column `excluded_by` back into porta_planting_spots.csv
 (empty = kept); layout.planting_spots() drops excluded spots. Clearances, measured to the OSM point or line:
-  traffic signals          3 m  2011 street-tree guide (> 3 m from traffic lights and signs; notes/tree_master_plan.md §5)
+  traffic signals          3 m  Plec 2024 §5.3.6 p.108, as the 2011 guide (> 3 m from traffic lights and signs; notes/tree_master_plan.md §5)
   crossings (line, point)  3 m  ASSUMPTION: the guide's sign clearance, as crossings carry signs and need sight lines
   parking entrance         3 m  ASSUMPTION: guide's > 1 m from driveways + half a ~4 m driveway (OSM has the point only)
   bus stop / platform      8 m  ASSUMPTION: keeps ~16 m of kerb free for the shelter and the bus doors; no source yet
