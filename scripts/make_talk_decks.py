@@ -43,7 +43,7 @@ def t_hook(s):
     pic_h(s, "context_replaced", 6.9, 0.6, 6.2, 5.9)
     text(s, M, 1.6, 6.3, 1.6, "10,976", 96, TREE, True)
     text(s, M, 3.15, 6.0, 0.9, "street trees replaced in Barcelona, 2018–2026", 24, INK, True)
-    text(s, M, 4.25, 6.0, 1.4, ["Each one shapes a street for decades.", "Nobody measures the choice."], 20, MUTED)
+    text(s, M, 4.25, 6.0, 1.4, ["Each one shapes a street for decades.", "How much shade or rain each choice gives is not in the published plan."], 20, MUTED)
     source(s, "Ajuntament de Barcelona, Open Data BCN, arbrat viari 2018–2026.")
 
 
