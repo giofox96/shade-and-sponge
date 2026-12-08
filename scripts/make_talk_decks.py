@@ -155,7 +155,7 @@ def t_transfer(s):
     for k, (city, big, small) in enumerate((("Mataró", "6 of 6", "streets won"), ("Florence", "10 of 10", "sites won: 92% of today's summer shade, vs 74%"))):
         x = M + k * (hw + 0.4)
         text(s, x, 5.55, hw, 1.0, [[(city + "  ", {"bold": True, "color": INK, "size": 18}), (big, {"bold": True, "color": TREE, "size": 30})],
-                                  [(small, {"size": 14, "color": MUTED})]], 14, INK)
+                                  [(small, {"size": 14, "color": MUTED})]], 14, INK, align=PP_ALIGN.CENTER)   # centred under its map
     source(s, "Ajuntament de Mataró, arbrat (2026); ICGC, LiDAR 2021; Comune di Firenze, LiDAR 2023 and Alberi (CC BY 4.0); Overture Maps (ODbL).")
 
 

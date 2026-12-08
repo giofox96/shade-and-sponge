@@ -306,7 +306,7 @@ def n_contribution(s):
     cards = [("map-pin", "Porta", "103% vs 98%", "vs city practice, and less winter shade", TREE),
              ("landmark", "City's plan", "101% vs 98%", "at the same diversity", TREE),
              ("refresh-ccw", "Back-test", "23 of 26", "real replacements won, 1.7× shade per tree", HEAT),
-             ("route", "Other cities", "6/6 - 10/10", "Mataró streets, Florence sites", RAIN),
+             ("map", "Other cities", "6/6 - 10/10", "Mataró streets, Florence sites", RAIN),
              ("droplets", "Runoff", "=", "never worse than the city's choice", MUTED)]
     cw = (W - 2 * M - 4 * 0.2) / 5
     for k, (ic, t, big, small, c) in enumerate(cards):

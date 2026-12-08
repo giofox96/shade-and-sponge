@@ -109,8 +109,8 @@ PERSON = plt.imread(OUT / "person_silhouette.png")
 SIL_W = 1.7 * PERSON.shape[1] / PERSON.shape[0] / 0.85                  # width in metres at 1.7 m height
 for kind in ("top", "elev", "vsplane", "elevplane"):
     ncol = 10                                                          # 3 rows of 10 in both views (Giovanni 30 Nov)
-    fig, a = plt.subplots(figsize=(12.2, 4.9), facecolor=BG)
-    cw, ch = (12.0, 19.5) if kind.startswith("elev") else (12.0, 15.0)
+    fig, a = plt.subplots(figsize=(15.0 if kind.startswith("elev") else 12.2, 4.9), facecolor=BG)
+    cw, ch = (14.0, 19.5) if kind.startswith("elev") else (12.0, 15.0)   # wider cells: long names do not touch (8 Dec)
     for i, p in enumerate(P):
         col, row = i % ncol, i // ncol
         x0, y0 = col * cw, -row * ch
@@ -128,7 +128,7 @@ for kind in ("top", "elev", "vsplane", "elevplane"):
             a.plot([x0 + 0.5, x0 + cw - 0.5], [gy, gy], color=MUTED, lw=0.6)
             px = cx + max(d / 2, 2) + 1.0                                # 1.7 m person (silhouette given by Giovanni)
             a.imshow(PERSON, extent=(px - 0.85 * SIL_W / 2, px + 0.85 * SIL_W / 2, gy, gy + 1.7), zorder=3)
-            a.text(x0 + cw / 2, gy - 0.4, name(p), ha="center", va="top", fontsize=8, style="italic", linespacing=1.0)
+            a.text(x0 + cw / 2, gy - 0.4, name(p), ha="center", va="top", fontsize=7, style="italic", linespacing=1.0)
     if kind == "elevplane":                                            # variant (Giovanni 8 Dec): today's plane on the left, same scale
         x0, gy = -1.45 * cw, -ch + 1.5
         h, cb, d = PL["height_m"], PL["crown_base_m"], PL["crown_diam_m"]
@@ -138,7 +138,7 @@ for kind in ("top", "elev", "vsplane", "elevplane"):
         a.plot([x0 + 0.5, x0 + cw - 0.5], [gy, gy], color=MUTED, lw=0.6)
         px = cx + max(d / 2, 2) + 1.0
         a.imshow(PERSON, extent=(px - 0.85 * SIL_W / 2, px + 0.85 * SIL_W / 2, gy, gy + 1.7), zorder=3)
-        a.text(x0 + cw / 2, gy - 0.4, "Platanus ×\nhispanica", ha="center", va="top", fontsize=8, style="italic", linespacing=1.0)
+        a.text(x0 + cw / 2, gy - 0.4, "Platanus ×\nhispanica", ha="center", va="top", fontsize=7, style="italic", linespacing=1.0)
         a.text(x0 + cw / 2, gy - 4.6, "today", ha="center", va="top", fontsize=8, weight="bold", color=INK)
         a.plot([-0.2 * cw] * 2, [-2.3 * ch, ch * 0.95], color=GRID, lw=0.8)
     a.set_aspect("equal")
