@@ -15,7 +15,7 @@ Between 2018 and 2026, Barcelona replaced 10,976 street trees. Each one was a ch
 The city does not replace trees street by street. Almost half of the replacements, 47%, are a single tree on its own: one tree dies or a works project removes it, and a new one goes in the same pit. So the real decision in Barcelona is small and constant: which species goes into this pit, here, now.
 
 ### 3. Problem: same trunk, different shade (0:45)
-And that choice matters. Here are trees with the same trunk size, from the city's own LiDAR scan. Same pit, same age, and yet some crowns cast twice the shade of others. The species decides how cool the sidewalk will be.
+And that choice matters. Here are trees with the same trunk size, from the city's own LiDAR scan. Same trunk size, and yet their crowns are very different: some wide and dense, some narrow and light. The species decides how cool the sidewalk will be.
 
 ### 4. The gap (0:45)
 Barcelona has a tree master plan, and it is a good one. It says how much of each species the city may have: no species above 15%, for pests, climate and diversity. Its public text does not say which species goes where, and gives no numbers for heat or rainwater. So the team that drafts a street project, and the Parcs i Jardins technicians who review it, have rules and experience, but no tool that puts a number on each option.
