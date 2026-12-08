@@ -79,6 +79,8 @@ Porta covers 0.84 km² and has 2,825 street trees of 53 taxa, of which 832 are p
 
 ![Porta: its tree crowns today (street and park trees), from the leaf-on LiDAR flight of 2021; inset: location in Barcelona. Canopy cover 20.1%, against the city's 30% target. Source: ICGC, LiDAR 2021; Open Data BCN](fig/ch1_porta_canopy.png){#fig:porta-canopy}
 
+![A street in Porta in winter, with community vegetable gardens and leafless street trees. Photograph: Julio Manuel Merino, via Google Maps (Local Guides)](fig/ch1_porta_street.jpg){#fig:porta-street}
+
 ![Site selection over Barcelona's barris. From left: share of area at high flood hazard, summer surface temperature above the city median, street planes per km², and the barris in the top 40% on all three (7 of 72, Porta first). Outlined barris are in the top 40%. Sources: Barcelona Resilience Atlas; Landsat 8/9 land-surface temperature; Open Data BCN, street-tree inventory](fig/ch1_site_screening.png){#fig:site-screening}
 
 Sant Antoni, which ranks first for flood hazard but below the city median for surface heat, failed the both-hazards condition. Two other cities test whether the method travels: Mataró, a Catalan city on the same coast, and Florence (Chapter 6).
