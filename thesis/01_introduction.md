@@ -23,17 +23,19 @@ The replacement does not happen in one campaign. Trees are replaced one at a tim
 <!-- 10,976 / 1,444 / 13% / 26% / ~1,300 a year: notes/topic_decision.md §11.1 (scripts/inventory_history.py, Open Data BCN
 quarterly inventory 2018Q1–2026Q2, CC BY 4.0). Same-species replant caveat from the same section. -->
 
+![Barcelona: the 10,976 street trees replaced between 2018 and 2026, one dot each. Source: Open Data BCN, quarterly street-tree inventory](fig/ch1_replaced_trees_map.png){#fig:replaced-map}
+
 So the question of which species goes back is asked thousands of times, street by street, by whoever designs or approves each project.
 
 ## The problem {#sec:intro-problem}
 
-**In one sentence.** Barcelona replaces street trees one at a time, at least about 1,300 a year with a change of species, and the planes are the largest single case; the only documented rule for which species goes back is qualitative, and no rule checks whether a replacement keeps, loses or improves a street's shade and rain interception, so each project can make its street hotter or wetter than before without anyone measuring by how much.
+**In one sentence.** Barcelona replaces street trees one at a time, at least about 1,300 a year with a change of species, and the planes are the largest single case; the only published rule for which species goes back is qualitative, and no published document estimates whether a replacement keeps, loses or improves a street's shade and rain interception.
 
 The problem has five parts.
 
 1. **The rule that exists is qualitative.** Parcs i Jardins' table for dead trees, from 2004 and 2005, assigns species by district and sidewalk width. In Nou Barris it gives *Prunus cerasifera* on sidewalks narrower than 3.5 m, Melia or Jacaranda on medium sidewalks, and keeps the plane on sidewalks wider than 6 m. Its stated criteria are tolerance, urban typology, tradition and the experience of the technicians [@parcsijardins2004seleccio; @parcsijardins2005pla].
 2. **It is not visible in practice.** The 2011 guide no longer prints the table. In Porta, up to about 90% of the dated plantings on narrow and medium sidewalks are other species. This is an upper bound, because street rebuilds and exceptions follow other lists (Chapter 3).
-3. **No rule quantifies the consequences.** No city document estimates what a species choice does to pedestrian heat stress or to storm runoff at a given position [@ajuntament2017arbres; @ajuntament2011gestio]. A 2013 Parcs i Jardins document on species diversification lists climate, space, environmental services, coexistence and durability as criteria. It mentions shade only as a "feeling of freshness", and runoff not at all.
+3. **No rule quantifies the consequences.** No published city document that we found estimates what a species choice does to pedestrian heat stress or to storm runoff at a given position [@ajuntament2017arbres; @ajuntament2011gestio]. An unpublished internal Parcs i Jardins document on species diversification [@parcsjardins2013diversificacio] lists climate, space, environmental services, coexistence and durability as criteria. It mentions shade only as a "feeling of freshness", and runoff not at all.
 4. **The consequences are large.** At equal trunk size, the species that the city plants in place of planes carry very different crowns. In Porta, Brachychiton carries about a quarter of a plane's crown area, Celtis a third to a half, Melia about three quarters, and Tipuana and Jacaranda close to a whole plane (Chapter 3).
 5. **They fall where two hazards meet.** Porta is among the Barcelona neighbourhoods where both pluvial flooding and summer heat rank high, and it has 832 planes. Each choice fixes the street's canopy for decades.
 
@@ -42,7 +44,7 @@ The problem has five parts.
 original before citing it formally: no citation key yet. Point 4: notes/topic_decision.md §9.9 (crown_by_trunk_class.csv):
 Brachychiton 0.24–0.27, Celtis 0.32–0.52, Melia 0.71–0.81, Tipuana 0.91–1.07, Jacaranda 0.89–0.96. -->
 
-The gap is therefore not a lack of rules. Barcelona's rules fix how many trees of each species may stand and how large each may be. They do not say which species should go where, and nobody measures what the choice costs in shade or in water.
+The gap is therefore not a lack of rules. Barcelona's rules fix how many trees of each species may stand and how large each may be. Which species goes where is chosen by the technicians of Parcs i Jardins, in Porta with a per-tree list (Chapter 7), and similar internal lists may exist elsewhere. None of the published documents estimates what that choice costs in shade or in water.
 
 ## Why it matters {#sec:intro-why}
 
@@ -74,6 +76,12 @@ the indicators: Barcelona Regional impact study via the Resilience Atlas; Landsa
 processing; Ajuntament open data (vulnerability 2015, arbrat-viari). -->
 
 Porta covers 0.84 km² and has 2,825 street trees of 53 taxa, of which 832 are planes (29%). They are concentrated along Avinguda Meridiana, which is also the band of highest flood hazard. The next most common species in Porta are the ones the city plants in place of planes: Celtis, Melia, *Pyrus calleryana*, Jacaranda, Tipuana and Brachychiton. The candidate species therefore already grow on site, and their crowns can be measured from the same LiDAR flight as the planes.
+
+![Porta: its tree crowns today (street and park trees), from the leaf-on LiDAR flight of 2021; inset: location in Barcelona. Canopy cover 20.1%, against the city's 30% target. Source: ICGC, LiDAR 2021; Open Data BCN](fig/ch1_porta_canopy.png){#fig:porta-canopy}
+
+![A street in Porta in winter, with community vegetable gardens and leafless street trees. Photograph: Julio Manuel Merino, via Google Maps (Local Guides)](fig/ch1_porta_street.jpg){#fig:porta-street}
+
+![Site selection over Barcelona's barris. From left: share of area at high flood hazard, summer surface temperature above the city median, street planes per km², and the barris in the top 40% on all three (7 of 72, Porta first). Outlined barris are in the top 40%. Sources: Barcelona Resilience Atlas; Landsat 8/9 land-surface temperature; Open Data BCN, street-tree inventory](fig/ch1_site_screening.png){#fig:site-screening}
 
 Sant Antoni, which ranks first for flood hazard but below the city median for surface heat, failed the both-hazards condition. Two other cities test whether the method travels: Mataró, a Catalan city on the same coast, and Florence (Chapter 6).
 
@@ -117,7 +125,7 @@ commit c4018de; scripts/make_final_new.py n_question). H2: §11.4. H3 withdrawn:
 
 ## Who the method is for {#sec:intro-user}
 
-The method has one primary user: **the designer of a city street project**. This can be a municipal technician or a firm the city commissions, and they work inside the city's rules. Parcs i Jardins de Barcelona, the municipal institute that manages the trees, sets those rules and approves the species. Other actors take part in the process:
+The method has one primary user: **the team that drafts a street project**. In Barcelona this is usually a consultancy or engineering firm, with architects, agronomists and biologists, that the city commissions. Its preliminary project is reviewed by the technicians of Parcs i Jardins de Barcelona, the municipal institute that manages the trees, who orient the choice of species (Parcs i Jardins de Barcelona, pers. comm., 7 December 2026). The method is built for that exchange: the drafting team proposes, and the reviewer can see what each choice keeps or loses. Other actors take part in the process:
 
 - the city approves and pays for street projects. Inside Porta, for example, the executive project for carrer de Santapau was approved by the Comissió de Govern on 9 October 2025, for EUR 1,101,205.00 including VAT;
 - the utility companies supply the plans of the services under the sidewalk;
@@ -130,7 +138,7 @@ street projects are designed in-house or by commissioned firms as a rule; do not
 The method reaches the designer through two front-ends on one Python core:
 
 - a Grasshopper exchange, for computational designers who already work in Rhino;
-- a web application that runs in the browser, re-optimises live, and lets a designer draw a project area. Only the trees inside that area are decided, and every result is compared with city practice and with today for that area.
+- a web application that runs in the browser, re-optimises live, and lets a designer draw a project area. Only the trees inside that area are decided, and every result is compared with city practice and with today for that area. It is online at https://giofox96.github.io/shade-and-sponge/, and its code at https://github.com/giofox96/shade-and-sponge.
 
 The method advises; people decide. It does not replace the botanist's or the technician's judgement of a site. It shows, for each choice the rules allow, what that choice keeps or loses in shade and in rain interception.
 
@@ -146,10 +154,10 @@ The thesis follows the IAAC structure in four parts.
 
 **Development and research materials (Chapters 5–6).**
 
-- **Chapter 5** describes the method: the data, the tree model from LiDAR, the heat proxy, the runoff model, the rules as constraints, the optimiser and the scenarios.
-- **Chapter 6** validates it: the interception calibration, the heat proxy against Ladybug, what the runoff model can resolve, a back-test against 26 groups of trees the city really replaced, and a transfer test in Mataró.
+- **Chapter 5** describes the method: the data, the tree model from LiDAR, the heat proxy, the runoff model, the rules as constraints, the optimiser, the scenarios and the web tool.
+- **Chapter 6** validates it: the interception calibration, the heat proxy against Ladybug, what the runoff model can resolve, the felt temperature with Infrared City, a back-test against 26 groups of trees the city really replaced, and transfer tests in Mataró and Florence.
 
-**Results (Chapter 7):** Porta, the city's own per-tree plan, the diversity floor, the co-benefits, new planting spots and the city-wide screening.
+**Results (Chapter 7):** Porta, the city's own per-tree plan, the diversity floor, the co-benefits, new planting spots, 68 barris one at a time, the whole city under one cap, and the cost.
 
 **Discussion and conclusions (Chapters 8–9).** Chapter 8 answers the sub-questions and hypotheses and states the limits. Chapter 9 states the contribution and the future work.
 

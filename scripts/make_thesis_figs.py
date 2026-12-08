@@ -13,7 +13,7 @@ d = pd.read_csv(DB / "tool_v0_summary_barcelona_sizeexact_trunkTERCERA.csv")
 s0 = d[d.scenario == "S0_current"].iloc[0]
 d["summer"] = 100 * d.shade_summer_m2h / s0.shade_summer_m2h
 d["winter"] = 100 * d.shade_winter_m2h / s0.shade_winter_m2h
-fig, ax = plt.subplots(figsize=(5.2, 4.0), dpi=300)
+fig, ax = plt.subplots(figsize=(6.6, 4.0), dpi=300)
 for pre, lab, c, m in (("S1_random", "Random palette", GREY, "o"), ("S1a", "Announced mix (S1a)", BLUE, "o"),
                        ("S1b", "City practice (S1b)", TERRA, "o"), ("S4", "Method, weight sweep", GREEN, "D")):
     x = d[d.scenario.str.startswith(pre)]
@@ -23,7 +23,7 @@ ax.scatter(b.summer, b.winter, s=90, facecolors="none", edgecolors=INK, marker="
 ax.scatter(100, 100, s=40, c=INK, marker="s", label="Today (S0)")
 ax.axvline(100, c=INK, lw=0.6, ls="--"), ax.axhline(100, c=INK, lw=0.6, ls="--")
 ax.set_xlabel("Summer shade, % of today (more is better)"), ax.set_ylabel("Winter shade, % of today (less is better)")
-ax.legend(frameon=False, fontsize=7.5, loc="lower right"), ax.grid(alpha=0.3)
+ax.legend(frameon=False, fontsize=7.5, loc="center left", bbox_to_anchor=(1.02, 0.5)), ax.grid(alpha=0.3)  # outside, no overlap
 fig.tight_layout(), fig.savefig(OUT / "ch7_porta_tradeoff.png"), plt.close(fig)
 
 v = pd.read_csv(DB / "diversity_series.csv")

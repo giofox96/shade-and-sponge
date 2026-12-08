@@ -38,6 +38,8 @@ The tool also reports canopy cover and the largest genus and family shares, as i
 
 **Design principles.** The software follows two principles. There is one core, in Python, with two front-ends: Grasshopper for computational designers, and a web application for non-specialists. And every parameter in the code is either taken from a cited source or marked as an assumption, with the range used to test it where it has been tested. The assumptions are collected in Appendix A.
 
+![The method in one diagram: the data, the city screening, the project area, the design actions (keep, move, replace, add), the evaluation on heat, runoff and canopy, and the validation](fig/ch5_method_flow.png){#fig:method-flow}
+
 ## Data {#sec:method-data}
 
 All layers are reprojected to ETRS89 / UTM 31N (EPSG:25831) on a 1 m grid over Porta (83.7 ha).
@@ -86,7 +88,12 @@ Equal trunk size is a fair comparison between species, not a forecast of how lar
 **Palettes.** Two palettes are available:
 
 - **Method palette (30 species):** the species of the city's 2011 street-tree catalogue, minus the four it marks "avoid". It contains all six species the city actually plants where planes are replaced. This is the palette used in the thesis results (decided 18 Nov).
-- **Narrow palette (7 species):** the replacements named in city or press sources (Celtis, Melia, *Pyrus calleryana*, Jacaranda, Tipuana and *Styphnolobium japonicum*), plus *Brachychiton populneus*, common in Porta's recent plantings but named in no source. It is kept only as a sensitivity: across the 32 screened barris, the narrow list gives a median of 5.0 points less summer shade than the 30-species palette (range −2.2 to 14.8; Chapter 7).
+
+- **Narrow palette (7 species):** the replacements named in city or press sources (Celtis, Melia, *Pyrus calleryana*, Jacaranda, Tipuana and *Styphnolobium japonicum*), plus *Brachychiton populneus*, common in Porta's recent plantings but named in no source. It is kept as a sensitivity, and for the whole-city run of Chapter 7: across 66 barris, the narrow list gives a median of 1.3 points less summer shade than the 30-species palette in each barri's best summer layout (range −4.3 to +12.5).
+
+![The 30 species of the method palette, drawn from above at one scale: the median LiDAR crown at the method's equal trunk size, the values the optimiser uses; the dashed circle is the median plane crown, 8.7 m. Colour shows the leaf habit](fig/ch5_species_palette.png){#fig:palette}
+
+![The 30 palette species in elevation, at one scale, beside a 1.7 m person: median height, crown base and crown diameter at the method's equal trunk size, the values the optimiser uses. Colour: leaf habit (deciduous, semi-deciduous, evergreen), light to dark from small to large crown](fig/ch5_species_elevations.png){#fig:species-elev}
 
 ## Topography and flood hotspots {#sec:method-topo}
 
@@ -101,9 +108,11 @@ Equal trunk size is a fair comparison between species, not a forecast of how lar
 
 **Capture distance.** Runoff counts toward a hotspot only if its flow path reaches one within 100 m (`ASSUMPTION`; a test at 50–200 m is planned). This stands in for the sewer inlets that would take the water on the way. Without a limit, almost all open ground would drain to some hotspot (about 97%, a figure noted in the code but not saved as an output), and position would no longer matter.
 
+![Porta: water flow paths routed over the LiDAR terrain (upstream area) and the flood hotspots of the Barcelona Resilience Atlas (hazard index ≥ 40), with the 832 planes. Sources: ICGC, LiDAR 2021; Barcelona Resilience Atlas](fig/ch5_porta_water.png){#fig:porta-water}
+
 ## The heat proxy {#sec:method-heat}
 
-Ladybug UTCI is too slow to score every layout (Chapter 4), so the optimiser uses a fast proxy: **effective shade on sunlit open ground**, in m²·h, summed over the design hours.
+Ladybug UTCI is too slow to score every layout (Chapter 4), so the optimiser uses a fast proxy: **effective shade on sunlit open ground**, in m² h, summed over the design hours.
 
 **Sun.** Solar positions come from the NOAA solar-position equations. The design days are 15 July, 12–17 h CEST, for summer and 15 January, 10–15 h CET, for winter (both `ASSUMPTION`). The summer window still has to be aligned with the decided heat metric, which uses 12–17 h standard time (13–18 h CEST) on a hot design day.
 
@@ -116,13 +125,13 @@ Ladybug UTCI is too slow to score every layout (Chapter 4), so the optimiser use
 
 **Crown opacity.** Each shadow has an opacity:
 
-$$
-O = f\,(1 - e^{-0.5\,\mathrm{LAI}}) + (1 - f)\,O_{\mathrm{bare}}
-$$
+::: {custom-style="Equation"}
+*O* = *f* × (1 − e^−0.5\ LAI^) + (1 − *f*) × *O*~bare~
+:::
 
-- $f$ is the species' leaf fraction in the month, from its leaf calendar.
+- *f* is the species' leaf fraction in the month, from its leaf calendar.
 - The in-leaf term is one minus the Beer–Lambert transmittance, with k = 0.5 as in Peng et al. [-@peng2026].
-- $O_{\mathrm{bare}}$ = 0.35 is the irradiance reduction of a leafless crown (`ASSUMPTION`, tested at 0.25 and 0.54). Measured leafless crowns cut about 35% (McPherson, 1984, as cited in Thayer & Maeda, 1985). A leafless London plane cuts up to about 54% at the shadow centre (Heisler, 1982, 1984, as cited in Thayer & Maeda, 1985).
+- *O*~bare~ = 0.35 is the irradiance reduction of a leafless crown (`ASSUMPTION`, tested at 0.25 and 0.54). Measured leafless crowns cut about 35% (McPherson, 1984, as cited in Thayer & Maeda, 1985). A leafless London plane cuts up to about 54% at the shadow centre (Heisler, 1982, 1984, as cited in Thayer & Maeda, 1985).
 
 Where shadows overlap, the cell takes the largest opacity.
 
@@ -130,9 +139,9 @@ Where shadows overlap, the cell takes the largest opacity.
 
 **The Ladybug check.** In Grasshopper, the final layouts are scored with Ladybug's outdoor MRT and UTCI on a 2 m sidewalk grid at 1.1 m. Crowns there are opaque by default (Chapter 4). The planned correction runs the sky relation twice for each test point, once with buildings only and once with buildings and crowns. It then sets the direct-sun exposure to
 
-$$
-f_{bc} + \tau\,(f_b - f_{bc}), \qquad \tau = e^{-0.5\,\mathrm{LAI}},
-$$
+::: {custom-style="Equation"}
+*f*~bc~ + *τ* × (*f*~b~ − *f*~bc~),    *τ* = e^−0.5\ LAI^,
+:::
 
 which applies Peng et al.'s transmittance without changing Ladybug's code. Peng et al. give the correction as a reduction of direct radiation under the crown (their Eq. 7), but not how they wired it into Ladybug. This input-level construction is ours, from the structure of Ladybug's code.
 
@@ -154,16 +163,16 @@ The CN of 74 for pervious ground is the TR-55 value for open space in good condi
 
 **Canopy storage.** Under each street-tree crown, the canopy holds
 
-$$
-S = s \cdot \mathrm{LAI}
-$$
+::: {custom-style="Equation"}
+*S* = *s* × LAI
+:::
 
 millimetres of rain before the rest falls through. Each crown is a disc: of the LiDAR crown diameter for a kept tree, and of the species' median diameter for a replacement. Two more rules apply:
 
 - Crowns over roofs do not change roof runoff, which leaves through downpipes.
 - All canopy outside today's street-tree discs is fixed background with a LAI of 2.3: 10.2 ha of park, square and private canopy, plus the parts of today's crowns that extend beyond their disc. Because that background stays in every layout, part of the planes' canopy is never removed, and the losses of a replacement are biased low.
 
-The rain left on each cell, P − S, then goes through the SCS curve number, with an initial abstraction of 0.2 times the SCS retention, $S_{CN} = 25.4\,(1000/\mathrm{CN} - 10)$ mm.
+The rain left on each cell, P − S, then goes through the SCS curve number, with an initial abstraction of 0.2 times the SCS retention, *S*~CN~ = 25.4 × (1000/CN − 10) mm.
 
 **Calibration.** The storage parameter s was calibrated on the open field data of Anys and Weiler [-@anys2024]: 16 urban lime and maple trees, April–September 2021, 51 events of at least 1 mm. The result is s = 1.75 mm per unit LAI, the pooled median (lime 1.85, maple 1.60). This effective value includes evaporation during events. For Barcelona's short, intense storms it may be lower, so the surface-storage value of 0.86 mm [@xiao2016] is the lower bound in the sensitivity runs. The same s is used for every species, so species differ in runoff only through crown size, LAI and leaf calendar.
 
@@ -177,13 +186,13 @@ The optimiser works on hotspot runoff, while the hypothesis test uses total runo
 
 ## The season {#sec:method-season}
 
-LAI is measured in full leaf. For month $m$, each tree's LAI becomes
+LAI is measured in full leaf. For month *m*, each tree's LAI becomes
 
-$$
-\mathrm{LAI}(m) = \mathrm{LAI}_{\mathrm{LiDAR}} \cdot \bigl(R_{\mathrm{off}} + (1 - R_{\mathrm{off}})\,f(m)\bigr)
-$$
+::: {custom-style="Equation"}
+LAI(*m*) = LAI~LiDAR~ × (*R*~off~ + (1 − *R*~off~) × *f*(*m*))
+:::
 
-where $f(m)$ is the species' leaf fraction. $R_{\mathrm{off}}$ = 0.5 is the storage of a leafless crown as a share of its full-leaf value (`ASSUMPTION`, tested at 0.3–0.7). Two studies are anchors for this value, though neither gives it directly:
+where *f*(*m*) is the species' leaf fraction. *R*~off~ = 0.5 is the storage of a leafless crown as a share of its full-leaf value (`ASSUMPTION`, tested at 0.3–0.7). Two studies are anchors for this value, though neither gives it directly:
 
 - in a deciduous forest, leafless interception loss was 20% against 29% in leaf (Herbst et al., 2008);
 - a deciduous pear intercepted 15% of winter rain, against 27% for an evergreen oak (Xiao et al., 2000, as cited in @kuehler2017).
@@ -194,7 +203,7 @@ Species without a calendar keep full leaf (`ASSUMPTION`). These are some kept tr
 
 ## Rules as constraints {#sec:method-rules}
 
-**Species cap.** No species may exceed 15% of Porta's 2,825 street trees, counting the trees that are kept. The plan sets the cap city-wide (Chapter 3), so applying it within Porta is a local reading (`ASSUMPTION`). With additions, the cap is recomputed on the larger stock.
+**Species cap.** No species may exceed 15% of Porta's 2,825 street trees, counting the trees that are kept. The plan sets the cap city-wide, as Parcs i Jardins confirmed (Chapter 3), so applying it within Porta is a local reading (`ASSUMPTION`). The whole-city run of Chapter 7 applies one cap to all of the city's planes instead. With additions, the cap is recomputed on the larger stock.
 
 **Sizing rule.** Each position gets a sidewalk class from the façade-to-kerb distance. That distance was measured on the city's 1:1000 base map, read from its WMS because the full download kept failing. From the nearest façade line, a ray runs through the tree to the first road line at least 4 m long, within 30 m; its façade-to-kerb length is the width. This measures 1,545 of Porta's 2,825 street trees; in a check of 20 of them the ray crossed the sidewalk as intended in 18, and overestimated it at the 2 street corners (`notes/sidewalk_width.md`).
 
@@ -215,6 +224,8 @@ Species without a calendar keep full leaf (`ASSUMPTION`). These are some kept tr
 
 - **Genus and family check:** the largest genus and family shares, against Santamour's 20% and 30% (Chapter 3).
 - **Canopy cover:** crown discs plus the fixed background. It is a relative measure, comparable between layouts only, and it reads 23.3% today against 20.1% from the LiDAR canopy model.
+
+![Porta: the conditional planting spots by what is in the way (traffic sign, street lamp, pedestrian crossing, bollard), over today's street trees and the 832 planes. One spot can have more than one obstacle. Sources: Open Data BCN; OpenStreetMap](fig/ch7_spots_obstacles.png){#fig:spots-obstacles}
 
 ## The optimiser {#sec:method-optimiser}
 
@@ -244,7 +255,7 @@ A weighted sum can miss parts of a front that is not convex. NSGA-II is the fall
 
 : Scenarios for the plane positions. {#tbl:scenarios}
 
-City practice is a practice, not a written rule: no document sets which species replaces a plane (Chapter 3). S1a reads the 2026 press figures as one weight per species (`ASSUMPTION`; Chapter 3).
+Each baseline rests on a different kind of source, and which sources exist decides which comparison can be made: an old district guideline that is not visible in today's plantings (Chapter 3), a public announcement (S1a), the open inventory of what was actually planted (S1b) and, for Porta only, the city's internal per-tree list (S1c, Chapter 7). S1b is the reference because the inventory covers every barri. City practice is a practice, not a written rule: no published document sets which species replaces a plane, outside per-tree lists such as Porta's (S1c, Chapter 3). S1a reads the 2026 press figures as one weight per species (`ASSUMPTION`; Chapter 3).
 
 The scenarios are combined with three planting options:
 
@@ -266,11 +277,30 @@ The A and R+A scenarios use the free spots by default; the conditional ones are 
 
 **Grasshopper.** The tool exchanges CSV files with Grasshopper in local coordinates, with an origin at 430,800 / 4,586,800 m in EPSG:25831. Each layout gives the position, species and crown of every decided position; the kept trees come in a separate file. Together they are ready to build crowns and run Ladybug. The designer can export their own positions or species to a return folder; scoring them in Python is planned, as is a Hops component.
 
-**Web application.** A static web application shows the layouts on a 3D map, built with Vue, MapLibre and deck.gl. It has three functions:
+**Web application.** The web application is the front-end for people who do not use Rhino: the drafting team in a meeting, and the Parcs i Jardins technician who reviews its proposal. It is static, runs in any browser, and is built with Vue, MapLibre and deck.gl, with charts in ECharts. It is online at https://giofox96.github.io/shade-and-sponge/, and all its code, with the Python core, is open at https://github.com/giofox96/shade-and-sponge.
 
-- **Live re-optimisation:** the designer moves a point in a triangle of priorities, and the browser re-solves the same transportation problem with HiGHS compiled to WebAssembly, in about 0.1–0.3 s. The web data come from the same configuration as the thesis results: the exact sizing rule and traits at equal trunk size. Each layout is compared with today and with the mean of the city-rule layouts (S1a).
-- **Add trees:** a designer can place new trees by hand. The browser scores every palette species at that point with a port of the Python formulas.
-- **Exact check:** browser results are estimates from summed potentials, calibrated on the saved layouts. Exact scores need a Python run. How closely the browser matches Python is reported in Chapter 6.
+It has two modes. The **guided mode** asks one question, "Which trees for this street?", and leads the user step by step: draw the project area, choose what happens to the trees in it (replace, or keep every tree and only add), choose the priorities, and read the comparison with city practice and with today (@fig:tool-guided). The **expert mode** opens the whole neighbourhood at once (@fig:tool-expert):
+
+- **Map:** today's trees, city practice and the method's layout on a 3D map of the buildings, with overlays for the flood hotspots, the planting spots and the sidewalk classes;
+- **Compare side by side:** today, city practice and the method on three maps, each with its summer shade, winter shade, runoff and canopy cover, and its species mix (@fig:tool-compare);
+- **Species:** the palette as botanical cards, with a photograph, the LiDAR crown and height, and the leaf calendar of each species, and the statistics of the layout on screen (@fig:tool-species);
+- **Schedule:** the order in which the replacements could be made.
+
+Three functions sit behind both modes:
+
+- **Live re-optimisation:** the user moves a point in a triangle of priorities (summer shade, winter sun, runoff), and the browser re-solves the same transportation problem with HiGHS compiled to WebAssembly, in about 0.1–0.3 s. The web data come from the same configuration as the thesis results: the exact sizing rule and traits at equal trunk size.
+- **Add trees:** a user can place new trees by hand. The browser scores every palette species at that point with a port of the Python formulas.
+- **Exact check:** browser results are estimates from summed potentials, calibrated on the saved layouts. Exact scores need a Python run.
+
+All 68 barris with plane trees that the method was run on can be opened from a map of the city. The neighbourhoods where no result exists are marked "not computed". A synthetic layer of underground services shows how that constraint works; the real utility plans, which are confidential, are never published.
+
+![The web application, guided mode: the opening question. https://giofox96.github.io/shade-and-sponge/](fig/ch5_tool_guided.png){#fig:tool-guided}
+
+![The web application, expert mode, Porta: the 3D map of today's trees and buildings, the city map of results per barri (left), and the triangle of priorities with the summer and winter trade-off chart (right)](fig/ch5_tool_expert.png){#fig:tool-expert}
+
+![The web application, expert mode: today, city practice and the method side by side, with their metrics and species mix](fig/ch5_tool_compare.png){#fig:tool-compare}
+
+![The web application, expert mode: the species view, with the statistics of the layout and a card for each species. Photographs: Wikimedia Commons, credited on each card](fig/ch5_tool_species.png){#fig:tool-species}
 
 <!--
 PROVISIONAL CITATION KEYS

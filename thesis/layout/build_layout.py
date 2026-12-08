@@ -19,6 +19,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from PIL import Image
+
 DC = os.environ.get("DESIGNCRAFT_CLI", "designcraft-cli")
 TITLE = "Shade and Sponge"
 SUBTITLE = ("A computational method for choosing street-tree replacements "
@@ -27,12 +29,13 @@ AUTHOR = "Giovanni Carlo Volpe  |  MaCAD 2025 - 2026"
 # Web app palette (web/src styles)
 SWATCHES = {"SS Green": "#3F663E", "SS Blue": "#283F66", "SS Terracotta": "#8A3E22",
             "SS Cream": "#F2F0EA", "SS Ink": "#2A2622"}
-MARGINS = {"top": 62, "bottom": 72, "inside": 64, "outside": 48}
-COLS, GUTTER = 2, 18
+MARGINS = {"top": 62, "bottom": 78, "inside": 78, "outside": 62}  # book: wider inside margin for the binding
+COLS, GUTTER = 1, 0  # one column (Giovanni 8 Dec): tables and figures at full text width
 # Template object ids (IAAC A4 template): cover/back background frames and grey masks,
 # IAAC pixel-art groups, cover title/subtitle/author stories and frames.
 COVER_FILLS, PIXEL_ART = [259, 412, 743, 892], [263, 744]
-FRONT_PAGES = 4  # contents (2 pages) + list of tables/figures (2 pages)
+BOTTOM = 841.89 - MARGINS["bottom"]
+FRONT_PAGES = 6  # contents (2 pages) + list of tables/figures (4 pages)
 
 
 def run(lines, inp, out):
@@ -64,42 +67,60 @@ def set_story(story, text, chars):
 def setup(docx):
     L = [j("swatch.create", name=n, color=c) for n, c in SWATCHES.items()]
     L += set_story(2, TITLE, font("SemiBold", 60, 62, "SS Green"))
-    L += [j("transform.resize", ids=[262], **{"from": [32.598, 248.274, 380.094, 287.474], "to": [32.6, 190, 470, 290]})]
-    L += set_story(4, SUBTITLE, font("Regular", 17, 23, "SS Ink"))
-    L += [j("transform.resize", ids=[261], **{"from": [32.598, 580.492, 145.782, 599.692], "to": [32.6, 560, 400, 600]})]
+    L += [j("transform.resize", ids=[262], **{"from": [32.598, 248.274, 380.094, 287.474], "to": [32.6, 190, 562, 290]})]
+    L += set_story(4, SUBTITLE, font("Regular", 15, 20, "SS Ink")) + [j("type.para", attrs={"hyphenate": False})]
+    L += [j("transform.resize", ids=[261], **{"from": [32.598, 580.492, 145.782, 599.692], "to": [32.6, 712, 330, 740]})]
     L += set_story(3, AUTHOR, font("Medium", 10.5, 15, "SS Ink"))
     L += [j("object.fill", swatch="SS Cream", ids=COVER_FILLS), j("edit.clear", ids=PIXEL_ART),
-          j("frame.create", spread=0, rect=[0, 300, 595.28, 306], content="graphic"),
+          # cover art: Porta's street trees from above, planes replaced by the method (scripts/make_thesis_cover.py)
+          j("file.place", path=str(Path("thesis/fig/cover_trees.png").resolve()), embed=True, spread=0, x=0, y=296, width=595.28),
+          j("frame.create", spread=0, rect=[0, 676, 595.28, 682], content="graphic"),
           j("object.fill", swatch="SS Green", ids=["$last.id"])]
     span = {"spanColumns": {"kind": "span", "columns": 0}}
     L += [j("style.paragraph.edit", name="[Basic Paragraph]", para={"spaceAfter": 5},
-            chars=font("Regular", 9.5, 14, "SS Ink")),
-          j("style.paragraph.edit", name="H1", para={"startParagraph": "nextPage", "spaceAfter": 30, "align": "left", **span},
+            chars=font("Regular", 9, 13.5, "SS Ink")),
+          j("style.paragraph.edit", name="H1", para={"startParagraph": "nextOddPage", "keepWithNext": 3, "spaceAfter": 30, "align": "left", **span},
             chars={**font("SemiBold", 28, 33, "SS Green"), "capitalization": "normal"}),
-          j("style.paragraph.edit", name="H2", para={"spaceBefore": 16, "spaceAfter": 6},
+          j("style.paragraph.edit", name="H2", para={"spaceBefore": 16, "spaceAfter": 6, "keepWithNext": 3},
             chars={**font("SemiBold", 12.5, 16, "SS Blue"), "capitalization": "normal", "tracking": 0}),
-          j("style.paragraph.edit", name="H3", para={"spaceBefore": 10, "spaceAfter": 4},
+          j("style.paragraph.edit", name="H3", para={"spaceBefore": 10, "spaceAfter": 4, "keepWithNext": 3},
             chars=font("Medium", 10.5, 14, "SS Terracotta"))]
+    L.append(j("style.paragraph.create", name="Equation", basedOn="[Basic Paragraph]",
+               para={"spaceBefore": 6, "spaceAfter": 8, "align": "center", "keepWithNext": 1},
+               chars=font("Regular", 10, 14, "SS Ink")))
     for cap in ("Table Caption", "Figure Caption"):
         L.append(j("style.paragraph.create", name=cap, basedOn="[Basic Paragraph]",
-                   para={"spaceBefore": 8, "spaceAfter": 4, **span}, chars=font("Medium", 8.5, 12, "SS Blue")))
+                   para={"spaceBefore": 8, "spaceAfter": 4, **span, **({"keepWithNext": 2} if cap == "Table Caption" else {})},
+                   chars=font("Medium", 8.5, 12, "SS Blue")))
     n_old = 24  # template pages 1..24; page 0 = cover, last = back cover
+    # parent "B-Folio": page number at the outer bottom corner of each text page (facing pages)
+    yb = 841.89 - MARGINS["bottom"] / 2 - 6
+    L.append(j("layout.parents.new", prefix="B", name="Folio", basedOn=None))
+    for x0, align in ((MARGINS["outside"], "left"), (1190.55 - MARGINS["outside"] - 240, "right")):
+        L += [j("frame.create", spread={"kind": "parent", "index": 1}, rect=[x0, yb, x0 + 240, yb + 14],
+                content="text", text="\ue000"),
+              j("text.select", story="$last.story", anchor=0, focus=3),
+              j("type.char", attrs=font("Medium", 8.5, 12, "SS Green")),
+              j("type.para", attrs={"align": align})]
     L += [j("layout.pages.delete", pages=list(range(1, n_old + 1))),
           j("layout.pages.insert", count=FRONT_PAGES + 2, after=0, parent=None),
           j("layout.marginsAndColumns", margins=MARGINS, columns=1),
           j("layout.marginsAndColumns", parent="A", margins=MARGINS, columns=1),
-          j("frame.create", spread=1 + FRONT_PAGES // 2, rect=[48, 62, 531, 770], content="text"),
+          j("frame.create", spread=1 + FRONT_PAGES // 2, rect=[MARGINS["outside"], MARGINS["top"], 595.28 - MARGINS["inside"], BOTTOM], content="text"),
           j("object.textFrameOptions", columns=COLS, gutter=GUTTER, ids=["$last.id"]),
           j("file.place", path=str(docx), frame="$-1.id", autoflow=True, styleConflicts="useExisting",
             styleMap={"Heading 1": "H1", "Heading 2": "H2", "Heading 3": "H3", "Normal": "[Basic Paragraph]",
                       "Body Text": "[Basic Paragraph]", "First Paragraph": "[Basic Paragraph]",
                       "Compact": "[Basic Paragraph]", "Block Text": "[Basic Paragraph]",
-                      "Table Caption": "Table Caption", "Image Caption": "Figure Caption"}),
+                      "Table Caption": "Table Caption", "Image Caption": "Figure Caption", "Equation": "Equation"}),
+          j("style.character.edit", name="Verbatim Char",  # code spans: Plex Mono, not a fallback font
+            chars={"fontFamily": "IBM Plex Mono", "fontStyle": "Regular", "size": 8.5}),
           "document.inspect {}"]
     return L
 
 
-COL_W = (595.28 - MARGINS["inside"] - MARGINS["outside"] - GUTTER) / COLS
+COL_W = (595.28 - MARGINS["inside"] - MARGINS["outside"] - GUTTER * (COLS - 1)) / COLS
+FIG_MAX_H = 430  # pt
 FIG = re.compile(r"!\[(Figure \d+\.\d+\.)[^\]]*\]\(([^)]+)\)")
 
 
@@ -112,7 +133,8 @@ def figures(story, md, inp, out):
         if not img.exists() or pos < 0:
             print("figure skipped:", tag, path)
             continue
-        L += [j("file.place", path=str(img.resolve()), embed=True, spread=0, x=-700, y=0, width=COL_W),
+        w, h = Image.open(img).size  # full text width, but never taller than FIG_MAX_H (a tall map must fit a page)
+        L += [j("file.place", path=str(img.resolve()), embed=True, spread=0, x=-700, y=0, width=min(COL_W, FIG_MAX_H * w / h)),
               j("anchored.insert", ids=["$last.id"], story=story, pos=pos, position="aboveLine", align="left",
                 spaceAfter=4)]
     if L:
@@ -125,13 +147,33 @@ def pages_of(ins):
     return [(sp["index"], p) for sp in ins["spreads"] for p in sp["pages"]]
 
 
+def grow(path, story, g):
+    """Add pages before the back cover, each with a threaded text frame, until the story fits (in place)."""
+    while g.get("overset") is not None:
+        n = run(["document.inspect {}"], path, path)[0]["pageCount"]
+        if n > 400:
+            sys.exit(f"text still overset at {n} pages: something cannot fit a page (offset {g['overset']})")
+        k = 2 * max(1, g.get("oversetChars", 0) // 6000)  # ~3,000 characters a page; spare pages are trimmed at the end
+        ins = run([j("layout.pages.insert", count=k, after=n - 2, parent="B-Folio"),
+                   j("layout.marginsAndColumns", pages=list(range(n - 1, n - 1 + k)), margins=MARGINS, columns=1),
+                   "document.inspect {}"], path, path)[-1]
+        L, last = [], g["frames"][-1]
+        for si, p in pages_of(ins)[n - 1:n - 1 + k]:
+            x0 = p["bounds"][0] + MARGINS["outside" if p["side"] == "left" else "inside"]
+            x1 = p["bounds"][2] - MARGINS["inside" if p["side"] == "left" else "outside"]
+            L.append(j("text.thread", **{"from": last}, spread=si, rect=[x0, MARGINS["top"], x1, BOTTOM]))
+            last = "$last.to"
+        g = run(L + [j("story.get", story=story)], path, path)[-1]
+    return g
+
+
 def main(template, docx, out_dir, md=None):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     work = Path(template).parent
     a, b = work / "_a.designcraft", work / "_b.designcraft"
     res = run([j("file.open", path=str(Path(template).resolve()))] + setup(Path(docx).resolve()), template, a)
-    ins, story = res[-1], res[-2]["story"]
+    ins, story = res[-1], res[-3]["story"]  # file.place, then the code-span style edit
     pages = pages_of(ins)
     back = next(i for i, (_, p) in enumerate(pages) if i > 0 and p["parent"] == "A-Parent")
     si, pb = pages[back][0], pages[back][1]["bounds"]
@@ -144,27 +186,17 @@ def main(template, docx, out_dir, md=None):
         L += [j("text.removeFromThread", frame=i), j("edit.clear", ids=[i])]
     n = len(pages)
     L += [j("layout.pages.move", **{"from": back, "to": n - 1}),
-          j("layout.pages.applyParent", pages=list(range(1, n - 1)), parent=None),
+          j("layout.pages.applyParent", pages=list(range(1, n - 1)), parent="B-Folio"),
           j("story.get", story=story)]
     g = run(L, a, b)[-1]
     g = run([j("object.textFrameOptions", columns=COLS, gutter=GUTTER, ids=g["frames"]),
              j("story.get", story=story)], b, a)[-1]
     shutil.copy(a, b)
-    while g.get("overset") is not None:  # add a spread before the back cover until the text fits
-        n = run(["document.inspect {}"], b, a)[0]["pageCount"]
-        ins = run([j("layout.pages.insert", count=2, after=n - 2, parent=None),
-                   j("layout.marginsAndColumns", pages=[n - 1, n], margins=MARGINS, columns=1),
-                   "document.inspect {}"], b, a)[-1]
-        si, p = pages_of(ins)[n - 1]
-        x0 = p["bounds"][0] + MARGINS["outside" if p["side"] == "left" else "inside"]
-        x1 = p["bounds"][2] - MARGINS["inside" if p["side"] == "left" else "outside"]
-        t = run([j("text.thread", **{"from": g["frames"][-1]}, spread=si, rect=[x0, 62, x1, 770])], a, a)[-1]
-        g = run([j("object.textFrameOptions", columns=COLS, gutter=GUTTER, ids=[t["to"]]),
-                 j("story.get", story=story)], a, b)[-1]
+    g = grow(b, story, g)
     # tables span both columns
     L = []
     text = g["text"].encode()
-    full = COL_W  # tables do not span columns in DesignCraft, so they take one column
+    full = COL_W  # one column: tables take the full text width
     for off in [i for i in range(len(text)) if text[i:i + 3] == "".encode()]:
         L += [j("text.select", story=story, anchor=off, focus=off),
               j("type.para", attrs={"spanColumns": {"kind": "span", "columns": 0}}),
@@ -172,42 +204,142 @@ def main(template, docx, out_dir, md=None):
     res = run(L, b, a)
     tables = [r for r in res if isinstance(r, dict) and "columns" in r and "anchor" in r]
     L = []
-    for t in tables:
-        w = full / len(t["columns"])
+    info = table_info(md) if md else []
+    for n, t in enumerate(tables):
+        nc = len(t["columns"])
+        wt = info[n]["weights"] if n < len(info) and len(info[n]["weights"]) == nc else [1] * nc
         L.append(j("text.select", story=story, anchor=t["anchor"], focus=t["anchor"]))
-        L += [j("table.resizeBorder", axis="column", index=k, size=w) for k in range(len(t["columns"]))]
-    # front matter: contents on pages 2-3, list of tables and figures on pages 4-5 (1-based)
+        L += [j("table.resizeBorder", axis="column", index=k, size=full * wt[k] / sum(wt)) for k in range(nc)]
+        L.append(j("table.setCell", rows=[0, len(t["rows"]) - 1], cols=[0, nc - 1], vj="center"))  # Giovanni 8 Dec
+        # header row, first column and the md's bold rows in semibold; values better / worse than the baseline coloured
+        sel = lambda **p: [j("text.select", story=story, anchor=t["anchor"], focus=t["anchor"]), j("table.select", **p)]
+        it = info[n] if n < len(info) and len(info[n]["weights"]) == nc else {"marks": [], "bold": []}
+        for p in [dict(rows=[0, 0], what="row"), dict(cols=[0, 0], what="column")] + \
+                 [dict(rows=[r, r], what="row") for r in it["bold"]]:
+            L += sel(**p) + [j("type.char", attrs={"fontStyle": "SemiBold"})]
+        for r, c, col in it["marks"]:
+            L += sel(rows=[r, r], cols=[c, c], what="cell") + [j("type.char", attrs={"fill": col})]
+        thin = {"weight": 0.4, "color": "SS Ink", "tint": 0.35}  # thin, light rules (Giovanni 8 Dec)
+        L += [j("table.setCell", rows=[0, len(t["rows"]) - 1], cols=[0, len(t["columns"]) - 1], stroke={**thin, "edges": "all"}),
+              j("table.options", border=thin, spaceBefore=2, spaceAfter=10, headerRows=1, repeatHeader=True)]
+    # front matter: contents on pages 2-3, list of tables and figures on pages 4-7 (1-based)
     L += [j("toc.generate", styles=["H1", "H2"], title="Contents", page=2, createBookmarks=True),
           j("toc.generate", entries=[{"style": "Table Caption", "level": 1}, {"style": "Figure Caption", "level": 1}],
             title="List of tables and figures", page=4, replace=False),
           j("story.get", story=story), "document.inspect {}"]
     res = run(L, a, b)
     print("overset after columns:", res[-2].get("oversetChars"))
-    # each list may run onto the facing page: thread its frame there
+    # contents run onto the facing page; the list of tables and figures onto the next spread too
     L = []
-    for sp in res[-1]["spreads"][1:3]:
+    sps = res[-1]["spreads"]
+    for sp, more in ((sps[1], []), (sps[2], [sps[3]])):
         left, right = sp["pages"]
         fr = next(it for it in sp["items"] if it.get("story") not in (None, story)
                   and it["bounds"][0] < left["bounds"][2])
-        x0, x1 = right["bounds"][0] + MARGINS["inside"], right["bounds"][2] - MARGINS["outside"]
-        bx = fr["bounds"]  # lists use a taller frame than the body, so 75 contents entries fit on two pages
-        L += [j("transform.resize", ids=[fr["id"]], **{"from": bx, "to": [bx[0], 40, bx[2], 805]}),
-              j("text.thread", **{"from": fr["id"]}, spread=sp["index"], rect=[x0, 40, x1, 805])]
+        bx = fr["bounds"]  # lists use a taller frame than the body
+        L.append(j("transform.resize", ids=[fr["id"]], **{"from": bx, "to": [bx[0], 40, bx[2], 805]}))
+        last = fr["id"]
+        for s, pg in [(sp, right)] + [(m, q) for m in more for q in m["pages"]]:
+            x0 = pg["bounds"][0] + MARGINS["outside" if pg["side"] == "left" else "inside"]
+            x1 = pg["bounds"][2] - MARGINS["inside" if pg["side"] == "left" else "outside"]
+            L.append(j("text.thread", **{"from": last}, spread=s["index"], rect=[x0, 40, x1, 805]))
+            last = "$last.to"
     run(L, b, a)
     final = out_dir / "thesis_layout.designcraft"
     pdf = out_dir / "thesis_layout.pdf"
-    export = [DC, "run", "--in", str(final), "--export", str(pdf), "--export", str(out_dir / "thesis_layout.idml")]
     shutil.copy(a, final)
-    subprocess.run(export, check=True)
-    # drop the empty spreads the overset loop left before the back cover (text shrinks once tables span)
-    n = int(subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True).stdout.split("Pages:")[1].split()[0])
-    empty = [p for p in range(2, n) if not subprocess.run(["pdftotext", "-f", str(p), "-l", str(p), str(pdf), "-"],
-                                                            capture_output=True, text=True).stdout.strip()]
-    tail = [p for p in empty if all(q in empty for q in range(p, n))]  # trailing run before the back cover
+    export_pdf = [DC, "run", "--in", str(final), "--export", str(pdf)]
+
+    def page_texts():
+        subprocess.run(export_pdf, check=True, capture_output=True)
+        n = int(subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True).stdout.split("Pages:")[1].split()[0])
+        return [subprocess.run(["pdftotext", "-f", str(p), "-l", str(p), str(pdf), "-"], capture_output=True,
+                               text=True).stdout for p in range(1, n + 1)]
+
+    # a table is never split (Giovanni 8 Dec): move the caption of a split table to the next page, until none is split
+    tables = table_ends(md) if md else []
+    moved = set()
+    for _ in range(6):
+        pages = page_texts()
+        split = []
+        for tag, last_cell in tables:
+            pc = next((i for i, s in enumerate(pages) if i > FRONT_PAGES  # skip the list of tables
+                       and re.search(r"(^|\n)" + re.escape(tag) + r" ", s)), None)
+            if pc is None:
+                continue
+            after = pages[pc][re.search(re.escape(tag) + " ", pages[pc]).end():].split()
+            if not all(w in after for w in last_cell):
+                split.append(tag)
+        split = [s for s in split if s not in moved]  # moved once and still split: longer than a page, header repeats
+        moved |= set(split)
+        print("split tables:", split)
+        if not split:
+            break
+        text = run([j("story.get", story=story)], final, final)[0]["text"].encode()
+        L = []
+        heads = {i["tag"]: i["heading"] for i in table_info(md)}
+        for tag in split:
+            off = text.find(("\n" + tag + " ").encode()) + 1
+            h = heads.get(tag)  # a heading right above the table moves with it (no orphan heading)
+            if h and text.rfind(("\n" + h + "\n").encode(), 0, off) == off - len(h.encode()) - 2:
+                off -= len(h.encode()) + 1
+            L += [j("text.select", story=story, anchor=off, focus=off), j("type.para", attrs={"startParagraph": "nextFrame"})]
+        L.append(j("story.get", story=story))
+        grow(final, story, run(L, final, final)[-1])
+    # blank pages (the page before a chapter that starts on the right): no page number; trailing blanks: delete
+    blank = [p for p, s in enumerate(pages, 1) if 1 < p < len(pages) and not re.sub(r"\d", "", s).strip()]
+    tail = [p for p in blank if all(q in blank for q in range(p, len(pages)))]
     tail = tail[len(tail) % 2:]  # keep page parity
+    L = [j("layout.pages.applyParent", pages=[p - 1 for p in blank if p not in tail], parent=None)]
     if tail:
-        run([j("layout.pages.delete", pages=[p - 1 for p in tail])], final, final)
-        subprocess.run(export, check=True)
+        L.append(j("layout.pages.delete", pages=[p - 1 for p in tail]))
+    run(L, final, final)
+    subprocess.run(export_pdf + ["--export", str(out_dir / "thesis_layout.idml")], check=True)
+
+
+def table_info(md):
+    """Per table in the numbered markdown: caption tag, column width weights, heading right above it (or None)."""
+    out, rows, before = [], [], ""
+    for line in Path(md).read_text(encoding="utf-8").splitlines():
+        if line.startswith("|"):
+            rows.append(line)
+        elif line.startswith(": Table ") and rows:
+            cells = [[re.sub(r"\]\{[^}]*\}|[*\[]|-?@\w+", lambda m: "x" * 24 if "@" in m.group() else "", c).strip()
+                      for c in r.strip().strip("|").split("|")]  # a citation renders as ~24 characters
+                     for r in rows if not re.fullmatch(r"\|[-|: ]+\|", r)]
+            w = [min(max([0.6 * len(cells[0][k])] + [len(r[k]) for r in cells[1:] if k < len(r)]), 45) + 6
+                 for k in range(len(cells[0]))]  # headers wrap more readily than values
+            body = [r for r in rows if not re.fullmatch(r"\|[-|: ]+\|", r)]
+            marks = [(ri, ci, "SS Green" if "Better" in c else "SS Terracotta")
+                     for ri, r in enumerate(body) for ci, c in enumerate(r.strip().strip("|").split("|"))
+                     if 'custom-style="Better"' in c or 'custom-style="Worse"' in c]
+            bold = [ri for ri, r in enumerate(body) if ri and all(c.strip().startswith(("**", "[**")) or not c.strip()
+                                                               for c in r.strip().strip("|").split("|"))]
+            h = re.match(r"#+\s+(.*?)\s*(\{.*\})?$", before)
+            out.append({"tag": " ".join(line[2:].split()[:2]), "weights": w, "heading": h.group(1) if h else None,
+                        "marks": marks, "bold": bold})
+            rows = []
+        elif line.strip():
+            if not rows:
+                before = line
+            rows = []
+    return out
+
+
+def table_ends(md):
+    """(caption tag, plain words of the table's last row) for each table in the numbered markdown."""
+    out, rows = [], []
+    for line in Path(md).read_text(encoding="utf-8").splitlines():
+        if line.startswith("|"):
+            rows.append(line)
+        elif line.startswith(": Table ") and rows:
+            row = re.sub(r"[*_`|]|\[?-?@[^\]\s]*\]?", " ", rows[-1])
+            words = [w for w in row.split() if re.fullmatch(r"[\w.,%()−–+-]+", w)][:4]  # plain tokens of the last row
+            out.append((" ".join(line[2:].split()[:2]), words))
+            rows = []
+        elif line.strip():
+            rows = []
+    return out
 
 
 if __name__ == "__main__":

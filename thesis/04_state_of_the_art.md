@@ -44,7 +44,7 @@ Pedestrian heat stress is usually expressed as UTCI or physiological equivalent 
 
 **Ladybug Tools.** Ladybug runs inside Grasshopper, the environment of the primary user of this thesis. In its fast outdoor-comfort path (Human-to-Sky relation and Outdoor Solar MRT), tree crowns are context geometry that blocks rays and nothing else: there is no transmittance and no LAI. Honeybee's UTCI comfort map can take a transmittance modifier for plants, at a much higher computing cost. In the fast path, two consequences follow:
 
-- **Shade MRT is too low.** Under one camphor tree in Shanghai (LAI 3.2), measured MRT was 46.5–48.6 °C. Standard Ladybug gave 42.1–44.0 °C, with the largest gaps, over 6 °C, between 13:00 and 15:00. Multiplying direct radiation under the crown by a transmittance τ = exp(−0.5·LAI) brought it to 45.2–46.5 °C, within 2–4 °C of the measurement [@peng2026].
+- **Shade MRT is too low.** Under one camphor tree in Shanghai (LAI 3.2), measured MRT was 46.5–48.6 °C. Standard Ladybug gave 42.1–44.0 °C, with the largest gaps, over 6 °C, between 13:00 and 15:00. Multiplying direct radiation under the crown by a transmittance τ = exp(−0.5 × LAI) brought it to 45.2–46.5 °C, within 2–4 °C of the measurement [@peng2026].
 - **Transpiration is missing.** Against ENVI-met in a square in Ostia, Ladybug's UTCI had a mean bias of 0.8–2.3 °C and a CVRMSE of 7–13%. Its MRT was worse, with a CVRMSE of 22–38% and the largest errors under direct sun. The authors estimate that treating trees as shade only underestimates vegetation cooling by about 2–3 °C UTCI [@mannucci2025].
 
 **ENVI-met.** ENVI-met simulates air flow, radiation and vegetation together, including transpiration. It is among the most used tools and a common reference for Ladybug, as in the Ostia comparison [@mannucci2025]. In a Lisbon validation against climate walks, its UTCI RMSE was about 2 °C [@silva2025].
@@ -145,7 +145,7 @@ The review supports a gap, but only in a narrow form. "Nobody optimises tree spe
 
 > **No method yet chooses street-tree species and positions against pedestrian-level heat stress (UTCI) and event runoff together.**
 
-Chapter 3 adds a layer from practice. Barcelona fixes how many trees of each species may stand and how large each tree may be, but no rule quantifies what a choice does to heat or runoff. None of the tools above works inside such rules:
+Chapter 3 adds a layer from practice. Barcelona fixes how many trees of each species may stand and how large each tree may be, but no published rule quantifies what a choice does to heat or runoff. None of the tools above works inside such rules:
 
 - the species cap;
 - the size class set by sidewalk width;

@@ -21,7 +21,7 @@ The first target is canopy cover. The plan aims to "increase tree cover in the c
 
 The second target is diversity: within the urban fabric, no tree species should exceed 15% of the total [@ajuntament2017arbres, §2.1, pp. 24–25]. The rule is older than the plan. The 2011 street-tree management guide already set "a maximum of 15% of trees of the same species" as a management principle [@ajuntament2011gestio, p. 21], and repeats the limit on pp. 5 and 16. A project started in 2012 aimed to reach that balance within 50 years, around 2062 [@ajuntament2017arbres, pp. 20–21].
 
-The cap applies city-wide. The plan counts about 201,600 municipal trees in the urban fabric, street rows and squares included [@ajuntament2017arbres, pp. 18–19]. No Barcelona document applies the 15% per neighbourhood or per street. The method's Porta-wide cap (Chapter 5) is therefore a local reading of a city-wide rule, and it is labelled as an assumption there.
+The cap applies city-wide. The plan counts about 201,600 municipal trees in the urban fabric, street rows and squares included [@ajuntament2017arbres, pp. 18–19]. No Barcelona document applies the 15% per neighbourhood or per street. Parcs i Jardins confirmed that the cap is set at city level today, since it was widened to trees in zones and parks, and that it may later be applied per district, not per barri (Parcs i Jardins de Barcelona, pers. comm., 7 December 2026). The method's per-area cap (Chapter 5) is therefore a local reading of a city-wide rule, and it is labelled as an assumption there; the whole-city run in Chapter 7 applies one cap to the whole city.
 
 The official documents give several reasons for the cap:
 
@@ -30,6 +30,8 @@ The official documents give several reasons for the cap:
 - biodiversity, including the fauna that trees support [@ajuntament2017arbres, §2.1; @ajuntament2011gestio, p. 16];
 - a varied landscape with local identity [@ajuntament2011gestio, pp. 5, 21];
 - fewer disservices such as allergenic, invasive or brittle species [@ajuntament2017arbres, §1.3.4, p. 14; @ajuntament2011gestio, p. 16].
+
+![Barcelona: the share of planes among the street trees of each barri (darker is higher). Planes are 29% of the city's street trees and above 15% in 46 of 73 barris (outlined). Source: Open Data BCN, street-tree inventory](fig/ch3_planes_share_barris.png){#fig:planes-share}
 
 None of them comes with a derivation of the number 15. The plane tree, *Platanus × acerifolia*, is the only species above the cap. The 2011 guide describes its dominance as a "position of vulnerability due to monoculture" [@ajuntament2011gestio, p. 17]. The guide also records the plane's pests, the lace bug *Corythucha ciliata* and powdery mildew, and its sudden summer leaf loss under water stress [@ajuntament2011gestio, pp. 37–38].
 
@@ -48,7 +50,7 @@ In May 2026 the city announced that more than half of its planes, 56%, would be 
 
 ## The 2011 guide: sidewalk width sets the tree size {#sec:rules-guide}
 
-The 2017 plan states that the rules of the 2011 guide on species selection and planting remain in force [@ajuntament2017arbres, §1.4.3]. The guide's placement rule links each street's sidewalk width to a tree size class, defined by the adult crown and height (@tbl:sidewalk-size).
+The 2017 plan states that the rules of the 2011 guide on species selection and planting remain in force [@ajuntament2017arbres, §1.4.3]. The rule in force today is the technical specification of Parcs i Jardins for the design and reception of green spaces, revised in May 2024 [@parcsjardins2024plec, §5.3.6, p. 108], which Parcs i Jardins named as the official source for this rule (pers. comm., 7 December 2026). It keeps the guide's sidewalk classes and spacing. The guide's placement rule links each street's sidewalk width to a tree size class, defined by the adult crown and height (@tbl:sidewalk-size).
 
 | Sidewalk width | Tree class | Adult crown / height | Spacing |
 |---|---|---|---|
@@ -63,7 +65,10 @@ Further distances apply:
 
 - no adult crown within 0.5 m of balconies or overhangs;
 - more than 3 m from traffic lights and signs;
-- more than 1 m from driveways [@ajuntament2011gestio, pp. 22–23].
+- more than 1 m from driveways [@ajuntament2011gestio, pp. 22–23];
+- at least 3, 4.5 and 6.5 m from lamp posts for small, medium and large trees [@parcsjardins2024plec, §5.3.6, p. 108].
+
+The Plec also sets the pit: at least 1 × 1 m, and 1.5 × 1.5 m wherever possible [@parcsjardins2024plec, §5.3.9, p. 116]. A pit over buried services is allowed only if the project waterproofs and drains it [@parcsjardins2024plec, §2.2.6.2, p. 31].
 
 The guide's species catalogue assigns each species a size class [@ajuntament2011gestio, pp. 49–56]:
 
@@ -182,7 +187,7 @@ Taken together, the rules decide a great deal about each replacement:
 
 Since 2004 they have also contained, on paper, a district table of which species goes where.
 
-They do not quantify what a choice does. No city document estimates how a species at a given position changes pedestrian heat stress or storm runoff. The 2011 guide asks only, qualitatively, for shade trees that feel cool in summer [@ajuntament2011gestio, p. 16]. The criteria the older table names are tolerance, typology, tradition and experience.
+The species for each position is chosen by the technicians of Parcs i Jardins. For Porta a per-tree list exists (S1c, Chapter 7), and other lists of this kind may exist internally. What we did not find is a quantitative estimate of what a choice does: no published city document estimates how a species at a given position changes pedestrian heat stress or storm runoff. The 2011 guide asks only, qualitatively, for shade trees that feel cool in summer [@ajuntament2011gestio, p. 16]. The criteria the older table names are tolerance, typology, tradition and experience.
 
 The diversity literature reaches the same point from the other side. Caps such as 15% are rules of thumb without an empirical derivation [@santamour1990; @kendal2014]. Kendal et al. warn that cutting a dominant species can cost ecosystem services.
 
