@@ -33,7 +33,7 @@ PORTA = (2.178, 41.437)        # Porta (Nou Barris), Barcelona: near the repo's 
 MATARO = (2.444, 41.540)       # Mataró centre
 OFFSET = {"ALFONS X EL SAVI, RONDA D'": (-175, 30), "València, Carrer de": (-118, 14), "MIGUEL DE CERVANTES, RONDA DE": (16, -60)}   # label placement, points
 LABEL = {"Jaume Isern, Carrer de": (2.418, 41.556), "ALFONS X EL SAVI, RONDA D'": (2.437, 41.571),   # label centres (lon, lat),
-         "Francesc Layret, Carrer de": (2.414, 41.522), "Foneria, Carrer de la": (2.476, 41.571),   # in the margins, off the trees
+         "Francesc Layret, Carrer de": (2.414, 41.527), "Foneria, Carrer de la": (2.476, 41.571),   # in the margins, off the trees
          "València, Carrer de": (2.412, 41.540), "MIGUEL DE CERVANTES, RONDA DE": (2.486, 41.551)}
 KX = 111.32 * np.cos(np.radians(41.45))   # km per degree of longitude at this latitude
 

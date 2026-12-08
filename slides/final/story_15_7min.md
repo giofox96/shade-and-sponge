@@ -38,7 +38,7 @@ Now the hardest part was not the method. It was the question: better than what? 
 An old guideline, like the 2004 replacement table for Nou Barris, is qualitative, and Porta mostly does not follow it.
 A public announcement gives the mix the city says it will plant: scenario S1a.
 An open tree inventory shows what the city really plants: scenario S1b, city practice. Any city with an open inventory allows this comparison.
-And the city's own internal list, tree by tree, is the closest comparison of all: scenario S1c. In Barcelona it exists for Porta.
+And the city's own internal list, tree by tree, is the closest comparison of all: scenario S1c. In Barcelona we have it for Porta.
 Every result I show you says which of these it is compared with.
 
 ### 10. Fix 1: the announced mix (0:45)
@@ -95,7 +95,7 @@ So: can a method choose the species and positions, inside the city's own rules, 
 The method reads the street from open data and LiDAR, checks the city's rules for every spot, scores 30 allowed species in each spot for summer shade, winter sun and rain, and an exact optimiser picks the best combination in one solve, never breaking the city's 15% cap.
 
 ### 5. Better than what? (0:45)
-The hard part was the comparison: better than what? Each answer needs its own data. A public announcement gives the mix the city says it will plant; an open inventory shows what it really plants, rebuilt from 1,444 replacements; and the city's own list, tree by tree, exists for Porta. What a city makes available decides which comparison we can make.
+The hard part was the comparison: better than what? Each answer needs its own data. A public announcement gives the mix the city says it will plant; an open inventory shows what it really plants, rebuilt from 1,444 replacements; and the city's own list, tree by tree, we have for Porta. What a city makes available decides which comparison we can make.
 
 ### 6. Porta (0:45)
 In Porta, 832 plane trees to replace. The method gives 103% of today's summer shade; what the city really plants gives 98%. On the 513 trees of the city's own plan, 101% against 98%. Same rain, more winter sun.

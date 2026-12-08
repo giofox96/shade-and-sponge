@@ -63,19 +63,25 @@ def pic_h(s, name, x, y, h, w_max=None):
     return R.picture(s, ROOT / f"slides/final/fig/{name}.png", x + ((w_max or w) - w) / 2, y, w, crop_top=0)
 
 
-def n_question(s):
+def n_question(s, sq=True):
+    """sq=False: the talk version, research question and hypotheses only (Giovanni 8 Dec: the sub-questions stay in the thesis)."""
     head(s, "Research question", "Two references: the city's practice first, then today")
-    box(s, M, 1.55, W - 2 * M, 1.55, tint(TREE, 0.10))
-    text(s, M + 0.4, 1.55, W - 2 * M - 0.8, 1.55,
+    rh, hy = (1.55, 4.75) if sq else (2.1, 4.0)
+    box(s, M, 1.55, W - 2 * M, rh, tint(TREE, 0.10))
+    text(s, M + 0.4, 1.55, W - 2 * M - 0.8, rh,
          [[("When a street project in Barcelona must replace trees, ", {"bold": True}),
            ("can a trait-based method, inside the city's tree rules, choose the new species and positions so that "
             "summer cooling and rain interception improve, or at least do not get worse, compared with the city's practice and with today?", {})]],
-         18, INK, anchor=MSO_ANCHOR.MIDDLE)
+         18 if sq else 21, INK, anchor=MSO_ANCHOR.MIDDLE)
     for k, (tag, t, c) in enumerate((("H1", "No worse than the city's practice on heat or runoff, better on summer shade, and no more winter shade than today", HEAT),
                                      ("H2", "The heat-best and the runoff-best layouts use different species", RAIN))):
         x = M + k * 6.2
-        box(s, x, 4.75, 5.9, 1.4, tint(c, 0.12))
-        text(s, x + 0.3, 4.75, 5.4, 1.4, [[(tag + "  ", {"bold": True, "color": c, "size": 30}), (t, {})]], 17, INK, anchor=MSO_ANCHOR.MIDDLE)
+        box(s, x, hy, 5.9, 1.4 if sq else 1.9, tint(c, 0.12))
+        text(s, x + 0.3, hy, 5.4, 1.4 if sq else 1.9, [[(tag + "  ", {"bold": True, "color": c, "size": 30}), (t, {})]], 17 if sq else 19, INK,
+             anchor=MSO_ANCHOR.MIDDLE)
+    if not sq:
+        text(s, M, 6.35, W - 2 * M, 0.4, "Boundary: extreme storms on saturated soil are outside what street trees can change.", 14, MUTED)
+        return
     sq = [("SQ1", "Heat: felt temperature, 12–17 h on a hot day", HEAT), ("SQ2", "Runoff: 2-year, 60-min storm, total and at flood spots", RAIN),
           ("SQ3", "Trade-off: do heat and runoff want different species?", WARN), ("SQ4", "How much of the canopy gap can new trees close?", TREE)]
     for k, (tag, t, c) in enumerate(sq):
@@ -153,9 +159,9 @@ def dumbbell(s, x, y, w, ic, label, city, method, city_lab, lo=90, hi=112, c=HEA
 
 def results_panel(s, rows, city_lab):
     x = M + 8.1
-    for k, (ic, lab, cv, mv, c) in enumerate(rows):
-        dumbbell(s, x, 1.5 + k * 1.85, W - M - x, ic, lab, cv, mv, city_lab, c=c)
-    y = 1.5 + len(rows) * 1.85
+    for k, (ic, lab, cv, mv, c) in enumerate(rows):            # compact: names beside their numbers (Giovanni 8 Dec)
+        dumbbell(s, x, 1.5 + k * 1.6, W - M - x, ic, lab, cv, mv, city_lab, c=c, side=True)
+    y = 1.5 + len(rows) * 1.6
     ico(s, "droplets", RAIN, x, y, 0.38)
     text(s, x + 0.5, y - 0.05, W - M - x - 0.5, 0.8, [[("Runoff", {"bold": True, "color": RAIN})], f"method = {city_lab.lower()}"], 15, INK)
     text(s, x, 6.2, W - M - x, 0.35, "% of today's shade;  ┆ = today", 11, MUTED)
@@ -295,18 +301,21 @@ def n_stakeholders(s):
 
 
 def n_contribution(s):
-    head(s, "What the results say", "Each result, and how I read it")
-    rows = [("Porta", "summer shade 103% vs 98%, winter 98% vs 106%", "same spots, same works: 2/3 of the gain from the wider palette, 1/4 from choosing species", TREE),
-            ("City plan", "101% vs 98% at the same diversity", "diversity is not what costs the shade", TREE),
-            ("Back-test", "more shade in 23 of 26 real replacements, 1.7× per tree", "it holds where the city really worked, not only in Porta", HEAT),
-            ("Transfer", "Mataró 127% vs 106%, Florence 92% vs 74%", "it travels to other cities, with their own data", RAIN),
-            ("Runoff", "equal everywhere", "at street scale species barely move runoff: a do-no-harm check", MUTED)]
-    for k, (t, res, mean, c) in enumerate(rows):
-        y = 1.5 + k * 0.97
-        box(s, M, y, W - 2 * M, 0.85, tint(c, 0.10 if k % 2 == 0 else 0.05))
-        text(s, M + 0.25, y, 1.9, 0.85, t, 17, c, True, anchor=MSO_ANCHOR.MIDDLE)
-        text(s, M + 2.2, y, 4.8, 0.85, res, 14, INK, anchor=MSO_ANCHOR.MIDDLE)
-        text(s, M + 7.2, y, W - 2 * M - 7.4, 0.85, mean, 14, INK, True, anchor=MSO_ANCHOR.MIDDLE)
+    """One card per finding: icon, one big number, a short reading (Giovanni 8 Dec: fewer words, more visual)."""
+    head(s, "What the results say", "Summer shade of the new trees, method vs the city; same spots, same works, same cost")
+    cards = [("map-pin", "Porta", "103% vs 98%", "vs city practice, and less winter shade", TREE),
+             ("landmark", "City's plan", "101% vs 98%", "at the same diversity", TREE),
+             ("refresh-ccw", "Back-test", "23 of 26", "real replacements won, 1.7× shade per tree", HEAT),
+             ("route", "Other cities", "6/6 - 10/10", "Mataró streets, Florence sites", RAIN),
+             ("droplets", "Runoff", "=", "never worse than the city's choice", MUTED)]
+    cw = (W - 2 * M - 4 * 0.2) / 5
+    for k, (ic, t, big, small, c) in enumerate(cards):
+        x = M + k * (cw + 0.2)
+        box(s, x, 1.6, cw, 4.5, tint(c, 0.10))
+        ico(s, ic, c, x + (cw - 0.8) / 2, 1.95, 0.8)
+        text(s, x + 0.15, 2.95, cw - 0.3, 0.5, t, 18, c, True, align=PP_ALIGN.CENTER)
+        text(s, x + 0.02, 3.55, cw - 0.04, 0.9, big, 22, c, True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+        text(s, x + 0.2, 4.6, cw - 0.4, 1.3, small, 15, INK, align=PP_ALIGN.CENTER)
     source(s, "ICGC, LiDAR 2021; Open Data BCN, arbrat viari 2018–2026; Parcs i Jardins de Barcelona, Institut Municipal (2026); Ajuntament de Mataró; Comune di Firenze.")
 
 
@@ -522,11 +531,13 @@ def n_city(s):
     text(s, M, y - 0.05, 4.6, 0.3, "Gain over city practice (points)", 11, MUTED, True)
     for k, c in enumerate(("#D7DBD0", "#B8C4B3", "#9AAC95", "#7D9579", "#5D7E5C", "#3F663E")):
         box(s, M + k * 0.32, y + 0.3, 0.32, 0.18, c, radius=0)
-    text(s, M, y + 0.45, 2.2, 0.3, "0                                19", 10, MUTED)
+    for v, al in (("0", PP_ALIGN.LEFT), ("19", PP_ALIGN.RIGHT)):     # numbers under the ramp's two ends (Giovanni 8 Dec)
+        text(s, M, y + 0.5, 1.92, 0.25, v, 10, MUTED, align=al, anchor=MSO_ANCHOR.TOP)
     for k, (c, lab) in enumerate((("#967837", "below practice"), ("#79869B", "no planes: trees added"))):
-        o = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(M + 2.2), Inches(y + 0.3 + k * 0.28), Inches(0.18), Inches(0.18))
+        yy = y + 0.3 + k * 0.28
+        o = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(M + 2.2), Inches(yy), Inches(0.18), Inches(0.18))
         o.fill.solid(); o.fill.fore_color.rgb = rgb(c); o.line.fill.background()
-        text(s, M + 2.45, y + 0.21 + k * 0.28, 2.2, 0.3, lab, 10, MUTED)
+        text(s, M + 2.45, yy - 0.04, 2.2, 0.26, lab, 10, MUTED, anchor=MSO_ANCHOR.MIDDLE)
     x = M + 5.2
     text(s, x, 1.35, W - M - x, 0.4, "Summer shade of the whole city, % of today", 15, INK, True)
     bars(s, x - 0.1, 1.75, W - M - x + 0.1, 1.75, ["Method", "City announced mix", "City practice"], [89.9, 83.1, 81.4],
@@ -591,15 +602,17 @@ def n_utci(s):
     databases/barcelona/infrared_utci_porta.csv: S0 28.343, S1b 28.579, balanced 28.459; vs the city plan (S1c) near its 513
     positions -0.24 C (plot_infrared_porta.py). Threshold: Ladybug vs ENVI-met UTCI MBE 0.8-2.3 C (Mannucci et al. 2025)."""
     head(s, "Felt temperature: Porta", "UTCI with Infrared City, mean 12–17 h on 15 July, near the 832 planes")
-    h = 3.55
-    w = h * 2365 / 913
-    x0 = M + (W - 2 * M - w) / 2
-    R.picture(s, ROOT / "slides/review_1dec/fig/infrared_utci_porta.png", x0, 1.3, w, crop_top=0)
-    for k, (big, small, c) in enumerate((("28.3 °C", "  today", MUTED), ("28.6 °C", "  city practice", HEAT), ("28.5 °C", "  method", TREE))):
-        text(s, x0 + k * w / 3, 4.88, w / 3, 0.55, [[(big, {"bold": True, "color": c, "size": 22}), (small, {})]], 14, INK)
-    text(s, M, 5.65, W - 2 * M, 0.8, [[("Method: −0.12 °C ", {"bold": True, "color": TREE}), ("vs city practice;  ", {}),
-         ("−0.24 °C ", {"bold": True, "color": TREE}), ("vs the city's own plan (513 positions). ", {}),
-         ("Below the 0.8 °C gap between two UTCI models: same direction as shade, size not proven.", {"color": MUTED})]], 15, INK)
+    w = W - 2 * M                                                   # maps as large as the slide allows (Giovanni 8 Dec)
+    h = w * 913 / 2365
+    if h > 4.45:
+        h, w = 4.45, 4.45 * 2365 / 913
+    R.picture(s, ROOT / "slides/review_1dec/fig/infrared_utci_porta.png", M + (W - 2 * M - w) / 2, 1.25, w, crop_top=0)
+    y = 1.25 + h + 0.1
+    for k, (big, small) in enumerate((("−0.12 °C", "method vs city practice"),
+                                      ("−0.24 °C", "method vs the city's own plan, at its 513 positions"))):
+        text(s, M + k * 5.0, y, 5.0 + k * 2.2, 0.55, [[(big, {"bold": True, "color": TREE, "size": 24}), ("  " + small, {})]], 14, INK,
+             anchor=MSO_ANCHOR.MIDDLE)
+    text(s, M, y + 0.6, W - 2 * M, 0.4, "Below the 0.8 °C gap between two UTCI models: same direction as shade, size not proven.", 14, MUTED)
     source(s, "Infrared City; Mannucci et al. 2025 (Ladybug vs ENVI-met); ICGC, LiDAR 2021; Open Data BCN, arbrat viari.")
 
 
