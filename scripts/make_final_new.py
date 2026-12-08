@@ -602,18 +602,22 @@ def n_utci(s):
     databases/barcelona/infrared_utci_porta.csv: S0 28.343, S1b 28.579, balanced 28.459; vs the city plan (S1c) near its 513
     positions -0.24 C (plot_infrared_porta.py). Threshold: Ladybug vs ENVI-met UTCI MBE 0.8-2.3 C (Mannucci et al. 2025)."""
     head(s, "Felt temperature: Porta", "UTCI with Infrared City, mean 12–17 h on 15 July, near the 832 planes")
+    fig = ROOT / "slides/final/fig/infrared_utci_porta_plan.png"   # four maps incl. the city's plan S1c (Giovanni 8 Dec)
+    from PIL import Image
+    iw, ih = Image.open(fig).size
     w = W - 2 * M                                                   # maps as large as the slide allows (Giovanni 8 Dec)
-    h = w * 913 / 2365
+    h = w * ih / iw
     if h > 4.45:
-        h, w = 4.45, 4.45 * 2365 / 913
-    R.picture(s, ROOT / "slides/review_1dec/fig/infrared_utci_porta.png", M + (W - 2 * M - w) / 2, 1.25, w, crop_top=0)
+        h, w = 4.45, 4.45 * iw / ih
+    R.picture(s, fig, M + (W - 2 * M - w) / 2, 1.25, w, crop_top=0)
     y = 1.25 + h + 0.1
     for k, (big, small) in enumerate((("−0.12 °C", "method vs city practice"),
                                       ("−0.24 °C", "method vs the city's own plan, at its 513 positions"))):
         text(s, M + k * 5.0, y, 5.0 + k * 2.2, 0.55, [[(big, {"bold": True, "color": TREE, "size": 24}), ("  " + small, {})]], 14, INK,
              anchor=MSO_ANCHOR.MIDDLE)
     text(s, M, y + 0.6, W - 2 * M, 0.4, "Below the 0.8 °C gap between two UTCI models: same direction as shade, size not proven.", 14, MUTED)
-    source(s, "Infrared City; Mannucci et al. 2025 (Ladybug vs ENVI-met); ICGC, LiDAR 2021; Open Data BCN, arbrat viari.")
+    source(s, "Infrared City; Mannucci et al. 2025 (Ladybug vs ENVI-met); ICGC, LiDAR 2021; Open Data BCN, arbrat viari; "
+              "city plan: Parcs i Jardins de Barcelona, Institut Municipal. Ajuntament de Barcelona.")
 
 
 def n_limits(s):

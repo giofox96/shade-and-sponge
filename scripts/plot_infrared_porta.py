@@ -1,8 +1,9 @@
 """Slide maps of the Infrared UTCI run over Porta (scripts/infrared_utci_porta.py --run): today, city practice (S1b) and the
 method side by side on one fixed scale, and the difference method minus city practice.
 Inputs: exchange/to_gh/infrared_utci_porta_<S0|S1b|method>.csv, databases/barcelona/infrared_utci_porta.csv, Porta outline.
-Outputs: notes/figures/infrared_utci_porta.png (three maps), notes/figures/infrared_utci_porta_diff.png (difference).
+Outputs: notes/figures/infrared_utci_porta.png (three maps), infrared_utci_porta_plan.png (four, with the city's plan S1c), notes/figures/infrared_utci_porta_diff.png (difference).
 Run from the repo root: python scripts/plot_infrared_porta.py"""
+from decimal import Decimal, ROUND_HALF_UP
 import glob, json, pathlib, numpy as np, pandas as pd, geopandas as gpd, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -35,17 +36,25 @@ porta = gpd.GeoSeries.from_wkt(b[b.nom_barri == "Porta"].geometria_etrs89, crs=2
 s = pd.read_csv(DB / "infrared_utci_porta.csv").set_index("layout")
 G = {k: grid(k) for k in NAMES}
 
-fig, ax = plt.subplots(1, 3, figsize=(15, 5.6), facecolor=BG)
-for a, (k, label) in zip(ax, NAMES.items()):
-    g, ext = G[k]
-    im = a.imshow(g, origin="lower", extent=ext, cmap=HEAT, vmin=LO, vmax=HI, interpolation="nearest")
-    porta.boundary.plot(ax=a, color=INK, lw=0.8)
-    a.set_title(f"{label}\nmean near the planes {s.loc[k, 'utci_mean']:.2f} °C",
-                fontsize=11, color=INK, loc="left")
-    a.set_xticks([]); a.set_yticks([]); a.set_xlabel(""); a.set_ylabel(""); a.set_facecolor("#C9C4B8"); [sp.set_visible(False) for sp in a.spines.values()]   # grey = buildings
-cb = fig.colorbar(im, ax=ax, orientation="horizontal", fraction=0.04, pad=0.03, aspect=50)
-cb.set_label("UTCI, mean 12–17 h CEST, 15 July (°C)", color=INK)
-fig.savefig(ROOT / "notes/figures/infrared_utci_porta.png", dpi=200, facecolor=BG, bbox_inches="tight")
+def panels(names, out):
+    fig, ax = plt.subplots(1, len(names), figsize=(5 * len(names), 5.6), facecolor=BG)
+    for a, (k, label) in zip(ax, names.items()):
+        g, ext = G[k]
+        im = a.imshow(g, origin="lower", extent=ext, cmap=HEAT, vmin=LO, vmax=HI, interpolation="nearest")
+        porta.boundary.plot(ax=a, color=INK, lw=0.8)
+        v = Decimal(str(s.loc[k, "utci_mean"])).quantize(Decimal("0.01"), ROUND_HALF_UP)   # 28.525 -> 28.53, as in the text
+        a.set_title(f"{label}\nmean near the planes {v} °C",
+                    fontsize=11, color=INK, loc="left")
+        a.set_xticks([]); a.set_yticks([]); a.set_xlabel(""); a.set_ylabel(""); a.set_facecolor("#C9C4B8"); [sp.set_visible(False) for sp in a.spines.values()]   # grey = buildings
+    cb = fig.colorbar(im, ax=ax, orientation="horizontal", fraction=0.04, pad=0.03, aspect=50)
+    cb.set_label("UTCI, mean 12–17 h CEST, 15 July (°C)", color=INK)
+    fig.savefig(ROOT / f"notes/figures/{out}.png", dpi=200, facecolor=BG, bbox_inches="tight")
+
+
+panels(NAMES, "infrared_utci_porta")
+if "S1c" in s.index:                         # four maps with the city's plan (S1c, all 832 positions), for the final deck and thesis
+    G["S1c"] = grid("S1c")
+    panels({"S0": NAMES["S0"], "S1b": NAMES["S1b"], "S1c": "City plan (S1c)", "method": NAMES["method"]}, "infrared_utci_porta_plan")
 
 def near_mean(name, ids):
     """Mean UTCI of the cells within 4 m of the given plane positions (the run's NEAR_M), from the per-cell export."""
