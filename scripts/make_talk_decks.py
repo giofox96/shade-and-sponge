@@ -62,11 +62,11 @@ def t_measure(s):
 
 
 def t_timeline(s):
-    head(s, "Better than what?", "The comparison grew with the data, up to the city's own list for each tree")
-    steps = [("2004", "Old table", "Nou Barris replacement table", "qualitative, Porta mostly does not follow it: cited only", MUTED),
-             ("Oct", "S1a: announced", "the mix the city says it will plant", "an announcement, not what happens", GREY),
-             ("Nov", "S1b: practice", "what the city really planted: 1,444 planes replaced, 2018–2026", "the main comparison", RAIN),
-             ("24 Nov", "S1c: the plan", "Parcs i Jardins' species for each Porta tree: 513 planes", "Porta only", WARN)]
+    head(s, "Better than what?", "Each comparison needs its own data: what a city has decides which one we can make")
+    steps = [("Old guideline", "Old table", "Nou Barris replacement table", "qualitative, Porta mostly does not follow it: cited only", MUTED),
+             ("Public announcement", "S1a: announced", "the mix the city says it will plant", "an announcement, not what happens", GREY),
+             ("Open tree inventory", "S1b: practice", "what the city really planted: 1,444 planes replaced, 2018–2026", "the main comparison, possible wherever an inventory is open", RAIN),
+             ("City's internal list", "S1c: the plan", "Parcs i Jardins' species for each Porta tree: 513 planes", "exists for Porta only", WARN)]
     n = len(steps)
     cw = (W - 2 * M) / n
     y = 2.0
@@ -79,7 +79,7 @@ def t_timeline(s):
         text(s, x + 0.1, y + 0.75, cw - 0.2, 0.6, name, 20, c, True, align=PP_ALIGN.CENTER)
         text(s, x + 0.15, y + 1.4, cw - 0.3, 1.4, what, 15, INK, align=PP_ALIGN.CENTER)
         text(s, x + 0.15, y + 2.85, cw - 0.3, 1.0, limit, 13, MUTED, align=PP_ALIGN.CENTER)
-    text(s, M, 6.05, W - 2 * M, 0.45, "Same streets, same tree positions: only the species change. Every result says what it is compared with.",
+    text(s, M, 6.05, W - 2 * M, 0.45, "Same streets, same tree positions: only the species change. More specific data, a closer comparison.",
          15, INK, True)
     source(s, "Parcs i Jardins, Arbrat viari: selecció d'espècies (2004); Open Data BCN, arbrat viari 2018–2026; "
               "Parcs i Jardins de Barcelona, Institut Municipal. Ajuntament de Barcelona (2026).")

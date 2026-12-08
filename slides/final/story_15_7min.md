@@ -34,11 +34,11 @@ The method chooses from 30 species, all of them already planted in Barcelona's s
 It measures two things. Heat: for every hour of a hot afternoon, where the sun hits the sidewalk and how much of it each crown stops. Summer shade is a gain; winter shade is a cost, because in winter people want the sun. And rain: how much water each crown holds and where the rest flows. For rain, the rule is simple: never make it worse.
 
 ### 9. Who do we compare with? (1:00)
-Now the hardest part was not the method. It was the question: better than what? At the start I had no rule for which species replaces which, so the comparison grew with the data I found, until the city sent its own list, tree by tree.
-First, a replacement table from 2004 for Nou Barris: too old, and Porta mostly does not follow it.
-Then, in October, the mix the city announced: scenario S1a.
-Then, in November, what the city really plants, rebuilt from its own tree inventory: scenario S1b, city practice.
-And finally, at the end of November, the city's own plan, tree by tree, for Porta: scenario S1c.
+Now the hardest part was not the method. It was the question: better than what? Each possible answer needs its own data, and what a city makes available decides which comparison you can make.
+An old guideline, like the 2004 replacement table for Nou Barris, is qualitative, and Porta mostly does not follow it.
+A public announcement gives the mix the city says it will plant: scenario S1a.
+An open tree inventory shows what the city really plants: scenario S1b, city practice. Any city with an open inventory allows this comparison.
+And the city's own internal list, tree by tree, is the closest comparison of all: scenario S1c. In Barcelona it exists for Porta.
 Every result I show you says which of these it is compared with.
 
 ### 10. Fix 1: the announced mix (0:45)
@@ -48,7 +48,7 @@ I tested the method in Porta, a neighbourhood of Nou Barris where 832 plane tree
 So I rebuilt what the city really plants. From the inventory, 1,444 plane trees replaced between 2018 and 2026, and the species that took their place. That is city practice. Against it, the method still wins: 103% of today's summer shade, against 98%. More shade in summer, and more sun in winter: 98% of today's winter shade, against 106%. And the rain stays the same.
 
 ### 12. Fix 3: the city's own plan (0:45)
-Then Parcs i Jardins shared the plan they have for Porta: the species planned for every tree. Five hundred and thirteen planes change. On exactly those trees, at exactly the same diversity, the method gives 101% of today's summer shade. The city's plan gives 98%. This list is the city's official reference today, applied when a tree dies. But when works redo a whole stretch, the city says other options may be considered. That is exactly where the method fits.
+For Porta, Parcs i Jardins has a plan: the species planned for every tree. Five hundred and thirteen planes change. On exactly those trees, at exactly the same diversity, the method gives 101% of today's summer shade. The city's plan gives 98%. This list is the city's official reference today, applied when a tree dies. But when works redo a whole stretch, the city says other options may be considered. That is exactly where the method fits.
 
 ### 13. Is more shade really cooler? (0:45)
 Shade is not temperature. So I checked Porta with Infrared City, which computes how hot it feels to a person. The method's street is cooler than the city's practice, and cooler than the city's own plan. The differences are small, a few tenths of a degree, and different simulation models disagree by more than that. So this confirms the direction, not the size.
@@ -95,7 +95,7 @@ So: can a method choose the species and positions, inside the city's own rules, 
 The method reads the street from open data and LiDAR, checks the city's rules for every spot, scores 30 allowed species in each spot for summer shade, winter sun and rain, and an exact optimiser picks the best combination in one solve, never breaking the city's 15% cap.
 
 ### 5. Better than what? (0:45)
-The hard part was the comparison: at the start there was no rule for which species replaces which, so the comparison grew with the data: first the mix the city announces, then what the city really plants, rebuilt from 1,444 replacements, and finally the city's own plan for Porta, tree by tree.
+The hard part was the comparison: better than what? Each answer needs its own data. A public announcement gives the mix the city says it will plant; an open inventory shows what it really plants, rebuilt from 1,444 replacements; and the city's own list, tree by tree, exists for Porta. What a city makes available decides which comparison we can make.
 
 ### 6. Porta (0:45)
 In Porta, 832 plane trees to replace. The method gives 103% of today's summer shade; what the city really plants gives 98%. On the 513 trees of the city's own plan, 101% against 98%. Same rain, more winter sun.
