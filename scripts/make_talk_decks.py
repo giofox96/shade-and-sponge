@@ -174,25 +174,34 @@ def t_everywhere(s):
 
 
 def t_thanks(s):
-    """Closing image (Giovanni 8 Dec): the Piquer street after its works, full bleed under a scrim."""
+    """Closing image (Giovanni 8 Dec): a tree-lined Barcelona street, full bleed, the title slide's gradient scrim."""
     from PIL import Image
-    p = ROOT / "slides/final/fig/streetview_piquer_after.jpg"
+    from pptx.oxml.ns import qn
+    p = ROOT / "slides/final/fig/thanks_photo.jpg"                # photo given by Giovanni (Google Maps)
     iw, ih = Image.open(p).size
     pic = s.shapes.add_picture(str(p), 0, 0, width=Inches(W))
     r = ih / iw * W / F.H
     if r > 1:
-        pic.crop_top = pic.crop_bottom = (1 - 1 / r) / 2
+        pic.crop_top, pic.crop_bottom = (1 - 1 / r) * 0.35, (1 - 1 / r) * 0.65   # keep the crowns and the street
     else:
         pic.crop_left = pic.crop_right = (1 - r) / 2
     pic.height = Inches(F.H)
     sc = box(s, 0, 0, W, F.H, "#000000", radius=0, name="Scrim")
-    from pptx.oxml.ns import qn
-    sf = sc.fill._xPr.find(qn("a:solidFill"))[0]
-    a_ = sf.makeelement(qn("a:alpha"), {"val": "55000"}); sf.append(a_)
-    text(s, 0.75, 2.6, 11.0, 1.2, "Thank you", 60, BG, True, name="Title")
-    text(s, 0.75, 3.9, 11.0, 0.6, "Shade and Sponge: species and positions for the trees a project must replace", 20, BG)
+    sc.fill.gradient()
+    sc.fill.gradient_angle = 0
+    gs = sc.fill._xPr.find(qn("a:gradFill")).find(qn("a:gsLst"))
+    for g in list(gs):
+        gs.remove(g)
+    for pos, al in ((0, 80000), (45000, 55000), (100000, 0)):
+        g = gs.makeelement(qn("a:gs"), {"pos": str(pos)})
+        c = g.makeelement(qn("a:srgbClr"), {"val": "000000"})
+        c.append(c.makeelement(qn("a:alpha"), {"val": str(al)}))
+        g.append(c)
+        gs.append(g)
+    text(s, 0.75, 2.4, 8.0, 1.2, "Thank you", 60, BG, True, name="Title")
+    text(s, 0.75, 3.7, 7.0, 1.0, "Shade and Sponge: species and positions for the trees a project must replace", 20, BG)
     text(s, 0.75, 6.2, 11.0, 0.4, "giofox96.github.io/shade-and-sponge", 16, "#CFC9BC", name="Mono")
-    text(s, 0.75, 6.75, 11.0, 0.3, "Image: Google Street View, C. Piquer.", 9, "#CFC9BC")
+    text(s, 0.75, 6.75, 11.0, 0.3, "Image: Google Maps.", 9, "#CFC9BC")
 
 
 def with_vs(fn, *keys):
