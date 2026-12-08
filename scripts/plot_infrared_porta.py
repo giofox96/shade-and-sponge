@@ -3,6 +3,7 @@ method side by side on one fixed scale, and the difference method minus city pra
 Inputs: exchange/to_gh/infrared_utci_porta_<S0|S1b|method>.csv, databases/barcelona/infrared_utci_porta.csv, Porta outline.
 Outputs: notes/figures/infrared_utci_porta.png (three maps), infrared_utci_porta_plan.png (four, with the city's plan S1c), notes/figures/infrared_utci_porta_diff.png (difference).
 Run from the repo root: python scripts/plot_infrared_porta.py"""
+from decimal import Decimal, ROUND_HALF_UP
 import glob, json, pathlib, numpy as np, pandas as pd, geopandas as gpd, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -41,7 +42,8 @@ def panels(names, out):
         g, ext = G[k]
         im = a.imshow(g, origin="lower", extent=ext, cmap=HEAT, vmin=LO, vmax=HI, interpolation="nearest")
         porta.boundary.plot(ax=a, color=INK, lw=0.8)
-        a.set_title(f"{label}\nmean near the planes {s.loc[k, 'utci_mean']:.2f} °C",
+        v = Decimal(str(s.loc[k, "utci_mean"])).quantize(Decimal("0.01"), ROUND_HALF_UP)   # 28.525 -> 28.53, as in the text
+        a.set_title(f"{label}\nmean near the planes {v} °C",
                     fontsize=11, color=INK, loc="left")
         a.set_xticks([]); a.set_yticks([]); a.set_xlabel(""); a.set_ylabel(""); a.set_facecolor("#C9C4B8"); [sp.set_visible(False) for sp in a.spines.values()]   # grey = buildings
     cb = fig.colorbar(im, ax=ax, orientation="horizontal", fraction=0.04, pad=0.03, aspect=50)
