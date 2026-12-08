@@ -22,7 +22,7 @@ Why does the choice matter? Because at the same trunk size, the thirty species t
 So what does research already offer?
 
 ## OLD M4 · State of the art and gap
-Each piece exists, but nobody joins them. Some models measure heat and runoff very well, but do not choose species. Other tools, like SylvCiT in Montreal, choose species, but for diversity and carbon, and their authors list heat and runoff as missing. Of the eighteen tools and studies I reviewed, seven cover both heat and runoff, one chooses species, and none chooses them tree by tree, inside a city's own rules. That is the gap this thesis fills.
+Each piece exists, but they are rarely joined. Some models measure heat and runoff very well, but do not choose species. Other tools, like SylvCiT in Montreal, choose species, but for diversity and carbon, and their authors list heat and runoff as missing. Of the eighteen tools and studies I reviewed, seven cover both heat and runoff, one chooses species, and none chooses them tree by tree, inside a city's own rules. That is the gap this thesis fills.
 
 ## §The question
 This gives the question.

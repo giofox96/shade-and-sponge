@@ -9,7 +9,7 @@
 ## Version 15 minutes (about 1,850 words of talk + 1 minute of demo)
 
 ### 1. Hook (0:30)
-Between 2018 and 2026, Barcelona replaced 10,976 street trees. Each one was a choice that will shape a street for decades: how much shade it gets, how much rain it holds. Today, nobody measures that choice. What if every replacement were the best one possible?
+Between 2018 and 2026, Barcelona replaced 10,976 street trees. Each one was a choice that will shape a street for decades: how much shade it gets, how much rain it holds. The city's experts choose the species, but the published plan gives no numbers for what each choice means in shade or rain. What if a tool could show that, tree by tree?
 
 ### 2. Problem: one tree at a time (0:45)
 The city does not replace trees street by street. Almost half of the replacements, 47%, are a single tree on its own: one tree dies or a works project removes it, and a new one goes in the same pit. So the real decision in Barcelona is small and constant: which species goes into this pit, here, now.
@@ -18,7 +18,7 @@ The city does not replace trees street by street. Almost half of the replacement
 And that choice matters. Here are trees with the same trunk size, from the city's own LiDAR scan. Same pit, same age, and yet some crowns cast twice the shade of others. The species decides how cool the sidewalk will be.
 
 ### 4. The gap (0:45)
-Barcelona has a tree master plan, and it is a good one. It says how much of each species the city may have: no species above 15%, for pests, climate and diversity. But it does not say which species goes where. And it measures neither heat nor rainwater. So the team that drafts a street project, and the Parcs i Jardins technicians who review it, have rules, but no way to compare options.
+Barcelona has a tree master plan, and it is a good one. It says how much of each species the city may have: no species above 15%, for pests, climate and diversity. Its public text does not say which species goes where, and gives no numbers for heat or rainwater. So the team that drafts a street project, and the Parcs i Jardins technicians who review it, have rules and experience, but no tool that puts a number on each option.
 
 ### 5. Question and hypotheses (1:00)
 So my question is: when a street project must replace trees, can a method choose the species and positions, inside the city's own rules, so that the street gets cooler and holds more rain, or at least does not get worse, than what the city does today?
@@ -83,10 +83,10 @@ And the best part: it costs nothing extra. The method changes the species, not t
 ## Version 7 minutes (about 780 words of talk + 1 minute of demo)
 
 ### 1. Hook (0:30)
-Between 2018 and 2026, Barcelona replaced 10,976 street trees, each a choice that shapes a street for decades. Nobody measures that choice. What if every one were the best possible?
+Between 2018 and 2026, Barcelona replaced 10,976 street trees, each a choice that shapes a street for decades. The published plan gives no numbers for what each choice means in shade or rain. What if a tool could show that?
 
 ### 2. Problem (0:30)
-Almost half of these replacements are one tree on its own. The city's master plan says how much of each species it may have, but not which species goes where, and it measures neither heat nor rain.
+Almost half of these replacements are one tree on its own. The city's master plan says how much of each species it may have, but its public text does not say which species goes where, nor gives numbers for heat or rain.
 
 ### 3. Question (0:30)
 So: can a method choose the species and positions, inside the city's own rules, so that streets get cooler and hold more rain, or at least no worse, than the city does today? My hypothesis: yes, never worse than the city's practice, and better on summer shade.
