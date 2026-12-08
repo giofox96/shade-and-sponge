@@ -377,8 +377,8 @@ def n_spots(s):
 
 
 def n_species30b(s):
-    head(s, "The 30 species", "Side view, one scale, at the planes' trunk size, with a 1.7 m person")
-    pic_h(s, "species30_elev", M, 1.4, 5.5, W - 2 * M)
+    head(s, "The 30 species", "Side view, one scale, at the planes' trunk size, with a 1.7 m person; left: today's plane")
+    pic_h(s, "species30_elevplane", M, 1.4, 5.5, W - 2 * M)       # with the plane on the left (Giovanni 8 Dec)
     source(s, "ICGC, LiDAR 2021 (median height, crown width and crown base per species); Open Data BCN, arbrat viari.")
 
 
