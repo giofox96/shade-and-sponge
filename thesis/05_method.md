@@ -88,11 +88,12 @@ Equal trunk size is a fair comparison between species, not a forecast of how lar
 **Palettes.** Two palettes are available:
 
 - **Method palette (30 species):** the species of the city's 2011 street-tree catalogue, minus the four it marks "avoid". It contains all six species the city actually plants where planes are replaced. This is the palette used in the thesis results (decided 18 Nov).
+
+- **Narrow palette (7 species):** the replacements named in city or press sources (Celtis, Melia, *Pyrus calleryana*, Jacaranda, Tipuana and *Styphnolobium japonicum*), plus *Brachychiton populneus*, common in Porta's recent plantings but named in no source. It is kept as a sensitivity, and for the whole-city run of Chapter 7: across 66 barris, the narrow list gives a median of 1.3 points less summer shade than the 30-species palette in each barri's best summer layout (range −4.3 to +12.5).
+
 ![The 30 species of the method palette, drawn from above at one scale: the median LiDAR crown at the method's equal trunk size, the values the optimiser uses; the dashed circle is the median plane crown, 8.7 m. Colour shows the leaf habit](fig/ch5_species_palette.png){#fig:palette}
 
 ![The 30 palette species in elevation, at one scale, beside a 1.7 m person: median height, crown base and crown diameter at the method's equal trunk size, the values the optimiser uses. Colour: leaf habit (deciduous, semi-deciduous, evergreen), light to dark from small to large crown](fig/ch5_species_elevations.png){#fig:species-elev}
-
-- **Narrow palette (7 species):** the replacements named in city or press sources (Celtis, Melia, *Pyrus calleryana*, Jacaranda, Tipuana and *Styphnolobium japonicum*), plus *Brachychiton populneus*, common in Porta's recent plantings but named in no source. It is kept as a sensitivity, and for the whole-city run of Chapter 7: across 66 barris, the narrow list gives a median of 1.3 points less summer shade than the 30-species palette in each barri's best summer layout (range −4.3 to +12.5).
 
 ## Topography and flood hotspots {#sec:method-topo}
 
