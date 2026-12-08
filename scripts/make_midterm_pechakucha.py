@@ -13,7 +13,7 @@ from make_rm_personal import ico, s1_photo, ROOT, INK, MUTED, BG, HEAT, RAIN, TR
 
 OUT = ROOT / "slides/midterm"
 FIG = OUT / "fig"
-BCN = "Ajuntament de Barcelona, Pla director de l'arbrat 2017–2037; Parcs i Jardins, Gestió de l'arbrat viari (2011)."
+BCN = "Ajuntament de Barcelona, Pla director de l'arbrat 2017–2037; Parcs i Jardins, Plec d'espais verds (rev. 2024)."
 
 
 def fig(s, name, y=1.5, w=None):
@@ -47,12 +47,12 @@ def s1(s):
     text(s, 0.75, 2.7, 7.0, 3.0, [[("“I am redesigning this street. ", {"bold": True})],
          "Which trees do I keep, move or replace, and where do I add new ones, so the street is cooler in summer "
          "and not worse for flooding, within the city's rules?”"], 22, BG)
-    text(s, 0.75, 6.2, 11.0, 0.4, "Giovanni Volpe · MaCAD, IAAC · Thesis midterm", 16, "#CFC9BC", name="Mono")
+    text(s, 0.75, 6.2, 11.0, 0.4, "Giovanni Volpe - MaCAD, IAAC - Thesis midterm", 16, "#CFC9BC", name="Mono")
 
 
 def s3(s):
     head(s, "Porta in numbers", "Nou Barris, Barcelona: why the species in each spot matters")
-    items = [("map-pin", "84 ha", "neighbourhood · 2,825 street trees", MUTED),
+    items = [("map-pin", "84 ha", "neighbourhood, 2,825 street trees", MUTED),
              ("trees", "17 ha", "under tree crowns today (20%)", TREE),
              ("target", "−8 ha", "of crown missing to the city's 30% target", HEAT),
              ("circle-plus", "+0.3 ha", "of crown, if every free sidewalk spot is planted", RAIN)]
@@ -140,7 +140,7 @@ def s13(s):
         box(s, x, 3.95, 3.9, 2.2, tint(c, 0.10))
         ico(s, ic, c, x + 0.3, 4.2, 0.55)
         text(s, x + 0.3, 4.9, 3.4, 1.2, [[(b, {"bold": True, "color": c, "size": 20})], t], 15, INK)
-    source(s, "Open Data BCN, arbrat viari 2018–2026; Parcs i Jardins, Gestió de l'arbrat viari (2011).")
+    source(s, "Open Data BCN, arbrat viari 2018–2026; Parcs i Jardins, Plec d'espais verds (rev. 2024).")
 
 
 def s14(s):
@@ -153,7 +153,7 @@ def s14(s):
         ico(s, ic, TREE, x + 0.5, 2.25, 0.8)
         text(s, x + 1.5, 1.55, 4.6, 2.2, [[(big, {"bold": True, "color": TREE, "size": 40})], small], 16, INK, anchor=MSO_ANCHOR.MIDDLE)
     text(s, M, 3.9, W - 2 * M, 0.45, [[("And: ", {"bold": True}), ("in 26 of 26 groups, no more water to flood spots than the city's choice", {})]], 17, INK)
-    text(s, M, 4.55, W - 2 * M, 0.4, [[("Co-benefits in Porta ", {"bold": True}), ("· reported, not optimised · today = 100", {"color": MUTED})]], 16, INK)
+    text(s, M, 4.55, W - 2 * M, 0.4, [[("Co-benefits in Porta ", {"bold": True}), ("(reported, not optimised; today = 100)", {"color": MUTED})]], 16, INK)
     for k, (ic, big, small, c) in enumerate((
             ("trees", "56 vs 42", "carbon stored once grown, method vs city practice", TREE),
             ("heart", "< 100", "pollen load in every replacement: today's planes are highly allergenic", HEAT),
@@ -172,7 +172,7 @@ def s15(s):
     text(s, 0.75, 2.5, 7.2, 2.6, ["Felt temperature (UTCI): Ladybug, Infrared City", "Mataró: 83% vs 63% shade; real LiDAR crowns next", "Florence: transfer test, early December",
                                   "Utility plans: which spots are really free"], 22, BG)
     text(s, 0.75, 5.1, 7.2, 0.8, "Thank you.", 22, BG, True)
-    text(s, 0.75, 6.2, 11.0, 0.4, "Giovanni Volpe · MaCAD, IAAC · Thesis midterm", 16, "#CFC9BC", name="Mono")
+    text(s, 0.75, 6.2, 11.0, 0.4, "Giovanni Volpe - MaCAD, IAAC - Thesis midterm", 16, "#CFC9BC", name="Mono")
 
 
 def b1_method(s):
@@ -207,7 +207,7 @@ def b5_mataro_streets(s):
     head(s, "Mataró: six plane streets, every plane replaced", "Summer shade of the new trees, % of planes of the same size: method vs city practice")
     picture(s, FIG / "mataro_streets.png", M, 1.45, 6.6, crop_top=0)
     text(s, 7.5, 1.6, 5.3, 1.6, [[("83% vs 63%", {"bold": True, "color": TREE, "size": 40})],
-                                 "median, method vs city practice · the method wins 6 of 6 streets"], 16, INK)
+                                 "median, method vs city practice; the method wins 6 of 6 streets"], 16, INK)
     text(s, 7.5, 3.35, 5.3, 1.0, [[("Runoff: ", {"bold": True}), ("never worse than any practice (6 of 6)", {})]], 15, INK)
     text(s, 7.5, 4.05, 5.3, 2.6, [[("Approximate, first run:", {"bold": True, "color": MUTED})],
                                   "crowns = Barcelona medians per species (Mataró LiDAR next)",
@@ -256,8 +256,8 @@ def b8_rio(s):
     per tree = (layout - no street trees) / 22; litres = runoff avoided in the 2-year, 60-min design storm."""
     head(s, "Case study: Av. Rio de Janeiro, Porta", "22 poplars removed 2022–24, replanted in 2025: before, city, method")
     picture(s, ROOT / "slides/fig_backtest/map_home.png", M, 1.4, W - 2 * M, crop_top=0)
-    text(s, M, 6.2, W - 2 * M, 0.5, [[("Per tree, removed · city · method:  ", {"bold": True}),
-                                      ("rain held in a 2-year storm 123 · 54 · 219 litres;  winter shade 92 · 29 · 85 m²·h;  "
+    text(s, M, 6.2, W - 2 * M, 0.5, [[("Per tree, removed / city / method:  ", {"bold": True}),
+                                      ("rain held in a 2-year storm 123 / 54 / 219 litres;  winter shade 92 / 29 / 85 m²·h;  "
                                        "runoff to flood spots: same", {})]], 13, INK)
     source(s, "Open Data BCN, arbrat viari 2018–2026; ICGC, LiDAR 2021; Ajuntament de Barcelona, works notice Av. Rio de Janeiro (2022).")
 

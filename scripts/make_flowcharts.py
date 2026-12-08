@@ -137,7 +137,7 @@ def flow_overview():
     b += i_heat(X[0], 360) + caption(X[0], 422, "Heat stress", HEAT)
     b += i_rain(X[0], 560) + caption(X[0], 622, "Pluvial floods", RAIN)
     data = [("Tree inventory", TREE), ("LiDAR 2021–22", TREE), ("Sidewalk width", WARN),
-            ("DTM + hotspots", RAIN), ("Hot day · storms", HEAT)]
+            ("DTM + hotspots", RAIN), ("Hot day, storms", HEAT)]
     ys = [290, 380, 470, 560, 650]
     for (lab, c), y in zip(data, ys):
         b += box(X[1], y, lab, c, 180, 50)
@@ -148,17 +148,17 @@ def flow_overview():
         b += curve(X[1] + 92, y, X[2] - 46, y0 - 25, GRID)
     b += i_area(X[3], y0 - 25) + caption(X[3], y0 + 40, "Draw an area") + t(X[3], y0 + 62, "any street, any district", 14, MUTED, anchor="middle")
     b += curve(X[2] + 46, y0 - 25, X[3] - 40, y0 - 25)
-    b += box(X[4], 380, "Replacement", TREE, 180, 56, "dying trees · works")
+    b += box(X[4], 380, "Replacement", TREE, 180, 56, "dying trees, works")
     b += box(X[4], 560, "Additions", TREE, 180, 56, "free planting spots")
     b += curve(X[3] + 40, y0 - 25, X[4] - 92, 380) + curve(X[3] + 40, y0 - 25, X[4] - 92, 560)
-    b += outline(X[4], 735, "City rules", WARN, 230, 70, "15% cap · sidewalk size · city mix")
+    b += outline(X[4], 735, "City rules", WARN, 230, 70, "15% cap, sidewalk size, city mix")
     b += vline(X[4], 698, 592, WARN)
     for k, (lab, c) in enumerate((("Heat", HEAT), ("Runoff", RAIN), ("Canopy", TREE))):
         y = 360 + 110 * k
         b += box(X[5] - 70, y, lab, c, 110, 44)
         b += curve(X[4] + 92, 380, X[5] - 127, y, GRID) + curve(X[4] + 92, 560, X[5] - 127, y, GRID)
-    b += i_radar(X[5] + 70, y0 - 25) + t(X[5] + 70, y0 + 34, "today · city", 14, MUTED, anchor="middle")
-    b += t(X[5] + 70, y0 + 52, "R · A · R+A", 14, MUTED, anchor="middle")
+    b += i_radar(X[5] + 70, y0 - 25) + t(X[5] + 70, y0 + 34, "today, city", 14, MUTED, anchor="middle")
+    b += t(X[5] + 70, y0 + 52, "R, A, R+A", 14, MUTED, anchor="middle")
     for k in range(3):
         b += curve(X[5] - 15, 360 + 110 * k, X[5] + 30, y0 - 25, GRID)
     b += loop(X[4], X[5] - 70, 360 - 22 + 44, "Optimisation")
@@ -169,11 +169,11 @@ def flow_overview():
     save("flow_00_overview", "Methodology", "Which species replace the trees a project must cut, and where to add new ones: "
          "scored on heat, runoff and canopy", b,
          "notes/topic_decision.md §10 (problem v7, RQ v7, scenarios and decisions of 24 Oct); notes/methodology.md; "
-         "notes/citywide_plan.md. S0 today · S1a the city's rule (2026 mix) · R replacement · A additions · R+A both.")
+         "notes/citywide_plan.md. S0 today; S1a the city's rule (2026 mix); R replacement; A additions; R+A both.")
 
 
 # ---- generic module figure: phase columns, a few nodes per column, curved links
-def module(name, title, subtitle, cols, links, note, source, side=None):
+def module(name, title, subtitle, cols, links, note, source, side=None, side_y=760):
     X = [150 + i * (1300 / max(1, len(cols) - 1)) for i in range(len(cols))]
     pos, b, nb = {}, "", ""                              # links are drawn under the nodes
     for x, (hd, nodes) in zip(X, cols):
@@ -197,19 +197,19 @@ def module(name, title, subtitle, cols, links, note, source, side=None):
     if side:                                            # one side input, IoB "catalogue" style
         key, lab, sub, color = side
         x, y, _ = pos[key]
-        b += outline(x, 760, lab, color, 250, 70, sub) + vline(x, 723, y + 34, color)
+        b += outline(x, side_y, lab, color, 250, 70, sub) + vline(x, side_y - 37, y + 34, color)
     b += t(800, 840 - 10, note, 16, MUTED, anchor="middle")
     save(name, title, subtitle, b, source)
 
 
 def flow_screening():
-    module("flow_01_screening", "1 · City screening", "Indicators for every street-tree position, computed once, district by district",
+    module("flow_01_screening", "1. City screening", "Indicators for every street-tree position, computed once, district by district",
            [("Data", [("inv", "box", "Tree inventory", TREE, "Open Data BCN"), ("lid", "box", "LiDAR", TREE, "ICGC 2021–22"),
-                      ("sw", "box", "Sidewalk width", WARN, "1:1000 map"), ("dtm", "box", "DTM + hotspots", RAIN, "LiDAR · Atlas")]),
-            ("Per tree", [("crown", "box", "Crown · LAI", TREE), ("size", "box", "Size class", WARN),
+                      ("sw", "box", "Sidewalk width", WARN, "1:1000 map"), ("dtm", "box", "DTM + hotspots", RAIN, "LiDAR, Atlas")]),
+            ("Per tree", [("crown", "box", "Crown, LAI", TREE), ("size", "box", "Size class", WARN),
                           ("shade", "box", "Shade potential", HEAT), ("flow", "box", "Water convergence", RAIN)]),
             ("Priority", [("vig", "box", "Crown vigour", TREE, "vs same species"), ("ndvi", "box", "NDVI change", TREE),
-                          ("age", "box", "Age · trunk class", MUTED)]),
+                          ("age", "box", "Age, trunk class", MUTED)]),
             ("Output", [("map", "icon", i_layers, "City layer"), ("prio", "icon", i_tree, "Replacement priority", TREE)])],
            [("inv", "crown"), ("lid", "crown"), ("lid", "shade"), ("sw", "size"), ("dtm", "flow"), ("inv", "age"),
             ("crown", "vig"), ("crown", "map"), ("size", "map"), ("shade", "map"), ("flow", "map"), ("vig", "prio"),
@@ -219,7 +219,7 @@ def flow_screening():
 
 
 def flow_heat():
-    module("flow_02_heat", "2 · Heat", "Fast proxy inside the loop, full UTCI on the final layouts",
+    module("flow_02_heat", "2. Heat", "Fast proxy inside the loop, full UTCI on the final layouts",
            [("Climate", [("epw", "icon", i_heat, "Hot design day", HEAT)]),
             ("Sun", [("sun", "box", "Sun positions", HEAT, "12–17 h"), ("bld", "box", "Buildings", MUTED, "LiDAR heights")]),
             ("Proxy", [("prox", "box", "Effective shade", HEAT, "shadow × (1 − τ), τ = e^(−0.5 LAI)")]),
@@ -228,41 +228,41 @@ def flow_heat():
            [("epw", "sun"), ("epw", "t1"), ("sun", "prox"), ("bld", "prox"), ("prox", "t1"), ("prox", "t2"), ("t1", "out"), ("t2", "out")],
            "Winter sun access is scored the same way on a January day: shade there is a cost.",
            "notes/methodology.md §5; notes/topic_decision.md §8 (metric), §10.5 row 4; shade_sponge/README.md (heat.py).",
-           side=("prox", "Crown model", "LiDAR crowns · leaf calendar", TREE))
+           side=("prox", "Crown model", "LiDAR crowns, leaf calendar", TREE), side_y=640)
 
 
 def flow_runoff():
-    module("flow_03_runoff", "3 · Runoff", "Event runoff on a 1 m grid, routed to the flood hotspots",
+    module("flow_03_runoff", "3. Runoff", "Event runoff on a 1 m grid, routed to the flood hotspots",
            [("Storm", [("st", "icon", i_rain, "PDISBA design storm", RAIN)]),
-            ("Canopy", [("int", "box", "Interception", RAIN, "s · LAI, bucket")]),
-            ("Surface", [("cn", "box", "SCS-CN", RAIN, "sealed · pervious · roofs")]),
+            ("Canopy", [("int", "box", "Interception", RAIN, "s × LAI, bucket")]),
+            ("Surface", [("cn", "box", "SCS-CN", RAIN, "sealed, pervious, roofs")]),
             ("Routing", [("rt", "box", "Flow routing", RAIN, "DTM + buildings")]),
             ("Output", [("tot", "box", "Total runoff", RAIN, "vs Δmin = 91 m³"), ("hot", "box", "Hotspot runoff", RAIN, "optimised")])],
            [("st", "int"), ("int", "cn"), ("cn", "rt"), ("rt", "tot"), ("rt", "hot")],
            "T2-60 is the headline storm; T1 and T10 are reported. Extreme events are outside what street trees can affect.",
            "notes/methodology.md §4b; notes/decisions/runoff_metric_sensitivity.md §10 (Δmin); notes/topic_decision.md §8, §10.5 row 5.",
-           side=("int", "Calibration", "s = 1.75 mm/LAI · Anys & Weiler 2024", WARN))
+           side=("int", "Calibration", "s = 1.75 mm/LAI, Anys & Weiler 2024", WARN), side_y=640)
 
 
 def flow_design():
-    module("flow_04_design", "4 · Design", "Inside a project area: which species at which position, within the city's rules",
+    module("flow_04_design", "4. Design", "Inside a project area: which species at which position, within the city's rules",
            [("Area", [("area", "icon", i_area, "Project area", WARN)]),
             ("Positions", [("rep", "box", "Trees to replace", TREE, "by priority"), ("add", "box", "Free spots", TREE, "sidewalk ≥ 2.5 m, spacing")]),
-            ("Feasible", [("feas", "box", "Species per spot", WARN, "size class · catalogue")]),
-            ("Optimise", [("opt", "box", "Multi-objective", INK, "weighted sum · exact LP")]),
+            ("Feasible", [("feas", "box", "Species per spot", WARN, "size class, catalogue")]),
+            ("Optimise", [("opt", "box", "Multi-objective", INK, "weighted sum, exact LP")]),
             ("Layouts", [("r", "box", "R", TREE, "replacement"), ("a", "box", "A", TREE, "additions"), ("ra", "box", "R + A", TREE, "both")])],
            [("area", "rep"), ("area", "add"), ("rep", "feas"), ("add", "feas"), ("feas", "opt"), ("opt", "r"), ("opt", "a"), ("opt", "ra")],
            "Each layout is compared with the city's practice on the same positions, and with today (S0).",
            "notes/topic_decision.md §9.7, §10.4–10.6; notes/tree_master_plan.md §5 (sizing rule, spacing); notes/methodology.md §6.",
-           side=("feas", "City rules", "15% cap (city-wide headroom) · city mix", WARN))
+           side=("feas", "City rules", "15% cap (city-wide headroom), city mix", WARN))
 
 
 def flow_validation():
-    module("flow_05_validation", "5 · Validation", "Each module checked against something it was not fitted to",
+    module("flow_05_validation", "5. Validation", "Each module checked against something it was not fitted to",
            [("Module", [("h", "icon", i_heat, "Heat", HEAT), ("w", "icon", i_rain, "Runoff", RAIN), ("p", "icon", i_tree, "Priority", TREE)]),
             ("Check", [("h1", "box", "Proxy vs Ladybug", HEAT, "same layouts"), ("h2", "box", "Ladybug vs ENVI-met", HEAT, "Mannucci et al. 2025"),
                        ("w1", "box", "Interception data", RAIN, "Freiburg, Anys & Weiler 2024"), ("p1", "box", "Removed trees", TREE, "inventory snapshots")]),
-            ("Transfer", [("tr", "box", "Sant Antoni", INK, "same city · tool already run"), ("mt", "box", "Mataró", INK, "Catalan city, ICGC LiDAR"),
+            ("Transfer", [("tr", "box", "Sant Antoni", INK, "same city, tool already run"), ("mt", "box", "Mataró", INK, "Catalan city, ICGC LiDAR"),
                           ("fl", "box", "Florence", INK, "city LiDAR, 1,459 measured trees")]),
             ("Verdict", [("v", "icon", i_check, "Verdict per hypothesis")])],
            [("h", "h1"), ("h", "h2"), ("w", "w1"), ("p", "p1")] + [(c, t_) for c in ("h1", "h2", "w1", "p1") for t_ in ("tr", "mt", "fl")]
@@ -276,13 +276,13 @@ def flow_optimiser():
            [("Inputs", [("pos", "icon", i_area, "Positions", WARN), ("sp", "icon", i_tree, "Species", TREE)]),
             ("Score table", [("tab", "icon", i_table, "832 × 7 scores", TREE)]),
             ("Weights", [("w", "icon", i_scale, "15 weight sets", WARN)]),
-            ("Exact solve", [("lp", "box", "Linear program", INK, "HiGHS · proven best · 0.06 s")]),
-            ("Re-score", [("full", "box", "Full models", RAIN, "crown overlaps · water routing")]),
+            ("Exact solve", [("lp", "box", "Linear program", INK, "HiGHS, proven best, 0.06 s")]),
+            ("Re-score", [("full", "box", "Full models", RAIN, "crown overlaps, water routing")]),
             ("Layouts", [("out", "icon", i_radar, "Trade-off front")])],
            [("pos", "tab"), ("sp", "tab"), ("tab", "w"), ("w", "lp"), ("lp", "full"), ("full", "out")],
            "Every objective is a sum over positions, so an exact solver beats trial-and-error search (genetic, ant colony).",
            "HiGHS open-source solver (highs.dev) via SciPy.",
-           side=("lp", "City rules", "fits sidewalk · ≤ 15% each", WARN))
+           side=("lp", "City rules", "fits sidewalk, ≤ 15% each", WARN))
 
 
 if __name__ == "__main__":

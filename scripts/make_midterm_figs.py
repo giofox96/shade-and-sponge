@@ -21,10 +21,10 @@ def method_actions():
     """Four steps; the four actions are the designer's input, the optimiser fills Replace and Add positions."""
     h = 600
     b = arrows(["M455 320H500", "M865 320H910", "M1235 320H1275"], h)
-    b += label(30, 14, "1 · Screening") + label(510, 14, "2 · Designer decides") + label(920, 14, "3 · Optimiser") + label(1285, 14, "4 · Compare")
-    rows = [(TREE, ("tree-deciduous",), "What stands there", "species · crown · leaves"),
-            (WARN, ("map-pin", "ruler"), "Where it is", "sidewalk · objects · flood route"),
-            (HEAT, ("sun", "snowflake", "cloud-rain"), "What 30 species would do", "summer shade · winter shade · rain held")]
+    b += label(30, 14, "1. Screening") + label(510, 14, "2. Designer decides") + label(920, 14, "3. Optimiser") + label(1285, 14, "4. Compare")
+    rows = [(TREE, ("tree-deciduous",), "What stands there", "species, crown, leaves"),
+            (WARN, ("map-pin", "ruler"), "Where it is", "sidewalk, objects, flood route"),
+            (HEAT, ("sun", "snowflake", "cloud-rain"), "What 30 species would do", "summer shade, winter shade, rain held")]
     for k, (c, ics, t, s) in enumerate(rows):
         y = 60 + k * 180
         b += (f'<div class="n" style="left:30px;top:{y}px;width:425px;height:160px;background:{tint(c, .12)}">'
@@ -36,8 +36,8 @@ def method_actions():
         b += (f'<div class="n" style="left:{x}px;top:{y}px;width:165px;height:135px;background:{tint(c, .14)};align-items:center">'
               f'{svg(i, c, 44)}<div class="t" style="color:{c};font-size:28px">{t}</div></div>')
     b += (f'<div class="n" style="left:510px;top:375px;width:345px;height:205px;background:#FBFAF6;border:2px dashed {MUTED}">'
-          f'<div class="s" style="font-size:21px"><b style="color:{INK}">per tree, with a reason:</b> dead · diseased · '
-          f'dangerous · roots · works</div><div class="s" style="font-size:21px"><b style="color:{INK}">never</b> remove '
+          f'<div class="s" style="font-size:21px"><b style="color:{INK}">per tree, with a reason:</b> dead, diseased, '
+          f'dangerous, roots, works</div><div class="s" style="font-size:21px"><b style="color:{INK}">never</b> remove '
           f'without replacing</div></div>')
     b += (f'<div class="n" style="left:910px;top:60px;width:325px;height:520px;background:{tint(INK, .08)};align-items:center;text-align:center">'
           f'{svg("target", INK, 60)}<div class="t">Picks the species</div><div class="s">for every <b style="color:{HEAT}">Replace</b> '
@@ -60,8 +60,8 @@ def rules_sketch():
     h, x0, sc = 770, 330, 1230 / 918
     img = base64.b64encode((FIG / "rules_streets.png").read_bytes()).decode()
     b = f'<img src="data:image/png;base64,{img}" style="position:absolute;left:{x0}px;top:5px;width:1230px">'
-    cases = [("< 2.5 m", "no tree", 43), ("2.5–3.5 m", "small · every 7 m", 148), ("3.5–6 m", "medium · every 9 m", 276),
-             ("> 6 m", "large · every 13 m", 425)]   # row centres in image pixels
+    cases = [("< 2.5 m", "no tree", 43), ("2.5–3.5 m", "small, every 7 m", 148), ("3.5–6 m", "medium, every 9 m", 276),
+             ("> 6 m", "large, every 13 m", 425)]   # row centres in image pixels
     for lab, sub, yc in cases:
         y = 5 + yc * sc - 60
         b += (f'<div style="position:absolute;left:30px;top:{y}px;width:280px;height:120px;display:flex;flex-direction:column;justify-content:center">'
@@ -114,7 +114,7 @@ def spots():
     """Free planting spots in Porta by class (decided 18 Nov): 267 candidates."""
     h = 470
     total, x0, wmax = 267, 40, 1520
-    parts = [(153, "Free", "plant", TREE), (103, "Conditional", "move a sign, crossing, lamp, bollard or bus stop · field check", WARN),
+    parts = [(153, "Free", "plant", TREE), (103, "Conditional", "move a sign, crossing, lamp, bollard or bus stop; field check", WARN),
              (11, "Blocked", "traffic lights (incl. crossings within 3 m of one), driveways", HEAT)]
     b = (f'<div class="t" style="position:absolute;left:{x0}px;top:10px;font-size:30px">267 candidate spots '
          f'<span class="s">(sidewalk ≥ 2.5 m, spacing by size)</span></div>')

@@ -4,6 +4,7 @@ C a score for each of the 30 species (the table HiGHS reads). Parametric: edit a
 Output: slides/midterm/fig/screening_matrix.svg/.png. Run from scripts/: python make_midterm_screening.py
 """
 import make_infographics as mi
+mi.HEAD = mi.HEAD_DECK          # full-bleed slide: title and subtitle at the deck size
 from make_infographics import t, rect, save, ROOT, INK, MUTED, GRID, BG, HEAT, RAIN, TREE, WARN
 
 mi.OUT = ROOT / "slides/midterm/fig"
@@ -29,16 +30,16 @@ def screening():
     b = ""
     yb, rh, y0 = 250, 84, 320
     # group bands
-    for lab, x1, x2, c in (("A · THE EXISTING TREE", 232, 698, TREE), ("B · THE PLACE", 714, 996, WARN)):
+    for lab, x1, x2, c in (("A: THE EXISTING TREE", 232, 698, TREE), ("B: THE PLACE", 714, 996, WARN)):
         b += rect(x1, yb - 40, x2 - x1, 76, c, rx=6, op=0.16) + t((x1 + x2) / 2, yb - 19, lab, 14, c, "bold", "middle")
-    b += rect(1012, yb - 40, 476, 76, HEAT, rx=6, op=0.16) + t(1250, yb - 19, "C · A SCORE FOR EACH OF THE 30 SPECIES", 14, HEAT, "bold", "middle")
+    b += rect(1012, yb - 40, 476, 76, HEAT, rx=6, op=0.16) + t(1250, yb - 19, "C: A SCORE FOR EACH OF THE 30 SPECIES", 14, HEAT, "bold", "middle")
     # column headers + x1..x9 tags
     for k, (lab, cx, w, c) in enumerate(COLS):
         b += t(cx, yb + 8, lab, 15, INK, "bold", "middle")
         if k:
             b += t(cx, yb + 26, f"x{chr(0x2080 + k)}", 12, MUTED, anchor="middle")
     b += t(1250, yb + 8, "weighted: summer shade + winter sun − water held", 14, MUTED, anchor="middle")
-    b += t(1250, yb + 26, "x₉ … x₃₈ · one column per species", 12, MUTED, anchor="middle")
+    b += t(1250, yb + 26, "x₉ … x₃₈, one column per species", 12, MUTED, anchor="middle")
     # rows
     for r, row in enumerate(ROWS):
         y = y0 + r * rh
@@ -68,8 +69,8 @@ def screening():
         x = 90 + k * 478
         b += rect(x, gy + 16, 24, 24, c, rx=5) + t(x + 12, gy + 33, lab, 14, WHITE, "bold", "middle")
         b += t(x + 36, gy + 33, txt, 14, INK)
-    save("screening_matrix", "City screening", "Compute the same indicators once for every street-tree position and free "
-         "spot — one row per position; three groups of columns", b,
+    save("screening_matrix", "City screening", "The same indicators for every street-tree position and free spot: "
+         "one row each, three groups of columns", b,
          "Open Data BCN street-tree inventory; ICGC LiDAR 2021; Ajuntament de Barcelona, Mapa base topogràfic 1:1000, "
          "Gestió de l'arbrat viari 2011; Barcelona Resilience Atlas. Values illustrative.")
 

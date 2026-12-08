@@ -5,6 +5,7 @@ Timing re-measured 23 Nov: the same transportation LP (scipy.optimize.linprog, m
 Output: slides/midterm/fig/flow_07_highs.svg/.png. Run from scripts/: python make_midterm_highs.py
 """
 import make_infographics as mi
+mi.HEAD = mi.HEAD_DECK          # full-bleed slide: title and subtitle at the deck size
 import make_flowcharts_v9 as v9
 from make_infographics import ROOT
 

@@ -62,9 +62,9 @@ def gap_flow():
     b = arrows(["M400 230V318", "M1200 230V318", "M800 486V540"], h)
     for x, c, ics, k, t, s, r in [
             (40, RAIN, (("flame", "#D9622B"), "droplets"), "Heat + runoff models", "Both services", "✕ no choice of species",
-             "Mannucci et al. 2025 · Wu et al. 2024"),
+             "Mannucci et al. 2025; Wu et al. 2024"),
             (840, WARN, ("sliders-horizontal", "tree-deciduous"), "Species tools", "Optimisers, rankings, recommenders",
-             "✕ one service, or no positions", "Shaamala 2025 · Peng 2026 · Dong 2026 · Nicol 2026 (SylvCiT)")]:
+             "✕ one service, or no positions", "Shaamala 2025; Peng 2026; Dong 2026; Nicol 2026 (SylvCiT)")]:
         b += (f'<div class="n" style="left:{x}px;top:20px;width:720px;height:210px;background:{tint(c, .12)}">'
               f'<div class="row">{"".join(svg(*i, 40) if isinstance(i, tuple) else svg(i, c, 40) for i in ics)}<div class="k" style="color:{c}">{k}</div></div>'
               f'<div class="t">{t}</div><div class="t" style="color:{HEAT}">{s}</div><div class="r">{r}</div></div>')
@@ -84,22 +84,22 @@ def gap_flow():
 def method_flow():
     h = 570
     b = arrows(["M700 295H770", "M1110 295H1170"], h)
-    b += f'<div class="k" style="position:absolute;left:40px;top:14px;color:{MUTED}">1 · Screening, once per tree and free spot</div>'
-    rows = [(TREE, ("tree-deciduous",), "What stands there", "species · crown · leaf density (LiDAR)"),
-            (WARN, ("map-pin", "ruler"), "Where it is", "sidewalk width · lamps, signs · drains to a flood spot?"),
-            (HEAT, ("sun", "snowflake", "cloud-rain"), "What 30 species would do", "summer shade + · winter shade − · rain held +")]
+    b += f'<div class="k" style="position:absolute;left:40px;top:14px;color:{MUTED}">1. Screening, once per tree and free spot</div>'
+    rows = [(TREE, ("tree-deciduous",), "What stands there", "species, crown, leaf density (LiDAR)"),
+            (WARN, ("map-pin", "ruler"), "Where it is", "sidewalk width, lamps, signs, drains to a flood spot?"),
+            (HEAT, ("sun", "snowflake", "cloud-rain"), "What 30 species would do", "summer shade +, winter shade −, rain held +")]
     for k, (c, ics, t, s) in enumerate(rows):
         y = 50 + k * 172
         b += (f'<div class="n" style="left:40px;top:{y}px;width:660px;height:152px;background:{tint(c, .12)}">'
               f'<div class="row">{"".join(svg(i, c, 46) for i in ics)}<div class="t" style="color:{c}">{t}</div></div>'
               f'<div class="s">{s}</div></div>')
-    b += f'<div class="k" style="position:absolute;left:780px;top:14px;color:{MUTED}">2 · Choose</div>'
+    b += f'<div class="k" style="position:absolute;left:780px;top:14px;color:{MUTED}">2. Choose</div>'
     b += (f'<div class="n" style="left:770px;top:110px;width:350px;height:370px;background:{tint(INK, .08)};align-items:center;text-align:center">'
           f'{svg("target", INK, 64)}<div class="t">Exact optimiser</div><div class="s">best layout, proven</div>'
           f'<div class="row" style="flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px">'
           f'<span class="chip">{svg("lock", MUTED, 18)}15% per species</span><span class="chip">{svg("lock", MUTED, 18)}sidewalk → size</span>'
           f'</div></div>')
-    b += f'<div class="k" style="position:absolute;left:1180px;top:14px;color:{MUTED}">3 · Out, and compared</div>'
+    b += f'<div class="k" style="position:absolute;left:1180px;top:14px;color:{MUTED}">3. Out, and compared</div>'
     acts = [(TREE, "tree-deciduous", "Keep"), (WARN, "move", "Move"), (HEAT, "refresh-ccw", "Replace"), (RAIN, "circle-plus", "Add")]
     for k, (c, i, t) in enumerate(acts):
         x, y = 1180 + (k % 2) * 200, 50 + (k // 2) * 140
