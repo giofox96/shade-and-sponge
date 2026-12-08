@@ -93,7 +93,7 @@ Equal trunk size is a fair comparison between species, not a forecast of how lar
 
 ![The 30 species of the method palette, drawn from above at one scale: the median LiDAR crown at the method's equal trunk size, the values the optimiser uses; the dashed circle is the median plane crown, 8.7 m. Colour shows the leaf habit](fig/ch5_species_palette.png){#fig:palette}
 
-![The 30 palette species in elevation, at one scale, beside a 1.7 m person: median height, crown base and crown diameter at the method's equal trunk size, the values the optimiser uses. Colour: leaf habit (deciduous, semi-deciduous, evergreen), light to dark from small to large crown](fig/ch5_species_elevations.png){#fig:species-elev}
+![The 30 palette species in elevation, at one scale, beside a 1.7 m person, with today's plane (*Platanus × hispanica*) on the left for comparison: median height, crown base and crown diameter at the method's equal trunk size, the values the optimiser uses. Colour: leaf habit (deciduous, semi-deciduous, evergreen), light to dark from small to large crown](fig/ch5_species_elevations.png){#fig:species-elev}
 
 ## Topography and flood hotspots {#sec:method-topo}
 
