@@ -21,7 +21,7 @@ And that choice matters. Here are trees with the same trunk size, from the city'
 Barcelona has a tree master plan, and it is a good one. It says how much of each species the city may have: no species above 15%, for pests, climate and diversity. Its public text does not say which species goes where, and gives no numbers for heat or rainwater. So the team that drafts a street project, and the Parcs i Jardins technicians who review it, have rules and experience, but no tool that puts a number on each option.
 
 ### 4b. The rules on one street (0:20)
-These are the rules every new tree has to follow, from the Parcs i Jardins specification of 2024: the sidewalk width sets the tree size and the spacing, and every tree keeps clear of traffic lights and signs.
+These are the rules every new tree has to follow, from the Parcs i Jardins specification of 2024: the sidewalk width sets the tree size and the spacing, and every tree keeps clear of traffic lights and signs. Underground utilities also decide where a tree can go. Real data are confidential, so the tool uses a synthetic layer, and whoever has the utility plans can load them.
 
 ### 4c. Who uses it (0:30)
 The method is for the team that drafts a street project, usually a consultancy commissioned by BIMSA. Parcs i Jardins reviews every project with trees and orients the species. The tool gives both the same rules and the same numbers to compare. It does not replace the technicians.
@@ -98,7 +98,7 @@ Almost half of these replacements are one tree on its own. The city's master pla
 So: can a method choose the species and positions, inside the city's own rules, so that streets get cooler and hold more rain, or at least no worse, than the city does today? My hypothesis: yes, never worse than the city's practice, and better on summer shade.
 
 ### 4. Method (0:45)
-The method reads the street from open data and LiDAR, checks the city's rules for every spot, scores 30 allowed species in each spot for summer shade, winter sun and rain, and an exact optimiser picks the best combination in one solve, never breaking the city's 15% cap.
+The method reads the street from open data and LiDAR, checks the city's rules for every spot, scores 30 allowed species in each spot for summer shade, winter sun and rain, and an exact optimiser picks the best combination in one solve, never breaking the city's 15% cap. Underground utilities also decide where a tree can go. Real data are confidential, so the tool uses a synthetic layer, and whoever has the utility plans can load them.
 
 ### 5. Better than what? (0:45)
 The hard part was the comparison: better than what? Each answer needs its own data. A public announcement gives the mix the city says it will plant; an open inventory shows what it really plants, rebuilt from 1,444 replacements; and the city's own list, tree by tree, we have for Porta. What a city makes available decides which comparison we can make.
