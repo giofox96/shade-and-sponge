@@ -48,9 +48,9 @@ The share of planes depends on the denominator, and the sources do not agree on 
 
 In May 2026 the city announced that more than half of its planes, 56%, would be removed within ten years, bringing them down to 12% [@naciodigital2026; @beteve2026]. These figures come from the press, not from the plan, whose text contains neither the 12% nor a date for it. They are consistent with each other: 56% of 43,722 is about 24,500 trees, and if the total stays near 159,300 the remaining planes are 12.1% of it. The replacement is gradual: planes are replaced as they die and as more trees are planted [press: @beteve2026], and removed during street works [press: @3cat2022]. They are kept on large avenues and in emblematic places [@ajuntament2011gestio, p. 17].
 
-## The 2011 guide: sidewalk width sets the tree size {#sec:rules-guide}
+## Sidewalk width sets the tree size {#sec:rules-guide}
 
-The 2017 plan states that the rules of the 2011 guide on species selection and planting remain in force [@ajuntament2017arbres, §1.4.3]. The rule in force today is the technical specification of Parcs i Jardins for the design and reception of green spaces, revised in May 2024 [@parcsjardins2024plec, §5.3.6, p. 108], which Parcs i Jardins named as the official source for this rule (pers. comm., 7 December 2026). It keeps the guide's sidewalk classes and spacing. The guide's placement rule links each street's sidewalk width to a tree size class, defined by the adult crown and height (@tbl:sidewalk-size).
+The 2017 plan states that the rules of the 2011 guide on species selection and planting remain in force [@ajuntament2017arbres, §1.4.3]. The rule in force today is the technical specification of Parcs i Jardins for the design and reception of green spaces, revised in May 2024 [@parcsjardins2024plec, §5.3.6, p. 108], which Parcs i Jardins named as the official source for this rule (pers. comm., 7 December 2026). It keeps the guide's sidewalk classes and spacing. The Plec defines three tree size classes by adult crown and height [@parcsjardins2024plec, §5.3.6, p. 107] and links each street's sidewalk width to one of them [@parcsjardins2024plec, §5.3.6, p. 108] (@tbl:sidewalk-size).
 
 | Sidewalk width | Tree class | Adult crown / height | Spacing |
 |---|---|---|---|
@@ -59,14 +59,14 @@ The 2017 plan states that the rules of the 2011 guide on species selection and p
 | 3.5–6 m (medium) | medium | 4–6 m / 6–15 m | 9 m |
 | > 6 m (wide) | large | > 6 m / > 15 m | 13 m |
 
-: Sidewalk width and tree size class in the 2011 street-tree guide [@ajuntament2011gestio, pp. 22–23]. {#tbl:sidewalk-size}
+: Sidewalk width and tree size class in the Plec of 2024 [@parcsjardins2024plec, §5.3.6, pp. 107–108], the same classes as in the 2011 street-tree guide [@ajuntament2011gestio, pp. 22–23]. The Plec's narrowest class starts at 2.5 m; the 2011 guide advises against planting below it. {#tbl:sidewalk-size}
 
-Further distances apply:
+Further distances apply [@parcsjardins2024plec, §5.3.6, p. 108]:
 
 - no adult crown within 0.5 m of balconies or overhangs;
 - more than 3 m from traffic lights and signs;
-- more than 1 m from driveways [@ajuntament2011gestio, pp. 22–23];
-- at least 3, 4.5 and 6.5 m from lamp posts for small, medium and large trees [@parcsjardins2024plec, §5.3.6, p. 108].
+- more than 1 m from driveways;
+- at least 3, 4.5 and 6.5 m from lamp posts for small, medium and large trees.
 
 The Plec also sets the pit: at least 1 × 1 m, and 1.5 × 1.5 m wherever possible [@parcsjardins2024plec, §5.3.9, p. 116]. A pit over buried services is allowed only if the project waterproofs and drains it [@parcsjardins2024plec, §2.2.6.2, p. 31].
 
