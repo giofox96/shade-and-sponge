@@ -197,7 +197,8 @@ const Count = {
 }
 const key = computed(() => `${ui.step}.${sub.value}`)
 const eur = (v) => Number(v).toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-const COSTS = [['tree', 'per new tree', 'New pit on a free spot, planting included (CYPE price base, direct cost)'],
+const COSTS = [['replace', 'per replaced tree', 'Planting in the existing pit, excl. VAT: Parcs i Jardins, latest planting contract (pers. comm. 7 Dec 2026)'],
+  ['tree', 'per tree on a free spot', 'New pit on a free spot, planting included (CYPE price base, direct cost)'],
   ['move', 'per transplant', 'Young-tree transplant (CYPE JSP020, direct cost)'],
   ['object', 'per object moved', 'Dismantling and re-installing a traffic sign without the post (CYPE DTM030 + TSV050, direct cost)']]
 </script>

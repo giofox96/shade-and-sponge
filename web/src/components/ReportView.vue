@@ -12,7 +12,7 @@ import SlideIcon from './SlideIcon.vue'
 import PriorityTriangle from './PriorityTriangle.vue'
 import TradeoffChart from './TradeoffChart.vue'
 import SpeciesStats from './SpeciesStats.vue'
-import personUrl from '../assets/person.png'
+import SpeciesCard from './SpeciesCard.vue'
 
 const A = computed(() => state.area)
 const s0 = computed(() => state.meta.scenarios.find((s) => s.id === 'S0_current').metrics)
@@ -33,7 +33,8 @@ const rows = computed(() => {
   }
 })
 // the versions compared (user 27 Nov: "the three versions, and dynamic": pick which ones the report shows)
-const VERSIONS = [['today', 'Today'], ['tool', 'This project'], ['city', "City's mix"]]
+// order: today, the city's mix, this project always last (user 10 Dec)
+const VERSIONS = [['today', 'Today'], ['city', "City's mix"], ['tool', 'This project']]
 // the slides' palette (scripts/make_infographics.py): ink, muted, heat, rain, tree, warn
 const C = { ink: '#2A2622', muted: '#665E4F', heat: '#663825', rain: '#283F66', tree: '#3F663E', warn: '#8C6A24' }
 const BAR_ICON = { 'Summer shade': ['sun', C.heat], 'Winter shade': ['snowflake', C.rain], 'Rain held by the crowns': ['cloud-rain', C.rain] }
@@ -44,7 +45,7 @@ const bars = computed(() => {
   if (!L || !M) return []
   const row = (k, name, unit, good) => {
     const today = L[k].today, tool = today + L[k].delta, city = C ? today + (C[k] - s0.value[k]) : null
-    const vals = [['Today', today, 'today'], ['This project', tool, 'tool'], ...(city != null ? [["City's mix", city, 'city']] : [])].filter((v) => show[v[2]])
+    const vals = [['Today', today, 'today'], ...(city != null ? [["City's mix", city, 'city']] : []), ['This project', tool, 'tool']].filter((v) => show[v[2]])
     return { name, unit, good, vals, max: Math.max(today, tool, city ?? 0, 1e-9) }
   }
   return [row('shade_summer_m2h', 'Summer shade', 'm²·h', 'more is better'), row('shade_winter_m2h', 'Winter shade', 'm²·h', 'less is better'),
@@ -146,6 +147,9 @@ const map = computed(() => {
 })
 const UNDER = computed(() => [['osm', 'OpenStreetMap'], ['none', 'Nothing'], ['orto', 'Orthophoto'], ...(state.meta.overlays ?? []).map((o) => [o.id, o.label.replace(/ \(.*\)$/, '')])])
 const underFile = computed(() => state.meta.overlays?.find((o) => o.id === layers.under)?.file)
+// the comparison maps choose their own base (user 10 Dec), from the same list as the big map
+const plansUnder = ref('osm')
+const plansFile = computed(() => state.meta.overlays?.find((o) => o.id === plansUnder.value)?.file)
 // where the area is: its centre, in degrees and in EPSG:25831 metres
 const centre = computed(() => {
   if (!A.value || !geo.value?.area) return null
@@ -171,10 +175,9 @@ const keys = computed(() => {
   if (!fc || !A.value) return null
   const me = fc.features.find((b) => b.properties.site && state.site.startsWith(b.properties.site))
   const city = fit(fc.features.flatMap((b) => outer(b.geometry)), 200, 180)
-  const c = city.f([centre.value?.lon ?? A.value.poly[0][0], centre.value?.lat ?? A.value.poly[0][1]])
   const near = me ? fit(outer(me.geometry), 200, 180) : null
   return {
-    city: fc.features.map((b) => ({ d: outer(b.geometry).map(city.d).join(''), on: b === me })), dot: c,
+    city: fc.features.map((b) => ({ d: outer(b.geometry).map(city.d).join(''), on: b === me })), // no red dot on the city key map (user 10 Dec): the barri is highlighted
     name: me?.properties.name ?? state.meta.site.name,
     barri: near && outer(me.geometry).map(near.d).join(''), area: near && near.d(A.value.poly),
   }
@@ -216,9 +219,11 @@ onMounted(async () => {
 })
 const planted = computed(() => {
   const ps = mix.value.map((m) => ({ ...m, p: pal.value.find((q) => q.species === m.s && q.in_palette) })).filter((m) => m.p)
-  const top = Math.max(...ps.map((m) => Math.max(m.p.height_m, m.p.crown_diam_m / 1.4)), 1.7)
-  return ps.map((m) => ({ ...m, photo: photos.value[m.s], u: 70 / top })) // drawing units per metre, one scale for all
+  return ps.map((m) => ({ ...m, photo: photos.value[m.s] }))
 })
+// the Species tab's cards (user 9 Dec: "in the report I want this"), at the Species tab's scale
+const cardScale = computed(() => 84 / Math.max(...pal.value.map((p) => p.height_m), 10))
+const maxLai = computed(() => Math.max(...pal.value.map((p) => p.lai)))
 
 // ---- co-benefits of the area's trees, today, this project and the city's mix (user 1 Dec: "if they can be computed").
 // Same indicators as scripts/cobenefits.py: pollen load = sum of ap * pe * ppp * crown area * height class (Cariñanos et
@@ -262,6 +267,7 @@ const cobenefits = computed(() => {
     })
     out.push(['city', "City's mix", indicators(city)])
   }
+  out.push(out.splice(1, 1)[0]) // this project last (user 10 Dec)
   const t0 = out[0][2]
   return out.filter(([k]) => show[k]).map(([k, l, r]) => ({ k, l, ...r, loP: pct(r.lo, t0.lo), hiP: pct(r.hi, t0.hi), cP: pct(r.carbon, t0.carbon) }))
 })
@@ -270,8 +276,9 @@ const cobenefits = computed(() => {
 const costParts = computed(() => {
   const c = projectCost.value
   if (!c?.known || !c.total) return []
-  return [['New trees', c.n.replace + c.n.add, costs.tree, C.tree], ['Transplants', c.n.move, costs.move, C.warn],
-    ['Objects moved', c.n.object, costs.object, C.muted]]
+  // one colour per item, none of them green or red: a cost is neither better nor worse (user 10 Dec: "why is it all green?")
+  return [['Replacements', c.n.replace, costs.replace, C.warn], ['New trees on free spots', c.n.add, costs.tree, '#C9A55C'],
+    ['Transplants', c.n.move, costs.move, C.muted], ['Objects moved', c.n.object, costs.object, '#B5AC9C']]
     .filter(([, k, u]) => k && u).map(([l, k, u, color]) => ({ l, k, u, color, v: k * u, w: (100 * k * u) / c.total }))
 })
 
@@ -317,7 +324,6 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
           <figure>
             <svg viewBox="0 0 200 180" role="img" aria-label="Key map of Barcelona">
               <path v-for="(b, i) in keys.city" :key="i" :d="b.d" :class="['kb', { on: b.on }]" />
-              <circle :cx="keys.dot[0]" :cy="keys.dot[1]" r="4" class="kdot" />
             </svg>
             <figcaption>Barcelona</figcaption>
           </figure>
@@ -392,11 +398,21 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
         </div>
         <p class="small muted">{{ n(-1000 * rows.hot.d) }} litres {{ rows.hot.d <= 0 ? 'less' : 'more' }} water reach the flood hotspots in the
           2-year, 1-hour design storm<template v-if="rows.hot.c != null">; {{ n(-1000 * rows.hot.c) }} litres {{ rows.hot.c <= 0 ? 'less' : 'more' }} than the city's mix</template>.</p>
+        <div v-if="map && plans.length" class="layers noprint" role="group" aria-label="Comparison map layers">
+          <label>Under the maps <select v-model="plansUnder"><option v-for="[v, l] in UNDER" :key="v" :value="v">{{ l }}</option></select></label>
+        </div>
         <div v-if="map && plans.length" class="plans">
           <figure v-for="p in plans" :key="p.k">
             <svg class="plan" :viewBox="map.vb" role="img" :aria-label="`Map of the area, ${p.l}`">
               <g clip-path="url(#rclip)">
-                <image v-for="(t, i) in map.osm" :key="'o' + i" :href="t.href" :transform="t.m" width="256.6" height="256.6" />
+                <image v-for="(t, i) in plansUnder === 'osm' ? map.osm : []" :key="'o' + i" :href="t.href" :transform="t.m" width="256.6" height="256.6" />
+                <image v-if="plansUnder === 'orto'" :href="map.orto" :x="map.box[0]" :y="-map.box[3]" :width="map.w" :height="map.h" preserveAspectRatio="none" />
+                <image v-else-if="plansFile" :href="dataUrl(plansFile)" :x="map.grid.x" :y="map.grid.y" :width="map.grid.w" :height="map.grid.h"
+                       preserveAspectRatio="none" opacity="0.7" style="image-rendering: pixelated" />
+                <template v-if="plansUnder !== 'osm'">
+                  <polygon v-for="(b, i) in map.bld" :key="'b' + i" :points="b" class="bld" :class="{ onorto: plansUnder === 'orto' }" />
+                  <polyline v-for="(e, i) in map.edges" :key="'e' + i" :points="e.d" :class="['edge', e.kind]" />
+                </template>
                 <polygon :points="map.area" class="area" />
                 <circle v-for="(t, i) in p.trees" :key="'t' + i" :cx="t.x" :cy="t.y" :r="t.r" :fill="t.c ?? '#c9c4b8'" :class="['tree', { old: !t.c, ring: t.ring }]" />
               </g>
@@ -440,24 +456,12 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
         </svg>
       </section>
 
-      <section v-if="planted.length">
+      <section v-if="planted.length" class="wide">
         <h2><SlideIcon name="tree-deciduous" :color="C.tree" />The species planted</h2>
-        <ul class="gallery">
-          <li v-for="m in planted" :key="m.s">
-            <img v-if="m.photo" :src="`./species/${m.photo.file}`" :alt="`${m.s}, photo`" loading="lazy" />
-            <div v-else class="nophoto small muted">No free photo yet</div>
-            <svg class="side" viewBox="0 0 120 84" role="img" :aria-label="`${m.s}: ${m.p.height_m.toFixed(1)} m tall, crown ${m.p.crown_diam_m.toFixed(1)} m wide`">
-              <line x1="4" y1="80" x2="116" y2="80" class="ground" />
-              <rect :x="49" :y="80 - m.u * m.p.crown_base_m" width="2" :height="m.u * m.p.crown_base_m" class="trunk" />
-              <ellipse cx="50" :cy="80 - (m.u * (m.p.crown_base_m + m.p.height_m)) / 2" :rx="(m.u * m.p.crown_diam_m) / 2"
-                       :ry="Math.max(2, (m.u * (m.p.height_m - m.p.crown_base_m)) / 2)" :fill="m.color" />
-              <image :href="personUrl" :x="Math.min(104, 54 + (m.u * m.p.crown_diam_m) / 2)" :y="80 - m.u * 1.7" :width="(m.u * 1.7 * 113) / 334" :height="m.u * 1.7" />
-            </svg>
-            <p><i>{{ m.s }}</i><br /><b>{{ m.k }}</b> trees<span class="muted">, {{ m.p.height_m.toFixed(1) }} m tall, crown {{ m.p.crown_diam_m.toFixed(1) }} m</span></p>
-            <p v-if="m.photo" class="credit muted">{{ m.photo.author }}, {{ m.photo.licence }}, Wikimedia Commons</p>
-          </li>
-        </ul>
-        <p class="small muted">Side views at one scale, with a 1.7 m person; heights and crowns are the species' medians in Barcelona (LiDAR 2021).</p>
+        <div class="cards">
+          <SpeciesCard v-for="m in planted" :key="m.s" :p="{ ...m.p, n: m.k, photo: m.photo }" :s="cardScale" :max-lai="maxLai" n-label="planted" />
+        </div>
+        <p class="small muted">Side views at one scale, with a 1.7 m person. Height, crown, clear trunk and LAI: medians of the LiDAR-measured Porta trees (ICGC 2021), LAI a LiDAR proxy; sidewalk size classes: Parcs i Jardins Plec 2024. Photos: Wikimedia Commons, each under the licence shown.</p>
       </section>
 
       <section class="wide">
@@ -481,7 +485,7 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
       </section>
 
       <section v-if="costParts.length">
-        <h2><SlideIcon name="euro" :color="C.warn" />Cost</h2>
+        <h2><SlideIcon name="euro" :color="C.warn" />Estimated cost</h2>
         <p class="big">€ {{ eur(projectCost.total) }}</p>
         <div class="cbar"><span v-for="c in costParts" :key="c.l" :style="{ width: c.w + '%', background: c.color }" :title="c.l"></span></div>
         <ul class="clist">
@@ -490,7 +494,7 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
         </ul>
         <p class="small muted"><template v-if="projectCost.perTree">€ {{ eur(projectCost.perTree) }} per tree. </template><template
           v-if="projectCost.perShade">€ {{ eur(projectCost.perShade) }} per 1,000 m²·h of summer shade gained. </template>
-          Direct costs (CYPE price base), no VAT or overhead, watering not priced.</p>
+          Direct costs, no VAT or overhead, watering not priced: replacements at Parcs i Jardins' latest planting contract price, the rest from the CYPE price base.</p>
       </section>
 
       <section>
@@ -520,7 +524,6 @@ figure { margin: 0; }
 figcaption { font-size: 11px; color: var(--muted); text-align: center; }
 .keys svg { width: 150px; height: 135px; background: var(--panel); border-radius: 12px; }
 .kb { fill: var(--bg); stroke: var(--line); stroke-width: 0.6; } .kb.on { fill: color-mix(in srgb, var(--good) 30%, var(--bg)); stroke: var(--good); stroke-width: 1; }
-.kdot { fill: #b22c22; stroke: #fff; stroke-width: 1.5; }
 .karea { fill: #b22c22; fill-opacity: 0.7; stroke: #b22c22; stroke-width: 1; }
 .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
 .tiles > div { position: relative; background: var(--panel); border-radius: 14px; padding: 14px; }
@@ -566,20 +569,14 @@ figcaption { font-size: 11px; color: var(--muted); text-align: center; }
 .ref { position: absolute; top: -4px; bottom: -4px; border-left: 1.5px dashed #2A2622; }
 .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
 .plan { width: 100%; height: auto; background: var(--panel); border-radius: 12px; }
-.gallery { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
-.gallery li { border: 0.5px solid var(--line); border-radius: 10px; overflow: hidden; break-inside: avoid; }
-.gallery img { width: 100%; height: 110px; object-fit: cover; display: block; }
-.gallery .nophoto { height: 110px; display: grid; place-items: center; }
-.gallery .side { width: 100%; height: auto; display: block; }
-.gallery p { margin: 0 8px 6px; font-size: 12px; line-height: 1.35; }
-.gallery .credit { font-size: 10px; }
-.side .ground { stroke: var(--muted); stroke-width: 0.6; }
-.side .trunk { fill: #6b604f; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.cards > * { break-inside: avoid; }
 .prio { display: grid; grid-template-columns: 1fr 1.4fr; gap: 16px; align-items: start; }
 .prio figure { margin: 0; }
 .prio figcaption { font-size: 12px; color: var(--muted); margin-top: 4px; }
 .ro { pointer-events: none; }
-.wide :deep(.row) { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+/* the tree statistics: species bars on one row, the three donuts filling the next (user 10 Dec) */
+.wide :deep(.row) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .wide :deep(.mix) { grid-column: 1 / -1; }
 .cob { border-collapse: collapse; width: 100%; font-size: 13px; }
 .cob th, .cob td { padding: 5px 8px; border-bottom: 0.5px solid var(--line); text-align: right; }
