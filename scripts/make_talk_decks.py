@@ -146,10 +146,10 @@ def t_porta_both(s):
 
 
 def t_rules(s):
-    """Placeholder visual of the street-tree rules after 'What is fixed' (Giovanni 9 Dec: he will say how to draw it)."""
-    head(s, "The rules on one street", "Sidewalk width sets the tree size and spacing; every tree keeps clear of street furniture")
-    pic_h(s, "rules_sketch", M, 1.4, 5.3, W - 2 * M)
-    source(s, "Parcs i Jardins de Barcelona, Plec d'espais verds (rev. 2024), §5.3.6.")
+    """Street-tree rules after 'What is fixed': three sidewalk types in the style of Plec 2024 Fig. 50 (Giovanni 9 Dec)."""
+    head(s, "The rules of the street", "The sidewalk width sets the tree size and the spacing; same scale, a 1.7 m person")
+    pic_h(s, "rules_streets", M, 1.5, 4.9, W - 2 * M)             # after Plec 2024 Fig. 50 (Giovanni 9 Dec); make_rules_fig.py
+    source(s, "Parcs i Jardins de Barcelona, Plec d'espais verds (rev. 2024), §5.3.6, Fig. 50; ICGC, LiDAR 2021 (crowns).")
 
 
 def t_demo(s):
@@ -229,7 +229,7 @@ def with_vs(fn, *keys):
 N = {k + 1: fn for k, (fn, _) in enumerate(F.SLIDES)}       # NEW N<k> of the full deck
 TITLE, GAP, METHOD = MT.SLIDES[0], MT.SLIDES[5], MT.SLIDES[6]  # OLD M1, M6, M7
 QUESTION = lambda s: F.n_question(s, sq=False)                 # sub-questions stay in the thesis (Giovanni 8 Dec)
-ORDER15 = [TITLE, t_hook, N[15], N[16], GAP, t_rules, QUESTION, METHOD, N[23], t_measure, t_timeline, t_fix1, t_fix2, t_fix3,
+ORDER15 = [TITLE, t_hook, N[15], N[16], GAP, t_rules, N[12], QUESTION, METHOD, N[23], t_measure, t_timeline, t_fix1, t_fix2, t_fix3,
            with_vs(N[29], "S0", "S1b", "S1c"), with_vs(N[6], "S1b"), with_vs(N[35], "S1b"), t_demo,
            with_vs(N[30], "S1b"), t_transfer, N[13], N[14], with_vs(N[11], "S1b"), t_thanks]
 ORDER7 = [TITLE, t_hook, N[15], QUESTION, METHOD, t_timeline, t_porta_both, t_demo, t_everywhere, N[13], with_vs(N[11], "S1b"),
