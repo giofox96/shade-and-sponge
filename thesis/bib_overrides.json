@@ -720,5 +720,16 @@
   "note": "Point cloud provided on request",
   "_check": "licence of the point cloud not verified",
   "langid": "italian"
+ },
+ "huangfu2018": {
+  "type": "article",
+  "author": "Huangfu, Qi and Hall, J. A. Julian",
+  "year": "2018",
+  "doi": "10.1007/s12532-017-0130-5",
+  "title": "Parallelizing the dual revised simplex method",
+  "journal": "Mathematical Programming Computation",
+  "volume": "10",
+  "pages": "119--142",
+  "_check": "9 Dec: fields as cited in the deck scripts (Math. Prog. Comp. 10:119-142); DOI not re-verified online (crossref blocked from cloud)"
  }
 }

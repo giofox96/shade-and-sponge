@@ -145,6 +145,8 @@ The review supports a gap, but only in a narrow form. "Nobody optimises tree spe
 
 > **No method yet chooses street-tree species and positions against pedestrian-level heat stress (UTCI) and event runoff together.**
 
+![The gap in the 18 tools and studies reviewed in this chapter: seven cover heat and runoff, one of those chooses species, and none chooses species tree by tree inside a city's planting rules](fig/ch4_gap.png){#fig:gap}
+
 Chapter 3 adds a layer from practice. Barcelona fixes how many trees of each species may stand and how large each tree may be, but no published rule quantifies what a choice does to heat or runoff. None of the tools above works inside such rules:
 
 - the species cap;
@@ -154,7 +156,7 @@ Chapter 3 adds a layer from practice. Barcelona fixes how many trees of each spe
 The gap therefore has three parts, and the method addresses all three:
 
 1. **Research:** joint pedestrian UTCI and event runoff, at the level of species and positions.
-2. **Practice:** inside the city's own replacement rules, compared against the city's own replacement (S1a).
+2. **Practice:** inside the city's own replacement rules, compared against the city's own replacement practice (S1b).
 3. **Evidence:** a known resolution limit. The method reports when a difference is smaller than what its models can resolve, rather than ranking layouts on noise (Chapter 6).
 
 The reusable pieces are already published, and the method builds on them rather than replacing them:

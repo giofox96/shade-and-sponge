@@ -21,6 +21,8 @@ Its results for Porta follow in Chapter 7, and its validation in Chapter 6.
 
 **The decision.** For each plane-tree position, the tool chooses which species is planted there. In Porta that means 832 positions, or fewer if the planes of Avinguda Meridiana are kept.
 
+![Porta: the 832 plane-tree positions (dark rings) among the other trees of the city's inventory. Source: Open Data BCN, street-tree inventory](fig/ch5_porta_planes.png){#fig:porta-planes}
+
 **The rules.** Every choice must satisfy the city's rules (Chapter 3):
 
 - the 15% species cap;
@@ -91,7 +93,7 @@ Equal trunk size is a fair comparison between species, not a forecast of how lar
 
 - **Narrow palette (7 species):** the replacements named in city or press sources (Celtis, Melia, *Pyrus calleryana*, Jacaranda, Tipuana and *Styphnolobium japonicum*), plus *Brachychiton populneus*, common in Porta's recent plantings but named in no source. It is kept as a sensitivity, and for the whole-city run of Chapter 7: across 66 barris, the narrow list gives a median of 1.3 points less summer shade than the 30-species palette in each barri's best summer layout (range −4.3 to +12.5).
 
-![The 30 species of the method palette, drawn from above at one scale: the median LiDAR crown at the method's equal trunk size, the values the optimiser uses; the dashed circle is the median plane crown, 8.7 m. Colour shows the leaf habit](fig/ch5_species_palette.png){#fig:palette}
+![The 30 species of the method palette, drawn from above at one scale: the median LiDAR crown at the method's equal trunk size, the values the optimiser uses; the dashed circle is the median plane crown, Ø 8.7 m. Colour shows the leaf habit](fig/ch5_species_palette.png){#fig:palette}
 
 ![The 30 palette species in elevation, at one scale, beside a 1.7 m person, with today's plane (*Platanus × hispanica*) on the left for comparison: median height, crown base and crown diameter at the method's equal trunk size, the values the optimiser uses. Colour: leaf habit (deciduous, semi-deciduous, evergreen), light to dark from small to large crown](fig/ch5_species_elevations.png){#fig:species-elev}
 
@@ -109,6 +111,8 @@ Equal trunk size is a fair comparison between species, not a forecast of how lar
 **Capture distance.** Runoff counts toward a hotspot only if its flow path reaches one within 100 m (`ASSUMPTION`; a test at 50–200 m is planned). This stands in for the sewer inlets that would take the water on the way. Without a limit, almost all open ground would drain to some hotspot (about 97%, a figure noted in the code but not saved as an output), and position would no longer matter.
 
 ![Porta: water flow paths routed over the LiDAR terrain (upstream area) and the flood hotspots of the Barcelona Resilience Atlas (hazard index ≥ 40), with the 832 planes. Sources: ICGC, LiDAR 2021; Barcelona Resilience Atlas](fig/ch5_porta_water.png){#fig:porta-water}
+
+![Why position matters for runoff: the same tree holds the same rain anywhere, but only upstream of a flood hotspot does that rain count against the hotspot's water. Illustration: Giovanni Carlo Volpe](fig/ch5_hill.png){#fig:hill}
 
 ## The heat proxy {#sec:method-heat}
 
@@ -174,6 +178,8 @@ millimetres of rain before the rest falls through. Each crown is a disc: of the 
 
 The rain left on each cell, P − S, then goes through the SCS curve number, with an initial abstraction of 0.2 times the SCS retention, *S*~CN~ = 25.4 × (1000/CN − 10) mm.
 
+![The canopy as a bucket, a worked example at full leaf: a *Celtis australis* replacement with its median LiDAR crown in the palette (Ø 8.1 m) and LAI (3.5) in the two-year, one-hour design storm. It holds about 320 of the 1,660 litres that fall on its crown. Illustration: Giovanni Carlo Volpe](fig/ch5_bucket.png){#fig:bucket}
+
 **Calibration.** The storage parameter s was calibrated on the open field data of Anys and Weiler [-@anys2024]: 16 urban lime and maple trees, April–September 2021, 51 events of at least 1 mm. The result is s = 1.75 mm per unit LAI, the pooled median (lime 1.85, maple 1.60). This effective value includes evaporation during events. For Barcelona's short, intense storms it may be lower, so the surface-storage value of 0.86 mm [@xiao2016] is the lower bound in the sensitivity runs. The same s is used for every species, so species differ in runoff only through crown size, LAI and leaf calendar.
 
 **Outputs.** For each layout the model reports three quantities:
@@ -238,6 +244,10 @@ The optimiser works in three steps.
 - its season-weighted interception over ground that drains to a hotspot.
 
 **2. Weighted sum.** The three potentials are normalised and combined with weights on a simplex grid in steps of 0.25. That gives 15 weight sets, from summer shade only to runoff only. For each set, the best assignment of one fitting species per position, with species counts under the cap, is a transportation problem. It is solved exactly as a linear program with HiGHS, through SciPy, and the solution is integral. The diversity floor adds a few integer variables.
+
+![The 15 weight sets on the simplex of summer shade, winter sun and runoff, in steps of 0.25; the large point is the balanced set (summer 0.5, winter 0.25, runoff 0.25)](fig/ch5_weight_triangle.png){#fig:weights}
+
+![How the exact solver works, with illustrative scores: each position scores each species, the city's rules become constraints, and HiGHS returns the best layout that obeys them together with a proof that no other scores higher. A greedy, position-by-position choice can break the cap or miss the best total. The time shown is the re-solve in the web application. Solver: HiGHS [@huangfu2018]](fig/ch5_highs.png){#fig:highs}
 
 **3. Re-scoring.** Every resulting layout is re-scored with the full raster models, overlaps included. The Pareto front is taken over all replacement layouts, the baselines included.
 

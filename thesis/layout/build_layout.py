@@ -307,7 +307,7 @@ def table_info(md):
             cells = [[re.sub(r"\]\{[^}]*\}|[*\[]|-?@\w+", lambda m: "x" * 24 if "@" in m.group() else "", c).strip()
                       for c in r.strip().strip("|").split("|")]  # a citation renders as ~24 characters
                      for r in rows if not re.fullmatch(r"\|[-|: ]+\|", r)]
-            w = [min(max([0.6 * len(cells[0][k])] + [len(r[k]) for r in cells[1:] if k < len(r)]), 45) + 6
+            w = [min(max([0.6 * len(cells[0][k])] + [len(r[k]) for r in cells[1:] if k < len(r)]), 45) + 3
                  for k in range(len(cells[0]))]  # headers wrap more readily than values
             body = [r for r in rows if not re.fullmatch(r"\|[-|: ]+\|", r)]
             marks = [(ri, ci, "SS Green" if "Better" in c else "SS Terracotta")
