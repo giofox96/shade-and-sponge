@@ -23,7 +23,7 @@ The replacement does not happen in one campaign. Trees are replaced one at a tim
 <!-- 10,976 / 1,444 / 13% / 26% / ~1,300 a year: notes/topic_decision.md §11.1 (scripts/inventory_history.py, Open Data BCN
 quarterly inventory 2018Q1–2026Q2, CC BY 4.0). Same-species replant caveat from the same section. -->
 
-![Barcelona: the 10,976 street trees replaced between 2018 and 2026, one dot each. Source: Open Data BCN, quarterly street-tree inventory](fig/ch1_replaced_trees_map.png){#fig:replaced-map}
+![Barcelona: the 10,976 street trees replaced between 2018 and 2026, one dot each; Porta outlined in rust. Source: Open Data BCN, quarterly street-tree inventory](fig/ch1_replaced_trees_map.png){#fig:replaced-map}
 
 So the question of which species goes back is asked thousands of times, street by street, by whoever designs or approves each project.
 
