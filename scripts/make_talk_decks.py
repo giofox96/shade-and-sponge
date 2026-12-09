@@ -146,10 +146,10 @@ def t_porta_both(s):
 
 
 def t_rules(s):
-    """Placeholder visual of the street-tree rules after 'What is fixed' (Giovanni 9 Dec: he will say how to draw it)."""
-    head(s, "The rules on one street", "Sidewalk width sets the tree size and spacing; every tree keeps clear of street furniture")
-    pic_h(s, "rules_sketch", M, 1.4, 5.3, W - 2 * M)
-    source(s, "Parcs i Jardins de Barcelona, Plec d'espais verds (rev. 2024), §5.3.6.")
+    """Street-tree rules after 'What is fixed': three sidewalk types in the style of Plec 2024 Fig. 50 (Giovanni 9 Dec)."""
+    head(s, "The rules of the street", "The sidewalk width sets the tree size and the spacing; same scale, a 1.7 m person")
+    pic_h(s, "rules_streets", M, 1.5, 4.9, W - 2 * M)             # after Plec 2024 Fig. 50 (Giovanni 9 Dec); make_rules_fig.py
+    source(s, "Parcs i Jardins de Barcelona, Plec d'espais verds (rev. 2024), §5.3.6, Fig. 50; ICGC, LiDAR 2021 (crowns).")
 
 
 def t_demo(s):
