@@ -207,13 +207,13 @@ Species without a calendar keep full leaf (`ASSUMPTION`). These are some kept tr
 
 **Sizing rule.** Each position gets a sidewalk class from the façade-to-kerb distance. That distance was measured on the city's 1:1000 base map, read from its WMS because the full download kept failing. From the nearest façade line, a ray runs through the tree to the first road line at least 4 m long, within 30 m; its façade-to-kerb length is the width. This measures 1,545 of Porta's 2,825 street trees; in a check of 20 of them the ray crossed the sidewalk as intended in 18, and overestimated it at the 2 street corners (`notes/sidewalk_width.md`).
 
-- **Exact rule:** a species may go only where its size class from the 2011 guide matches the sidewalk class. This is the rule used in the thesis runs. A looser "at most" reading also allows smaller classes on wider sidewalks.
+- **Exact rule:** a species may go only where its size class matches the sidewalk class of the Plec of 2024 [@parcsjardins2024plec, §5.3.6, p. 108]. The class of each species comes from the 2011 guide's species catalogue [@ajuntament2011gestio, pp. 49–56], since the Plec has no species list. This is the rule used in the thesis runs. A looser "at most" reading also allows smaller classes on wider sidewalks.
 - **Unmeasured positions:** medians, boulevards and plaza edges have no façade-bounded sidewalk, so they are not filtered (`ASSUMPTION`).
 - **Species without a class:** species that the 2011 guide does not classify are not size-filtered (`ASSUMPTION`).
 
 **Façade clearance.** A species fits a position only if its crown radius does not exceed the distance to the nearest building (`ASSUMPTION`: no extra margin). A building is a footprint of the city's 1:1000 map or a LiDAR building point more than 3 m above ground.
 
-**When nothing fits.** Where no species fits a position, including sidewalks under 2.5 m where the guide allows no tree, the smallest-crowned species is assigned. The position stays planted, which departs from the guide (`ASSUMPTION`).
+**When nothing fits.** Where no species fits a position, including sidewalks under 2.5 m, below the Plec's narrowest class, where the 2011 guide advises against planting, the smallest-crowned species is assigned. The position stays planted, which departs from the rule (`ASSUMPTION`).
 
 **Optional rules.**
 
@@ -263,7 +263,7 @@ The scenarios are combined with three planting options:
 - **A:** additions in free planting spots, with the planes kept;
 - **R+A:** both.
 
-For A and R+A, city practice is run with 5 seeds and the optimised layout with one weight set (summer 0.5, winter 0.25, runoff 0.25), not the full sweep. The free spots come from the same base map. Pits are placed 0.7 m in from the kerb, on sidewalks of at least 2.5 m, within 15 m of a street centreline (`ASSUMPTION`), and spaced 7, 9 or 13 m by size class. This gives 267 candidate spots in Porta. Each is then classed by the street furniture mapped in OpenStreetMap within its clearance: 3 m from traffic signals (2011 guide), 3 m from crossings and parking entrances and 8 m from bus stops (all three `ASSUMPTION`). Every object within clearance counts, not only the first:
+For A and R+A, city practice is run with 5 seeds and the optimised layout with one weight set (summer 0.5, winter 0.25, runoff 0.25), not the full sweep. The free spots come from the same base map. Pits are placed 0.7 m in from the kerb, on sidewalks of at least 2.5 m, within 15 m of a street centreline (`ASSUMPTION`), and spaced 7, 9 or 13 m by size class [@parcsjardins2024plec, §5.3.6, p. 108]. This gives 267 candidate spots in Porta. Each is then classed by the street furniture mapped in OpenStreetMap within its clearance: 3 m from traffic signals [@parcsjardins2024plec, §5.3.6, p. 108], 3 m from crossings and parking entrances and 8 m from bus stops (all three `ASSUMPTION`). Every object within clearance counts, not only the first:
 
 - **free (153):** nothing in the way;
 - **conditional (103):** sign supports, crossings, lamps, bollards or a bus stop, which a street rebuild can move (lamps at a cost);
