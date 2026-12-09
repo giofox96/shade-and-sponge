@@ -534,7 +534,7 @@ def n_city(s):
         box(s, M + k * 0.32, y + 0.3, 0.32, 0.18, c, radius=0)
     for v, al in (("0", PP_ALIGN.LEFT), ("19", PP_ALIGN.RIGHT)):     # numbers under the ramp's two ends (Giovanni 8 Dec)
         text(s, M, y + 0.5, 1.92, 0.25, v, 10, MUTED, align=al, anchor=MSO_ANCHOR.TOP)
-    for k, (c, lab) in enumerate((("#967837", "below practice"), ("#79869B", "no planes: trees added"))):
+    for k, (c, lab) in enumerate((("#967837", "below practice"), ("#CA9482", "no planes: trees added"))):
         yy = y + 0.3 + k * 0.28
         o = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(M + 2.2), Inches(yy), Inches(0.18), Inches(0.18))
         o.fill.solid(); o.fill.fore_color.rgb = rgb(c); o.line.fill.background()

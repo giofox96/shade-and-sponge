@@ -54,7 +54,7 @@ def fig():
     b = ""
     for name, r in rings:
         v = gain.get(key(name))
-        fill, op = (RAIN, 0.6) if key(name) in added else (GRID, 1.0) if v is None else (WARN, 0.9) if v < 0 else (TREE, 0.15 + 0.85 * v / hi)
+        fill, op = ("#B0563C", 0.6) if key(name) in added else (GRID, 1.0) if v is None else (WARN, 0.9) if v < 0 else (TREE, 0.15 + 0.85 * v / hi)
         pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in map(px, r))
         b += f'<polygon points="{pts}" fill="{fill}" fill-opacity="{op:.2f}" stroke="{BG}" stroke-width="0.8"/>'
 
@@ -65,7 +65,7 @@ def fig():
     b += rect(980, 236, 22, 22, WARN, rx=0, op=0.9) + t(1010, 253, "below city practice", 14, MUTED)
     b += rect(1180, 236, 22, 22, GRID, rx=0) + t(1210, 253, "not computed", 14, MUTED)
     if len(add):
-        b += rect(1380, 236, 22, 22, RAIN, rx=0, op=0.6) + t(1410, 253, "no planes: trees added", 14, MUTED)
+        b += rect(1380, 236, 22, 22, "#B0563C", rx=0, op=0.6) + t(1410, 253, "no planes: trees added", 14, MUTED)
 
     y = 320                                                    # city totals: % of today's summer shade
     bars = [("Method", c.loc[m]), ("City practice", c.loc["S1b_city_practice"]), ("City announced mix", c.loc["S1a_city_announced_mix"])]
