@@ -137,7 +137,8 @@ def dumbbell(s, x, y, w, ic, label, city, method, city_lab, lo=90, hi=112, c=HEA
     if city != method:
         a, b = sorted((px(city), px(method)))
         box(s, a, ty - 0.05, b - a, 0.1, tint(TREE, 0.35), radius=0)
-    for v, col, lab, up in ((city, RAIN, city_lab, True), (method, TREE, "Method", False)):
+    cc = {"Announced mix": GREY, "City plan": WARN}.get(city_lab, RAIN)   # scenario colour code, as the pills (Giovanni 9 Dec)
+    for v, col, lab, up in ((city, cc, city_lab, True), (method, TREE, "Method", False)):
         d = 0.28 if col == TREE else 0.22
         o = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(px(v) - d / 2), Inches(ty - d / 2), Inches(d), Inches(d))
         o.fill.solid(); o.fill.fore_color.rgb = rgb(col); o.line.fill.background()

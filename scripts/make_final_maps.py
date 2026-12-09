@@ -354,7 +354,7 @@ pid = pd.Series(TB["positions"]["tree_id"])
 xl = xl[xl.CODI_ELEM.isin(pid) & xl.NOM_SUBST.notna() & (xl.NOM_SUBST != xl.NOM_ESPECIE) & ~xl.NOM_SUBST.str.startswith("Eliminar")]
 nm = lambda s: re.sub(r"\s*'[^']*'|\s+\S*®", "", s).strip().replace("Platanus × acerifolia", "Platanus (new clone)")
 xy = pd.DataFrame({"x": px_, "y": py_}, index=pid)
-PANELS = [("City plan", xl.set_index("CODI_ELEM").NOM_SUBST.map(nm), RAIN)]
+PANELS = [("City plan", xl.set_index("CODI_ELEM").NOM_SUBST.map(nm), WARN)]   # S1c ochre, scenario colour code (Giovanni 9 Dec)
 mf = PJ / "porta_plan_method_div9.7.csv"
 if mf.exists():
     PANELS.append(("Method", pd.read_csv(mf).set_index("tree_id").species.map(nm), TREE))
