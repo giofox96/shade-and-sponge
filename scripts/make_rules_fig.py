@@ -19,12 +19,22 @@ BG, INK, MUTED, GROUND = "#F2F0EA", "#2A2622", "#665E4F", "#B9B3A6"
 OUT = ROOT / "slides/final/fig"
 P = {p["species"]: p for p in json.load(open(ROOT / "web/public/data/porta-barcelona/meta.json"))["palette"]}
 PLAN, LEFT = 0.5, -10.5                                               # plan at half scale; panel left edge, m
-PERSON = plt.imread(OUT / "person_silhouette.png")
-SIL_W = 1.7 * PERSON.shape[1] / PERSON.shape[0]
 # (title, species, sidewalk drawn m, kerb-trunk m, clear label, width label, spacing m)
 TYPES = [("Narrow sidewalk", "Pyrus calleryana", 3.0, 0.9, "1.6–2.6 m", "2.5–3.5 m", 7, "small tree"),
          ("Medium sidewalk", "Melia azedarach", 4.5, 1.0, "2.6–5 m", "3.5–6 m", 9, "medium tree"),
          ("Wide sidewalk", "Celtis australis", 6.5, 1.1, "min 4.9 m", "> 6 m", 13, "large tree")]
+
+
+def person(a, x, y0):
+    """Standing pedestrian, front view, 1.7 m, drawn like a road-sign pictogram in the car's style (Giovanni 9 Dec)."""
+    rr = lambda x0, y, w, h, r: a.add_patch(FancyBboxPatch((x0, y), w, h, boxstyle=f"round,pad=0,rounding_size={r}",
+                                                           color=INK, lw=0, zorder=3))
+    a.add_patch(Circle((x, y0 + 1.57), 0.13, color=INK, lw=0, zorder=3))                # head
+    rr(x - 0.2, y0 + 0.82, 0.4, 0.6, 0.08)                                              # torso
+    for dx in (-0.29, 0.19):
+        rr(x + dx, y0 + 0.78, 0.1, 0.6, 0.05)                                           # arms
+    for dx in (-0.18, 0.02):
+        rr(x + dx, y0, 0.16, 0.9, 0.06)                                                 # legs
 
 
 def dim(a, x0, x1, y, lab, fs=10):
@@ -51,7 +61,7 @@ for a, (title, sp, sw, kt, clear, width, spacing, size) in zip(ax, TYPES):
     cr = a.add_patch(Ellipse((kt, 0.15 + (h + cb) / 2), d, h - cb, color=c, alpha=0.85, lw=0))
     cr.set_clip_path(Rectangle((-50, -5), 50 + sw, 40, transform=a.transData))     # the facade stops the crown
     px = min(sw - 0.6, kt + max(d / 2, 1.5) + 0.4)
-    a.imshow(PERSON, extent=(px - SIL_W / 2, px + SIL_W / 2, 0.15, 1.85), zorder=3)
+    person(a, px, 0.15)
     # plan at half scale: two crowns at the spacing, to the left of the road
     k = PLAN
     pxc = road - 2.5 - k * d / 2
