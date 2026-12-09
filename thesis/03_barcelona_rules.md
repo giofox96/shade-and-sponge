@@ -50,7 +50,7 @@ In May 2026 the city announced that more than half of its planes, 56%, would be 
 
 ## Sidewalk width sets the tree size {#sec:rules-guide}
 
-The 2017 plan states that the rules of the 2011 guide on species selection and planting remain in force [@ajuntament2017arbres, §1.4.3]. The rule in force today is the technical specification of Parcs i Jardins for the design and reception of green spaces, revised in May 2024 [@parcsjardins2024plec, §5.3.6, p. 108], which Parcs i Jardins named as the official source for this rule (pers. comm., 7 December 2026). It keeps the guide's sidewalk classes and spacing. The Plec defines three tree size classes by adult crown and height [@parcsjardins2024plec, §5.3.6, p. 107] and links each street's sidewalk width to one of them [@parcsjardins2024plec, §5.3.6, p. 108] (@tbl:sidewalk-size).
+The 2017 plan states that the rules of the 2011 guide on species selection and planting remain in force [@ajuntament2017arbres, §1.4.3]. The rule in force today is the technical specification of Parcs i Jardins for the design and reception of green spaces, revised in May 2024 [@parcsjardins2024plec, §5.3.6, p. 108], which Parcs i Jardins named as the official source for this rule (pers. comm., 7 December 2026). It keeps the guide's sidewalk classes and spacing. The Plec defines three tree size classes by adult crown and height [@parcsjardins2024plec, §5.3.6, p. 107] and links each street's sidewalk width to one of them [@parcsjardins2024plec, §5.3.6, p. 108] (@tbl:sidewalk-size, @fig:street-types).
 
 | Sidewalk width | Tree class | Adult crown / height | Spacing |
 |---|---|---|---|
@@ -60,6 +60,8 @@ The 2017 plan states that the rules of the 2011 guide on species selection and p
 | > 6 m (wide) | large | > 6 m / > 15 m | 13 m |
 
 : Sidewalk width and tree size class in the Plec of 2024 [@parcsjardins2024plec, §5.3.6, pp. 107–108], the same classes as in the 2011 street-tree guide [@ajuntament2011gestio, pp. 22–23]. The Plec's narrowest class starts at 2.5 m; the 2011 guide advises against planting below it. {#tbl:sidewalk-size}
+
+![The three sidewalk classes of the Plec of 2024: tree size class, spacing along the street, trunk-to-kerb distance and clear width for pedestrians, with one palette species of each class as an example. Plans at half scale. Wide sidewalks are those over 6 m, as in the Plec's text. Redrawn from Parcs i Jardins de Barcelona (2024, §5.3.6, pp. 108–109, Figura 50)](fig/ch3_street_types.png){#fig:street-types}
 
 Further distances apply [@parcsjardins2024plec, §5.3.6, p. 108]:
 
