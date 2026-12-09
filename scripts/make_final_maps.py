@@ -230,6 +230,8 @@ for kind in ("replaced", "planes", "canopy"):
         cax.set_title("planes, share\nof street trees", fontsize=6.5, color=MUTED, loc="left", pad=3)
         a.plot([0.73, 0.77], [0.06, 0.06], transform=a.transAxes, color=INK, lw=0.6)
         a.text(0.785, 0.06, "outlined: > 15%", transform=a.transAxes, fontsize=6.5, color=MUTED, va="center")
+    if kind != "canopy":                                              # Porta = project area, rust outline (Giovanni 9 Dec)
+        porta_g.boundary.plot(ax=a, color=HEAT, linewidth=1.3, zorder=5)
     else:
         bld.plot(ax=a, color="#E2DED5", linewidth=0)                  # Porta itself fills the panel: canopy today
         cimg = np.zeros((gr["H"], gr["W"], 4))
