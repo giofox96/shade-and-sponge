@@ -15,7 +15,7 @@ import { TileLayer } from '@deck.gl/geo-layers'
 import { _TerrainExtension as TerrainExtension, PathStyleExtension } from '@deck.gl/extensions'
 import { SphereGeometry } from '@luma.gl/engine'
 import { state, dataUrl, hexToRgb, currentLayout, spotClass, addTreeAt, addVertex, keptReplaced, themeColors, isDark, AREA, addableMask, finishArea,
-  cancelDrawing, finishEditArea, cancelEditArea, groundZ, HABIT_RGB, habits, habitOf, moveTargets, setMoveTarget, setGround3d, setParks, setUtilities, spotWhy, keptKey, ORTO, UTIL_COLOR, city, cityColor } from '../store.js'
+  cancelDrawing, finishEditArea, cancelEditArea, groundZ, HABIT_RGB, habits, habitOf, moveTargets, setMoveTarget, setGround3d, setParks, setUtilities, utilSynthetic, spotWhy, keptKey, ORTO, UTIL_COLOR, city, cityColor } from '../store.js'
 
 setWorkerUrl(workerUrl)
 const el = ref(null)
@@ -473,7 +473,7 @@ function layers() {
     // SYNTHETIC underground services (random lines drawn from the real networks' statistics): on the ground, under the spots' rings
     state.showUtilities && state.utilities?.site === state.site &&
       new PathLayer({ id: 'utilities', data: state.utilities.features, getPath: (f) => f.geometry.coordinates, ...drape(),
-        getColor: (f) => UTIL_COLOR[f.properties.network] ?? [150, 150, 150], getWidth: (f) => (f.properties.kind === 'connection' ? 1 : 2.2),
+        getColor: (f) => f.properties.color ?? UTIL_COLOR[f.properties.network] ?? [150, 150, 150], getWidth: (f) => (f.properties.kind === 'connection' ? 1 : 2.2),
         widthUnits: 'pixels', pickable: true, parameters: ON_TOP }),
     state.area &&
       new PolygonLayer({ id: 'area', data: [state.area.poly], getPolygon: (d) => d, stroked: false, filled: true, ...drape(),
@@ -558,9 +558,9 @@ onMounted(() => {
         const S = state.trees.spots, c = spotClass(index) === 'conditional'
         return { text: `${c ? 'Conditional' : 'Free'} planting spot - ${S.size_class[index]} tree - sidewalk ${S.width_m[index]} m` +
           (c ? `\nMove first: ${spotWhy(index)}` : '') +
-          (S.utility_conditional?.[index] ? `\nThe pit would sit on a buried ${state.meta.utilities?.synthetic ? 'SYNTHETIC ' : ''}line (PTEV 2024 p. 31)` : '') }
+          (S.utility_conditional?.[index] ? `\nThe pit would sit on a buried ${utilSynthetic() ? 'SYNTHETIC ' : ''}line (PTEV 2024 p. 31)` : '') }
       }
-      if (layer?.id === 'utilities') return { text: `SYNTHETIC ${object.properties.network} line, not real data\n(random, drawn from how the real networks sit in the street)` }
+      if (layer?.id === 'utilities') return { text: state.utilPlan ? `${object.properties.network}\n(${state.utilPlan.name}, your plans, only in this browser)` : `SYNTHETIC ${object.properties.network} line, not real data\n(random, drawn from how the real networks sit in the street)` }
       if (layer?.id === 'parks') { const P = state.parks; return { text: `${P.species[index]} (${P.kind[index]} tree, context only)${P.place[index] ? '\n' + P.place[index] : ''}` } }
       if (layer?.id === 'kept') return { text: `${state.trees.kept.species[object]} (existing)` }
       if (layer?.id?.startsWith('city-trees')) return { text: `${city.data.species[object[2]]} - crown ${object[3]} m\n(method, ${state.barri}; whole-city view)` }
@@ -576,7 +576,7 @@ onMounted(() => {
 
 watch(
   () => [state.scenarioId, state.live?.version, state.area?.version, state.area, state.drawing, state.draft, state.overlay, state.showStreets, state.showSpots, isDark.value,
-    state.month, state.selected, state.addedVersion, state.showParks, state.showUtilities, state.buildingOpacity, state.addMode, state.editing, state.ground3d, state.basemap, state.meta, habits.map, Object.values(state.schedule.trees).map((e) => e.to ?? "").join()],
+    state.month, state.selected, state.addedVersion, state.showParks, state.showUtilities, state.utilities, state.utilPlan, state.buildingOpacity, state.addMode, state.editing, state.ground3d, state.basemap, state.meta, habits.map, Object.values(state.schedule.trees).map((e) => e.to ?? "").join()],
   () => overlay?.setProps({ layers: layers() }),
 )
 
