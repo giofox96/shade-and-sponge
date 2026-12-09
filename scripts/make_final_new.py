@@ -546,13 +546,9 @@ def n_city(s):
     for k, (big, small) in enumerate((("64 of 67", "barris where the method beats city practice (1 tie)"),
                                       ("5.1 vs 6.3", "effective species, method vs city practice"))):
         text(s, x + k * 3.6, 3.6, 3.4, 1.1, [[(big, {"bold": True, "color": TREE, "size": 30})], small], 13, INK)
-    box(s, x, 4.85, W - M - x, 1.35, tint(HEAT, 0.10))
-    text(s, x + 0.25, 4.85, W - M - x - 0.4, 1.35, [[("Same cost: 7–42 M€ ", {"bold": True, "color": HEAT}),
-         ("for ≈ 39,000 replacements, as city practice", {})],
-         [("10 M€ ≈ 8,500 replacements ≈ +6 ha ", {"bold": True, "color": TREE}), ("shaded on summer afternoons, no extra cost", {})],
-         [("Not included: watering, the value of the trees cut.", {"color": MUTED, "size": 12})]], 14, INK, anchor=MSO_ANCHOR.MIDDLE)
-    text(s, x, 6.3, W - M - x, 0.5, "Winter shade 105% of today (city practice 96%). No planes in la Clota, Ciutat Meridiana, Torre Baró: 843 trees added in free spots (not in the totals).", 11, MUTED)
-    source(s, "Open Data BCN, arbrat viari and barri outlines; ICGC, LiDAR 2021; Pla director de l'arbrat 2017–2037; CYPE, Generador de precios.")
+    # budget box removed (Giovanni 9 Dec): the budget slide (n_impact) already carries 10 M€, 8,500 replacements, +6 ha
+    text(s, x, 4.9, W - M - x, 0.5, "Winter shade 105% of today (city practice 96%). No planes in la Clota, Ciutat Meridiana, Torre Baró: 843 trees added in free spots (not in the totals).", 11, MUTED)
+    source(s, "Open Data BCN, arbrat viari and barri outlines; ICGC, LiDAR 2021; Pla director de l'arbrat 2017–2037.")
 
 
 def n_cost(s):
