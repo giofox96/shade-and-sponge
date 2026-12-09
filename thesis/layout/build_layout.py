@@ -37,7 +37,7 @@ COLS, GUTTER = 1, 0  # one column (Giovanni 8 Dec): tables and figures at full t
 # IAAC pixel-art groups, cover title/subtitle/author stories and frames.
 COVER_FILLS, PIXEL_ART = [259, 412, 743, 892], [263, 744]
 BOTTOM = 841.89 - MARGINS["bottom"]
-FRONT_PAGES = 6  # contents (2 pages) + list of tables/figures (4 pages)
+FRONT_PAGES = 4  # contents (2 pages) + list of tables/figures (2 pages, short titles)
 
 
 def run(lines, inp, out):
@@ -237,10 +237,25 @@ def main(template, docx, out_dir, md=None):
           j("story.get", story=story), "document.inspect {}"]
     res = run(L, a, b)
     print("overset after columns:", res[-2].get("oversetChars"))
+    # list of tables and figures: each entry keeps its label and gets the short title of list_titles.json
+    short = json.loads(Path(md).with_name(Path(md).stem + "_list.json").read_text(encoding="utf-8")) if md else {}
+    lst = [r for r in res if isinstance(r, dict) and "entries" in r][-1]["story"]
+    txt = run([j("story.get", story=lst)], b, b)[0]["text"].encode()
+    L, pos = [], 0
+    for para in txt.split(b"\n"):
+        lab = next((k for k in short if para.startswith(k.encode() + b" ")), None)
+        tab = para.find(b"\t")
+        if lab and tab > 0:
+            start = pos + len(lab.encode()) + 1
+            L.append((start, pos + tab, short[lab]))
+        pos += len(para) + 1
+    L = [c for s0, s1, t in reversed(L) for c in (j("text.select", story=lst, anchor=s0, focus=s1), j("text.insert", text=t, raw=True))]
+    if L:
+        run(L, b, b)
     # contents run onto the facing page; the list of tables and figures onto the next spread too
     L = []
     sps = res[-1]["spreads"]
-    for sp, more in ((sps[1], []), (sps[2], [sps[3]])):
+    for sp, more in ((sps[1], []), (sps[2], [])):
         left, right = sp["pages"]
         fr = next(it for it in sp["items"] if it.get("story") not in (None, story)
                   and it["bounds"][0] < left["bounds"][2])
@@ -250,7 +265,7 @@ def main(template, docx, out_dir, md=None):
         for s, pg in [(sp, right)] + [(m, q) for m in more for q in m["pages"]]:
             x0 = pg["bounds"][0] + MARGINS["outside" if pg["side"] == "left" else "inside"]
             x1 = pg["bounds"][2] - MARGINS["inside" if pg["side"] == "left" else "outside"]
-            L.append(j("text.thread", **{"from": last}, spread=s["index"], rect=[x0, 40, x1, BOTTOM]))
+            L.append(j("text.thread", **{"from": last}, spread=s["index"], rect=[x0, 74.96, x1, BOTTOM]))  # first line level with the first entry under the title (Giovanni 9 Dec)
             last = "$last.to"
     run(L, b, a)
     final = out_dir / "thesis_layout.designcraft"
