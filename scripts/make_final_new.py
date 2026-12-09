@@ -321,9 +321,9 @@ def n_contribution(s):
 
 def n_context_maps(s):
     head(s, "Context: replacing trees one at a time", "Barcelona, three numbers on the map")
-    for k, (big, small, name, c) in enumerate((("10,976", "street trees replaced, 2018–2026, one dot each", "context_replaced", WARN),
+    for k, (big, small, name, c) in enumerate((("10,976", "street trees replaced, 2018–2026, one dot each", "context_replaced_porta", WARN),
                                               ("15%", "max per species; planes are 29% of street trees, above 15% in 46 of 73 barris (outlined)",
-                                               "context_planes", TREE),
+                                               "context_planes_porta", TREE),
                                               ("20%", "Porta's canopy today; city target 30%", "context_canopy", HEAT))):
         x = M + k * 4.13
         pic_h(s, name, x, 1.4, 3.9, 3.93)

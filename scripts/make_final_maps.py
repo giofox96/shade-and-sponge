@@ -237,9 +237,7 @@ for kind in ("replaced", "planes", "canopy"):
         cax.set_title("planes, share\nof street trees", fontsize=6.5, color=MUTED, loc="left", pad=3)
         a.plot([0.73, 0.77], [0.06, 0.06], transform=a.transAxes, color=INK, lw=0.6)
         a.text(0.785, 0.06, "outlined: > 15%", transform=a.transAxes, fontsize=6.5, color=MUTED, va="center")
-    if kind != "canopy":                                              # Porta = project area, rust outline (Giovanni 9 Dec)
-        porta_g.boundary.plot(ax=a, color=HEAT, linewidth=1.3, zorder=5)
-    else:
+    if kind == "canopy":
         bld.plot(ax=a, color="#E2DED5", linewidth=0)                  # Porta itself fills the panel: canopy today
         cimg = np.zeros((gr["H"], gr["W"], 4))
         cimg[C["C"]] = to_rgba(TREE, 0.9)
@@ -256,6 +254,9 @@ for kind in ("replaced", "planes", "canopy"):
         loc.set_xlim(x0 - 0.06 * (x1 - x0), x1 + 0.06 * (x1 - x0)); loc.set_ylim(y0 - 0.06 * (y1 - y0), y1 + 0.06 * (y1 - y0))
     a.set_aspect("equal"); a.set_axis_off()
     fig.savefig(OUT / f"context_{kind}.png", dpi=600, bbox_inches="tight", facecolor=BG)   # 600: the hook shows it large
+    if kind != "canopy":            # slide 3 only: Porta = project area, rust outline; never on the hook (Giovanni 9 Dec)
+        porta_g.boundary.plot(ax=a, color=HEAT, linewidth=1.3, zorder=5)
+        fig.savefig(OUT / f"context_{kind}_porta.png", dpi=600, bbox_inches="tight", facecolor=BG)
     plt.close(fig)
 print("wrote context maps; barris with planes > 15% of street trees:", int((gb.share > 15).sum()), "of", len(gb),
       "; city plane share", round(100 * gb.planes.sum() / gb.street_trees.sum(), 1))
