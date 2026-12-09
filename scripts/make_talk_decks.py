@@ -109,8 +109,8 @@ def porta_vs(s, key, title, sub):
     vs(s, "S0", key)
     if key == "S1b":
         pic_h(s, "porta_result_species", M, 1.45, 4.9, 7.3)
-    else:                                   # the figure's left half is city practice: show only the method's map here
-        R.picture(s, ROOT / "slides/final/fig/porta_result_species.png", M + 1.5, 1.45, 4.3, crop_top=0, crop_left=0.5, crop_bottom=0.2)
+    else:                                   # no map for an announced mix: today vs method, with the legend (Giovanni 9 Dec)
+        pic_h(s, "porta_today_method", M, 1.45, 4.9, 7.3)
     c, m = PORTA[key], PORTA["method"]
     lab = {"S1a": "Announced mix", "S1b": "City practice"}[key]
     results_panel(s, [("sun", "Summer shade", c[0], m[0], HEAT), ("snowflake", "Winter shade", c[1], m[1], RAIN)], lab)
@@ -143,6 +143,21 @@ def t_porta_both(s):
          ("Winter: ", {"bold": True, "color": RAIN}), ("more sun with the method.", {})]], 15, INK)
     text(s, x, 5.45, W - M - x, 0.7, COBEN, 12, MUTED)
     source(s, "ICGC, LiDAR 2021; Open Data BCN, arbrat viari; Parcs i Jardins de Barcelona, Institut Municipal. Ajuntament de Barcelona (2026).")
+
+
+def t_fixed(s):
+    """'What is fixed, what is free' with one icon per fixed item and the utilities as a fixed item (Giovanni 9 Dec)."""
+    R.s5(s)
+    for shp in list(s.shapes):                                  # drop the text list, redraw it as icon rows
+        if shp.has_text_frame and shp.text_frame.text.startswith("Street layout"):
+            shp._element.getparent().remove(shp._element)
+    rows = [("route", "Street layout"), ("chart-pie", "15% cap per species"), ("ruler", "Sidewalk width → tree size"),
+            ("traffic-cone", "Traffic lights, driveways"), ("cable", "Underground utilities")]
+    for k, (ic, t) in enumerate(rows):
+        y = 2.55 + k * 0.74
+        box(s, M + 0.3, y, 4.4, 0.6, tint(MUTED, 0.10), radius=0.3)
+        ico(s, ic, MUTED, M + 0.45, y + 0.1, 0.4)
+        text(s, M + 1.05, y, 3.6, 0.6, t, 17, INK, anchor=MSO_ANCHOR.MIDDLE)
 
 
 def t_rules(s):
@@ -229,7 +244,7 @@ def with_vs(fn, *keys):
 N = {k + 1: fn for k, (fn, _) in enumerate(F.SLIDES)}       # NEW N<k> of the full deck
 TITLE, GAP, METHOD = MT.SLIDES[0], MT.SLIDES[5], MT.SLIDES[6]  # OLD M1, M6, M7
 QUESTION = lambda s: F.n_question(s, sq=False)                 # sub-questions stay in the thesis (Giovanni 8 Dec)
-ORDER15 = [TITLE, t_hook, N[15], N[16], GAP, t_rules, N[12], QUESTION, METHOD, N[23], t_measure, t_timeline, t_fix1, t_fix2, t_fix3,
+ORDER15 = [TITLE, t_hook, N[15], N[16], t_fixed, t_rules, N[12], QUESTION, METHOD, N[23], t_measure, t_timeline, t_fix1, t_fix2, t_fix3,
            with_vs(N[29], "S0", "S1b", "S1c"), with_vs(N[6], "S1b"), with_vs(N[35], "S1b"), t_demo,
            with_vs(N[30], "S1b"), t_transfer, N[13], N[14], with_vs(N[11], "S1b"), t_thanks]
 ORDER7 = [TITLE, t_hook, N[15], QUESTION, METHOD, t_timeline, t_porta_both, t_demo, t_everywhere, N[13], with_vs(N[11], "S1b"),

@@ -18,10 +18,10 @@ The city does not replace trees street by street. Almost half of the replacement
 And that choice matters. Here are trees with the same trunk size, from the city's own LiDAR scan. Same trunk size, and yet their crowns are very different: some wide and dense, some narrow and light. The species decides how cool the sidewalk will be.
 
 ### 4. The gap (0:45)
-Barcelona has a tree master plan, and it is a good one. It says how much of each species the city may have: no species above 15%, for pests, climate and diversity. Its public text does not say which species goes where, and gives no numbers for heat or rainwater. So the team that drafts a street project, and the Parcs i Jardins technicians who review it, have rules and experience, but no tool that puts a number on each option.
+Barcelona has a tree master plan, and it is a good one. It says how much of each species the city may have: no species above 15%, for pests, climate and diversity. Its public text does not say which species goes where, and gives no numbers for heat or rainwater. So the team that drafts a street project, and the Parcs i Jardins technicians who review it, have rules and experience, but no tool that puts a number on each option. Underground utilities also decide where a tree can go. Real data are confidential, so the tool uses a synthetic layer, and whoever has the utility plans can load them.
 
 ### 4b. The rules on one street (0:20)
-These are the rules every new tree has to follow, from the Parcs i Jardins specification of 2024: the sidewalk width sets the tree size and the spacing, and every tree keeps clear of traffic lights and signs. Underground utilities also decide where a tree can go. Real data are confidential, so the tool uses a synthetic layer, and whoever has the utility plans can load them.
+These are the rules every new tree has to follow, from the Parcs i Jardins specification of 2024: the sidewalk width sets the tree size and the spacing, and every tree keeps clear of traffic lights and signs.
 
 ### 4c. Who uses it (0:30)
 The method is for the team that drafts a street project, usually a consultancy commissioned by BIMSA. Parcs i Jardins reviews every project with trees and orients the species. The tool gives both the same rules and the same numbers to compare. It does not replace the technicians.
