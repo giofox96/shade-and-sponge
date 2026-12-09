@@ -68,7 +68,9 @@ Further distances apply [@parcsjardins2024plec, §5.3.6, p. 108]:
 - more than 1 m from driveways;
 - at least 3, 4.5 and 6.5 m from lamp posts for small, medium and large trees.
 
-The Plec also sets the pit: at least 1 × 1 m, and 1.5 × 1.5 m wherever possible [@parcsjardins2024plec, §5.3.9, p. 116]. A pit over buried services is allowed only if the project waterproofs and drains it [@parcsjardins2024plec, §2.2.6.2, p. 31].
+The Plec also sets the pit: at least 1 × 1 m, and 1.5 × 1.5 m wherever possible [@parcsjardins2024plec, §5.3.9, p. 116] (@fig:tree-pit). A pit over buried services is allowed only if the project waterproofs and drains it [@parcsjardins2024plec, §2.2.6.2, p. 31].
+
+![Tree-pit sizes in the Plec of 2024, drawn to scale: minimum 1 × 1 m, optimal 1.5 × 1.5 m, and the longest shape allowed, a length three times the width. Where 1 × 1 m is not possible, the open soil must be at least 1 m², with no side under 0.8 m; above 4 m² it counts as a planting bed. Redrawn from Parcs i Jardins de Barcelona (2024, §5.3.9, p. 116, Figura 58)](fig/ch3_tree_pit.png){#fig:tree-pit}
 
 The guide's species catalogue assigns each species a size class [@ajuntament2011gestio, pp. 49–56]:
 
