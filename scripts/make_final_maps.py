@@ -162,7 +162,7 @@ for kind in ("top", "elev", "vsplane", "elevplane"):
     hs.append(Patch(color="none", label="light to dark: median crown of all its trees, young ones included"))   # two sources, said in one line (Giovanni 1 Dec)
     hmap = {h: Strip() for h in hs[:3]}
     if kind == "vsplane":
-        hs.append(Line2D([], [], color=INK, lw=0.8, ls=(0, (3, 2)), label=f"median plane crown, {PL['crown_diam_m']:.1f} m"))
+        hs.append(Line2D([], [], color=INK, lw=0.8, ls=(0, (3, 2)), label=f"median plane crown, Ø {PL['crown_diam_m']:.1f} m"))
     a.legend(handles=hs, handler_map=hmap, loc="upper center", bbox_to_anchor=(0.5, -0.1),
              ncol=len(hs), frameon=False, fontsize=9, handlelength=2.4, columnspacing=1.6)
     fig.savefig(OUT / f"species30_{kind}.png", dpi=250, bbox_inches="tight", facecolor=BG)

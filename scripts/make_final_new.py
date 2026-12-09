@@ -332,7 +332,7 @@ def n_context_maps(s):
 
 
 def n_crowns(s):
-    head(s, "Same trunk, different crowns", "The 30 species at the plane's trunk size; dashed: the median plane crown (8.7 m)")
+    head(s, "Same trunk, different crowns", "The 30 species at the plane's trunk size; dashed: the median plane crown (Ø 8.7 m)")
     pic_h(s, "species30_vsplane", M, 1.6, 4.6, W - 2 * M)
     source(s, "ICGC, LiDAR 2021; Open Data BCN, arbrat viari.")
 
