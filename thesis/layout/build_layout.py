@@ -250,7 +250,7 @@ def main(template, docx, out_dir, md=None):
         for s, pg in [(sp, right)] + [(m, q) for m in more for q in m["pages"]]:
             x0 = pg["bounds"][0] + MARGINS["outside" if pg["side"] == "left" else "inside"]
             x1 = pg["bounds"][2] - MARGINS["inside" if pg["side"] == "left" else "outside"]
-            L.append(j("text.thread", **{"from": last}, spread=s["index"], rect=[x0, 40, x1, BOTTOM]))
+            L.append(j("text.thread", **{"from": last}, spread=s["index"], rect=[x0, 74.96, x1, BOTTOM]))  # first line level with the first entry under the title (Giovanni 9 Dec)
             last = "$last.to"
     run(L, b, a)
     final = out_dir / "thesis_layout.designcraft"
