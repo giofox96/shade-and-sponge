@@ -4,7 +4,7 @@
 // the actions change what the optimiser replaces or plants (store.js, areaSets / setSpotEntry).
 import { computed, ref, reactive, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { state, currentLayout, keptReplaced, spotClass, spotWhy, AREA, TREE_ACTIONS, SPOT_ACTIONS, REASONS, CHECKS, keptKey,
-  setTreeEntry, setSpotEntry, pickMoveTarget, focusOn, scheduleCsv, configJson, loadConfig, removeAdded, ui } from '../store.js'
+  setTreeEntry, setSpotEntry, pickMoveTarget, focusOn, scheduleCsv, configJson, loadConfig, loadScheduleCsv, removeAdded, ui } from '../store.js'
 
 const tab = ref('trees') // trees | spots | both
 const filter = ref('')
@@ -162,8 +162,12 @@ async function openCfg(ev) {
   if (!f) return
   msg.value = 'Loading…'
   try {
-    await loadConfig(JSON.parse(await f.text()))
-    msg.value = `Loaded ${f.name}.`
+    const text = await f.text()
+    if (/\.csv$/i.test(f.name)) msg.value = `Loaded ${await loadScheduleCsv(text)} decisions from ${f.name}.`
+    else {
+      await loadConfig(JSON.parse(text))
+      msg.value = `Loaded ${f.name}.`
+    }
   } catch (e) {
     msg.value = `Could not load ${f.name}: ${e.message}`
   }
@@ -180,14 +184,21 @@ async function openCfg(ev) {
       <span class="muted small">{{ state.area ? 'Project area' : 'Whole site' }}: {{ decided.trees }} trees and {{ decided.spots }} spots decided</span>
       <input v-model="filter" class="find" type="search" placeholder="Search (id, species, reason…)" aria-label="Search rows" />
       <span class="spacer"></span>
-      <button title="Schedule as CSV (both tabs)" @click="csv">CSV</button>
-      <button title="Save actions, reasons, checks, project area, added trees, rules and priorities" @click="saveCfg">Save</button>
-      <button title="Load a saved configuration" @click="fileIn.click()">Load</button>
+      <button title="Schedule as CSV (both tabs)" @click="csv">Export CSV</button>
+      <button title="Save actions, reasons, checks, project area, added trees, rules and priorities" @click="saveCfg">Save project</button>
+      <button title="Load a saved configuration (.json) or a schedule exported as CSV" @click="fileIn.click()">Open file</button>
       <span v-if="msg" class="small accent">{{ msg }}</span>
-      <input ref="fileIn" type="file" accept=".json,application/json" hidden @change="openCfg" />
-      <button :title="dock.docked ? 'Detach: a window you can move and resize' : 'Dock it back at the bottom'" @click="dock.docked = !dock.docked">
-        {{ dock.docked ? 'Detach' : 'Dock' }}</button>
-      <button class="close" aria-label="Close the schedule" @click="state.showSchedule = false">×</button>
+      <input ref="fileIn" type="file" accept=".json,.csv,application/json,text/csv" hidden @change="openCfg" />
+      <span class="win">
+        <button :title="dock.docked ? 'Detach: a window you can move and resize' : 'Dock it back at the bottom'"
+                :aria-label="dock.docked ? 'Detach' : 'Dock'" @click="dock.docked = !dock.docked">
+          <svg v-if="dock.docked" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="5.5" width="7.5" height="7.5" rx="1.2" /><path d="M5.5 5.5V4.2c0-.7.5-1.2 1.2-1.2h5.1c.7 0 1.2.5 1.2 1.2v5.1c0 .7-.5 1.2-1.2 1.2h-1.3" /></svg>
+          <svg v-else viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" /></svg>
+        </button>
+        <button aria-label="Close the schedule" title="Close" @click="state.showSchedule = false">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /></svg>
+        </button>
+      </span>
     </div>
     <div ref="body" class="scroll">
       <template v-for="t in tab === 'both' ? ['trees', 'spots'] : [tab]" :key="t">
@@ -282,7 +293,10 @@ select.auto { font-style: italic; color: var(--muted); }
 .bar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; flex-wrap: wrap; border-bottom: 0.5px solid var(--line); }
 .spacer { flex: 1; }
 .find { font: inherit; font-size: 12px; padding: 3px 6px; border: 0.5px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--text); min-width: 160px; }
-.close { font-size: 16px; line-height: 1; padding: 2px 8px; }
+.win { display: inline-flex; gap: 2px; }
+.win button { border: 0; background: none; padding: 4px 8px; color: var(--muted); line-height: 0; }
+.win button:hover { background: var(--line); color: var(--text); }
+.win svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.2; }
 .scroll { overflow: auto; flex: 1; min-height: 0; }
 table { width: 100%; border-collapse: collapse; font-size: 12px; }
 th { position: sticky; top: 0; background: var(--panel); font-weight: 500; color: var(--muted); text-align: left; padding: 4px 8px; border-bottom: 0.5px solid var(--line); }

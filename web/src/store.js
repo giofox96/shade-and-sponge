@@ -787,12 +787,59 @@ export async function loadConfig(cfg) {
   }
 }
 
+// Load a schedule CSV exported by the table (user 9 Dec): actions, reasons and field checks by tree and spot id. It replaces
+// the schedule on screen and plants or removes the spot trees marked Add; the project area, free-placed trees and rules
+// stay. Rows for new trees ("New tree ...") are skipped: a spot tree comes back from its spot row.
+export async function loadScheduleCsv(text) {
+  const rows = [], re = /("(?:[^"]|"")*"|[^,\r\n]*)(,|\r?\n|$)/g
+  let row = [], m
+  while ((m = re.exec(text))) {
+    if (m[0] === '') { if (row.length) rows.push([...row, '']); break } // the last line, with no newline after it
+    row.push(m[1].startsWith('"') ? m[1].slice(1, -1).replaceAll('""', '"') : m[1])
+    if (m[2] !== ',') { rows.push(row); row = [] }
+  }
+  const head = rows.shift() ?? []
+  const col = (n) => head.indexOf(n)
+  if (col('tab') < 0 || col('id') < 0 || col('action') < 0) throw new Error('not a schedule CSV from this tool')
+  const P = state.trees.positions, K = state.trees.kept, S = state.trees.spots
+  const trees = {}, spots = {}
+  let n = 0
+  for (const r of rows) {
+    const get = (c) => r[col(c)] || undefined
+    const e = Object.fromEntries(Object.entries({ action: get('action'), reason: get('reason'), note: get('reason_text'), check: get('field_check') })
+      .filter(([, v]) => v != null))
+    if (!Object.keys(e).length || get('decided_by') === 'tool') continue // the tool's own picks are not decisions
+    const id = get('id')
+    if (get('tab') === 'spot' && S.id.includes(id)) { spots[id] = e; n++ }
+    else if (get('tab') === 'tree' && e.action !== 'add') {
+      const k = K.tree_id ? K.tree_id.indexOf(id) : -1
+      const key = P.tree_id.includes(id) ? id : k >= 0 ? keptKey(k) : null
+      if (key) { trees[key] = e; n++ }
+    }
+  }
+  if (!n) throw new Error('no tree or spot of this site in the file')
+  await ensureGrid()
+  state.schedule = { trees, spots }
+  state.added = state.added.filter((t) => !t.spot || spots[t.spot]?.action === 'add')
+  for (const [id, e] of Object.entries(spots)) {
+    const s = S.id.indexOf(id)
+    if (e.action === 'add' && !state.added.some((t) => t.spot === id) && spotClass(s) !== 'blocked') pushSpotTree(s)
+  }
+  state.selected = null
+  state.addedVersion++
+  if (state.area) {
+    areaSets(state.area)
+    await runArea(state.area.weights)
+  }
+  return n
+}
+
 // The schedule as CSV: one row per tree (existing and new) and per spot, in the project area or the whole site
 export function scheduleCsv(rows) {
   const q = (v) => (v == null ? '' : /[",\n]/.test(String(v)) ? `"${String(v).replaceAll('"', '""')}"` : v)
-  const head = 'tab,id,lon,lat,species_today,species_new,sidewalk_m,size_class,status,in_the_way,action,reason,reason_text,field_check'
+  const head = 'tab,id,lon,lat,species_today,species_new,sidewalk_m,size_class,status,in_the_way,action,decided_by,reason,reason_text,field_check'
   return [head, ...rows.map((r) => [r.tab, r.id, r.lon.toFixed(6), r.lat.toFixed(6), r.today, r.next, r.width?.toFixed?.(2), r.size, r.status,
-    r.inWay, r.action, r.reason, r.note, r.check].map(q).join(','))].join(String.fromCharCode(10))
+    r.inWay, r.action, r.action ? (r.auto ? 'tool' : 'you') : '', r.reason, r.note, r.check].map(q).join(','))].join(String.fromCharCode(10))
 }
 
 // ---- canopy cover against the tree master plan's 30% target ------------------------------------------------
