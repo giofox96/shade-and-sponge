@@ -83,7 +83,7 @@ Four kinds of uncertainty bear on the results.
 - **S1c and the back-test** were run before the last update of the crown pool and were not re-run.
 - **The whole-city run** uses the city's narrow palette of seven species; with the full palette the gain would likely be larger, as it is barri by barri.
 - **Mataró and Florence** give the new trees Barcelona's crowns. In Florence, all LAI values come from Barcelona.
-- **Underground services:** the free spots are an upper bound. We obtained real utility plans for one project area only; they cannot be shared or shown, so the public tool and the figures use a synthetic layer, and the tool is being extended so that a design team holding real plans can load them as a CAD file.
+- **Underground services:** the free spots are an upper bound. We obtained real utility plans for one project area only; they cannot be shared or shown, so the public tool and the figures use a synthetic layer, and a design team holding real plans can load them into the tool as a CAD file, which stays in its browser.
 
 **The parameters are sourced or declared.** Every parameter in the code is either cited or marked `ASSUMPTION` (Appendix A). The interception rate is calibrated on Freiburg field data [@anys2024], and its sensitivity is reported in Chapter 6.
 
