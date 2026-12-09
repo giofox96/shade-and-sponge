@@ -28,7 +28,9 @@ SUBTITLE = ("A computational method for choosing street-tree replacements "
 AUTHOR = "Giovanni Carlo Volpe  |  MaCAD 2025 - 2026"
 # Web app palette (web/src styles)
 SWATCHES = {"SS Green": "#3F663E", "SS Blue": "#283F66", "SS Terracotta": "#8A3E22",
-            "SS Cream": "#F2F0EA", "SS Ink": "#2A2622"}
+            "SS Cream": "#F2F0EA", "SS Ink": "#2A2622", "SS Grey": "#A8A293", "SS Ochre": "#8C6A24"}
+# scenario colour code of the talk decks (scripts/make_talk_decks.py): S0 ink, S1a grey, S1b blue, S1c ochre
+SCENARIO_FILL = {"S0": "SS Ink", "S1a": "SS Grey", "S1b": "SS Blue", "S1c": "SS Ochre", "S1-2004": "SS Ink"}
 MARGINS = {"top": 62, "bottom": 78, "inside": 78, "outside": 62}  # book: wider inside margin for the binding
 COLS, GUTTER = 1, 0  # one column (Giovanni 8 Dec): tables and figures at full text width
 # Template object ids (IAAC A4 template): cover/back background frames and grey masks,
@@ -135,7 +137,7 @@ def figures(story, md, inp, out):
             continue
         w, h = Image.open(img).size  # full text width, but never taller than FIG_MAX_H (a tall map must fit a page)
         L += [j("file.place", path=str(img.resolve()), embed=True, spread=0, x=-700, y=0, width=min(COL_W, FIG_MAX_H * w / h)),
-              j("anchored.insert", ids=["$last.id"], story=story, pos=pos, position="aboveLine", align="left",
+              j("anchored.insert", ids=["$last.id"], story=story, pos=pos, position="aboveLine", align="center",  # centred (Giovanni 9 Dec)
                 spaceAfter=4)]
     if L:
         run(L, inp, out)
@@ -222,10 +224,16 @@ def main(template, docx, out_dir, md=None):
         thin = {"weight": 0.4, "color": "SS Ink", "tint": 0.35}  # thin, light rules (Giovanni 8 Dec)
         L += [j("table.setCell", rows=[0, len(t["rows"]) - 1], cols=[0, len(t["columns"]) - 1], stroke={**thin, "edges": "all"}),
               j("table.options", border=thin, spaceBefore=2, spaceAfter=10, headerRows=1, repeatHeader=True)]
+    # scenario codes marked in table cells by build.sh: drop the marks, colour the code
+    L += [j("find.change", find=f"⟪{k}⟫", change=k, scope="document", attrs={"fill": c})
+          for k, c in SCENARIO_FILL.items()]
     # front matter: contents on pages 2-3, list of tables and figures on pages 4-7 (1-based)
     L += [j("toc.generate", styles=["H1", "H2"], title="Contents", page=2, createBookmarks=True),
           j("toc.generate", entries=[{"style": "Table Caption", "level": 1}, {"style": "Figure Caption", "level": 1}],
             title="List of tables and figures", page=4, replace=False),
+          # tighter entries, so the contents fit pages 2-3 above the page number (Giovanni 9 Dec)
+          j("style.paragraph.edit", name="TOC Level 1", para={"spaceBefore": 4, "spaceAfter": 1}),
+          j("style.paragraph.edit", name="TOC Level 2", para={"spaceBefore": 1, "spaceAfter": 1}),
           j("story.get", story=story), "document.inspect {}"]
     res = run(L, a, b)
     print("overset after columns:", res[-2].get("oversetChars"))
@@ -237,12 +245,12 @@ def main(template, docx, out_dir, md=None):
         fr = next(it for it in sp["items"] if it.get("story") not in (None, story)
                   and it["bounds"][0] < left["bounds"][2])
         bx = fr["bounds"]  # lists use a taller frame than the body
-        L.append(j("transform.resize", ids=[fr["id"]], **{"from": bx, "to": [bx[0], 40, bx[2], 805]}))
+        L.append(j("transform.resize", ids=[fr["id"]], **{"from": bx, "to": [bx[0], 40, bx[2], BOTTOM]}))
         last = fr["id"]
         for s, pg in [(sp, right)] + [(m, q) for m in more for q in m["pages"]]:
             x0 = pg["bounds"][0] + MARGINS["outside" if pg["side"] == "left" else "inside"]
             x1 = pg["bounds"][2] - MARGINS["inside" if pg["side"] == "left" else "outside"]
-            L.append(j("text.thread", **{"from": last}, spread=s["index"], rect=[x0, 40, x1, 805]))
+            L.append(j("text.thread", **{"from": last}, spread=s["index"], rect=[x0, 40, x1, BOTTOM]))
             last = "$last.to"
     run(L, b, a)
     final = out_dir / "thesis_layout.designcraft"
@@ -307,7 +315,7 @@ def table_info(md):
             cells = [[re.sub(r"\]\{[^}]*\}|[*\[]|-?@\w+", lambda m: "x" * 24 if "@" in m.group() else "", c).strip()
                       for c in r.strip().strip("|").split("|")]  # a citation renders as ~24 characters
                      for r in rows if not re.fullmatch(r"\|[-|: ]+\|", r)]
-            w = [min(max([0.6 * len(cells[0][k])] + [len(r[k]) for r in cells[1:] if k < len(r)]), 45) + 6
+            w = [min(max([0.6 * len(cells[0][k])] + [len(r[k]) for r in cells[1:] if k < len(r)]), 45) + 3
                  for k in range(len(cells[0]))]  # headers wrap more readily than values
             body = [r for r in rows if not re.fullmatch(r"\|[-|: ]+\|", r)]
             marks = [(ri, ci, "SS Green" if "Better" in c else "SS Terracotta")

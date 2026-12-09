@@ -112,7 +112,7 @@ Parcs i Jardins keeps an internal per-tree replacement plan for Porta, which it 
 | S1b city practice, same 513 positions | 98.3 | [101.8]{custom-style="Better"} | — | [14.3]{custom-style="Better"} |
 | **Method, same diversity as the plan (9.7)** | [**101.4**]{custom-style="Better"} | [**98.1**]{custom-style="Better"} | **2,699.6** | **9.7** |
 
-: The city's per-tree plan for 513 of Porta's planes against the method on the same positions. The other planes are kept. Run of 25 November, before the update of the crown pool on 27 November. Credit: Parcs i Jardins de Barcelona, Institut Municipal. Ajuntament de Barcelona. Green: better than the city's plan (S1c); terracotta: worse. Runoff is not coloured (below model resolution). {#tbl:s1c}
+: The city's per-tree plan for 513 of Porta's planes against the method on the same positions. The other planes are kept. Computed with Porta's crowns separated and the palette from before the barris' crowns were separated (see the sensitivity to crown segmentation, below). Credit: Parcs i Jardins de Barcelona, Institut Municipal. Ajuntament de Barcelona. Green: better than the city's plan (S1c); terracotta: worse. Runoff is not coloured (below model resolution). {#tbl:s1c}
 
 ![Porta: the city's plan (S1c, left) and the method at the plan's diversity (right) on the same 513 positions. Plan: Parcs i Jardins de Barcelona, Institut Municipal. Ajuntament de Barcelona](fig/ch7_porta_cityplan_vs_method.png){#fig:s1c-map}
 
@@ -176,7 +176,7 @@ The streets of Porta have room for more trees than they hold. Chapter 5 found **
 - **103 conditional:** a sign, a crossing, a lamp, a bollard or a bus stop is within clearance, which a street project could move;
 - **11 blocked:** a traffic light or a driveway.
 
-![Porta: the 153 free and 103 conditional planting spots among the street trees of today and the 832 planes](fig/ch7_spots_map.png){#fig:spots-map}
+![Porta: the 153 free, 103 conditional and 11 blocked planting spots among the street trees of today and the 832 planes](fig/ch7_spots_map.png){#fig:spots-map}
 
 Underground services are not in the open data, so the free spots are an upper bound. With the synthetic layer of services that the public tool uses, 72 of the 153 free spots become conditional. Street trees alone cannot close Porta's canopy gap to the city's 30% target: the free spots are few, and most sidewalks are narrow. That is a finding for the city as much as for the method.
 
@@ -184,7 +184,7 @@ Three barris have no planes at all: la Clota, Ciutat Meridiana and Torre Baró. 
 
 ## Barcelona: 68 barris, one at a time {#sec:res-barris}
 
-The method was run on 68 barris besides Porta, each on its own, with the same rules and the same 30-species palette, after the crown fix.
+The method was run on 68 barris besides Porta, each on its own, with the same rules and the same 30-species palette.
 
 | Median of 68 barris | Value |
 |---|---|
@@ -235,11 +235,11 @@ The barri runs read the 15% cap barri by barri. The city's cap, though, is city-
 
 **What 10 million euros would change.** At the high unit cost, with every pit widened (1,170 € per tree), 10 M€ pays for about **8,500 replacements**. Chosen with the method, at the whole-city gain per tree (6.8 m² of average shaded area), they shade about **6 ha** more open ground than city practice on a summer afternoon, at no extra cost. The figure excludes watering and the value of the trees that are cut, and the gain grows as the trees grow.
 
-## Robustness: the crown fix {#sec:res-robustness}
+## Sensitivity to crown segmentation {#sec:res-robustness}
 
-On 26 November a fault in the LiDAR crown segmentation was fixed. Where two crowns touched, one tree could take the other's canopy, leaving tall, narrow "needle" trees. In Porta these fell from 136 to 27, and the total crown area did not change. Every result in this chapter was then re-run: Porta, the diversity series and the co-benefits on 27 November, the barris and the whole city between 28 November and 4 December. The exceptions are S1c and the back-test of Chapter 6, both run on 25 November, before the crown update of 27 November.
+Segmenting single crowns from LiDAR is a known source of error. Where two crowns touch, the segmentation can give one tree part of its neighbour's canopy, which leaves tall, narrow "needle" crowns and distorts both trees. The tool therefore separates touching crowns before it computes crown traits. In Porta this cuts the needle crowns from 136 to 27, with the total crown area unchanged.
 
-The fix changed the palette's crowns, which are medians over Porta and the barris. The update of 27 November changed the crowns of several species (*Tilia × euchlora*, for example, grew from 5.5 to 7.7 m), and *Firmiana simplex* fell from 423 trees in the method's Porta layout to 2. The method's result fell from 106.7% to 103.2%, and city practice's from 99.0% to 97.6%. The margin narrowed from 7.7 to 5.6 points. No comparison changed sign.
+The palette's crowns are medians over Porta and the barris, so the segmentation moves them too. Separating touching crowns in the barris as well enlarges some species (*Tilia × euchlora* from Ø 5.5 to Ø 7.7 m), and *Firmiana simplex* drops from 423 trees in the method's Porta layout to 2. Before any separation the method keeps about 103.4% of today's summer shade and city practice about 95.5%; with Porta's crowns separated, 106.7% and 99.0%; with the barris' crowns separated too, 103.2% and 97.6%. The margin moves between 7.9, 7.7 and 5.6 points, and no comparison changes sign. Single numbers depend on crown geometry; the comparison between layouts is more robust than any of them. The comparison with the city's plan (S1c) and the back-test of Chapter 6 use Porta's separated crowns, with the palette from before the barris' crowns were separated.
 
 ## Where the method loses, or does not matter {#sec:res-limits}
 

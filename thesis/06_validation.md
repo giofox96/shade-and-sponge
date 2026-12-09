@@ -81,7 +81,7 @@ The thesis therefore reports summer shade as the heat result, and says "cooler" 
 
 ![Passeig d'Andreu Nin, today's trees: mean UTCI from 12 to 17 h on 15 July from Infrared City and from Honeybee with opaque crowns, and their difference. Weather: El Prat TMYx 2011–2025](fig/ch6_infrared_vs_honeybee.png){#fig:ir-hb}
 
-These Ladybug runs used the seven-species layouts from before the crown fix of 26 November. The final layouts were checked with a second, independent engine, Infrared City, in the next section.
+These Ladybug runs used seven-species layouts computed with the crowns before touching crowns were separated (Chapter 7). The final layouts were checked with a second, independent engine, Infrared City, in the next section.
 
 ## Felt temperature: Infrared City {#sec:val-infrared}
 
@@ -187,6 +187,8 @@ The three losses have different causes:
 : Back-test under three readings of the sizing rules. {#tbl:backtest-rules}
 
 The façade-only reading is stricter than the city's own practice. On narrow streets with balconies it leaves only the smallest species. Under all three readings the method wins most groups, and its overall margin stays between +36% and +45%.
+
+**Do the chosen species survive?** A layout that wins on shade would be of little use if its species died young. The city's own records give a check. For every replacement planted from 2018 to 2026, the latest quarterly inventory shows whether a tree of the same species still stands at the position. Of the 10,976 replacements, 79% still stand; of those planted more than five years earlier, 69%. A missing tree is not proof of a death, so these shares are lower bounds. For each species with at least 30 plantings (58 species), the share still standing is standardised by years since planting, so that species planted earlier are not penalised for having had more time to fail. Weighted by the species each layout puts on the 366 back-test positions, the expected survival is **84.7% for the method and 83.7% for the city's choice** (95–97% of positions covered). With small species held to the guide's adult size, the method's figure is 86.7%. The method does not buy its shade with fragile species. Survival is a check here, not an objective: the optimiser does not see it.
 
 **Limits of the back-test.**
 

@@ -21,6 +21,8 @@ Its results for Porta follow in Chapter 7, and its validation in Chapter 6.
 
 **The decision.** For each plane-tree position, the tool chooses which species is planted there. In Porta that means 832 positions, or fewer if the planes of Avinguda Meridiana are kept.
 
+![Porta: the 832 plane-tree positions (dark rings) among the other trees of the city's inventory. Source: Open Data BCN, street-tree inventory](fig/ch5_porta_planes.png){#fig:porta-planes}
+
 **The rules.** Every choice must satisfy the city's rules (Chapter 3):
 
 - the 15% species cap;
@@ -87,11 +89,11 @@ Equal trunk size is a fair comparison between species, not a forecast of how lar
 
 **Palettes.** Two palettes are available:
 
-- **Method palette (30 species):** the species of the city's 2011 street-tree catalogue, minus the four it marks "avoid". It contains all six species the city actually plants where planes are replaced. This is the palette used in the thesis results (decided 18 Nov).
+- **Method palette (30 species):** the species of the city's 2011 street-tree catalogue, minus the four it marks "avoid". It contains all six species the city actually plants where planes are replaced. This is the palette used in the thesis results.
 
 - **Narrow palette (7 species):** the replacements named in city or press sources (Celtis, Melia, *Pyrus calleryana*, Jacaranda, Tipuana and *Styphnolobium japonicum*), plus *Brachychiton populneus*, common in Porta's recent plantings but named in no source. It is kept as a sensitivity, and for the whole-city run of Chapter 7: across 66 barris, the narrow list gives a median of 1.3 points less summer shade than the 30-species palette in each barri's best summer layout (range −4.3 to +12.5).
 
-![The 30 species of the method palette, drawn from above at one scale: the median LiDAR crown at the method's equal trunk size, the values the optimiser uses; the dashed circle is the median plane crown, 8.7 m. Colour shows the leaf habit](fig/ch5_species_palette.png){#fig:palette}
+![The 30 species of the method palette, drawn from above at one scale: the median LiDAR crown at the method's equal trunk size, the values the optimiser uses; the dashed circle is the median plane crown, Ø 8.7 m. Colour shows the leaf habit](fig/ch5_species_palette.png){#fig:palette}
 
 ![The 30 palette species in elevation, at one scale, beside a 1.7 m person, with today's plane (*Platanus × hispanica*) on the left for comparison: median height, crown base and crown diameter at the method's equal trunk size, the values the optimiser uses. Colour: leaf habit (deciduous, semi-deciduous, evergreen), light to dark from small to large crown](fig/ch5_species_elevations.png){#fig:species-elev}
 
@@ -109,6 +111,8 @@ Equal trunk size is a fair comparison between species, not a forecast of how lar
 **Capture distance.** Runoff counts toward a hotspot only if its flow path reaches one within 100 m (`ASSUMPTION`; a test at 50–200 m is planned). This stands in for the sewer inlets that would take the water on the way. Without a limit, almost all open ground would drain to some hotspot (about 97%, a figure noted in the code but not saved as an output), and position would no longer matter.
 
 ![Porta: water flow paths routed over the LiDAR terrain (upstream area) and the flood hotspots of the Barcelona Resilience Atlas (hazard index ≥ 40), with the 832 planes. Sources: ICGC, LiDAR 2021; Barcelona Resilience Atlas](fig/ch5_porta_water.png){#fig:porta-water}
+
+![Why position matters for runoff: the same tree holds the same rain anywhere, but only upstream of a flood hotspot does that rain count against the hotspot's water. Illustration: Giovanni Carlo Volpe](fig/ch5_hill.png){#fig:hill}
 
 ## The heat proxy {#sec:method-heat}
 
@@ -173,6 +177,8 @@ millimetres of rain before the rest falls through. Each crown is a disc: of the 
 - All canopy outside today's street-tree discs is fixed background with a LAI of 2.3: 10.2 ha of park, square and private canopy, plus the parts of today's crowns that extend beyond their disc. Because that background stays in every layout, part of the planes' canopy is never removed, and the losses of a replacement are biased low.
 
 The rain left on each cell, P − S, then goes through the SCS curve number, with an initial abstraction of 0.2 times the SCS retention, *S*~CN~ = 25.4 × (1000/CN − 10) mm.
+
+![The canopy as a bucket, a worked example at full leaf: a *Celtis australis* replacement with its median LiDAR crown in the palette (Ø 8.1 m) and LAI (3.5) in the two-year, one-hour design storm. It holds about 320 of the 1,660 litres that fall on its crown. Illustration: Giovanni Carlo Volpe](fig/ch5_bucket.png){#fig:bucket}
 
 **Calibration.** The storage parameter s was calibrated on the open field data of Anys and Weiler [-@anys2024]: 16 urban lime and maple trees, April–September 2021, 51 events of at least 1 mm. The result is s = 1.75 mm per unit LAI, the pooled median (lime 1.85, maple 1.60). This effective value includes evaporation during events. For Barcelona's short, intense storms it may be lower, so the surface-storage value of 0.86 mm [@xiao2016] is the lower bound in the sensitivity runs. The same s is used for every species, so species differ in runoff only through crown size, LAI and leaf calendar.
 
@@ -239,6 +245,10 @@ The optimiser works in three steps.
 
 **2. Weighted sum.** The three potentials are normalised and combined with weights on a simplex grid in steps of 0.25. That gives 15 weight sets, from summer shade only to runoff only. For each set, the best assignment of one fitting species per position, with species counts under the cap, is a transportation problem. It is solved exactly as a linear program with HiGHS, through SciPy, and the solution is integral. The diversity floor adds a few integer variables.
 
+![The 15 weight sets on the simplex of summer shade, winter sun and runoff, in steps of 0.25; the large point is the balanced set (summer 0.5, winter 0.25, runoff 0.25)](fig/ch5_weight_triangle.png){#fig:weights}
+
+![How the exact solver works, with illustrative scores: each position scores each species, the city's rules become constraints, and HiGHS returns the best layout that obeys them together with a proof that no other scores higher. A greedy, position-by-position choice can break the cap or miss the best total. The time shown is the re-solve in the web application. Solver: HiGHS [@huangfu2018]](fig/ch5_highs.png){#fig:highs}
+
 **3. Re-scoring.** Every resulting layout is re-scored with the full raster models, overlaps included. The Pareto front is taken over all replacement layouts, the baselines included.
 
 A weighted sum can miss parts of a front that is not convex. NSGA-II is the fallback if the swept front leaves gaps (Chapter 7 reports whether it does).
@@ -292,7 +302,7 @@ Three functions sit behind both modes:
 - **Add trees:** a user can place new trees by hand. The browser scores every palette species at that point with a port of the Python formulas.
 - **Exact check:** browser results are estimates from summed potentials, calibrated on the saved layouts. Exact scores need a Python run.
 
-All 68 barris with plane trees that the method was run on can be opened from a map of the city. The neighbourhoods where no result exists are marked "not computed". A synthetic layer of underground services shows how that constraint works; the real utility plans, which are confidential, are never published.
+All 68 barris with plane trees that the method was run on can be opened from a map of the city. The neighbourhoods where no result exists are marked "not computed". **Underground services.** A tree pit cannot sit on a utility line, so the services under the sidewalk decide which free spots can take a tree. The real utility plans were obtained for one project area through the utilities' own request channel, under terms that do not allow them to be shared or shown. They stay out of the public tool and of this booklet. The public tool therefore uses a synthetic layer. Only aggregate statistics of the real networks were kept (for each network, the share of façade length with a line in front, how long a continuous run is, and whether it lies under the sidewalk or the road), and the synthetic lines are random draws from those distributions. It is not Porta's real network: it shows how the constraint acts, since a free spot whose pit would fall on a line becomes conditional [@parcsjardins2024plec, §2.2.6.2, p. 31]. A design team that has been granted the utility plans by the city's utility companies can load them into the tool, as a CAD file (DXF, in EPSG:25831) or as GeoJSON. The plans replace the synthetic layer, the conditional spots are recomputed, and the file stays in the user's browser: nothing is uploaded or published.
 
 ![The web application, guided mode: the opening question. https://giofox96.github.io/shade-and-sponge/](fig/ch5_tool_guided.png){#fig:tool-guided}
 

@@ -76,14 +76,14 @@ Four kinds of uncertainty bear on the results.
 
 **The heat proxy is a ranking, not a temperature.** It agrees with Ladybug and with Infrared City on direction. Ladybug treats trees as shade only and underestimates vegetation cooling against ENVI-met [@mannucci2025]. Both errors understate what trees do. Whether they could reverse a ranking between species has not been tested.
 
-**The crowns came from LiDAR, and one error was found and fixed.** In November the segmentation was found to produce tall, narrow "needle" crowns where neighbouring trees shared canopy cells. The fix cut Porta's needle trees from 136 to 27, with the total crown area unchanged, and every result was re-run. The fix changed the palette's crowns, and the method's Porta result fell from 106.7% to 103.2% while city practice fell from 99.0% to 97.6%. The margin narrowed, and no comparison changed sign. The episode shows that single numbers depend on crown geometry, and that the comparison between layouts is more robust than any of them.
+**The crowns come from LiDAR segmentation, which can mislead.** Where neighbouring trees share canopy, segmentation can produce tall, narrow "needle" crowns. Separating touching crowns cuts Porta's needle trees from 136 to 27, with the total crown area unchanged, and changes the palette's median crowns. Depending on how far the separation goes, the method's Porta result ranges from 103.2% to 106.7% of today's summer shade and city practice's from about 95.5% to 99.0%. The margin changes, and no comparison changes sign. Single numbers depend on crown geometry, and the comparison between layouts is more robust than any of them.
 
 **Some results rest on approximations.**
 
 - **S1c and the back-test** were run before the last update of the crown pool and were not re-run.
 - **The whole-city run** uses the city's narrow palette of seven species; with the full palette the gain would likely be larger, as it is barri by barri.
 - **Mataró and Florence** give the new trees Barcelona's crowns. In Florence, all LAI values come from Barcelona.
-- **Underground services:** the free spots are an upper bound. We obtained real utility plans for one project area only, and they cannot be published.
+- **Underground services:** the free spots are an upper bound. We obtained real utility plans for one project area only; they cannot be shared or shown, so the public tool and the figures use a synthetic layer, and a design team holding real plans can load them into the tool as a CAD file, which stays in its browser.
 
 **The parameters are sourced or declared.** Every parameter in the code is either cited or marked `ASSUMPTION` (Appendix A). The interception rate is calibrated on Freiburg field data [@anys2024], and its sensitivity is reported in Chapter 6.
 

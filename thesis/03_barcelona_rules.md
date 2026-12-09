@@ -52,7 +52,7 @@ In May 2026 the city announced that more than half of its planes, 56%, would be 
 
 The 2017 plan states that the rules of the 2011 guide on species selection and planting remain in force [@ajuntament2017arbres, §1.4.3]. The rule in force today is the technical specification of Parcs i Jardins for the design and reception of green spaces, revised in May 2024 [@parcsjardins2024plec, §5.3.6, p. 108], which Parcs i Jardins named as the official source for this rule (pers. comm., 7 December 2026). It keeps the guide's sidewalk classes and spacing. The Plec defines three tree size classes by adult crown and height [@parcsjardins2024plec, §5.3.6, p. 107] and links each street's sidewalk width to one of them [@parcsjardins2024plec, §5.3.6, p. 108] (@tbl:sidewalk-size, @fig:street-types).
 
-| Sidewalk width | Tree class | Adult crown / height | Spacing |
+| Sidewalk width | Tree class | Adult crown Ø / height | Spacing |
 |---|---|---|---|
 | < 2.5 m | avoid planting | — | — |
 | < 3.5 m (narrow) | small | < 4 m / < 6 m | 7 m |
@@ -135,14 +135,13 @@ The most recent statement of what replaces the planes is a target mix reported i
 
 The article does not say whether the 12% applies to each of the first two species or to both together, and the same ambiguity holds for the 5%. Reading it as "together" would leave Celtis near zero, because the planes alone are to reach 12%. "Each" is the plausible reading. Either way, Celtis must fall from 13.8% of street trees (in the city inventory snapshot used in this thesis), so it can absorb few replacements.
 
-The thesis compares its method against two possible versions of the city's own rule:
+The thesis compares its method with three baselines, each built from a different kind of city source:
 
-- **S1a:** the 2026 mix, placed at random within the 2011 sizing rule. The tool reads the figures as "each" and uses them as relative weights (12 : 7.25 : 5 : 5 : 5), which is an assumption.
-- **S1-2004:** the 2004/2005 Nou Barris table (called S1b until 6 Nov).
+- **S1b, city practice (the reference):** the species actually planted where planes were replaced in 2018–2026 (1,444 cases from the quarterly open inventory).
+- **S1a, the announced mix:** the 2026 mix, placed at random within the sizing rule. The tool reads the figures as "each" and uses them as relative weights (12 : 7.25 : 5 : 5 : 5), which is an assumption. Because the mix comes from the press, this baseline carries that uncertainty.
+- **S1c, the city's plan:** Parcs i Jardins' per-tree replacement list, which we obtained for Porta only (Chapter 7).
 
-**Update (6 Nov 2026):** the baseline is the city's **observed** replacement practice, S1b: the species actually planted where planes were replaced in 2018–2026 (1,444 cases from the quarterly open inventory). The 2026 press mix (S1a) is kept beside it. The 2004/2005 table (S1-2004) is cited to show that a documented rule exists, and is not run.
-
-Previous text (24 Oct): S1a is the baseline, decided on 24 October 2026. It is the current policy, while the table is older and no longer printed. S1-2004 is cited here as the documented older rule and is not run. If Parcs i Jardins publishes a current per-street list, that list replaces both. Because the 2026 mix comes from the press, the baseline carries that uncertainty, and the results in Chapter 7 state it.
+The 2004/2005 Nou Barris table (S1-2004) is cited to show that a documented rule exists, and is not run.
 
 ## The cap in the diversity literature {#sec:rules-diversity}
 
