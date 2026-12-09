@@ -156,14 +156,21 @@ for kind in ("top", "elev", "vsplane", "elevplane"):
             return [Rectangle((x0 + k * w / len(cs), y0), w / len(cs), hgt, color=c, alpha=0.85, lw=0, transform=trans)
                     for k, c in enumerate(cs)]
     hs = []
+    if kind == "vsplane":                                       # first in the legend, as a dashed circle (Giovanni 9 Dec)
+        hs.append(Patch(label=f"median plane crown, Ø {PL['crown_diam_m']:.1f} m"))
     for cols, lab in ((("#d9b871", "#b08a2e", "#7a5c14"), "deciduous"), (("#a3a35a",), "semi-deciduous"),
                       (("#9dbb8f", "#5e8f55", "#2f5230"), "evergreen")):
         h = Patch(label=lab); h.cols = cols; hs.append(h)
     hs.append(Patch(color="none", label="light to dark: median crown of all its trees, young ones included"))   # two sources, said in one line (Giovanni 1 Dec)
-    hmap = {h: Strip() for h in hs[:3]}
-    if kind == "vsplane":
-        hs.append(Line2D([], [], color=INK, lw=0.8, ls=(0, (3, 2)), label=f"median plane crown, Ø {PL['crown_diam_m']:.1f} m"))
-    a.legend(handles=hs, handler_map=hmap, loc="upper center", bbox_to_anchor=(0.5, -0.1),
+    class Ring(HandlerBase):
+        def create_artists(self, legend, h, x0, y0, w, hgt, fs, trans):
+            r = hgt * 0.75
+            return [Circle((x0 + w / 2, y0 + hgt / 2), r, fill=False, ec=INK, lw=0.8, ls=(0, (2, 1.5)), transform=trans)]
+    off = 1 if kind == "vsplane" else 0
+    hmap = {h: Strip() for h in hs[off:off + 3]}
+    if off:
+        hmap[hs[0]] = Ring()
+    a.legend(handles=hs, handler_map=hmap, loc="upper center", bbox_to_anchor=(0.5, -0.06 if off else -0.1),
              ncol=len(hs), frameon=False, fontsize=9, handlelength=2.4, columnspacing=1.6)
     fig.savefig(OUT / f"species30_{kind}.png", dpi=250, bbox_inches="tight", facecolor=BG)
     plt.close(fig)
@@ -332,7 +339,7 @@ sc = a.scatter(q.x, q.y, s=12 * q.n + 20, c=q.over / q.n, cmap=LinearSegmentedCo
                vmin=0, vmax=1, edgecolor=INK, linewidths=0.5, zorder=3)
 for lab, c in (("all within the rule", TREE), ("all larger than the sidewalk allows", HEAT)):
     a.scatter([], [], s=80, color=c, edgecolor=INK, linewidths=0.5, label=lab)
-a.legend(loc="upper center", bbox_to_anchor=(0.5, 0.02), ncol=2, frameon=False, fontsize=10)
+a.legend(loc="upper center", bbox_to_anchor=(0.5, -0.06 if off else -0.1), ncol=2, frameon=False, fontsize=10)
 a.set_aspect("equal"); a.set_axis_off()
 fig.savefig(OUT / "city_practice_rule.png", dpi=250, bbox_inches="tight", facecolor=BG)
 print("wrote city_practice_rule", int(bt.ok.sum()), int(bt.over.sum()), len(q), "groups")
