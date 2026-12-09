@@ -99,6 +99,11 @@ def t_timeline(s):
               "Parcs i Jardins de Barcelona, Institut Municipal. Ajuntament de Barcelona (2026).")
 
 
+# Co-benefits, Porta, method vs city practice (thesis/results_numbers.md §5, cobenefits_porta.csv): indicators, not objectives
+COBEN = [[("Co-benefits, indicators only: ", {"bold": True, "color": MUTED}),
+          ("carbon 56% of today's (city 45%); pollen 11–32% (city 8–43%)", {"color": MUTED})]]
+
+
 def porta_vs(s, key, title, sub):
     head(s, title, sub)
     vs(s, "S0", key)
@@ -109,6 +114,8 @@ def porta_vs(s, key, title, sub):
     c, m = PORTA[key], PORTA["method"]
     lab = {"S1a": "Announced mix", "S1b": "City practice"}[key]
     results_panel(s, [("sun", "Summer shade", c[0], m[0], HEAT), ("snowflake", "Winter shade", c[1], m[1], RAIN)], lab)
+    if key == "S1b":
+        text(s, M + 8.1, 5.45, W - 2 * M - 8.1, 0.7, COBEN, 12, MUTED)
     source(s, "ICGC, LiDAR 2021; Open Data BCN, arbrat viari; " + BCN)
 
 
@@ -134,6 +141,7 @@ def t_porta_both(s):
     dumbbell(s, x, 3.1, W - M - x, "sun", "513 planes, vs the city's plan", 98.2, 101.4, "City plan", side=True)
     text(s, x, 4.8, W - M - x, 0.8, [[("Runoff: ", {"bold": True, "color": RAIN}), ("the same. ", {}),
          ("Winter: ", {"bold": True, "color": RAIN}), ("more sun with the method.", {})]], 15, INK)
+    text(s, x, 5.45, W - M - x, 0.7, COBEN, 12, MUTED)
     source(s, "ICGC, LiDAR 2021; Open Data BCN, arbrat viari; Parcs i Jardins de Barcelona, Institut Municipal. Ajuntament de Barcelona (2026).")
 
 
