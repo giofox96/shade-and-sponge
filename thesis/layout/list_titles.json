@@ -65,5 +65,6 @@
  "fig:spots-map": "Porta: free, conditional and blocked planting spots",
  "fig:city-map": "Barcelona: summer shade gain over city practice per barri",
  "tbl:verdicts": "Verdicts on the sub-questions and hypotheses",
- "tbl:transfer": "Four degrees of transfer"
+ "tbl:transfer": "Four degrees of transfer",
+ "tbl:rules": "The placement rules and how the tool applies them"
 }

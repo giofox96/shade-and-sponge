@@ -209,24 +209,91 @@ Species without a calendar keep full leaf (`ASSUMPTION`). These are some kept tr
 
 ## Rules as constraints {#sec:method-rules}
 
-**Species cap.** No species may exceed 15% of Porta's 2,825 street trees, counting the trees that are kept. The plan sets the cap city-wide, as Parcs i Jardins confirmed (Chapter 3), so applying it within Porta is a local reading (`ASSUMPTION`). The whole-city run of Chapter 7 applies one cap to all of the city's planes instead. With additions, the cap is recomputed on the larger stock.
+The method only proposes what the city's own rules allow. This section takes the rules one at a time. For each, it gives what the source says, how the tool applies it, and where the tool departs from the source or fills a gap with its own reading (`ASSUMPTION`). The placement rules come from the Plec of Parcs i Jardins, revised in 2024 (Chapter 3). The Plec itself calls its distances indicative and leaves the final spacing to Parcs i Jardins [@parcsjardins2024plec, §5.3.6, p. 107]. The tool therefore treats them as the default a project starts from, not as a substitute for the technicians' review.
 
-**Sizing rule.** Each position gets a sidewalk class from the façade-to-kerb distance. That distance was measured on the city's 1:1000 base map, read from its WMS because the full download kept failing. From the nearest façade line, a ray runs through the tree to the first road line at least 4 m long, within 30 m; its façade-to-kerb length is the width. This measures 1,545 of Porta's 2,825 street trees; in a check of 20 of them the ray crossed the sidewalk as intended in 18, and overestimated it at the 2 street corners (`notes/sidewalk_width.md`).
+Two kinds of position are affected differently. A **replacement** reuses an existing pit, so its place in the street, its distance to lamps and signs and the services under it were settled when it was built: only the species rules (cap, size, façade) apply. An **addition** needs a new pit, so it must also pass the rules on spacing, street furniture and underground services. @tbl:rules sums the rules up.
 
-- **Exact rule:** a species may go only where its size class matches the sidewalk class of the Plec of 2024 [@parcsjardins2024plec, §5.3.6, p. 108]. The class of each species comes from the 2011 guide's species catalogue [@ajuntament2011gestio, pp. 49–56], since the Plec has no species list. This is the rule used in the thesis runs. A looser "at most" reading also allows smaller classes on wider sidewalks.
+| Rule | Source value | How the tool applies it | Applies to |
+|---|---|---|---|
+| Species cap | ≤ 15% of the street trees, city-wide | 15% of Porta's street trees, kept trees included | replacements, additions |
+| Sidewalk width and tree size | < 2.5 m none; 2.5–3.5 m small; 3.5–6 m medium; > 6 m large | exact match of species class and sidewalk class | replacements, additions |
+| Spacing | 7, 9, 13 m by class | same, also from every existing tree | additions |
+| Façades and balconies | crown ≥ 0.5 m from balconies | crown radius ≤ distance to the building, no margin | replacements, additions |
+| Lamp posts | ≥ 3, 4.5, 6.5 m by class | half the distance; conditional | additions |
+| Traffic lights | > 3 m | 3 m; blocked | additions |
+| Signs | > 3 m | 3 m; conditional | additions |
+| Driveways | > 1 m | 3 m from the mapped parking entrance; blocked | additions |
+| Crossings, bus stops, bollards | none written | 3 m, 8 m, 1 m; conditional | additions |
+| Tree pit | ≥ 1 × 1 m, ideally 1.5 × 1.5 m | 1 × 1 m pit, for the services check | additions |
+| Underground services | no pit over a service unless waterproofed and drained | pit on a line: conditional | additions |
+
+: The placement rules, their source value and how the tool applies them. Sources: tree master plan [@ajuntament2017arbres, §2.1, pp. 24–25] for the cap, Plec of 2024 [@parcsjardins2024plec, §5.3.6, pp. 107–108; §5.3.9, p. 116; §2.2.6.2, p. 31] for the rest. Values the sources do not give are `ASSUMPTION`s of this thesis. {#tbl:rules}
+
+### Species cap
+
+**Source.** The tree master plan caps every species at 15% of the trees in the urban fabric [@ajuntament2017arbres, §2.1, pp. 24–25], for resilience to pests, diseases and climate change and for biodiversity [@ajuntament2017arbres, §1.4.4, §2.1]. Parcs i Jardins confirmed that the cap is applied city-wide, not per barri (Chapter 3).
+
+**In the tool.** In Porta no species may exceed 15% of the barri's 2,825 street trees, counting the trees that are kept. Applying the cap within one barri is a local reading of the rule (`ASSUMPTION`), which lets a project be checked on its own. The whole-city run of Chapter 7 applies one city-wide cap to all of the city's planes instead. When trees are added, the cap is recomputed on the larger stock.
+
+### Sidewalk width and tree size
+
+**Source.** The Plec sorts trees into three size classes by adult crown and height: small (crown under 4 m, height under 6 m), medium (4–6 m, 6–15 m) and large (over 6 m, over 15 m) [@parcsjardins2024plec, §5.3.6, p. 107]. It sorts streets by sidewalk width: narrow (2.5–3.5 m) takes small trees, medium (3.5–6 m) medium trees and wide (over 6 m) large trees [@parcsjardins2024plec, §5.3.6, p. 108]. The 2011 guide advises against planting on sidewalks under 2.5 m [@ajuntament2011gestio, pp. 22–23].
+
+**In the tool.** Each position gets a sidewalk class from its façade-to-kerb distance, measured on the city's 1:1000 base map, read from its WMS because the full download kept failing. From the nearest façade line, a ray runs through the tree to the first road line at least 4 m long, within 30 m; its length is the sidewalk width. This measures 1,545 of Porta's 2,825 street trees. In a check of 20 of them the ray crossed the sidewalk as intended in 18 and overestimated it at the 2 street corners (`notes/sidewalk_width.md`). Each species takes its class from the 2011 guide's catalogue [@ajuntament2011gestio, pp. 49–56], since the Plec has no species list.
+
+- **Exact rule:** a species may go only where its class matches the sidewalk class. This is the rule of every run in the thesis. The code also offers a looser "at most" reading, which allows smaller trees on wider sidewalks; it is not used in the results. The back-test of Chapter 6 compares other readings of the sizing rules.
 - **Unmeasured positions:** medians, boulevards and plaza edges have no façade-bounded sidewalk, so they are not filtered (`ASSUMPTION`).
-- **Species without a class:** species that the 2011 guide does not classify are not size-filtered (`ASSUMPTION`).
+- **Species without a class:** species that the 2011 guide does not list are not size-filtered (`ASSUMPTION`).
+- **When nothing fits:** where no species fits a position, including the replacement positions on sidewalks under 2.5 m, the smallest-crowned species is assigned. The position stays planted, which departs from the rule (`ASSUMPTION`): the tree is already there, and the tool does not remove trees.
 
-**Façade clearance.** A species fits a position only if its crown radius does not exceed the distance to the nearest building (`ASSUMPTION`: no extra margin). A building is a footprint of the city's 1:1000 map or a LiDAR building point more than 3 m above ground.
+### Spacing
 
-**When nothing fits.** Where no species fits a position, including sidewalks under 2.5 m, below the Plec's narrowest class, where the 2011 guide advises against planting, the smallest-crowned species is assigned. The position stays planted, which departs from the rule (`ASSUMPTION`).
+**Source.** Trees on narrow, medium and wide sidewalks stand at least 7, 9 and 13 m apart; the Plec recommends 8, 10 and 15 m [@parcsjardins2024plec, §5.3.6, pp. 108–109].
 
-**Optional rules.**
+**In the tool.** Replacements keep today's spacing. Candidate spots for additions are laid out along the kerb at the minimum spacing of their class, measured from every existing street tree as well as from each other. The spot sits 0.7 m in from the kerb, the median kerb-to-trunk distance of Porta's measured trees, on sidewalks of at least 2.5 m and within 15 m of a street centreline (`ASSUMPTION`: half a carriageway plus the pit offset). This gives 267 candidate spots in Porta.
+
+### Façades and balconies
+
+**Source.** No adult crown may come within 0.5 m of a balcony or overhang [@parcsjardins2024plec, §5.3.6, p. 108], and no pit may touch a façade without waterproofing [@parcsjardins2024plec, §2.2.6.2, p. 31].
+
+**In the tool.** A species fits a position only if its median crown radius does not exceed the distance from the trunk to the nearest building. A building is a footprint of the city's 1:1000 map or a LiDAR building point more than 3 m above ground. Balconies are not in the data, so the 0.5 m margin is not added (`ASSUMPTION`); the code takes a margin as a parameter for sensitivity tests.
+
+### Street furniture and traffic
+
+These rules apply only to added trees. Each of the 267 candidate spots takes the strictest class among the objects within its clearance. Every object of the city's inventories is counted; for OpenStreetMap objects only the first one found is recorded, so a few spots may have a further obstacle that is not counted. Objects come from the city's open inventories (traffic lights, sign supports, bollards; lamps from the 1:1000 base map) and from OpenStreetMap (crossings, driveways, bus stops). The classes reflect who would have to act:
+
+- **free (153):** nothing within clearance;
+- **conditional (103):** a sign support, a crossing, a lamp, a bollard or a bus stop, which a street project can move (a lamp at a cost);
+- **blocked (11):** a traffic light (from the city's inventory or OpenStreetMap) or a driveway, which would mean changing the traffic or private property.
+
+**Lamp posts.** The Plec asks for at least 3, 4.5 and 6.5 m between a small, medium or large tree and a lamp [@parcsjardins2024plec, §5.3.6, p. 108]. Of Porta's existing street trees with a sidewalk class, 51% stand closer to a lamp than that, so the city's own streets do not follow the distance to the letter. The tool applies half of it (`ASSUMPTION`, decided for this thesis). Applied in full, the lamp distance alone would remove most of the spots that street furniture removes.
+
+**Traffic lights and signs.** The Plec asks for more than 3 m [@parcsjardins2024plec, §5.3.6, p. 108]. The tool applies 3 m to ground-standing traffic-light columns, which block a spot, and to sign supports, which make it conditional.
+
+**Driveways.** The Plec asks for more than 1 m [@parcsjardins2024plec, §5.3.6, p. 108]. The only driveways in the data are the parking entrances mapped in OpenStreetMap, each as one point without its width, so the tool applies 3 m from the point: 1 m plus half of a driveway about 4 m wide (`ASSUMPTION`). Driveways not mapped there are missed.
+
+**Crossings, bus stops and bollards.** The Plec gives no distance for these. The tool applies 3 m from a pedestrian crossing, the same as for signs, since crossings carry signs and need clear sight lines; 8 m from a bus stop, which keeps about 16 m of kerb free for the shelter and the bus doors; and 1 m from a bollard, about one pit (all three `ASSUMPTION`).
+
+### Tree pit
+
+**Source.** A pit is at least 1 × 1 m and, wherever possible, 1.5 × 1.5 m. Where 1 × 1 m does not fit, the open soil must still be at least 1 m², with no side under 0.8 m and a length at most three times the width; above 4 m² it becomes a planting bed [@parcsjardins2024plec, §5.3.9, p. 116] (@fig:tree-pit).
+
+**In the tool.** Replacements reuse their pit. For an added tree the tool assumes a new 1 × 1 m pit. It is used in the check against underground services, where it is drawn as a disc of 0.5 m radius around the spot, the circle inscribed in the minimum pit (`ASSUMPTION`: the pit's orientation is not known).
+
+### Underground services
+
+**Source.** No pit may sit over an existing buried service unless the project provides waterproofing and drainage [@parcsjardins2024plec, §2.2.6.2, p. 31]. The Plec gives no distance between a pit and a service.
+
+**In the tool.** A spot whose pit would touch a service line becomes conditional: the project can still plant there, but only with that extra work. The real utility plans cannot be shared or shown, so the public tool applies the rule to a synthetic layer, and a design team that holds the real plans can load them instead (@sec:method-frontends). Without the real plans, the free spots remain an upper bound.
+
+### Optional rules
 
 - **Diversity floor:** a minimum effective number of species, exp(Shannon H), among the replanted positions. It is linearised with a conservative piecewise-linear bound.
 - **Kept avenue:** the planes of Avinguda Meridiana can be kept and removed from the decision set, since the city keeps planes on large avenues.
 
-**Indicators, not constraints.** Two indicators are reported for every layout:
+### Indicators, not constraints
+
+Two indicators are reported for every layout:
 
 - **Genus and family check:** the largest genus and family shares, against Santamour's 20% and 30% (Chapter 3).
 - **Canopy cover:** crown discs plus the fixed background. It is a relative measure, comparable between layouts only, and it reads 23.3% today against 20.1% from the LiDAR canopy model.
@@ -273,11 +340,7 @@ The scenarios are combined with three planting options:
 - **A:** additions in free planting spots, with the planes kept;
 - **R+A:** both.
 
-For A and R+A, city practice is run with 5 seeds and the optimised layout with one weight set (summer 0.5, winter 0.25, runoff 0.25), not the full sweep. The free spots come from the same base map. Pits are placed 0.7 m in from the kerb, on sidewalks of at least 2.5 m, within 15 m of a street centreline (`ASSUMPTION`), and spaced 7, 9 or 13 m by size class [@parcsjardins2024plec, §5.3.6, p. 108]. This gives 267 candidate spots in Porta. Each is then classed by the street furniture mapped in OpenStreetMap within its clearance: 3 m from traffic signals [@parcsjardins2024plec, §5.3.6, p. 108], 3 m from crossings and parking entrances and 8 m from bus stops (all three `ASSUMPTION`). Every object within clearance counts, not only the first:
-
-- **free (153):** nothing in the way;
-- **conditional (103):** sign supports, crossings, lamps, bollards or a bus stop, which a street rebuild can move (lamps at a cost);
-- **blocked (11):** traffic lights or driveways, which would mean changing traffic or private property.
+For A and R+A, city practice is run with 5 seeds and the optimised layout with one weight set (summer 0.5, winter 0.25, runoff 0.25), not the full sweep. The candidate spots and their classes come from the placement rules of @sec:method-rules: 153 free, 103 conditional and 11 blocked of 267.
 
 The A and R+A scenarios use the free spots by default; the conditional ones are added on request and flagged in the results. All spots are still an upper bound, because underground services and private ground-floor enclosures are not in the data.
 
