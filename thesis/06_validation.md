@@ -81,7 +81,7 @@ The thesis therefore reports summer shade as the heat result, and says "cooler" 
 
 ![Passeig d'Andreu Nin, today's trees: mean UTCI from 12 to 17 h on 15 July from Infrared City and from Honeybee with opaque crowns, and their difference. Weather: El Prat TMYx 2011–2025](fig/ch6_infrared_vs_honeybee.png){#fig:ir-hb}
 
-These Ladybug runs used the seven-species layouts from before the crown fix of 26 November. The final layouts were checked with a second, independent engine, Infrared City, in the next section.
+These Ladybug runs used seven-species layouts computed with the crowns before touching crowns were separated (Chapter 7). The final layouts were checked with a second, independent engine, Infrared City, in the next section.
 
 ## Felt temperature: Infrared City {#sec:val-infrared}
 

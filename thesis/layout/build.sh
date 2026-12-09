@@ -4,6 +4,13 @@
 set -euo pipefail
 TPL=$1; OUT=$2; B=${BUILD_DIR:-/tmp/thesis_build}; mkdir -p "$B"
 python thesis/layout/number_refs.py "$B/body.md" thesis/0*.md
+# scenario codes in table cells get the slides' colour code (Giovanni 9 Dec): mark them here, colour them in build_layout
+python - "$B/body.md" <<'P'
+import re, sys
+p = sys.argv[1]; code = re.compile(r"(?<![\w-])(S1-2004|S1[abc]|S0)(?![\w-])")
+lines = [code.sub("⟪\\1⟫", l) if l.startswith("|") else l for l in open(p, encoding="utf-8").read().split("\n")]
+open(p, "w", encoding="utf-8").write("\n".join(lines))
+P
 printf '\n\n# References {.unnumbered}\n\n::: {#refs}\n:::\n' >> "$B/body.md"
 pandoc "$B/body.md" --citeproc --bibliography thesis/references.bib --csl thesis/harvard-cite-them-right.csl \
   --resource-path=thesis -t docx -o "$B/body.docx"

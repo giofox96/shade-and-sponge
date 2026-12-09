@@ -114,7 +114,7 @@ The plane is the first case, and the validated one. The logic covers any tree a 
 
 Two earlier formulations were dropped:
 
-- a third hypothesis, that the runoff benefit shrinks as the storm grows, withdrawn on 19 October: in the interception model every crown is full at every design storm, so the claim is true by construction, an identity rather than a hypothesis;
+- a third hypothesis, that the runoff benefit shrinks as the storm grows, withdrawn: in the interception model every crown is full at every design storm, so the claim is true by construction, an identity rather than a hypothesis;
 - the wording "jointly reduce heat stress and runoff", replaced by "retain" and then by "improve, or at least do no harm". At equal trunk size the plane has one of the largest crowns in the palette, so almost every replacement loses some shade against today, and "reduce" would be misleading.
 
 <!-- H1 wording: notes/topic_decision.md §11.4 (amended 26 Nov, Giovanni: "no more winter shade than today"; final-deck

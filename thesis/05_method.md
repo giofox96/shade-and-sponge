@@ -89,7 +89,7 @@ Equal trunk size is a fair comparison between species, not a forecast of how lar
 
 **Palettes.** Two palettes are available:
 
-- **Method palette (30 species):** the species of the city's 2011 street-tree catalogue, minus the four it marks "avoid". It contains all six species the city actually plants where planes are replaced. This is the palette used in the thesis results (decided 18 Nov).
+- **Method palette (30 species):** the species of the city's 2011 street-tree catalogue, minus the four it marks "avoid". It contains all six species the city actually plants where planes are replaced. This is the palette used in the thesis results.
 
 - **Narrow palette (7 species):** the replacements named in city or press sources (Celtis, Melia, *Pyrus calleryana*, Jacaranda, Tipuana and *Styphnolobium japonicum*), plus *Brachychiton populneus*, common in Porta's recent plantings but named in no source. It is kept as a sensitivity, and for the whole-city run of Chapter 7: across 66 barris, the narrow list gives a median of 1.3 points less summer shade than the 30-species palette in each barri's best summer layout (range −4.3 to +12.5).
 
@@ -302,7 +302,7 @@ Three functions sit behind both modes:
 - **Add trees:** a user can place new trees by hand. The browser scores every palette species at that point with a port of the Python formulas.
 - **Exact check:** browser results are estimates from summed potentials, calibrated on the saved layouts. Exact scores need a Python run.
 
-All 68 barris with plane trees that the method was run on can be opened from a map of the city. The neighbourhoods where no result exists are marked "not computed". A synthetic layer of underground services shows how that constraint works; the real utility plans, which are confidential, are never published.
+All 68 barris with plane trees that the method was run on can be opened from a map of the city. The neighbourhoods where no result exists are marked "not computed". **Underground services.** A tree pit cannot sit on a utility line, so the services under the sidewalk decide which free spots can take a tree. The real utility plans were obtained for one project area through the utilities' own request channel, under terms that do not allow them to be shared or shown. They stay out of the public tool and of this booklet. The public tool therefore uses a synthetic layer. Only aggregate statistics of the real networks were kept (for each network, the share of façade length with a line in front, how long a continuous run is, and whether it lies under the sidewalk or the road), and the synthetic lines are random draws from those distributions. It is not Porta's real network: it shows how the constraint acts, since a free spot whose pit would fall on a line becomes conditional [@parcsjardins2024plec, §2.2.6.2, p. 31]. The tool is being extended so that a design team that has been granted the utility plans by the city's utility companies can load them as a CAD (DXF) file in place of the synthetic layer.
 
 ![The web application, guided mode: the opening question. https://giofox96.github.io/shade-and-sponge/](fig/ch5_tool_guided.png){#fig:tool-guided}
 
