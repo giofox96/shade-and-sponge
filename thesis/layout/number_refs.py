@@ -13,7 +13,7 @@ from pathlib import Path
 
 TBL = re.compile(r"^: (.*?)[ \t]*\{#tbl:([\w-]+)\}[ \t]*$", re.M)
 FIG = re.compile(r"!\[(.*?)\]\(([^)]*)\)\{#fig:([\w-]+)\}")
-REF = re.compile(r"@(tbl|fig):([\w-]+)")
+REF = re.compile(r"@(tbl|fig|sec):([\w-]+)")
 
 
 def main(out, files):
@@ -34,6 +34,9 @@ def main(out, files):
                 if lv > 1:
                     n[lv - 1] += 1
                     n[lv:] = [0] * (3 - lv)
+                k = re.search(r"\{#sec:([\w-]+)\}", m.group(2))
+                if k:
+                    labels[("sec", k.group(1))] = ".".join(map(str, n[:lv]))
                 return f"{m.group(1)} {'.'.join(map(str, n[:lv]))}  {m.group(2)}"
             s = re.sub(r"^(#{1,3}) (?!.*\{\.unnumbered\})(.*)$", num, s, flags=re.M)
         texts.append(re.sub(r"\s*\{#sec:[\w-]+\}", "", s).strip())
@@ -41,7 +44,7 @@ def main(out, files):
     missing = sorted({m.group(0) for m in REF.finditer(out_text) if (m.group(1), m.group(2)) not in labels})
     if missing:
         sys.exit(f"unknown labels: {missing}")
-    name = {"tbl": "Table", "fig": "Figure"}
+    name = {"tbl": "Table", "fig": "Figure", "sec": "Section"}
     out_text = REF.sub(lambda m: f"{name[m.group(1)]} {labels[(m.group(1), m.group(2))]}", out_text)
     Path(out).write_text(out_text, encoding="utf-8")
     # short titles for the list of tables and figures (Giovanni 9 Dec): OUT_list.json, "Figure 3.1." -> short title
