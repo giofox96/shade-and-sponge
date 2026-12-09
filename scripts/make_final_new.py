@@ -709,16 +709,19 @@ def utci_site(s, g, title, sub, n, w_m, h_m, vals, delta, note):
     Run on the OMEN, infrared_backtest.py (60 tokens for both); mean UTCI 12-17 h CEST, 15 July, cells within 4 m of the
     positions; maps make_infrared_projects.py."""
     head(s, title, sub)
-    tall = h_m > w_m
+    sq = ROOT / f"slides/final/fig/infrared_{g}_diff_sq.png"       # square map, wider context (Giovanni 9 Dec)
+    if sq.exists():
+        w_m = h_m = 230                                              # = SQ_M in make_infrared_projects.py
+    tall = h_m >= w_m
     mw, mh = (5.4 * w_m / h_m, 5.4) if tall else (7.4, 7.4 * h_m / w_m)
-    R.picture(s, ROOT / f"slides/final/fig/infrared_{g}_diff.png", M, 1.4, mw, crop_top=0)
+    R.picture(s, sq if sq.exists() else ROOT / f"slides/final/fig/infrared_{g}_diff.png", M, 1.4, mw, crop_top=0)
     sc = mw / w_m
     lx, ly = (M + mw + 0.4, 5.6) if tall else (M, 1.55 + mh)        # legend: beside a tall map, under a wide one
     R.picture(s, ROOT / "slides/final/fig/infrared_diff_legend.png", lx, ly, 2.6, crop_top=0)
     bar = s.shapes.add_connector(1, Inches(lx + 2.9), Inches(ly + 0.2), Inches(lx + 2.9 + 20 * sc), Inches(ly + 0.2))
     bar.line.color.rgb, bar.line.width = rgb(INK), Pt(2.5)
     text(s, lx + 2.9, ly + 0.25, 1.2, 0.3, "20 m", 11, MUTED)
-    text(s, lx + 2.9 + 20 * sc + 0.9, ly + 0.05, 2.2, 0.3, "○ replaced position", 11, MUTED)
+    text(s, lx + 2.9 + 20 * sc + 0.9, ly + 0.05, 2.2, 0.6, ["○ replaced position"] + (["- - area computed"] if sq.exists() else []), 11, MUTED)
     x = M + mw + 0.6 if tall else M + mw + 0.5
     text(s, x, 1.5, W - M - x, 1.2, [[(delta, {"bold": True, "color": TREE, "size": 44})],
                                      f"felt temperature, method vs city practice, near the {n} positions"], 15, INK)
