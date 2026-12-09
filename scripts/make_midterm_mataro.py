@@ -105,8 +105,8 @@ def streets():
     ax.set_xlim(lo0, lo1)
     ax.set_ylim(la0, la1)
     ax.set_aspect(111.32 / KX)
-    x0, y0 = lo0 + 0.003, la0 + 0.002
-    ax.plot([x0, x0 + 1 / KX], [y0, y0], color=INK, lw=2.5)
+    x0, y0 = lo1 - 0.004 - 1 / KX, la1 - 0.005                        # top right, as the Florence map (Giovanni 9 Dec)
+    ax.plot([x0, x0 + 1 / KX], [y0, y0], color=INK, lw=1.5)
     ax.text(x0 + 0.5 / KX, y0 + 0.0008, "1 km", ha="center", fontsize=11)
     fig.savefig(OUT / "mataro_streets.png", facecolor=BG)
     plt.close(fig)
