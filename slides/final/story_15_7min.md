@@ -20,6 +20,9 @@ And that choice matters. Here are trees with the same trunk size, from the city'
 ### 4. The gap (0:45)
 Barcelona has a tree master plan, and it is a good one. It says how much of each species the city may have: no species above 15%, for pests, climate and diversity. Its public text does not say which species goes where, and gives no numbers for heat or rainwater. So the team that drafts a street project, and the Parcs i Jardins technicians who review it, have rules and experience, but no tool that puts a number on each option.
 
+### 4b. The rules on one street (0:20)
+These are the rules every new tree has to follow, from the Parcs i Jardins specification of 2024: the sidewalk width sets the tree size and the spacing, and every tree keeps clear of traffic lights and signs.
+
 ### 5. Question and hypotheses (1:00)
 So my question is: when a street project must replace trees, can a method choose the species and positions, inside the city's own rules, so that the street gets cooler and holds more rain, or at least does not get worse, than what the city does today?
 Two hypotheses. One: the method is never worse than the city's practice, and better on summer shade. Two: the best species for heat and the best species for rain are different ones, so the method has to trade one against the other.

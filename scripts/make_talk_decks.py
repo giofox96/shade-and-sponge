@@ -99,6 +99,11 @@ def t_timeline(s):
               "Parcs i Jardins de Barcelona, Institut Municipal. Ajuntament de Barcelona (2026).")
 
 
+# Co-benefits, Porta, method vs city practice (thesis/results_numbers.md §5, cobenefits_porta.csv): indicators, not objectives
+COBEN = [[("Co-benefits, indicators only: ", {"bold": True, "color": MUTED}),
+          ("carbon 56% of today's (city 45%); pollen 11–32% (city 8–43%)", {"color": MUTED})]]
+
+
 def porta_vs(s, key, title, sub):
     head(s, title, sub)
     vs(s, "S0", key)
@@ -109,6 +114,8 @@ def porta_vs(s, key, title, sub):
     c, m = PORTA[key], PORTA["method"]
     lab = {"S1a": "Announced mix", "S1b": "City practice"}[key]
     results_panel(s, [("sun", "Summer shade", c[0], m[0], HEAT), ("snowflake", "Winter shade", c[1], m[1], RAIN)], lab)
+    if key == "S1b":
+        text(s, M + 8.1, 5.45, W - 2 * M - 8.1, 0.7, COBEN, 12, MUTED)
     source(s, "ICGC, LiDAR 2021; Open Data BCN, arbrat viari; " + BCN)
 
 
@@ -134,7 +141,15 @@ def t_porta_both(s):
     dumbbell(s, x, 3.1, W - M - x, "sun", "513 planes, vs the city's plan", 98.2, 101.4, "City plan", side=True)
     text(s, x, 4.8, W - M - x, 0.8, [[("Runoff: ", {"bold": True, "color": RAIN}), ("the same. ", {}),
          ("Winter: ", {"bold": True, "color": RAIN}), ("more sun with the method.", {})]], 15, INK)
+    text(s, x, 5.45, W - M - x, 0.7, COBEN, 12, MUTED)
     source(s, "ICGC, LiDAR 2021; Open Data BCN, arbrat viari; Parcs i Jardins de Barcelona, Institut Municipal. Ajuntament de Barcelona (2026).")
+
+
+def t_rules(s):
+    """Placeholder visual of the street-tree rules after 'What is fixed' (Giovanni 9 Dec: he will say how to draw it)."""
+    head(s, "The rules on one street", "Sidewalk width sets the tree size and spacing; every tree keeps clear of street furniture")
+    pic_h(s, "rules_sketch", M, 1.4, 5.3, W - 2 * M)
+    source(s, "Parcs i Jardins de Barcelona, Plec d'espais verds (rev. 2024), §5.3.6.")
 
 
 def t_demo(s):
@@ -214,7 +229,7 @@ def with_vs(fn, *keys):
 N = {k + 1: fn for k, (fn, _) in enumerate(F.SLIDES)}       # NEW N<k> of the full deck
 TITLE, GAP, METHOD = MT.SLIDES[0], MT.SLIDES[5], MT.SLIDES[6]  # OLD M1, M6, M7
 QUESTION = lambda s: F.n_question(s, sq=False)                 # sub-questions stay in the thesis (Giovanni 8 Dec)
-ORDER15 = [TITLE, t_hook, N[15], N[16], GAP, QUESTION, METHOD, N[23], t_measure, t_timeline, t_fix1, t_fix2, t_fix3,
+ORDER15 = [TITLE, t_hook, N[15], N[16], GAP, t_rules, QUESTION, METHOD, N[23], t_measure, t_timeline, t_fix1, t_fix2, t_fix3,
            with_vs(N[29], "S0", "S1b", "S1c"), with_vs(N[6], "S1b"), with_vs(N[35], "S1b"), t_demo,
            with_vs(N[30], "S1b"), t_transfer, N[13], N[14], with_vs(N[11], "S1b"), t_thanks]
 ORDER7 = [TITLE, t_hook, N[15], QUESTION, METHOD, t_timeline, t_porta_both, t_demo, t_everywhere, N[13], with_vs(N[11], "S1b"),
