@@ -4,7 +4,7 @@
 // points at what to do on each step the first time (coach.js; "?" replays it). Every action calls the expert panel's code.
 import { computed, ref, watch, h, onBeforeUnmount, onMounted } from 'vue'
 import { download, downloadAll } from '../exporter.js'
-import { state, ui, startDrawing, finishArea, cancelDrawing, setAreaAll, fillAreaSpots, fillableSpots, spotClass, areaCover,
+import { state, ui, startDrawing, finishArea, cancelDrawing, loadAreaFile, setAreaAll, fillAreaSpots, fillableSpots, spotClass, areaCover,
   layoutEff, configJson, savedProject, loadConfig, costs, projectCost, runArea, setAddMode, AREA } from '../store.js'
 import { startCoach, coach, stop as stopCoach, tips, setTips } from '../coach.js'
 import { summary, scopeIsArea } from '../speciesview.js'
@@ -100,6 +100,18 @@ async function openSaved(ev) { // a project .json saved earlier (user 27 Nov)
     go(state.area ? 6 : 1)
   } catch (e) {
     openMsg.value = `Could not open ${f.name}: ${e.message}`
+  }
+}
+const areaFile = ref(null)
+async function openArea(ev) { // only the area of a saved project or a GeoJSON polygon (user 9 Dec, demo video)
+  const f = ev.target.files?.[0]
+  ev.target.value = ''
+  if (!f) return
+  try {
+    if (state.drawing) cancelDrawing()
+    await loadAreaFile(JSON.parse(await f.text()))
+  } catch (e) {
+    state.addMsg = `Could not load an area from ${f.name}: ${e.message}`
   }
 }
 async function resume() {
@@ -218,12 +230,16 @@ const COSTS = [['tree', 'per new tree', 'New pit on a free spot, planting includ
         <p class="say">Where are you working?</p>
         <BarriPicker class="barri" />
         <div class="row">
-          <button v-if="!state.drawing" class="big primary draw" @click="startDrawing"><Icon name="edit" />{{ A ? 'Redraw the area' : 'Draw the area' }}</button>
+          <template v-if="!state.drawing">
+            <button class="big primary draw" @click="startDrawing"><Icon name="edit" />{{ A ? 'Redraw the area' : 'Draw the area' }}</button>
+            <button class="big ghost" title="Load the area from a saved project (.json) or a GeoJSON polygon" @click="areaFile.click()"><Icon name="layers" />Load area</button>
+          </template>
           <template v-else>
             <button class="big primary" :disabled="state.draft.length < 3" @click="finishArea">Finish ({{ state.draft.length }} corners)</button>
             <button class="big ghost" @click="cancelDrawing">Cancel</button>
           </template>
         </div>
+        <input ref="areaFile" type="file" accept=".json,.geojson,application/json,application/geo+json" hidden @change="openArea" />
         <p v-if="state.drawing" class="hint">Click on the map around your street, corner by corner. Close it with <b>Finish</b>, a right-click or Enter.</p>
         <p v-if="state.addMsg" class="hint accent">{{ state.addMsg }}</p>
         <p v-if="A?.metrics" class="pop good">Got it: {{ A.inPlanes.length + A.keptIdx.length }} street trees in your area.</p>

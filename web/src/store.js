@@ -554,6 +554,17 @@ export async function finishArea() {
   await applyArea(state.draft)
 }
 
+// Load only the area from a file (user 9 Dec, demo video): a saved project (.json, its area), a GeoJSON polygon or a bare
+// list of [lon, lat] corners. The schedule, added trees and rules on screen are left as they are; the map frames the area.
+export async function loadAreaFile(cfg) {
+  const g = cfg?.type === 'FeatureCollection' ? cfg.features?.[0]?.geometry : cfg?.type === 'Feature' ? cfg.geometry : cfg
+  const poly = cfg?.area?.poly ?? (g?.type === 'Polygon' ? g.coordinates[0] : Array.isArray(cfg) ? cfg : null)
+  if (!Array.isArray(poly) || poly.length < 3) throw new Error('no area in this file')
+  if (cfg.site && cfg.site !== state.site) await switchSite(cfg.site, false)
+  const ring = poly.length > 3 && poly[0][0] === poly.at(-1)[0] && poly[0][1] === poly.at(-1)[1] ? poly.slice(0, -1) : poly
+  await applyArea(ring.map(([lon, lat]) => [lon, lat]), { all: !!cfg.area?.all, none: !!cfg.area?.none })
+}
+
 // Set the project area to a polygon (drawn, or edited: keep its "replace all" choice and priorities)
 async function applyArea(poly, keep = {}) {
   const p = state.trees.positions
