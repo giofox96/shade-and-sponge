@@ -103,13 +103,13 @@ def s5(s):
         ico(s, ic, c, x + 0.3, y + 0.55, 0.7)
         text(s, x + 1.2, y, 2.0, 1.8, b, 26, c, True, anchor=MSO_ANCHOR.MIDDLE)
     text(s, M + 5.3, 5.65, 6.8, 0.8, [[("FREE: ", {"bold": True}), ("four actions per tree; never remove without replacing.", {})]], 16, INK)
-    source(s, "Ajuntament de Barcelona, Pla director de l'arbrat 2017–2037; Parcs i Jardins, street-tree guide (2011).")
+    source(s, "Ajuntament de Barcelona, Pla director de l'arbrat 2017–2037; Parcs i Jardins, Plec d'espais verds (rev. 2024).")
 
 
 def s6(s):
     head(s, "Method", "Screen every tree and spot, choose within the rules, compare")
     picture(s, ROOT / "slides/rm_final/fig/method_flow.png", M + 0.15, 1.5, W - 2 * M - 0.3, crop_top=0)
-    source(s, "Open Data BCN, arbrat viari; ICGC, LiDAR 2021; Parcs i Jardins, street-tree guide (2011); Huangfu & Hall 2018 (HiGHS); "
+    source(s, "Open Data BCN, arbrat viari; ICGC, LiDAR 2021; Parcs i Jardins, Plec d'espais verds (rev. 2024); Huangfu & Hall 2018 (HiGHS); "
            "Ladybug Tools; Infrared City.")
 
 
@@ -129,7 +129,7 @@ def s7(s):
     box(s, M, 4.8, W - 2 * M, 1.5, tint(HEAT, 0.10))
     text(s, M + 0.5, 4.8, W - 2 * M - 1.0, 1.5, [[("1 in 5 ", {"bold": True, "color": HEAT, "size": 40}),
          ("new city plantings is larger than its sidewalk allows", {"size": 20})]], 18, INK, anchor=MSO_ANCHOR.MIDDLE)
-    source(s, "Huangfu & Hall 2018 (HiGHS); Open Data BCN, arbrat viari 2018–2026; Parcs i Jardins, street-tree guide (2011).")
+    source(s, "Huangfu & Hall 2018 (HiGHS); Open Data BCN, arbrat viari 2018–2026; Parcs i Jardins, Plec d'espais verds (rev. 2024).")
 
 
 def s8(s):
