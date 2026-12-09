@@ -601,6 +601,21 @@ def n_utci(s):
     head(s, "Felt temperature: Porta", "UTCI with Infrared City, mean 12–17 h on 15 July, near the 832 planes")
     fig = ROOT / "slides/final/fig/infrared_utci_porta_grid.png"   # maps on top, method minus each below (Giovanni 9 Dec)
     from PIL import Image
+    if not fig.exists():                                            # until the OMEN renders it: the four maps, numbers below
+        fig = ROOT / "slides/final/fig/infrared_utci_porta_plan.png"
+        iw, ih = Image.open(fig).size
+        w = W - 2 * M
+        h = w * ih / iw
+        R.picture(s, fig, M, 1.25, w, crop_top=0)
+        y = 1.25 + h + 0.1
+        for k, (big, small) in enumerate((("−0.12 °C", "method vs city practice"),
+                                          ("−0.24 °C", "method vs the city's own plan, at its 513 positions"))):
+            text(s, M + k * 5.0, y, 5.0 + k * 2.2, 0.55, [[(big, {"bold": True, "color": TREE, "size": 24}), ("  " + small, {})]], 14, INK,
+                 anchor=MSO_ANCHOR.MIDDLE)
+        text(s, M, y + 0.6, W - 2 * M, 0.4, "Below the 0.8 °C gap between two UTCI models: same direction as shade, size not proven.", 14, MUTED)
+        source(s, "Infrared City; Mannucci et al. 2025 (Ladybug vs ENVI-met); ICGC, LiDAR 2021; Open Data BCN, arbrat viari; "
+                  "city plan: Parcs i Jardins de Barcelona, Institut Municipal. Ajuntament de Barcelona.")
+        return
     iw, ih = Image.open(fig).size
     h = 5.05
     w = h * iw / ih
@@ -704,7 +719,7 @@ def utci_site(s, g, title, sub, n, w_m, h_m, vals, delta, note):
     x = M + mw + 0.6 if tall else M + mw + 0.5
     text(s, x, 1.5, W - M - x, 1.2, [[(delta, {"bold": True, "color": TREE, "size": 44})],
                                      f"felt temperature, method vs city practice, near the {n} positions"], 15, INK)
-    for k, (lab, v, c) in enumerate(zip(("Removed trees", "City practice", "Method"), vals, (MUTED, RAIN, TREE))):
+    for k, (lab, v, c) in enumerate(zip(("Before the works", "City practice", "Method"), vals, (MUTED, RAIN, TREE))):
         text(s, x, 3.0 + k * 0.45, W - M - x, 0.4, [[(f"{lab}  ", {}), (f"{v:.1f} °C", {"bold": True, "color": c})]], 15, INK)
     text(s, x, 4.5, W - M - x, 1.0, note, 13, MUTED)
     source(s, "Infrared City (UTCI, 15 July 12–17 h, mean within 4 m); Mannucci et al. 2025; Mapa base topogràfic 1:1000; "
