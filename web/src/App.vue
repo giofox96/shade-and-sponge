@@ -2,7 +2,7 @@
 import { onMounted, watch, ref } from 'vue'
 import { download } from './exporter.js'
 import { state, load, scenario, label, layoutEff, runLive, runArea, setAddMode, addedCsv, startDrawing, finishArea,
-  cancelDrawing, clearArea, fillableSpots, spotClass, startEditArea, finishEditArea, cancelEditArea, setAreaAll, fillAreaSpots, panels, ui, MIN_SPACING_M, BALANCED, LIVE, AREA } from './store.js'
+  cancelDrawing, clearArea, configJson, fillableSpots, spotClass, startEditArea, finishEditArea, cancelEditArea, setAreaAll, fillAreaSpots, panels, ui, MIN_SPACING_M, BALANCED, LIVE, AREA } from './store.js'
 import MapView from './components/MapView.vue'
 import PriorityTriangle from './components/PriorityTriangle.vue'
 import TradeoffChart from './components/TradeoffChart.vue'
@@ -41,11 +41,19 @@ async function exportAs(fmt) {
   }
   exporting.value = false
 }
+function saveCfg() {
+  const a = Object.assign(document.createElement('a'), { download: `shade_sponge_${state.site}_config.json`,
+    href: URL.createObjectURL(new Blob([configJson()], { type: 'application/json' })) })
+  a.click()
+  URL.revokeObjectURL(a.href)
+}
 function clearAdded() {
   state.added = []
   state.selected = null
   state.addedVersion++
 }
+
+watch(() => state.area, (A) => { if (!A && state.view === 'report') state.view = 'map' }) // the report needs an area
 
 // Constraints changed: re-optimise live with the weights on screen (live or a precomputed optimised layout)
 watch(
@@ -79,24 +87,12 @@ watch(
 
     <aside v-show="panels.leftOpen && ui.mode === 'expert'" class="left">
       <template v-if="ui.mode === 'expert'">
-      <details class="group" open>
-        <summary>Neighbourhood <span class="muted">{{ state.barri }}</span></summary>
-        <section><BarriPicker /></section>
-      </details>
-      <section>
-        <h3>1. Scenario</h3>
-        <div class="btns">
-          <button :class="{ on: state.scenarioId === 'S0_current' }" @click="state.scenarioId = 'S0_current'">Today</button>
-          <button :class="{ on: state.scenarioId === 'S1b_obs_0' }" @click="state.scenarioId = 'S1b_obs_0'">City practice</button>
-          <button :class="{ on: state.scenarioId.startsWith('S4') || state.scenarioId === LIVE }" @click="state.scenarioId = BALANCED">Optimised</button>
-          <button v-if="state.area" :class="{ on: state.scenarioId === AREA }" @click="state.scenarioId = AREA">Project area</button>
-          <button class="ghost" :class="{ on: state.scenarioId === 'S1_random_0' }" title="A random palette under the same rules: what optimisation adds over chance"
-                  @click="state.scenarioId = 'S1_random_0'">Random</button>
-        </div>
-      </section>
-
-      <section>
-        <h3>2. Project area <span class="muted">{{ state.area ? `${state.area.all ? state.area.idx.length + state.area.keptIdx.length + ' trees' : state.area.idx.length + ' planes'}` : 'whole site' }}</span></h3>
+      <!-- the guided flow's steps, all open at once (user 10 Dec): Where, Today, Replace, Add, Priorities (right), Result (right), Compare, Report and save -->
+      <section class="step">
+        <h3><i>1</i>Where <span class="muted">{{ state.barri }}</span></h3>
+        <p class="lead">The neighbourhood, then the street you are redesigning.</p>
+        <details class="sub-group" open><summary>Neighbourhood</summary><BarriPicker /></details>
+        <p class="sub">Project area <span class="muted">{{ state.area ? `${state.area.all ? state.area.idx.length + state.area.keptIdx.length + ' trees' : state.area.idx.length + ' planes'}` : 'whole site' }}</span></p>
         <div class="btns">
           <button v-if="!state.drawing && !state.editing" @click="startDrawing">{{ state.area ? 'Redraw' : 'Draw an area' }}</button>
           <button v-if="state.area && !state.drawing" class="ico" :class="{ on: state.editing }" :aria-pressed="state.editing"
@@ -107,23 +103,6 @@ watch(
           <button v-if="state.drawing" @click="cancelDrawing">Cancel</button>
           <button v-if="state.area && !state.drawing && !state.editing" @click="clearArea">Whole site</button>
         </div>
-        <template v-if="state.area && !state.drawing && !state.editing">
-          <div class="btns">
-            <button class="ico" :class="{ on: state.area.all }" :aria-pressed="state.area.all" :disabled="!state.area.idx.length"
-                    :title="`Replace all ${state.area.idx.length + state.area.keptIdx.length} trees, not only the ${state.area.idx.length} planes`"
-                    @click="setAreaAll(!state.area.all)">
-              <Icon name="swap" />Replace all {{ state.area.idx.length + state.area.keptIdx.length }}</button>
-            <button class="ico" :disabled="!fillableSpots().length" title="Plant a tree on every free spot inside the area"
-                    @click="fillAreaSpots"><Icon name="fill" />Fill {{ fillableSpots().length }} spots</button>
-          </div>
-          <label v-if="state.area.spotIdx.some((s) => spotClass(s) === 'conditional')" class="check small"
-                 title="Conditional spots (amber dot) need a sign, crossing, lamp, bollard or bus stop moved: check on site">
-            <input type="checkbox" v-model="state.useConditional" />
-            Include {{ state.area.spotIdx.filter((s) => spotClass(s) === 'conditional').length }} conditional spots</label>
-          <p class="small muted">{{ state.area.all ? 'All the street trees inside are replaced.' : `Only the ${state.area.idx.length} planes are replaced.` }}</p>
-          <p v-if="state.area.all" class="small accent">New trees are scored at the selected size, today's at theirs: replacing young or healthy
-            trees looks like a gain that takes years to arrive.</p>
-        </template>
         <details class="how"><summary>How it works</summary>
           <p class="small muted">Trees are replaced where a dead tree, a project or a street rebuild opens the ground. Draw that place: only the
             trees inside are replaced and compared, today's trees stay everywhere else. Free spots are sidewalks of at least 2.5 m with room
@@ -132,8 +111,45 @@ watch(
         </details>
       </section>
 
-      <section>
-        <h3>3. Add trees <span class="muted">{{ state.added.length ? `${state.added.length} added` : '' }}</span></h3>
+      <section class="step">
+        <h3><i>2</i>Today</h3>
+        <p class="lead">What grows there now: the starting point of every comparison.</p>
+        <div class="btns">
+          <button :class="{ on: state.scenarioId === 'S0_current' }" @click="state.scenarioId = 'S0_current'">Show today's trees</button>
+          <button :class="{ on: state.showSchedule }" :aria-pressed="state.showSchedule" @click="state.showSchedule = !state.showSchedule">Tree table</button>
+        </div>
+      </section>
+
+      <section class="step">
+        <h3><i>3</i>Replace</h3>
+        <p class="lead">Which trees change. Mark single trees Keep, Move or Replace in the tree table.</p>
+        <template v-if="state.area && !state.drawing && !state.editing">
+          <div class="btns">
+            <button class="ico" :class="{ on: state.area.all }" :aria-pressed="state.area.all" :disabled="!state.area.idx.length"
+                    :title="`Replace all ${state.area.idx.length + state.area.keptIdx.length} trees, not only the ${state.area.idx.length} planes`"
+                    @click="setAreaAll(!state.area.all)">
+              <Icon name="swap" />Replace all {{ state.area.idx.length + state.area.keptIdx.length }}</button>
+          </div>
+          <p class="small muted">{{ state.area.all ? 'All the street trees inside are replaced.' : `Only the ${state.area.idx.length} planes are replaced.` }}</p>
+          <p v-if="state.area.all" class="small accent">New trees are scored at the selected size, today's at theirs: replacing young or healthy
+            trees looks like a gain that takes years to arrive.</p>
+        </template>
+        <p v-else class="small muted">Draw a project area first (step 1): only the planes inside it are replaced.</p>
+      </section>
+
+      <section class="step">
+        <h3><i>4</i>Add <span class="muted">{{ state.added.length ? `${state.added.length} added` : '' }}</span></h3>
+        <p class="lead">New trees on the free spots, or anywhere you click.</p>
+        <template v-if="state.area && !state.drawing && !state.editing">
+          <div class="btns">
+            <button class="ico" :disabled="!fillableSpots().length" title="Plant a tree on every free spot inside the area"
+                    @click="fillAreaSpots"><Icon name="fill" />Fill {{ fillableSpots().length }} spots</button>
+          </div>
+          <label v-if="state.area.spotIdx.some((s) => spotClass(s) === 'conditional')" class="check small"
+                 title="Conditional spots (amber dot) need a sign, crossing, lamp, bollard or bus stop moved: check on site">
+            <input type="checkbox" v-model="state.useConditional" />
+            Include {{ state.area.spotIdx.filter((s) => spotClass(s) === 'conditional').length }} conditional spots</label>
+        </template>
         <div class="btns">
           <button class="ico" :class="{ on: state.addMode }" :aria-pressed="state.addMode" :disabled="state.drawing || state.editing"
                   :title="state.area ? 'Click inside the project area to add trees' : 'Click on the map to add trees'"
@@ -147,8 +163,38 @@ watch(
         <p v-if="state.addMsg" class="small accent">{{ state.addMsg }}</p>
       </section>
 
-      <section>
-        <h3>4. Export <span class="muted">{{ state.area ? 'project area' : 'whole site' }}</span></h3>
+      <section class="step">
+        <h3><i>5</i>Priorities <span class="muted">result on the right (5, 6)</span></h3>
+        <p class="lead">What matters most: summer shade, winter sun, less water to the flood spots. Pick on the triangle; the rules below bound every layout.</p>
+      </section>
+      <details class="group">
+        <summary>Rules and species <span class="muted">{{ Math.round(state.share * 100) }}% cap{{ state.minEff ? `, ≥ ${state.minEff.toFixed(1)} species` : '' }}{{ state.exclude.length ? ` - ${state.exclude.length} excluded` : '' }}</span></summary>
+        <RulesPanel />
+      </details>
+
+
+      <section class="step">
+        <h3><i>7</i>Compare</h3>
+        <p class="lead">Show another layout on the map, or put them side by side.</p>
+        <div class="btns">
+          <button :class="{ on: state.scenarioId === 'S0_current' }" @click="state.scenarioId = 'S0_current'">Today</button>
+          <button :class="{ on: state.scenarioId === 'S1b_obs_0' }" @click="state.scenarioId = 'S1b_obs_0'">City practice</button>
+          <button :class="{ on: state.scenarioId.startsWith('S4') || state.scenarioId === LIVE }" @click="state.scenarioId = BALANCED">Optimised</button>
+          <button v-if="state.area" :class="{ on: state.scenarioId === AREA }" @click="state.scenarioId = AREA">Project area</button>
+          <button class="ghost" :class="{ on: state.scenarioId === 'S1_random_0' }" title="A random palette under the same rules: what optimisation adds over chance"
+                  @click="state.scenarioId = 'S1_random_0'">Random</button>
+        </div>
+        <div class="btns"><button :class="{ on: state.view === 'compare' }" @click="state.view = state.view === 'compare' ? 'map' : 'compare'">Side by side</button></div>
+      </section>
+
+      <section class="step">
+        <h3><i>8</i>Report and save <span class="muted">{{ state.area ? 'project area' : 'whole site' }}</span></h3>
+        <p class="lead">A one-page report, the project file, and the layout for CAD or GIS.</p>
+        <div class="btns">
+          <button :disabled="!state.area" :title="state.area ? 'One-page report of the project area' : 'Draw a project area first'"
+                  :class="{ on: state.view === 'report' }" @click="state.view = state.view === 'report' ? 'map' : 'report'">Report</button>
+          <button @click="saveCfg">Save project</button>
+        </div>
         <div class="btns">
           <button :disabled="exporting" title="AutoCAD R12 DXF: crowns, labels, free spots, buildings extruded to their height"
                   @click="exportAs('dxf')">CAD (DXF)</button>
@@ -158,11 +204,6 @@ watch(
         <p class="small muted">The layout on screen, in EPSG:25831 metres: trees (existing, replacement, added), free spots, and buildings and
           sidewalk edges within 20 m.{{ exportMsg ? ' ' + exportMsg : '' }}</p>
       </section>
-
-      <details class="group">
-        <summary>Rules and species <span class="muted">{{ Math.round(state.share * 100) }}% cap{{ state.minEff ? `, ≥ ${state.minEff.toFixed(1)} species` : '' }}{{ state.exclude.length ? ` - ${state.exclude.length} excluded` : '' }}</span></summary>
-        <RulesPanel />
-      </details>
 
       <details class="group">
         <summary>Data and sources</summary>
@@ -184,7 +225,7 @@ watch(
 
     <main>
       <div v-if="ui.mode === 'expert'" class="tabs seg" role="tablist" aria-label="View">
-        <button v-for="[v, l] in [['map', 'Map'], ['compare', 'Compare side by side'], ['species', 'Species']]" :key="v" role="tab"
+        <button v-for="[v, l] in [['map', 'Map'], ['compare', 'Compare side by side'], ['species', 'Species'], ...(state.area ? [['report', 'Report']] : [])]" :key="v" role="tab"
                 :aria-selected="state.view === v" :class="{ on: state.view === v }" @click="state.view = v">{{ l }}</button>
         <button :class="{ on: state.showSchedule }" :aria-pressed="state.showSchedule"
                 title="Tree schedule: every tree and free spot as a table linked to the map, with Action, Reason and Field check"
@@ -208,9 +249,9 @@ watch(
 
     <aside v-show="panels.rightOpen && ui.mode === 'expert'" class="right">
       <!-- priorities and the trade-off chart together: the triangle steers the optimiser, the chart shows where the result lands -->
-      <section>
-        <h3>Trade-off</h3>
-        <p class="sub">Priorities <span class="muted">- click to re-optimise</span></p>
+      <section class="step">
+        <h3><i>5</i>Priorities</h3>
+        <p class="sub">Click a point to re-optimise</p>
         <PriorityTriangle />
         <p v-if="state.busy" class="small accent">Optimising…</p>
         <p v-if="state.liveError" class="small danger">{{ state.liveError }}</p>
@@ -221,13 +262,13 @@ watch(
         <p class="sub">Summer shade vs winter shade</p>
         <TradeoffChart />
       </section>
-      <section><h3>Canopy cover</h3><CoverCounter /></section>
-      <section>
-        <h3>Results</h3>
+      <section class="step">
+        <h3><i>6</i>Result</h3>
         <p class="small muted scen">{{ label(scenario) }}</p>
         <KpiPanel />
+        <p class="sub">Canopy cover</p><CoverCounter />
       </section>
-      <section><h3>Co-benefits</h3><CobenefitsPanel /></section>
+      <section><h3>Co-benefits <span class="muted">indicators, not optimised</span></h3><CobenefitsPanel /></section>
       <section><h3>Selected tree</h3><TreeInspector /></section>
     </aside>
   </div>
