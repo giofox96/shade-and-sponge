@@ -645,8 +645,9 @@ def n_limits(s):
             ("chart-pie", "15% cap read locally", "the city applies it city-wide, maybe per district later; street trees only", MUTED)]
     for k, (ic, b, t, c) in enumerate(rows):
         x, y = M + (k % 2) * 6.2, 1.6 + (k // 2) * 1.6
-        ico(s, ic, c, x + 0.05, y + 0.1, 0.5)
-        text(s, x + 0.8, y, 5.2, 1.5, [[(b, {"bold": True, "color": c, "size": 17})], t], 14, INK)
+        box(s, x, y, 6.0, 1.45, tint(c, 0.10))                       # coloured tiles, as the results slide (Giovanni 9 Dec)
+        ico(s, ic, c, x + 0.25, y + 0.45, 0.55)
+        text(s, x + 1.05, y, 4.8, 1.45, [[(b, {"bold": True, "color": c, "size": 17})], t], 14, INK, anchor=MSO_ANCHOR.MIDDLE)
     source(s, "Anys & Weiler 2024; ICGC, LiDAR 2021; Ladybug Tools; Infrared City; " + BCN)
 
 
