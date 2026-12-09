@@ -280,8 +280,8 @@ def n_stakeholders(s):
     text(s, c3 + 0.85, 1.58, w3 - 1.0, 0.4, "Parcs i Jardins", 18, TREE, True)
     text(s, c3 + 0.85, 1.95, w3 - 1.0, 0.35, "Institut Municipal", 12, MUTED)
     text(s, c3 + 0.25, 2.45, w3 - 0.5, 1.2, ["reviews every project with trees", "orients the species choice", "maintains the street trees"], 13, INK)
-    text(s, c3 + 0.25, 3.6, w3 - 0.5, 1.4, [[("93", {"bold": True, "color": TREE, "size": 40}), ("  green technicians", {"bold": True, "color": TREE})],
-                                           "21 senior + 72 mid-level, of 919 staff;", "plus a call for 9 agricultural technicians (2017)"], 13, INK)
+    text(s, c3 + 0.25, 3.75, w3 - 0.5, 1.2, [[("93", {"bold": True, "color": TREE, "size": 44}), ("  green technicians", {"bold": True, "color": TREE})]],
+         13, INK, anchor=MSO_ANCHOR.MIDDLE)                   # one number only (Giovanni 9 Dec)
     box(s, c3, 5.3, w3, 0.9, tint(TREE, 0.22))
     text(s, c3 + 0.25, 5.3, w3 - 0.5, 0.9, "The agronomists are here. The tool does not replace them.", 14, INK, True,
          anchor=MSO_ANCHOR.MIDDLE)
@@ -296,8 +296,7 @@ def n_stakeholders(s):
     curve(s, c2 + w2, 2.45, c3, 2.45, "project to check", lx=c2 + w2 - 0.15, ly=2.5)
     curve(s, c2 + w2, 4.15, c3, 4.15, "same numbers", lx=c2 + w2 - 0.15, ly=4.2)
     curve(s, c2 + w2 / 2, 4.75, c2 + w2 / 2, 5.25, None, orient="v")
-    source(s, "Ajuntament de Barcelona, BOPB (2025); BIMSA, Pressupost 2018; Parcs i Jardins, institut page and staff list (30 Nov 2022), pers. comm. (7 Dec 2026); "
-              "Parcs i Jardins, call for agricultural technicians (2017).")
+    source(s, "Ajuntament de Barcelona, BOPB (2025); BIMSA, Pressupost 2018; Parcs i Jardins, institut page and staff list (30 Nov 2022), pers. comm. (7 Dec 2026).")
 
 
 def n_contribution(s):
@@ -618,10 +617,12 @@ def n_utci(s):
         return
     iw, ih = Image.open(fig).size
     h = 5.05
-    w = h * iw / ih
+    w = min(h * iw / ih, W - 2 * M)
+    h = w * ih / iw
     x0, y0 = (W - w) / 2, 1.35
     R.picture(s, fig, x0, y0, w, crop_top=0)
-    cx0, cy0, cx1, cy1 = 0.695, 0.01, 0.916, 0.408                 # empty bottom-right cell, infrared_grid_fig.draw()
+    from infrared_grid_fig import cell4
+    cx0, cy0, cx1, cy1 = cell4()                                    # empty bottom-right cell, infrared_grid_fig.draw()
     tx, ty, tw, th = x0 + w * cx0, y0 + h * (1 - cy1) + 0.1, w * (cx1 - cx0), h * (cy1 - cy0) - 0.1
     text(s, tx, ty, tw, th, [[("−0.12 °C", {"bold": True, "color": TREE, "size": 20})], [("method vs city practice", {})], [("", {"size": 5})],
                              [("−0.24 °C", {"bold": True, "color": TREE, "size": 20})], [("method vs the city's own plan, at its 513 positions", {})],

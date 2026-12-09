@@ -275,6 +275,24 @@ fig.legend(loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 0.06)
 fig.savefig(OUT / "porta_result_species.png", dpi=250, bbox_inches="tight", facecolor=BG)
 print("wrote porta_result_species", {lid: names[lid].value_counts().head(4).to_dict() for lid, _, _ in LAY})
 
+# 7b. today (the 832 planes as they stand) vs method, same colours, for the slide vs the announced mix (Giovanni 9 Dec)
+PLANE = "#4A4540"
+mtop = [sp for sp in names[LAY[1][0]].value_counts().index[:4]]           # only the legend's species get a colour
+fig, axs = plt.subplots(1, 2, figsize=(7.3, 4.9), facecolor=BG)
+for a, (cols, t, tc) in zip(axs, ((PLANE, "Today", INK),
+                                   ([CAT[sp] if sp in mtop else "#CFC9BC" for sp in names[LAY[1][0]]], "Method", TREE))):
+    bld.plot(ax=a, color="#E2DED5", linewidth=0)
+    a.scatter(kx, ky, s=1.5, color=GREY, linewidths=0)
+    a.scatter(px_, py_, s=7, c=cols, linewidths=0, zorder=4)
+    a.set_title(t, fontsize=14, weight="bold", color=tc, loc="left")
+    a.set_xlim(ext[0], ext[1]); a.set_ylim(ext[2], ext[3]); a.set_aspect("equal"); a.set_axis_off()
+for sp, c in [("Platanus x hispanica (today)", PLANE)] + [(sp, CAT[sp]) for sp in mtop] + [("other species", "#CFC9BC")]:
+    axs[0].scatter([], [], s=40, color=c, label=sp)
+fig.legend(loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 0.06), prop={"style": "italic", "size": 9})
+fig.savefig(OUT / "porta_today_method.png", dpi=250, bbox_inches="tight", facecolor=BG)
+plt.close(fig)
+print("wrote porta_today_method")
+
 # 8. diversity: all Porta street trees by species, today (planes as they stand) vs after the method's replacement
 kept_sp = pd.Series(TB["kept"]["species"])
 kx2, ky2 = tr.transform(TB["kept"]["lon"], TB["kept"]["lat"])
