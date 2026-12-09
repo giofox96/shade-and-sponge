@@ -50,6 +50,38 @@ The published data use the **thesis configuration** (since 26 Oct): the exact si
   All colours are CSS tokens in `src/style.css`. The map and the chart, which cannot read CSS, take theirs from `themeColors` in `store.js`.
 - **Dark mode:** **Auto | Light | Dark** in the header. Auto follows the system, and the choice is remembered. The basemap switches between OpenFreeMap Positron (light) and CARTO Dark Matter (dark), and buildings, sidewalks, tree outlines and the chart follow the theme.
 
+## Underground services: synthetic by default, your own plans on demand (9 Dec, issue #144)
+The public app opens with the **synthetic** layer above already loaded: the real plans (eWise / ACEFAT, BCASA) are
+confidential and cannot be shown or shared, so the thesis and the demo use a mock with the same layout rules. A designer
+who has the real plans for a project can load them instead, and the tool then checks the free spots against them.
+
+How to use it: open **Underground services** in the map's right-hand column, then **Load your plans**. The legend lists
+the file's layers with a tick box each; untick any layer that is not a service (text, frames, kerbs). **Back to synthetic**
+(or reloading the page) forgets the file.
+
+**Privacy.** The file is read in the browser (`src/utilities.js`). It is never uploaded, never sent to any server, never
+saved in the browser's autosave or in a project file, and never exported (CSV, report, IFC). It lives only until the page
+is reloaded.
+
+**What the file must be**
+- **DXF, ASCII** (what eWise and CAD programs export; save a DWG as DXF first). Read: `LWPOLYLINE`, `POLYLINE` with
+  `VERTEX`, and `LINE` in the `ENTITIES` section. Blocks, text, hatches, arcs and splines are ignored. Each DXF layer becomes
+  one network in the legend, named as in the file.
+- or **GeoJSON** with `LineString` / `MultiLineString` (polygon outlines are read as lines). The network name comes from a
+  `network`, `layer` or `name` property.
+- **Coordinates:** EPSG:25831 (ETRS89 / UTM 31N) in metres, the city's own system; GeoJSON may also be in lon/lat. Lines
+  more than 200 m outside the site are dropped; a file with none on the site is refused with a message (usually another CRS).
+- One file at a time: to combine networks (gas, water, telecom), put them in one DXF as separate layers, or load them in turn.
+
+**The rule.** As `scripts/utilities_conditional.py`: a free spot is **conditional** when its tree pit would sit on a line
+(PTEV 2024 §2.2.6.2 p. 31: no pits over existing buried services without designed waterproofing and drainage). The pit is
+the 1 x 1 m minimum (§5.3.9 p. 116), taken as a disc of radius 0.5 m around the spot (`PIT_R`, ASSUMPTION: the PTEV gives
+no distance). Conditional spots get an orange centre, say "buried service" in the schedule and the tooltips, and the
+project area is re-run, so "Fill spots" skips them unless conditional spots are allowed. Existing trees are not checked.
+
+Check (9 Dec): the synthetic layer written out as a 17,290-line DXF flags 116 of Porta's 267 spots in the browser, against
+121 for the same rule in Python with exact projection (the browser places the spots by the site grid's affine fit, within 0.17 m of the exact projection, so spots near the 0.5 m limit can flip).
+
 ## Species cards (29 Oct)
 The **Species** tab (next to Map and Compare) shows one botanical card per species of the palette on screen:
 - a **photo** from Wikimedia Commons, free licences only (CC0, public domain, CC BY, CC BY-SA), with author and licence on the photo. `scripts/fetch_species_photos.py` (run on the PC: Wikimedia is not reachable from the cloud) writes `public/species/<slug>.jpg` and `photos.json`; `FILE` in the script replaces a lead image that is not the whole tree (`--candidates` lists options);

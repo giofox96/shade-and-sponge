@@ -2,8 +2,20 @@
 // Icon column on the right edge of the map: one button per map layer, grouped in pills. A dot marks a layer that is on;
 // the tooltip gives name, state and action. "More" opens the month (leaf calendar) and building-opacity tools.
 import { ref } from 'vue'
-import { state, MONTHS, setGround3d, setUtilities, UTIL_NETS } from '../store.js'
+import { state, MONTHS, setGround3d, setUtilities, utilSynthetic, UTIL_NETS } from '../store.js'
+import { loadUtilityPlans, clearUtilityPlans, toggleLayer, PIT_R } from '../utilities.js'
 import Icon from './Icon.vue'
+
+// the designer's own underground-services plans (DXF / GeoJSON), read in this browser only (utilities.js)
+const planFile = ref(null)
+const planMsg = ref('')
+async function openPlans(ev) {
+  const f = ev.target.files?.[0]
+  ev.target.value = ''
+  if (!f) return
+  planMsg.value = 'Reading…'
+  try { await loadUtilityPlans(f); planMsg.value = '' } catch (e) { planMsg.value = `Could not read ${f.name}: ${e.message}` }
+}
 
 const more = ref(false)
 let lastOpacity = 1 // building opacity to restore when the layer is switched back on
@@ -40,12 +52,13 @@ const hint = (on) => (on ? 'Visible on map - click to hide' : 'Hidden - click to
         <span class="tt"><b>Free planting spots</b>{{ hint(state.showSpots) }}
           <em>Green discs = free spots, light to dark = small / medium / large tree; an amber centre = a field check first, orange = a buried service (SYNTHETIC lines in this public version), red = blocked.</em></span>
       </button>
-      <button v-if="state.meta.utilities" class="tb" :aria-pressed="state.showUtilities" aria-label="Underground services (synthetic)"
-              @click="setUtilities(!state.showUtilities)">
+      <button class="tb" :aria-pressed="state.showUtilities" aria-label="Underground services" @click="setUtilities(!state.showUtilities)">
         <Icon name="pipe" /><i v-if="state.showUtilities" class="dot"></i>
-        <span class="tt"><b>Underground services (SYNTHETIC)</b>{{ hint(state.showUtilities) }}
-          <em>Random lines drawn from how the real networks sit in Porta's streets (eWise plans, aggregates only): not the real
-            services. A free spot whose pit would sit on a line gets an orange centre.</em></span>
+        <span class="tt"><b>Underground services{{ utilSynthetic() ? ' (SYNTHETIC)' : state.utilPlan ? ': your plans' : '' }}</b>{{ hint(state.showUtilities) }}
+          <em v-if="state.utilPlan">{{ state.utilPlan.name }}, read in this browser only. A free spot whose pit would sit on a line gets an orange centre.</em>
+          <em v-else-if="state.meta.utilities">Random lines drawn from how the real networks sit in Porta's streets (eWise plans, aggregates only): not the real
+            services. A free spot whose pit would sit on a line gets an orange centre. Open it to load your own plans.</em>
+          <em v-else>Load the services plans the city's utilities gave you (DXF or GeoJSON).</em></span>
       </button>
       <button class="tb" :aria-pressed="state.buildingOpacity > 0" aria-label="Buildings" @click="toggleBuildings">
         <Icon name="building" /><i v-if="state.buildingOpacity > 0" class="dot"></i>
@@ -54,9 +67,26 @@ const hint = (on) => (on ? 'Visible on map - click to hide' : 'Hidden - click to
     </div>
     <!-- the legend of the services layer, while it is on (user 27 Nov) -->
     <div v-if="state.showUtilities" class="ulegend" role="note" aria-label="Underground services legend">
-      <b>Underground services <span class="syn">synthetic</span></b>
-      <span v-for="[k, l, c] in UTIL_NETS" :key="k"><i :style="{ background: `rgb(${c})` }"></i>{{ l }}</span>
-      <span class="thin"><i></i>thin line: service to a building</span>
+      <template v-if="state.utilPlan">
+        <b>Underground services <span class="syn">your plans</span></b>
+        <span class="syn">{{ state.utilPlan.name }}</span>
+        <label v-for="l in state.utilPlan.layers" :key="l.name" class="lay" :title="`${l.n} lines; untick a layer that is not a service`">
+          <input type="checkbox" :checked="l.on" @change="toggleLayer(l)" /><i :style="{ background: `rgb(${l.color})` }"></i>{{ l.name }}</label>
+        <span class="syn">{{ state.utilPlan.flagged }} spots with the pit on a line (within {{ PIT_R }} m)</span>
+      </template>
+      <template v-else-if="state.meta.utilities">
+        <b>Underground services <span class="syn">synthetic</span></b>
+        <span v-for="[k, l, c] in UTIL_NETS" :key="k"><i :style="{ background: `rgb(${c})` }"></i>{{ l }}</span>
+        <span class="thin"><i></i>thin line: service to a building</span>
+      </template>
+      <b v-else>Underground services</b>
+      <span class="acts">
+        <button @click="planFile.click()">{{ state.utilPlan ? 'Load other plans' : 'Load your plans' }}</button>
+        <button v-if="state.utilPlan" @click="clearUtilityPlans">{{ state.meta.utilities ? 'Back to synthetic' : 'Remove' }}</button>
+      </span>
+      <span class="syn note">DXF (EPSG:25831) or GeoJSON. The file stays in this browser:<br />nothing is uploaded, saved or exported.</span>
+      <span v-if="planMsg" class="err">{{ planMsg }}</span>
+      <input ref="planFile" type="file" accept=".dxf,.json,.geojson" hidden @change="openPlans" />
     </div>
     <div class="pill">
       <button v-for="o in state.meta.overlays" :key="o.id" class="tb" :aria-pressed="state.overlay === o.id" :aria-label="o.label"
@@ -117,4 +147,7 @@ const hint = (on) => (on ? 'Visible on map - click to hide' : 'Hidden - click to
 .ulegend b { font-size: 12px; margin-bottom: 2px; } .ulegend .syn { font-weight: 400; color: var(--muted); }
 .ulegend span { display: flex; align-items: center; gap: 6px; }
 .ulegend i { width: 16px; height: 3px; border-radius: 2px; } .ulegend .thin i { height: 1px; background: var(--muted); }
+.ulegend .lay { display: flex; align-items: center; gap: 6px; cursor: pointer; } .ulegend .lay input { margin: 0; }
+.ulegend .acts { gap: 6px; margin-top: 4px; } .ulegend .acts button { font-size: 11.5px; padding: 2px 8px; }
+.ulegend .note { white-space: normal; font-size: 10.5px; } .ulegend .err { color: #b22c22; white-space: normal; max-width: 240px; }
 </style>

@@ -33,6 +33,7 @@ export const state = reactive({
   parks: null, // { site, id, kind, place, species, lon, lat, height_m, crown_diam_m, crown_base_m } once loaded
   showUtilities: false, // SYNTHETIC underground services (meta.utilities, scripts/synthetic_utilities.py): a mock, not real plans
   utilities: null, // { site, features } once loaded
+  utilPlan: null, // the designer's own plans, read in this browser only (utilities.js): { name, layers, flagged }
   month: 7,
   selected: null, // index into positions
   error: null,
@@ -153,8 +154,10 @@ export const UTIL_COLOR = Object.fromEntries([...UTIL_NETS.map(([k, , c]) => [k,
 export async function setUtilities(on) {
   if (on && state.meta?.utilities && state.utilities?.site !== state.site)
     state.utilities = markRaw({ site: state.site, features: (await (await fetch(dataUrl(state.meta.utilities.file))).json()).features })
-  state.showUtilities = on && !!state.utilities
+  state.showUtilities = on // with no lines yet the legend still opens, to load your own plans
 }
+// labels: "synthetic" unless the designer loaded real plans
+export const utilSynthetic = () => !state.utilPlan && !!state.meta?.utilities?.synthetic
 export async function setGround3d(on) {
   if (on) await loadTerrain()
   state.ground3d = on && !!state.terrain
@@ -358,7 +361,7 @@ export const hexToRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 
 // calibration slope × Σ (potential of the new species − potential of today's tree) over the rows. Today's trees are
 // scored in the browser from their measured crown (planes: the plane's median LAI, ASSUMPTION; other trees: their LiDAR
 // LAI) and rescaled per metric so that every plane, fed to the calibration line, reproduces today exactly.
-async function ensureGrid() {
+export async function ensureGrid() {
   if (grid) return
   grid = await loadGrid(dataUrl(state.meta.grid.file), state.meta.grid)
   const p = state.trees.positions
@@ -619,7 +622,7 @@ export const spotClass = (s) => (state.trees.spots.utility_conditional?.[s] ? 'c
 export const spotWhy = (s) => {
   const S = state.trees.spots
   return [S.reasons[s] && S.reasons[s].replaceAll('_', ' ').replaceAll(';', ', '),
-    S.utility_conditional?.[s] && `buried service${state.meta?.utilities?.synthetic ? ' (synthetic)' : ''}`].filter(Boolean).join(', ')
+    S.utility_conditional?.[s] && `buried service${utilSynthetic() ? ' (synthetic)' : ''}`].filter(Boolean).join(', ')
 }
 // the area's spots that "Fill" plants: free ones, plus conditional ones when the switch is on
 // Move (user tests 27 Nov): a tree marked Move goes to an empty spot the designer picks on the map. Its old pit is replaced
