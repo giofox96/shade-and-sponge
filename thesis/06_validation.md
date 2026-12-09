@@ -188,6 +188,8 @@ The three losses have different causes:
 
 The façade-only reading is stricter than the city's own practice. On narrow streets with balconies it leaves only the smallest species. Under all three readings the method wins most groups, and its overall margin stays between +36% and +45%.
 
+**Do the chosen species survive?** A layout that wins on shade would be of little use if its species died young. The city's own records give a check. For every replacement planted from 2018 to 2026, the latest quarterly inventory shows whether a tree of the same species still stands at the position. Of the 10,976 replacements, 79% still stand; of those planted more than five years earlier, 69%. A missing tree is not proof of a death, so these shares are lower bounds. For each species with at least 30 plantings (58 species), the share still standing is standardised by years since planting, so that species planted earlier are not penalised for having had more time to fail. Weighted by the species each layout puts on the 366 back-test positions, the expected survival is **84.7% for the method and 83.7% for the city's choice** (95–97% of positions covered). With small species held to the guide's adult size, the method's figure is 86.7%. The method does not buy its shade with fragile species. Survival is a check here, not an objective: the optimiser does not see it.
+
 **Limits of the back-test.**
 
 - All trees are compared at the same trunk size. The test compares species, not the years a young tree needs to grow.

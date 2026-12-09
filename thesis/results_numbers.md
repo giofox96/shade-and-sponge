@@ -78,6 +78,7 @@ Source: `backtest_works_guide.csv` (25 Nov, post-fix). Guide sizing on measured 
 - **23 of 26** groups won (gain > 1%); median shade per new tree 76 → 130 m² h (**1.7×**); +45% over all 366 positions; hotspot runoff never worse (0 of 26). Variants: small species capped 20/26; façade test only 15/26.
 - Losses: el Poble-sec 1107 (Tecoma vs Hibiscus, −60%), el Camp de l'Arpa del Clot 3050 (Cercis vs Catalpa, −8.7%), el Parc i la Llacuna 3707 (Gleditsia vs Melia, −3.5%). Largest win: Sant Andreu 1114, +554%.
 - Winter shade: method lower than the city's in 14 of 26 groups.
+- **Survival of the species chosen** (`backtest_survival_species.csv`, age-standardised share still standing in the latest inventory, species with ≥ 30 plantings, 58 species): method 84.7% vs city 83.7% on the 366 positions (`backtest_works_guide_positions.csv`); small-species-capped variant 86.7% vs 83.7% (the deck's 87% vs 84%). All 10,976 replacements 2018–2026: 79.3% still stand, 68.6% of those planted 5+ years earlier (`backtest_survival_age.csv`).
 - **Infrared City on two groups** (`infrared_backtest.csv`, deck branch): Av. Rio de Janeiro (group 6128) mean UTCI before 27.91, city 27.59, method 27.15 °C (**−0.45 °C** vs the city); C. Piquer (4506) before 26.85, city 27.19, method 27.06 (−0.13 °C).
 
 ## 7. Barcelona: 68 barris, one at a time (30-species palette)
