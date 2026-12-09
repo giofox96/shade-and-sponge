@@ -184,13 +184,14 @@ def n_cityplan(s):
 
 def n_backtest(s):
     head(s, "Back-test: what the city really did", "26 groups of trees the city replaced, 2018–2026: its species vs the method's, same positions")
-    box(s, M, 1.55, 5.9, 2.1, tint(TREE, 0.10))
-    text(s, M + 0.4, 1.55, 5.2, 2.1, [[("23 of 26", {"bold": True, "color": TREE, "size": 44})], "groups where the method gives more summer shade"],
+    bx = W - M - 5.9                                                # map left, numbers right (Giovanni 9 Dec)
+    box(s, bx, 1.55, 5.9, 2.1, tint(TREE, 0.10))
+    text(s, bx + 0.4, 1.55, 5.2, 2.1, [[("23 of 26", {"bold": True, "color": TREE, "size": 44})], "groups where the method gives more summer shade"],
          16, INK, anchor=MSO_ANCHOR.MIDDLE)
-    box(s, M, 3.85, 5.9, 2.1, tint(HEAT, 0.10))
-    text(s, M + 0.4, 3.85, 5.2, 2.1, [[("1.7 ×", {"bold": True, "color": HEAT, "size": 44})], "the summer shade per tree (median), method vs city"],
+    box(s, bx, 3.85, 5.9, 2.1, tint(HEAT, 0.10))
+    text(s, bx + 0.4, 3.85, 5.2, 2.1, [[("1.7 ×", {"bold": True, "color": HEAT, "size": 44})], "the summer shade per tree (median), method vs city"],
          16, INK, anchor=MSO_ANCHOR.MIDDLE)
-    R.picture(s, ROOT / "slides/fig_backtest/overview.png", 7.0, 1.4, 5.3, crop_top=0)
+    R.picture(s, ROOT / "slides/fig_backtest/overview.png", M, 1.4, 5.3, crop_top=0)
     text(s, M, 6.15, W - 2 * M, 0.4, "Runoff at flood spots: never worse than the city's choice (26 of 26).", 15, MUTED)
     source(s, "Open Data BCN, arbrat viari 2018–2026 (quarterly inventory); ICGC, LiDAR 2021.")
 
