@@ -415,7 +415,7 @@ export function cancelDrawing() {
 }
 export function clearArea() {
   Object.assign(state, { area: null, drawing: false, editing: false, draft: [], addMsg: null })
-  if (state.scenarioId === AREA) state.scenarioId = BALANCED
+  if (state.scenarioId === AREA) state.scenarioId = 'S0_current' // back to today's trees (user 10 Dec)
 }
 
 const planePotCache = new Map()
@@ -583,6 +583,8 @@ async function applyArea(poly, keep = {}) {
     keptLayout: [], metrics: null, counts: {}, edited: !!keep.weights }
   areaSets(state.area)
   await runArea(state.area.weights)
+  // a new area opens on today's trees (user 10 Dec); its result shows from guided step 3, or a priority click in expert mode
+  if (!keep.weights && !(ui.mode === 'guided' && ui.step >= 3)) state.scenarioId = 'S0_current'
 }
 
 // The area's decision rows, after the schedule: planes unless marked Keep; other street trees when "replace all" (unless Keep)
