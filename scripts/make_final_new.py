@@ -540,8 +540,9 @@ def n_city(s):
         text(s, M + 2.45, yy - 0.04, 2.2, 0.26, lab, 10, MUTED, anchor=MSO_ANCHOR.MIDDLE)
     x = M + 5.2
     text(s, x, 1.35, W - M - x, 0.4, "Summer shade of the whole city, % of today", 15, INK, True)
+    # bar colours = the scenario colour code (method TREE, S1a GREY, S1b RAIN), Giovanni 9 Dec
     bars(s, x - 0.1, 1.75, W - M - x + 0.1, 1.75, ["Method", "City announced mix", "City practice"], [89.9, 83.1, 81.4],
-         [TREE, GREY, GREY], axis_min=60, axis_max=108).has_title = False
+         [TREE, GREY, RAIN], axis_min=60, axis_max=108).has_title = False
     for k, (big, small) in enumerate((("64 of 67", "barris where the method beats city practice (1 tie)"),
                                       ("5.1 vs 6.3", "effective species, method vs city practice"))):
         text(s, x + k * 3.6, 3.6, 3.4, 1.1, [[(big, {"bold": True, "color": TREE, "size": 30})], small], 13, INK)
