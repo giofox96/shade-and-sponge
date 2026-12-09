@@ -86,4 +86,24 @@ diff("method", "S1b", "Method minus city practice", "infrared_utci_porta_diff")
 if {"S1c", "method_plan"} <= set(s.index):   # the city's plan vs the method on the plan's 513 positions, same diversity
     plan_ids = pd.read_csv(DB / "raw/parcs_jardins/porta_plan_planes.csv").tree_id
     diff("method_plan", "S1c", "Method minus the city's plan (same 513 positions)", "infrared_utci_porta_diff_plan", plan_ids)
+if {"S1c", "method_plan"} <= set(s.index):   # slide grid (Giovanni 9 Dec): maps on top, method minus each scenario below
+    import infrared_grid_fig as F
+
+    def r2(v):
+        return str(Decimal(str(v)).quantize(Decimal("0.01"), ROUND_HALF_UP)).replace("-", "−")
+
+    def sub(a_, b_):
+        (g1, ext), (g0, _) = grid(a_), grid(b_)
+        h, w = min(g1.shape[0], g0.shape[0]), min(g1.shape[1], g0.shape[1])
+        return g1[:h, :w] - g0[:h, :w], (ext[0], ext[0] + w, ext[2], ext[2] + h)
+
+    top = [(*G[k], f"{lab}\nmean near the planes {r2(s.loc[k, 'utci_mean'])} °C") for k, lab in
+           (("S0", "Today"), ("S1b", "City practice (S1b)"), ("S1c", "City plan (S1c)"), ("method", "Method (balanced)"))]
+    dp = round(near_mean("method_plan", plan_ids) - near_mean("S1c", plan_ids), 2)
+    bottom = [(*sub("method", "S0"), f"Method minus today\n{'+' if s.loc['method', 'utci_mean'] > s.loc['S0', 'utci_mean'] else ''}"
+               f"{r2(round(s.loc['method', 'utci_mean'] - s.loc['S0', 'utci_mean'], 3))} °C near the planes"),
+              (*sub("method", "S1b"), f"Method minus city practice\n{r2(round(s.loc['method', 'utci_mean'] - s.loc['S1b', 'utci_mean'], 3))} °C near the planes"),
+              (*sub("method_plan", "S1c"), f"Method minus city plan\n{r2(dp)} °C near its 513 positions")]
+    cell = F.draw(top, bottom, porta, (HEAT, LO, HI, DIV, 1.0), ROOT / "notes/figures/infrared_utci_porta_grid.png", BG, INK)
+    print("empty cell (figure fractions x0, y0, x1, y1):", cell)
 print(s.to_string())

@@ -540,18 +540,15 @@ def n_city(s):
         text(s, M + 2.45, yy - 0.04, 2.2, 0.26, lab, 10, MUTED, anchor=MSO_ANCHOR.MIDDLE)
     x = M + 5.2
     text(s, x, 1.35, W - M - x, 0.4, "Summer shade of the whole city, % of today", 15, INK, True)
+    # bar colours = the scenario colour code (method TREE, S1a GREY, S1b RAIN), Giovanni 9 Dec
     bars(s, x - 0.1, 1.75, W - M - x + 0.1, 1.75, ["Method", "City announced mix", "City practice"], [89.9, 83.1, 81.4],
-         [TREE, GREY, GREY], axis_min=60, axis_max=108).has_title = False
+         [TREE, GREY, RAIN], axis_min=60, axis_max=108).has_title = False
     for k, (big, small) in enumerate((("64 of 67", "barris where the method beats city practice (1 tie)"),
                                       ("5.1 vs 6.3", "effective species, method vs city practice"))):
         text(s, x + k * 3.6, 3.6, 3.4, 1.1, [[(big, {"bold": True, "color": TREE, "size": 30})], small], 13, INK)
-    box(s, x, 4.85, W - M - x, 1.35, tint(HEAT, 0.10))
-    text(s, x + 0.25, 4.85, W - M - x - 0.4, 1.35, [[("Same cost: 7–42 M€ ", {"bold": True, "color": HEAT}),
-         ("for ≈ 39,000 replacements, as city practice", {})],
-         [("10 M€ ≈ 8,500 replacements ≈ +6 ha ", {"bold": True, "color": TREE}), ("shaded on summer afternoons, no extra cost", {})],
-         [("Not included: watering, the value of the trees cut.", {"color": MUTED, "size": 12})]], 14, INK, anchor=MSO_ANCHOR.MIDDLE)
-    text(s, x, 6.3, W - M - x, 0.5, "Winter shade 105% of today (city practice 96%). No planes in la Clota, Ciutat Meridiana, Torre Baró: 843 trees added in free spots (not in the totals).", 11, MUTED)
-    source(s, "Open Data BCN, arbrat viari and barri outlines; ICGC, LiDAR 2021; Pla director de l'arbrat 2017–2037; CYPE, Generador de precios.")
+    # budget box removed (Giovanni 9 Dec): the budget slide (n_impact) already carries 10 M€, 8,500 replacements, +6 ha
+    text(s, x, 4.9, W - M - x, 0.5, "Winter shade 105% of today (city practice 96%). No planes in la Clota, Ciutat Meridiana, Torre Baró: 843 trees added in free spots (not in the totals).", 11, MUTED)
+    source(s, "Open Data BCN, arbrat viari and barri outlines; ICGC, LiDAR 2021; Pla director de l'arbrat 2017–2037.")
 
 
 def n_cost(s):
@@ -602,20 +599,35 @@ def n_utci(s):
     databases/barcelona/infrared_utci_porta.csv: S0 28.343, S1b 28.579, balanced 28.459; vs the city plan (S1c) near its 513
     positions -0.24 C (plot_infrared_porta.py). Threshold: Ladybug vs ENVI-met UTCI MBE 0.8-2.3 C (Mannucci et al. 2025)."""
     head(s, "Felt temperature: Porta", "UTCI with Infrared City, mean 12–17 h on 15 July, near the 832 planes")
-    fig = ROOT / "slides/final/fig/infrared_utci_porta_plan.png"   # four maps incl. the city's plan S1c (Giovanni 8 Dec)
+    fig = ROOT / "slides/final/fig/infrared_utci_porta_grid.png"   # maps on top, method minus each below (Giovanni 9 Dec)
     from PIL import Image
+    if not fig.exists():                                            # until the OMEN renders it: the four maps, numbers below
+        fig = ROOT / "slides/final/fig/infrared_utci_porta_plan.png"
+        iw, ih = Image.open(fig).size
+        w = W - 2 * M
+        h = w * ih / iw
+        R.picture(s, fig, M, 1.25, w, crop_top=0)
+        y = 1.25 + h + 0.1
+        for k, (big, small) in enumerate((("−0.12 °C", "method vs city practice"),
+                                          ("−0.24 °C", "method vs the city's own plan, at its 513 positions"))):
+            text(s, M + k * 5.0, y, 5.0 + k * 2.2, 0.55, [[(big, {"bold": True, "color": TREE, "size": 24}), ("  " + small, {})]], 14, INK,
+                 anchor=MSO_ANCHOR.MIDDLE)
+        text(s, M, y + 0.6, W - 2 * M, 0.4, "Below the 0.8 °C gap between two UTCI models: same direction as shade, size not proven.", 14, MUTED)
+        source(s, "Infrared City; Mannucci et al. 2025 (Ladybug vs ENVI-met); ICGC, LiDAR 2021; Open Data BCN, arbrat viari; "
+                  "city plan: Parcs i Jardins de Barcelona, Institut Municipal. Ajuntament de Barcelona.")
+        return
     iw, ih = Image.open(fig).size
-    w = W - 2 * M                                                   # maps as large as the slide allows (Giovanni 8 Dec)
-    h = w * ih / iw
-    if h > 4.45:
-        h, w = 4.45, 4.45 * iw / ih
-    R.picture(s, fig, M + (W - 2 * M - w) / 2, 1.25, w, crop_top=0)
-    y = 1.25 + h + 0.1
-    for k, (big, small) in enumerate((("−0.12 °C", "method vs city practice"),
-                                      ("−0.24 °C", "method vs the city's own plan, at its 513 positions"))):
-        text(s, M + k * 5.0, y, 5.0 + k * 2.2, 0.55, [[(big, {"bold": True, "color": TREE, "size": 24}), ("  " + small, {})]], 14, INK,
-             anchor=MSO_ANCHOR.MIDDLE)
-    text(s, M, y + 0.6, W - 2 * M, 0.4, "Below the 0.8 °C gap between two UTCI models: same direction as shade, size not proven.", 14, MUTED)
+    h = 5.05
+    w = h * iw / ih
+    x0, y0 = (W - w) / 2, 1.35
+    R.picture(s, fig, x0, y0, w, crop_top=0)
+    cx0, cy0, cx1, cy1 = 0.695, 0.01, 0.916, 0.408                 # empty bottom-right cell, infrared_grid_fig.draw()
+    tx, ty, tw, th = x0 + w * cx0, y0 + h * (1 - cy1) + 0.1, w * (cx1 - cx0), h * (cy1 - cy0) - 0.1
+    text(s, tx, ty, tw, th, [[("−0.12 °C", {"bold": True, "color": TREE, "size": 20})], [("method vs city practice", {})], [("", {"size": 5})],
+                             [("−0.24 °C", {"bold": True, "color": TREE, "size": 20})], [("method vs the city's own plan, at its 513 positions", {})],
+                             [("", {"size": 5})],
+                             [("Below the 0.8 °C gap between two UTCI models: same direction as shade, size not proven.", {"color": MUTED, "size": 10})]],
+         12, INK, anchor=MSO_ANCHOR.MIDDLE)
     source(s, "Infrared City; Mannucci et al. 2025 (Ladybug vs ENVI-met); ICGC, LiDAR 2021; Open Data BCN, arbrat viari; "
               "city plan: Parcs i Jardins de Barcelona, Institut Municipal. Ajuntament de Barcelona.")
 
@@ -707,7 +719,7 @@ def utci_site(s, g, title, sub, n, w_m, h_m, vals, delta, note):
     x = M + mw + 0.6 if tall else M + mw + 0.5
     text(s, x, 1.5, W - M - x, 1.2, [[(delta, {"bold": True, "color": TREE, "size": 44})],
                                      f"felt temperature, method vs city practice, near the {n} positions"], 15, INK)
-    for k, (lab, v, c) in enumerate(zip(("Removed trees", "City practice", "Method"), vals, (MUTED, RAIN, TREE))):
+    for k, (lab, v, c) in enumerate(zip(("Before the works", "City practice", "Method"), vals, (MUTED, RAIN, TREE))):
         text(s, x, 3.0 + k * 0.45, W - M - x, 0.4, [[(f"{lab}  ", {}), (f"{v:.1f} °C", {"bold": True, "color": c})]], 15, INK)
     text(s, x, 4.5, W - M - x, 1.0, note, 13, MUTED)
     source(s, "Infrared City (UTCI, 15 July 12–17 h, mean within 4 m); Mannucci et al. 2025; Mapa base topogràfic 1:1000; "
