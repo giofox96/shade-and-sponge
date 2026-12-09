@@ -215,7 +215,7 @@ The barri runs read the 15% cap barri by barri. The city's cap, though, is city-
 
 : The whole city, 67 barris and 39,133 planes replaced, seven-species palette, summer and winter shade as a % of today's. Green: better than city practice (S1b); terracotta: worse. {#tbl:city}
 
-![Barcelona: summer shade gain of the method over city practice per barri, whole-city run with one 15% cap, balanced layout. Brown: below city practice; light red: no planes, trees added in free spots](fig/ch7_city_map.png){#fig:city-map}
+![Barcelona: summer shade gain of the method over city practice per barri, whole-city run with one 15% cap, balanced layout. Brown: below city practice; light rust: no planes, trees added in free spots](fig/ch7_city_map.png){#fig:city-map}
 
 - With one city-wide cap the method keeps **89.9%** of today's summer shade, against **81.4%** for city practice. It wins in **64 of 67** barris, ties in one and loses in two (@fig:city-map).
 - Sharing the cap puts each species where it does most: the city-wide layout gains 1.5 points over the sum of the barri-by-barri layouts.
