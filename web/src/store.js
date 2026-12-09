@@ -924,8 +924,10 @@ const COST_KEY = 'shade-sponge-costs'
 // default unit prices = direct costs (no overhead, profit or VAT), notes/costs_stakeholders.md §1: new pit on a free spot ~260 €
 // (a replaced small tree ~190 €, a large one with its stump ~1,070 €), young-tree transplant ~700 € (CYPE JSP020),
 // dismantling and re-installing a traffic sign ~80 € without the post (CYPE DTM030, TSV050). Watering is not priced.
-const COST_DEFAULTS = { tree: 260, move: 700, object: 80 }
-export const costs = reactive((() => { try { return JSON.parse(localStorage.getItem(COST_KEY)) ?? { ...COST_DEFAULTS } } catch { return { ...COST_DEFAULTS } } })())
+// A replacement in the existing pit: 185 € excl. VAT, Parcs i Jardins' latest planting contract (pers. comm. 7 Dec 2026),
+// the low bound of scripts/cost_per_layout.py (user 10 Dec: the tool must follow what the city told us)
+const COST_DEFAULTS = { replace: 185, tree: 260, move: 700, object: 80 }
+export const costs = reactive((() => { try { return { ...COST_DEFAULTS, ...JSON.parse(localStorage.getItem(COST_KEY)) } } catch { return { ...COST_DEFAULTS } } })())
 watch(costs, (c) => { try { localStorage.setItem(COST_KEY, JSON.stringify(c)) } catch { /* storage blocked */ } }, { deep: true })
 export const projectCost = computed(() => {
   const A = state.area
@@ -937,7 +939,7 @@ export const projectCost = computed(() => {
   const S = state.trees.spots
   const objects = added.filter((t) => t.spot && spotClass(S.id.indexOf(t.spot)) === 'conditional').length
   const n = { replace: keys.length - moves, move: moves, add: added.length, object: objects }
-  const unit = { replace: costs.tree, move: costs.move, add: costs.tree, object: costs.object }
+  const unit = { replace: costs.replace, move: costs.move, add: costs.tree, object: costs.object }
   const known = Object.keys(n).every((k) => !n[k] || unit[k] > 0)
   const total = Object.keys(n).reduce((a, k) => a + n[k] * (unit[k] || 0), 0)
   const trees = n.replace + n.move + n.add
