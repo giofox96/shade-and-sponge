@@ -10,6 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
 from matplotlib.patches import Circle, Ellipse, Rectangle, FancyBboxPatch
+from pictogram import person
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 for f in glob.glob(str(ROOT / "thesis_layout/Document Fonts/IBMPlexSans-*.ttf")):
@@ -23,18 +24,6 @@ PLAN, LEFT = 0.5, -10.5                                               # plan at 
 TYPES = [("Narrow sidewalk", "Pyrus calleryana", 3.0, 0.9, "1.6–2.6 m", "2.5–3.5 m", 7, "small tree"),
          ("Medium sidewalk", "Melia azedarach", 4.5, 1.0, "2.6–5 m", "3.5–6 m", 9, "medium tree"),
          ("Wide sidewalk", "Celtis australis", 6.5, 1.1, "min 4.9 m", "> 6 m", 13, "large tree")]
-
-
-def person(a, x, y0):
-    """Standing pedestrian, front view, 1.7 m, drawn like a road-sign pictogram in the car's style (Giovanni 9 Dec)."""
-    rr = lambda x0, y, w, h, r: a.add_patch(FancyBboxPatch((x0, y), w, h, boxstyle=f"round,pad=0,rounding_size={r}",
-                                                           color=INK, lw=0, zorder=3))
-    a.add_patch(Circle((x, y0 + 1.57), 0.13, color=INK, lw=0, zorder=3))                # head
-    rr(x - 0.2, y0 + 0.82, 0.4, 0.6, 0.08)                                              # torso
-    for dx in (-0.29, 0.19):
-        rr(x + dx, y0 + 0.78, 0.1, 0.6, 0.05)                                           # arms
-    for dx in (-0.18, 0.02):
-        rr(x + dx, y0, 0.16, 0.9, 0.06)                                                 # legs
 
 
 def dim(a, x0, x1, y, lab, fs=10):

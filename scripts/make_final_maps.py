@@ -105,8 +105,7 @@ P = [p for p in json.load(open("web/public/data/porta-barcelona/meta.json"))["pa
 P.sort(key=lambda p: -p["crown_diam_m"])
 name = lambda p: p["species"].replace(" x ", " × ").replace(" ", "\n", 1)          # genus on one line, epithet below
 PL = next(p for p in json.load(open("web/public/data/porta-barcelona/meta.json"))["palette"] if p["species"].startswith("Platanus"))
-PERSON = plt.imread(OUT / "person_silhouette.png")
-SIL_W = 1.7 * PERSON.shape[1] / PERSON.shape[0] / 0.85                  # width in metres at 1.7 m height
+from pictogram import person                                              # road-sign pedestrian (Giovanni 9 Dec)
 for kind in ("top", "elev", "vsplane", "elevplane"):
     ncol = 10                                                          # 3 rows of 10 in both views (Giovanni 30 Nov)
     fig, a = plt.subplots(figsize=(15.0 if kind.startswith("elev") else 12.2, 4.9), facecolor=BG)
@@ -127,7 +126,7 @@ for kind in ("top", "elev", "vsplane", "elevplane"):
             a.add_patch(Ellipse((cx, gy + (h + cb) / 2), d, h - cb, color=c, alpha=0.85, lw=0))
             a.plot([x0 + 0.5, x0 + cw - 0.5], [gy, gy], color=MUTED, lw=0.6)
             px = cx + max(d / 2, 2) + 1.0                                # 1.7 m person (silhouette given by Giovanni)
-            a.imshow(PERSON, extent=(px - 0.85 * SIL_W / 2, px + 0.85 * SIL_W / 2, gy, gy + 1.7), zorder=3)
+            person(a, px, gy, color=INK)
             a.text(x0 + cw / 2, gy - 0.4, name(p), ha="center", va="top", fontsize=7, style="italic", linespacing=1.0)
     if kind == "elevplane":                                            # variant (Giovanni 8 Dec): today's plane on the left, same scale
         x0, gy = -1.45 * cw, -ch + 1.5
@@ -137,7 +136,7 @@ for kind in ("top", "elev", "vsplane", "elevplane"):
         a.add_patch(Ellipse((cx, gy + (h + cb) / 2), d, h - cb, color=GREY, alpha=0.85, lw=0))
         a.plot([x0 + 0.5, x0 + cw - 0.5], [gy, gy], color=MUTED, lw=0.6)
         px = cx + max(d / 2, 2) + 1.0
-        a.imshow(PERSON, extent=(px - 0.85 * SIL_W / 2, px + 0.85 * SIL_W / 2, gy, gy + 1.7), zorder=3)
+        person(a, px, gy, color=INK)
         a.text(x0 + cw / 2, gy - 0.4, "Platanus ×\nhispanica", ha="center", va="top", fontsize=7, style="italic", linespacing=1.0)
         a.text(x0 + cw / 2, gy - 4.6, "today", ha="center", va="top", fontsize=8, weight="bold", color=INK)
         a.plot([-0.2 * cw] * 2, [-2.3 * ch, ch * 0.95], color=GRID, lw=0.8)
