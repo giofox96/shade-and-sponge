@@ -1,0 +1,1521 @@
+tree_id,species,is_plane,street,width_m,facade_dist_m,flag,strip_width_m,size_class,ray_x0,ray_y0,ray_x1,ray_y1,pit_min_m2,pit_basis
+0107581AR,Tamarix ramosissima,False,Pl Mar,,9.05,no_kerb,,check,,,,,1.0,floor
+0107590AR,Tamarix gallica,False,Pg Marítim de la Barceloneta,,33.09,no_facade,36.79,check,,,,,1.0,floor
+0107664AR,Grevillea robusta,False,C\ Doctor Aiguader,,47.31,no_facade,,check,,,,,1.0,floor
+0107700AR,Bauhinia forficata subsp. pruinosa,False,Pl Pau Vila,,42.11,no_facade,36.83,check,,,,,1.0,floor
+0107718AR,Washingtonia filifera,False,Av Litoral,21.12,7.29,ok,,large,432748.66,4581999.73,432733.96,4582014.89,1.5,class
+0107822AR,Casuarina cunninghamiana,False,C\ Marina,16.52,15.25,ok,,large,432867.17,4581999.22,432878.92,4582010.83,1.5,class
+0107854AR,Grevillea robusta,False,C\ Doctor Aiguader,,78.59,no_facade,,check,,,,,1.0,floor
+0107917AR,Brachychiton populneus,False,Pg Marítim de la Barceloneta,,18.54,median,,check,,,,,1.0,floor
+0107938AR,Tamarix ramosissima,False,Pg Marítim de la Barceloneta,26.75,17.1,ok,,large,432325.75,4580918.92,432350.44,4580908.62,1.5,class
+0107966AR,Grevillea robusta,False,C\ Doctor Aiguader,,73.1,no_facade,,check,,,,,1.0,floor
+0107978AR,Grevillea robusta,False,C\ Doctor Aiguader,7.88,6.49,ok,,large,432553.17,4581834.0,432548.12,4581840.05,1.5,class
+0107979AR,Casuarina cunninghamiana,False,C\ Marina,16.58,15.09,ok,,large,432837.28,4582029.69,432849.15,4582041.27,1.5,class
+0107984AR,Morus alba 'Fruitless',False,Pg Marítim de la Barceloneta,,9.48,median,,check,,,,,1.0,floor
+0109095AR,Morus alba 'Fruitless',False,C\ Marina,16.58,10.19,ok,,large,432837.53,4582029.44,432849.39,4582041.02,1.5,class
+0109097AR,Celtis sinensis,False,C\ Ginebra,4.14,1.97,ok,,medium,432348.1,4581493.94,432346.93,4581497.91,1.0,class
+0109099AR,Brachychiton populneus,False,C\ Cermeño,4.03,3.37,ok,,medium,432322.63,4581400.3,432318.77,4581399.19,1.0,class
+0109100AR,Acer monspessulanum,False,C\ Ginebra,2.0,1.19,ok,,none,432028.27,4581411.48,432028.84,4581409.56,1.0,floor
+0109101AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.55,7.04,ok,,large,432100.13,4581161.32,432085.2,4581157.01,1.5,class
+0109102AR,Brachychiton populneus,False,C\ Carbonell,2.64,2.33,ok,,small,432052.31,4581517.47,432049.78,4581516.73,1.0,class
+0109103AR,Brachychiton populneus,False,C\ Cermeño,6.54,4.82,ok,,large,432303.15,4581467.22,432300.68,4581461.16,1.5,class
+0109104AR,Tipuana tipu,False,C\ Balboa,3.32,2.41,ok,,small,432020.33,4581475.18,432021.25,4581471.98,1.0,class
+0109105AR,Tipuana tipu,False,Pl Pau Vila,,21.77,median,31.83,check,,,,,1.0,floor
+0109106AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,,19.48,median,,check,,,,,1.0,floor
+0109108AR,Platanus × acerifolia,True,Pl Barceloneta,,5.3,median,,check,,,,,1.0,floor
+0109113AR,Platanus × acerifolia,True,Pl Barceloneta,,7.6,median,25.75,check,,,,,1.0,floor
+0109115AR,Ligustrum lucidum,False,C\ Andrea Doria,,10.45,no_kerb,44.78,check,,,,,1.0,floor
+0109116AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.48,14.09,ok,,large,432026.94,4581413.66,432012.03,4581409.49,1.5,class
+0109119AR,Brachychiton populneus,False,C\ Pizarro,2.66,2.17,ok,,small,432104.9,4581552.45,432102.35,4581551.69,1.0,class
+0109120AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.5,14.36,ok,,large,432031.07,4581400.2,432016.19,4581395.85,1.5,class
+0109121AR,Phytolacca dioica,False,Pg Marítim de la Barceloneta,,32.34,no_facade,,check,,,,,1.0,floor
+0109122AR,Brachychiton populneus,False,C\ Doctor Aiguader,,98.23,no_facade,,check,,,,,1.0,floor
+0109123AR,Ficus microcarpa,False,C\ Torrevieja,,9.55,no_kerb,,check,,,,,1.0,floor
+0109124AR,Tamarix gallica,False,Pg Marítim de la Barceloneta,,21.74,median,,check,,,,,1.0,floor
+0109125AR,Brachychiton populneus,False,C\ Doctor Aiguader,,19.42,median,29.91,check,,,,,1.0,floor
+0109126AR,Styphnolobium japonicum,False,C\ Atlàntida,,5.2,median,,check,,,,,1.0,floor
+0109127AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.77,14.62,ok,,large,432040.34,4581368.29,432025.19,4581363.93,1.5,class
+0109129AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.67,14.29,ok,,large,432142.04,4581016.05,432127.0,4581011.63,1.5,class
+0109130AR,Tipuana tipu,False,C\ Balboa,2.49,1.88,ok,,none,432229.46,4581524.82,432228.74,4581527.21,1.0,floor
+0109133AR,Pinus pinea,False,C\ Pinzón,,17.26,no_kerb,,check,,,,,1.0,floor
+0109135AR,Morus alba,False,Pg Marítim de la Barceloneta,,7.24,no_kerb,,check,,,,,1.0,floor
+0109137AR,Platanus × acerifolia,True,Pl Poeta Boscà,,9.11,median,,check,,,,,1.0,floor
+0109138AR,Brachychiton populneus,False,C\ Salamanca,3.9,3.17,ok,,medium,432340.4,4581338.44,432336.65,4581337.37,1.0,class
+0109139AR,Tipuana tipu,False,Pl Hilari Salvadó,,6.96,median,20.0,check,,,,,1.0,floor
+0109140AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,16.54,15.1,ok,,large,432014.54,4581458.06,431998.61,4581453.61,1.5,class
+0109141AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.67,14.44,ok,,large,432094.27,4581181.62,432079.22,4581177.28,1.5,class
+0109142AR,Tipuana tipu,False,C\ Pinzón,11.26,10.0,ok,,large,432239.62,4581604.74,432250.44,4581607.87,1.5,class
+0109143AR,Pinus pinea,False,Pl Pompeu Gener,,15.73,no_kerb,,check,,,,,1.0,floor
+0109147AR,Styphnolobium japonicum,False,C\ Ginebra,3.5,3.47,ok,,medium,432179.84,4581456.52,432182.95,4581454.91,1.0,class
+0109149AR,Ligustrum lucidum,False,C\ Marquès de la Mina,28.01,1.39,ok,,large,432279.45,4581412.41,432306.32,4581420.31,1.5,class
+0109150AR,Morus alba,False,Pg Marítim de la Barceloneta,,22.42,no_kerb,,check,,,,,1.0,floor
+0109151AR,Brachychiton populneus,False,C\ Doctor Aiguader,,20.33,median,24.49,check,,,,,1.0,floor
+0109152AR,Koelreuteria paniculata,False,C\ Balboa,2.5,2.05,ok,,small,432355.22,4581571.58,432355.92,4581569.17,1.0,class
+0109154AR,Koelreuteria paniculata,False,C\ Balboa,3.31,2.64,ok,,small,432346.76,4581559.18,432343.87,4581560.8,1.0,class
+0109158AR,Tipuana tipu,False,C\ Doctor Giné i Partagàs,15.01,10.23,ok,,large,432277.88,4581474.14,432292.29,4581478.34,1.5,class
+0109159AR,Tipuana tipu,False,Pl Pau Vila,,26.89,no_kerb,,check,,,,,1.0,floor
+0109161AR,Gleditsia triacanthos f. inermis,False,Pg Salvat Papasseit,4.78,3.77,ok,,medium,432361.76,4581556.97,432366.36,4581558.3,1.0,class
+0109163AR,Platanus × acerifolia,True,C\ Doctor Aiguader,,20.15,median,30.67,check,,,,,1.0,floor
+0109164AR,Pyrus calleryana 'Chanticleer',False,C\ Mariners,,2.51,no_kerb,,check,,,,,1.0,floor
+0109165AR,Platanus × acerifolia,True,C\ Doctor Aiguader,,19.16,median,,check,,,,,1.0,floor
+0109166AR,Tipuana tipu,False,C\ Balboa,2.59,1.96,ok,,small,432245.72,4581539.84,432246.42,4581537.35,1.0,class
+0109167AR,Ligustrum lucidum,False,C\ Andrea Doria,19.9,4.22,ok,,large,432488.96,4581347.83,432494.41,4581328.69,1.5,class
+0109170AR,Brachychiton populneus,False,Pg Salvat Papasseit,4.82,3.92,ok,,medium,432415.9,4581369.25,432420.53,4581370.58,1.0,class
+0109171AR,Prunus cerasifera 'Pissardii',False,C\ Ginebra,4.66,3.27,ok,,medium,432255.05,4581467.4,432257.3,4581471.48,1.0,class
+0109172AR,Liquidambar styraciflua,False,Pl Llagut,,6.35,no_kerb,,check,,,,,1.0,floor
+0109173AR,Morus alba 'Fruitless',False,C\ Trelawny,4.2,3.65,ok,,medium,432721.53,4581827.98,432719.1,4581824.56,1.0,class
+0109174AR,Koelreuteria paniculata,False,C\ Balboa,2.56,2.08,ok,,small,432332.99,4581565.17,432333.7,4581562.71,1.0,class
+0109175AR,Tipuana tipu,False,Pl Pau Vila,,9.42,no_kerb,,check,,,,,1.0,floor
+0109176AR,Broussonetia papyrifera,False,Pl Antoni Genescà i Corominas,,5.96,no_kerb,,check,,,,,1.0,floor
+0109182AR,Styphnolobium japonicum,False,C\ Baluard,5.05,4.66,ok,,medium,432228.57,4581131.89,432223.71,4581130.49,1.0,class
+0109183AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.4,6.98,ok,,large,432166.99,4580928.35,432152.16,4580924.2,1.5,class
+0109185AR,Brachychiton populneus,False,C\ Balboa,2.52,1.51,ok,,small,432081.03,4581481.75,432080.34,4581484.17,1.0,class
+0109186AR,Platanus × acerifolia,True,C\ Miquel Pedrola i Alegre,7.33,4.24,ok,,large,432270.28,4581102.93,432263.22,4581100.98,1.5,class
+0109187AR,Platanus × acerifolia,True,C\ Ramon Trias Fargas,5.23,3.89,ok,,medium,432810.62,4581898.58,432814.36,4581902.24,1.0,class
+0109188AR,Tipuana tipu,False,C\ Doctor Aiguader,,38.79,no_facade,6.16,check,,,,,1.0,floor
+0109189AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.65,6.97,ok,,large,432075.82,4581245.52,432060.79,4581241.17,1.5,class
+0109190AR,Platanus × acerifolia,True,C\ Doctor Aiguader,9.92,7.87,ok,,large,432303.66,4581669.09,432311.1,4581675.65,1.5,class
+0109192AR,Koelreuteria paniculata,False,Pl Barceloneta,,6.59,median,25.75,check,,,,,1.0,floor
+0109193AR,Gleditsia triacanthos,False,Pg Salvat Papasseit,6.69,3.52,ok,,large,432355.28,4581579.95,432361.71,4581581.79,1.5,class
+0109195AR,Brachychiton populneus,False,C\ Trelawny,10.49,10.41,ok,,large,432736.59,4581820.82,432732.08,4581811.34,1.5,class
+0109196AR,Tipuana tipu,False,Pl Pau Vila,,22.57,no_kerb,,check,,,,,1.0,floor
+0109197AR,Tipuana tipu,False,C\ Pinzón,11.3,10.0,ok,,large,432249.46,4581571.2,432260.3,4581574.39,1.5,class
+0109198AR,Tipuana tipu,False,C\ Mediterrània,8.98,7.72,ok,,large,432164.68,4581563.23,432164.54,4581554.25,1.5,class
+0109199AR,Brachychiton populneus,False,C\ Cermeño,4.0,2.66,ok,,medium,432315.98,4581423.36,432312.14,4581422.25,1.0,class
+0109202AR,Jacaranda mimosifolia,False,C\ La Maquinista,,8.3,no_kerb,,check,,,,,1.0,floor
+0109203AR,Koelreuteria paniculata,False,C\ Balboa,2.42,1.24,ok,,none,432287.74,4581541.99,432287.06,4581544.31,1.0,floor
+0109204AR,Tipuana tipu,False,C\ Doctor Giné i Partagàs,12.48,4.12,ok,,large,432279.32,4581469.18,432291.31,4581472.67,1.5,class
+0109205AR,Brachychiton populneus,False,Pg Salvat Papasseit,4.81,3.91,ok,,medium,432413.93,4581376.06,432418.56,4581377.39,1.0,class
+0109206AR,Styphnolobium japonicum,False,C\ Atlàntida,5.0,3.48,ok,,medium,432274.46,4581139.75,432279.27,4581141.11,1.0,class
+0109208AR,Platanus × acerifolia,True,Pl Barceloneta,10.19,5.45,ok,,large,432108.39,4581208.78,432104.43,4581218.16,1.5,class
+0109209AR,Gleditsia triacanthos f. inermis,False,Pg Salvat Papasseit,4.74,3.79,ok,,medium,432370.97,4581525.11,432375.52,4581526.42,1.0,class
+0109210AR,Gleditsia triacanthos,False,Pg Salvat Papasseit,,10.57,median,13.39,check,,,,,1.0,floor
+0109212AR,Prunus cerasifera 'Pissardii',False,C\ Ginebra,2.21,1.24,ok,,none,432199.82,4581461.91,432200.26,4581459.75,1.0,floor
+0109213AR,Tipuana tipu,False,C\ Balboa,2.6,2.25,ok,,small,432096.23,4581496.61,432096.98,4581494.12,1.0,class
+0109214AR,Ficus microcarpa,False,C\ Torrevieja,,4.28,no_kerb,,check,,,,,1.0,floor
+0109216AR,Tipuana tipu,False,C\ Trelawny,19.53,10.56,ok,,large,432754.17,4581812.45,432763.31,4581795.19,1.5,class
+0109217AR,Platanus × acerifolia,True,C\ Ramon Trias Fargas,6.11,5.07,ok,,large,432772.63,4581936.25,432777.0,4581940.52,1.5,class
+0109218AR,Tipuana tipu,False,C\ Pinzón,13.77,3.74,ok,,large,432264.44,4581519.34,432277.69,4581523.09,1.5,class
+0109219AR,Tipuana tipu,False,C\ Pinzón,11.3,2.83,ok,,large,432245.45,4581584.81,432256.29,4581588.0,1.5,class
+0109220AR,Pinus pinea,False,Pl Pompeu Gener,,10.63,no_kerb,,check,,,,,1.0,floor
+0109221AR,Platanus × acerifolia,True,C\ Trelawny,5.06,4.57,ok,,medium,432667.11,4581885.17,432663.47,4581881.65,1.0,class
+0109222AR,Tipuana tipu,False,C\ Pinzón,11.31,2.73,ok,,large,432251.36,4581564.75,432262.21,4581567.94,1.5,class
+0109223AR,Brachychiton populneus,False,C\ Doctor Aiguader,,46.64,no_facade,6.2,check,,,,,1.0,floor
+0109225AR,Ficus microcarpa,False,C\ Torrevieja,,13.75,no_kerb,,check,,,,,1.0,floor
+0109226AR,Platanus × acerifolia,True,C\ Doctor Aiguader,8.57,7.41,ok,,large,432296.98,4581663.2,432291.31,4581669.63,1.5,class
+0109228AR,Brachychiton populneus,False,C\ Mediterrània,,7.62,median,,check,,,,,1.0,floor
+0109229AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,,19.59,median,,check,,,,,1.0,floor
+0109230AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.67,6.59,ok,,large,432023.02,4581427.68,432007.93,4581423.47,1.5,class
+0109233AR,Brachychiton populneus,False,Pg Salvat Papasseit,15.04,10.47,ok,,large,432410.96,4581494.28,432396.52,4581490.07,1.5,class
+0109234AR,Tipuana tipu,False,C\ Pizarro,2.52,1.11,ok,,small,432100.94,4581530.69,432103.36,4581531.4,1.0,class
+0109235AR,Tipuana tipu,False,C\ Balboa,2.36,1.46,ok,,none,432248.5,4581530.51,432247.82,4581532.77,1.0,floor
+0109238AR,Ficus microcarpa,False,C\ Torrevieja,,7.99,no_kerb,,check,,,,,1.0,floor
+0109239AR,Ligustrum lucidum,False,C\ Sant Josep,17.66,2.88,ok,,large,432229.75,4581390.47,432212.8,4581385.48,1.5,class
+0109241AR,Morus alba,False,Pg Marítim de la Barceloneta,27.95,8.91,ok,,large,432336.64,4580936.36,432364.37,4580939.87,1.5,class
+0109242AR,Styphnolobium japonicum,False,C\ Ginebra,2.14,1.83,ok,,none,432146.27,4581446.19,432146.89,4581444.15,1.0,floor
+0109244AR,Pinus pinea,False,Pl Pompeu Gener,,6.41,no_kerb,,check,,,,,1.0,floor
+0109245AR,Pyrus calleryana 'Chanticleer',False,C\ Mariners,,2.74,no_kerb,56.17,check,,,,,1.0,floor
+0109246AR,Platanus × acerifolia,True,C\ Doctor Aiguader,,21.73,median,30.61,check,,,,,1.0,floor
+0109247AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.65,6.85,ok,,large,432018.23,4581444.84,432003.16,4581440.63,1.5,class
+0109248AR,Ficus microcarpa,False,C\ Torrevieja,,16.3,no_kerb,,check,,,,,1.0,floor
+0109249AR,Ligustrum lucidum,False,C\ Andrea Doria,,4.36,no_kerb,,check,,,,,1.0,floor
+0109250AR,Tipuana tipu,False,C\ Pinzón,11.31,2.67,ok,,large,432255.3,4581551.37,432266.15,4581554.56,1.5,class
+0109251AR,Liquidambar styraciflua,False,Pl Llagut,,5.88,no_kerb,,check,,,,,1.0,floor
+0109252AR,Jacaranda mimosifolia,False,Pl Poeta Boscà,,26.97,median,,check,,,,,1.0,floor
+0109253AR,Styphnolobium japonicum,False,C\ Ginebra,2.21,1.32,ok,,none,432109.12,4581425.95,432108.51,4581428.07,1.0,floor
+0109254AR,Handroanthus heptaphyllus,False,C\ Miquel Boera,,2.87,no_kerb,,check,,,,,1.0,floor
+0109255AR,Platanus × acerifolia,True,C\ Miquel Pedrola i Alegre,7.73,4.52,ok,,large,432260.13,4581139.24,432252.71,4581137.1,1.5,class
+0109256AR,Tipuana tipu,False,C\ Trelawny,19.88,13.73,ok,,large,432754.17,4581812.45,432751.33,4581792.78,1.5,class
+0109258AR,Tipuana tipu,False,C\ Pinzón,13.64,9.65,ok,,large,432274.75,4581484.24,432287.82,4581488.14,1.5,class
+0109259AR,Ligustrum lucidum,False,C\ Andrea Doria,,7.1,no_kerb,49.49,check,,,,,1.0,floor
+0109261AR,Bauhinia variegata,False,Pl Pau Vila,,41.06,no_facade,9.52,check,,,,,1.0,floor
+0109264AR,Pinus pinea,False,Pl Pompeu Gener,,6.18,no_kerb,,check,,,,,1.0,floor
+0109265AR,Tipuana tipu,False,Pl Pau Vila,,42.53,no_facade,26.69,check,,,,,1.0,floor
+0109266AR,Brachychiton populneus,False,C\ Doctor Aiguader,,28.78,median,6.12,check,,,,,1.0,floor
+0109269AR,Tamarix gallica,False,Pl Mar,,16.86,no_kerb,,check,,,,,1.0,floor
+0109270AR,Tipuana tipu,False,C\ Mediterrània,,7.44,median,,check,,,,,1.0,floor
+0109271AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.39,13.92,ok,,large,432157.74,4580960.8,432142.95,4580956.58,1.5,class
+0109272AR,Brachychiton populneus,False,C\ Doctor Aiguader,,22.71,median,28.77,check,,,,,1.0,floor
+0109273AR,Ligustrum lucidum,False,C\ Marquès de la Mina,27.89,2.26,ok,,large,432284.08,4581396.64,432310.84,4581404.51,1.5,class
+0109274AR,Pyrus calleryana 'Chanticleer',False,C\ Mariners,,2.46,no_kerb,56.12,check,,,,,1.0,floor
+0109276AR,Tipuana tipu,False,C\ Balboa,2.83,2.41,ok,,small,432183.24,4581521.82,432184.93,4581519.55,1.0,class
+0109277AR,Tipuana tipu,False,C\ Pinzón,13.8,10.62,ok,,large,432266.36,4581512.56,432279.64,4581516.31,1.5,class
+0109278AR,Brachychiton populneus,False,C\ Balboa,2.36,1.99,ok,,none,432153.46,4581512.91,432154.1,4581510.65,1.0,floor
+0109279AR,Tipuana tipu,False,Pg Joan Borbó Comte Barcelona,20.62,20.18,ok,,large,432008.77,4581477.65,431988.96,4581471.92,1.5,class
+0109282AR,Brachychiton populneus,False,C\ Doctor Aiguader,,89.6,no_facade,30.72,check,,,,,1.0,floor
+0109283AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.6,6.96,ok,,large,432073.37,4581253.98,432058.38,4581249.65,1.5,class
+0109284AR,Acer monspessulanum,False,C\ Ginebra,2.0,1.1,ok,,none,432036.57,4581413.94,432037.14,4581412.02,1.0,floor
+0109287AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.56,7.09,ok,,large,432119.07,4581096.1,432104.12,4581091.8,1.5,class
+0109288AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,,19.46,median,,check,,,,,1.0,floor
+0109289AR,Gleditsia triacanthos,False,Pg Salvat Papasseit,4.81,3.64,ok,,medium,432350.08,4581598.16,432354.7,4581599.48,1.0,class
+0109290AR,Morus alba 'Fruitless',False,Pg Marítim de la Barceloneta,,8.78,no_kerb,,check,,,,,1.0,floor
+0109291AR,Tipuana tipu,False,C\ Balboa,2.51,1.89,ok,,small,432215.94,4581520.86,432215.25,4581523.27,1.0,class
+0109292AR,Styphnolobium japonicum,False,C\ Ginebra,3.84,2.97,ok,,medium,432228.09,4581458.97,432227.02,4581462.65,1.0,class
+0109293AR,Tipuana tipu,False,C\ Doctor Giné i Partagàs,11.92,2.65,ok,,large,432301.46,4581393.26,432312.9,4581396.6,1.5,class
+0109294AR,Brachychiton populneus,False,C\ Mediterrània,2.74,1.59,ok,,small,432155.71,4581558.04,432158.35,4581558.78,1.0,class
+0109295AR,Ficus microcarpa,False,C\ Torrevieja,,4.19,no_kerb,,check,,,,,1.0,floor
+0109296AR,Tipuana tipu,False,Pl Llagut,,6.76,no_kerb,29.3,check,,,,,1.0,floor
+0109297AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,,19.72,median,,check,,,,,1.0,floor
+0109298AR,Ligustrum lucidum,False,C\ Andrea Doria,,4.13,no_kerb,,check,,,,,1.0,floor
+0109299AR,Morus alba,False,Pl Mar,,25.64,no_kerb,,check,,,,,1.0,floor
+0109303AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.74,14.26,ok,,large,432042.09,4581362.2,432026.96,4581357.85,1.5,class
+0109305AR,Tamarix gallica,False,Pg Marítim de la Barceloneta,,16.26,median,,check,,,,,1.0,floor
+0109306AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.38,14.06,ok,,large,432171.1,4580914.03,432156.33,4580909.77,1.5,class
+0109307AR,Brachychiton populneus,False,C\ Pinzón,3.99,3.67,ok,,medium,432290.1,4581511.82,432286.28,4581510.7,1.0,class
+0109308AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,,19.63,median,,check,,,,,1.0,floor
+0109309AR,Platanus × acerifolia,True,C\ Doctor Aiguader,10.47,9.29,ok,,large,432292.84,4581659.55,432285.92,4581667.4,1.5,class
+0109310AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.56,14.15,ok,,large,432146.12,4581001.69,432131.13,4580997.5,1.5,class
+0109311AR,Tipuana tipu,False,C\ Doctor Aiguader,,83.58,no_facade,,check,,,,,1.0,floor
+0109312AR,Tamarix gallica,False,Pl Mar,,41.02,no_facade,,check,,,,,1.0,floor
+0109314AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.58,14.59,ok,,large,432113.81,4581114.4,432098.83,4581110.1,1.5,class
+0109316AR,Platanus × acerifolia,True,C\ Miquel Pedrola i Alegre,7.67,4.3,ok,,large,432254.32,4581159.37,432246.95,4581157.24,1.5,class
+0109317AR,Tipuana tipu,False,C\ Pinzón,11.3,9.81,ok,,large,432247.48,4581577.92,432258.32,4581581.11,1.5,class
+0109318AR,Styphnolobium japonicum,False,C\ Baluard,5.08,4.59,ok,,medium,432225.89,4581141.18,432221.02,4581139.78,1.0,class
+0109320AR,Pinus pinea,False,C\ Pinzón,4.87,3.25,ok,,medium,432260.2,4581616.55,432255.4,4581615.73,1.0,class
+0109321AR,Ficus microcarpa,False,C\ Torrevieja,,4.56,no_kerb,,check,,,,,1.0,floor
+0109322AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,21.63,13.37,ok,,large,432333.96,4581654.35,432334.22,4581675.98,1.5,class
+0109323AR,Platanus × acerifolia,True,C\ Ramon Trias Fargas,5.22,4.74,ok,,medium,432748.52,4581994.49,432744.78,4581990.85,1.0,class
+0109324AR,Prunus cerasifera 'Pissardii',False,C\ Ginebra,4.2,2.18,ok,,medium,432308.92,4581482.4,432307.73,4581486.42,1.0,class
+0109325AR,Cercis siliquastrum,False,C\ La Maquinista,,2.54,no_kerb,,check,,,,,1.0,floor
+0109329AR,Robinia pseudoacacia 'Bessoniana',False,C\ Ginebra,2.0,1.36,ok,,none,432032.38,4581412.7,432032.95,4581410.78,1.0,floor
+0109330AR,Ligustrum lucidum,False,C\ Andrea Doria,17.52,4.44,ok,,large,432484.64,4581346.6,432489.43,4581329.75,1.5,class
+0109331AR,Styphnolobium japonicum,False,C\ Ginebra,6.37,4.62,ok,,large,432196.95,4581463.54,432193.82,4581458.0,1.5,class
+0109332AR,Morus alba 'Fruitless',False,C\ Marina,16.37,9.49,ok,,large,432909.43,4581956.65,432920.99,4581968.24,1.5,class
+0109333AR,Platanus × acerifolia,True,C\ Doctor Aiguader,6.21,5.09,ok,,large,432301.49,4581667.17,432297.38,4581671.83,1.5,class
+0109335AR,Tipuana tipu,False,Pg Marítim de la Barceloneta,,8.57,no_kerb,37.7,check,,,,,1.0,floor
+0109338AR,Morus alba,False,Pg Marítim de la Barceloneta,,24.81,median,,check,,,,,1.0,floor
+0109339AR,Gleditsia triacanthos,False,Pg Salvat Papasseit,,19.79,median,,check,,,,,1.0,floor
+0109343AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.37,14.01,ok,,large,432159.45,4580954.8,432144.67,4580950.59,1.5,class
+0109344AR,Brachychiton populneus,False,Pg Salvat Papasseit,4.97,4.07,ok,,medium,432423.96,4581341.12,432428.74,4581342.48,1.0,class
+0109345AR,Pinus pinea,False,Pl Pompeu Gener,,6.75,no_kerb,,check,,,,,1.0,floor
+0109346AR,Morus alba 'Fruitless',False,C\ Trelawny,14.66,14.0,ok,,large,432694.51,4581856.82,432700.68,4581843.52,1.5,class
+0109348AR,Morus alba,False,Pg Marítim de la Barceloneta,,29.76,no_kerb,,check,,,,,1.0,floor
+0109350AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,13.46,5.16,ok,,large,432414.9,4581452.45,432404.89,4581461.45,1.5,class
+0109351AR,Acer monspessulanum,False,C\ Miquel Pedrola i Alegre,7.73,4.04,ok,,large,432266.66,4581116.63,432259.24,4581114.49,1.5,class
+0109352AR,Tipuana tipu,False,C\ Doctor Aiguader,,23.56,median,6.23,check,,,,,1.0,floor
+0109353AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,4.83,3.56,ok,,medium,432353.98,4581584.5,432358.62,4581585.83,1.0,class
+0109355AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.68,14.36,ok,,large,432053.1,4581323.88,432038.03,4581319.56,1.5,class
+0109356AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.73,7.01,ok,,large,432035.44,4581385.25,432020.34,4581380.84,1.5,class
+0109359AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,6.69,3.41,ok,,large,432340.42,4581631.8,432346.84,4581633.72,1.5,class
+0109360AR,Phytolacca dioica,False,Pg Marítim de la Barceloneta,,23.59,no_kerb,,check,,,,,1.0,floor
+0109361AR,Celtis australis,False,C\ Ramon Trias Fargas,6.16,5.36,ok,,large,432758.91,4581950.29,432763.32,4581954.59,1.5,class
+0109363AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,19.87,7.11,ok,,large,432202.34,4580806.7,432183.3,4580801.01,1.5,class
+0109364AR,Morus alba,False,C\ Marina,16.52,5.16,ok,,large,432867.01,4581999.38,432878.77,4582011.0,1.5,class
+0109365AR,Ligustrum lucidum,False,C\ Marquès de la Mina,27.75,2.31,ok,,large,432285.71,4581391.12,432312.33,4581398.95,1.5,class
+0109366AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.57,6.98,ok,,large,432116.62,4581104.61,432101.66,4581100.31,1.5,class
+0109367AR,Ficus microcarpa,False,C\ Torrevieja,,15.64,no_kerb,,check,,,,,1.0,floor
+0109369AR,Tipuana tipu,False,C\ Pinzón,13.74,9.9,ok,,large,432262.48,4581526.31,432275.7,4581530.04,1.5,class
+0109370AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.44,14.14,ok,,large,432151.92,4580981.2,432137.08,4580976.96,1.5,class
+0109371AR,Tipuana tipu,False,Pl Pau Vila,,67.08,no_facade,,check,,,,,1.0,floor
+0109372AR,Tipuana tipu,False,C\ Balboa,3.07,2.6,ok,,small,432220.79,4581532.69,432223.02,4581530.58,1.0,class
+0109374AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.57,14.84,ok,,large,432115.77,4581107.56,432100.81,4581103.26,1.5,class
+0109375AR,Tamarix gallica,False,Pg Marítim de la Barceloneta,,18.47,no_kerb,,check,,,,,1.0,floor
+0109377AR,Tipuana tipu,False,C\ Trelawny,17.26,6.97,ok,,large,432753.05,4581812.98,432745.64,4581797.4,1.5,class
+0109378AR,Brachychiton populneus,False,Pg Salvat Papasseit,4.8,3.87,ok,,medium,432411.64,4581384.04,432416.25,4581385.37,1.0,class
+0109380AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,6.25,1.84,ok,,large,432415.57,4581447.21,432409.56,4581445.48,1.5,class
+0109381AR,Tamarix gallica,False,Pg Marítim de la Barceloneta,,23.29,median,28.06,check,,,,,1.0,floor
+0109382AR,Robinia pseudoacacia 'Bessoniana',False,C\ Ginebra,3.95,3.07,ok,,medium,432121.5,4581439.43,432124.96,4581437.54,1.0,class
+0109385AR,Celtis sinensis,False,C\ Ginebra,4.17,2.79,ok,,medium,432333.33,4581489.59,432332.15,4581493.59,1.0,class
+0109386AR,Jacaranda mimosifolia,False,Pl Antoni Genescà i Corominas,,9.43,no_kerb,,check,,,,,1.0,floor
+0109387AR,Tipuana tipu,False,C\ Doctor Aiguader,,98.18,no_facade,31.95,check,,,,,1.0,floor
+0109388AR,Brachychiton populneus,False,C\ Cermeño,3.98,3.33,ok,,medium,432311.02,4581440.54,432307.14,4581439.64,1.0,class
+0109389AR,Brachychiton populneus,False,C\ Doctor Aiguader,,78.37,no_facade,,check,,,,,1.0,floor
+0109390AR,Tipuana tipu,False,C\ Doctor Giné i Partagàs,11.93,8.97,ok,,large,432301.39,4581393.49,432312.84,4581396.83,1.5,class
+0109391AR,Platanus × acerifolia,True,C\ Trelawny,5.06,4.42,ok,,medium,432689.96,4581861.53,432686.32,4581858.01,1.0,class
+0109392AR,Tipuana tipu,False,C\ Balboa,3.3,2.69,ok,,small,432024.91,4581476.5,432025.83,4581473.33,1.0,class
+0109393AR,Gleditsia triacanthos f. inermis,False,Pg Salvat Papasseit,6.26,1.89,ok,,large,432416.81,4581442.9,432410.8,4581441.17,1.5,class
+0109394AR,Tipuana tipu,False,C\ Pinzón,11.28,2.9,ok,,large,432241.51,4581598.19,432252.34,4581601.38,1.5,class
+0109395AR,Platanus × acerifolia,True,C\ Miquel Pedrola i Alegre,7.69,4.95,ok,,large,432268.76,4581109.37,432261.37,4581107.24,1.5,class
+0109396AR,Brachychiton populneus,False,C\ Doctor Aiguader,,47.72,no_facade,6.21,check,,,,,1.0,floor
+0109397AR,Tipuana tipu,False,C\ Pinzón,13.71,9.83,ok,,large,432270.58,4581498.19,432283.72,4581502.11,1.5,class
+0109398AR,Ficus microcarpa,False,C\ Torrevieja,,4.28,no_kerb,,check,,,,,1.0,floor
+0109399AR,Brachychiton populneus,False,C\ Trelawny,10.88,8.63,ok,,large,432661.99,4581854.36,432667.05,4581864.0,1.5,class
+0109401AR,Ligustrum lucidum,False,C\ Marquès de la Mina,28.57,1.47,ok,,large,432271.61,4581439.05,432299.02,4581447.11,1.5,class
+0109405AR,Koelreuteria paniculata,False,C\ Balboa,3.79,2.43,ok,,medium,432331.19,4581554.66,432327.69,4581556.1,1.0,class
+0109406AR,Gleditsia triacanthos f. inermis,False,Pg Salvat Papasseit,6.28,1.6,ok,,large,432419.54,4581433.44,432413.51,4581431.7,1.5,class
+0109409AR,Styphnolobium japonicum,False,C\ Ginebra,2.23,1.33,ok,,none,432271.17,4581473.21,432270.55,4581475.35,1.0,floor
+0109410AR,Brachychiton populneus,False,C\ Doctor Aiguader,,98.41,no_facade,31.52,check,,,,,1.0,floor
+0109411AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,,19.39,median,,check,,,,,1.0,floor
+0109412AR,Brachychiton populneus,False,C\ Trelawny,6.1,3.58,ok,,large,432682.51,4581839.43,432686.75,4581843.81,1.5,class
+0109413AR,Morus alba,False,C\ Andrea Doria,,4.53,no_kerb,,check,,,,,1.0,floor
+0109414AR,Morus alba,False,Pg Marítim de la Barceloneta,,26.24,no_kerb,,check,,,,,1.0,floor
+0109416AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.59,14.54,ok,,large,432111.87,4581121.15,432096.89,4581116.84,1.5,class
+0109417AR,Tipuana tipu,False,Pl Pau Vila,,37.56,no_facade,23.81,check,,,,,1.0,floor
+0109423AR,Tipuana tipu,False,C\ Balboa,2.57,1.98,ok,,small,432132.02,4581506.82,432132.72,4581504.34,1.0,class
+0109425AR,Cercis siliquastrum,False,C\ La Maquinista,,2.48,no_kerb,,check,,,,,1.0,floor
+0109426AR,Pinus pinea,False,Pl Pompeu Gener,,6.55,no_kerb,,check,,,,,1.0,floor
+0109427AR,Koelreuteria paniculata,False,C\ Balboa,2.4,1.63,ok,,none,432295.01,4581544.11,432294.33,4581546.42,1.0,floor
+0109430AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.63,6.73,ok,,large,432063.78,4581287.14,432048.76,4581282.8,1.5,class
+0109431AR,Pinus pinea,False,Pl Pompeu Gener,,10.06,no_kerb,,check,,,,,1.0,floor
+0109432AR,Tipuana tipu,False,C\ Balboa,3.27,2.51,ok,,small,432029.74,4581477.9,432030.65,4581474.76,1.0,class
+0109433AR,Brachychiton populneus,False,C\ Doctor Aiguader,,20.22,median,24.49,check,,,,,1.0,floor
+0109434AR,Bauhinia purpurea,False,Pl Pau Vila,,41.98,no_facade,23.17,check,,,,,1.0,floor
+0109436AR,Pinus pinea,False,Pl Pompeu Gener,,6.38,no_kerb,,check,,,,,1.0,floor
+0109437AR,Gleditsia triacanthos f. inermis,False,Pg Salvat Papasseit,,19.37,median,,check,,,,,1.0,floor
+0109438AR,Tipuana tipu,False,Pl Llagut,12.39,8.71,ok,,large,432243.84,4581402.72,432250.8,4581412.97,1.5,class
+0109440AR,Brachychiton populneus,False,C\ Doctor Aiguader,,46.7,no_facade,6.21,check,,,,,1.0,floor
+0109441AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.74,6.65,ok,,large,432081.14,4581227.11,432066.02,4581222.73,1.5,class
+0109442AR,Pinus pinea,False,Pl Pompeu Gener,,6.28,no_kerb,,check,,,,,1.0,floor
+0109443AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,4.74,2.78,ok,,medium,432368.33,4581534.23,432372.89,4581535.55,1.0,class
+0109448AR,Brachychiton populneus,False,C\ Cermeño,4.0,2.94,ok,,medium,432317.45,4581418.29,432313.6,4581417.18,1.0,class
+0109449AR,Morus alba 'Fruitless',False,Pg Marítim de la Barceloneta,,6.59,no_kerb,,check,,,,,1.0,floor
+0109450AR,Tamarix gallica,False,Pg Marítim de la Barceloneta,,35.57,no_facade,,check,,,,,1.0,floor
+0109451AR,Phytolacca dioica,False,Pg Marítim de la Barceloneta,,11.31,no_kerb,42.94,check,,,,,1.0,floor
+0109452AR,Casuarina cunninghamiana,False,Pl Mar,,42.77,no_facade,,check,,,,,1.0,floor
+0109453AR,Ficus microcarpa,False,C\ Torrevieja,,4.61,no_kerb,,check,,,,,1.0,floor
+0109455AR,Brachychiton populneus,False,C\ Doctor Aiguader,,33.41,no_facade,6.11,check,,,,,1.0,floor
+0109456AR,Morus alba 'Fruitless',False,Pg Marítim de la Barceloneta,,8.32,no_kerb,,check,,,,,1.0,floor
+0109457AR,Morus alba,False,Pg Marítim de la Barceloneta,,7.17,no_kerb,,check,,,,,1.0,floor
+0109458AR,Phytolacca dioica,False,Pl Hilari Salvadó,9.11,7.15,ok,,large,432406.57,4581198.93,432398.23,4581195.28,1.5,class
+0109459AR,Morus alba,False,Pg Marítim de la Barceloneta,,21.89,median,,check,,,,,1.0,floor
+0109464AR,Ligustrum lucidum,False,C\ Sant Josep,17.53,3.1,ok,,large,432223.95,4581410.18,432207.13,4581405.22,1.5,class
+0109465AR,Tamarix gallica,False,Pg Marítim de la Barceloneta,,27.14,no_kerb,,check,,,,,1.0,floor
+0109467AR,Platanus × acerifolia,True,C\ Doctor Aiguader,7.95,7.55,ok,,large,432215.73,4581621.36,432211.67,4581628.19,1.5,class
+0109468AR,Brachychiton populneus,False,C\ Mediterrània,2.4,1.17,ok,,none,432165.54,4581525.3,432167.84,4581525.98,1.0,floor
+0109469AR,Ficus microcarpa,False,C\ Torrevieja,,16.21,no_kerb,,check,,,,,1.0,floor
+0109470AR,Brachychiton populneus,False,C\ Doctor Aiguader,,23.89,median,6.31,check,,,,,1.0,floor
+0109471AR,Platanus × acerifolia,True,C\ Ramon Trias Fargas,5.23,3.24,ok,,medium,432800.68,4581908.73,432804.42,4581912.39,1.0,class
+0109472AR,Brachychiton populneus,False,C\ Salamanca,3.93,3.46,ok,,medium,432332.23,4581366.91,432328.45,4581365.82,1.0,class
+0109473AR,Brachychiton populneus,False,C\ Doctor Aiguader,,94.42,no_facade,,check,,,,,1.0,floor
+0109474AR,Tipuana tipu,False,C\ Doctor Giné i Partagàs,12.27,3.83,ok,,large,432291.14,4581428.65,432302.91,4581432.08,1.5,class
+0109475AR,Tipuana tipu,False,C\ Balboa,2.47,1.59,ok,,none,432138.68,4581498.62,432138.0,4581501.0,1.0,floor
+0109476AR,Tipuana tipu,False,Pl Pau Vila,,23.45,no_kerb,35.03,check,,,,,1.0,floor
+0109477AR,Ficus microcarpa,False,C\ Torrevieja,,4.02,no_kerb,,check,,,,,1.0,floor
+0109478AR,Platanus × acerifolia,True,C\ Trelawny,5.06,4.0,ok,,medium,432694.1,4581857.24,432690.47,4581853.72,1.0,class
+0109479AR,Bauhinia purpurea,False,Pl Pau Vila,,27.16,no_kerb,31.18,check,,,,,1.0,floor
+0109480AR,Pinus pinea,False,Pl Pompeu Gener,,5.36,no_kerb,,check,,,,,1.0,floor
+0109482AR,Tipuana tipu,False,C\ Balboa,2.53,1.93,ok,,small,432136.58,4581508.12,432137.27,4581505.69,1.0,class
+0109483AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,,19.53,median,,check,,,,,1.0,floor
+0109484AR,Tipuana tipu,False,C\ Pinzón,11.68,6.71,ok,,large,432260.77,4581528.12,432266.39,4581538.36,1.5,class
+0109485AR,Tipuana tipu,False,C\ Doctor Giné i Partagàs,12.48,10.11,ok,,large,432279.36,4581469.06,432291.34,4581472.55,1.5,class
+0109486AR,Tipuana tipu,False,C\ Carbonell,2.63,1.52,ok,,small,432042.63,4581514.55,432045.14,4581515.31,1.0,class
+0109487AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.68,6.3,ok,,large,432053.17,4581323.65,432038.1,4581319.32,1.5,class
+0109488AR,Jacaranda mimosifolia,False,Pl Poeta Boscà,,30.6,no_facade,,check,,,,,1.0,floor
+0109489AR,Tipuana tipu,False,C\ Balboa,2.64,1.59,ok,,small,432104.44,4581488.47,432103.71,4581491.01,1.0,class
+0109491AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,,19.4,median,,check,,,,,1.0,floor
+0109492AR,Tipuana tipu,False,C\ Balboa,2.85,1.55,ok,,small,432149.02,4581501.54,432147.25,4581503.78,1.0,class
+0109494AR,Morus alba,False,Pg Marítim de la Barceloneta,,17.44,median,,check,,,,,1.0,floor
+0109495AR,Gleditsia triacanthos f. inermis,False,Pg Salvat Papasseit,4.75,3.78,ok,,medium,432367.01,4581538.81,432371.57,4581540.13,1.0,class
+0109496AR,Magnolia grandiflora,False,C\ Magatzems,1.88,1.59,ok,,none,432115.72,4581377.1,432117.53,4581377.62,1.0,floor
+0109497AR,Brachychiton populneus,False,C\ Doctor Aiguader,,23.75,median,6.27,check,,,,,1.0,floor
+0109498AR,Morus alba,False,Pl Antoni Genescà i Corominas,,3.88,no_kerb,,check,,,,,1.0,floor
+0109499AR,Brachychiton populneus,False,C\ Cermeño,13.27,11.54,ok,,large,432314.22,4581445.31,432303.13,4581452.6,1.5,class
+0109500AR,Tipuana tipu,False,Pl Pau Vila,,63.22,no_facade,,check,,,,,1.0,floor
+0109501AR,Tipuana tipu,False,C\ Pinzón,11.28,9.92,ok,,large,432241.59,4581597.92,432252.42,4581601.1,1.5,class
+0109502AR,Brachychiton populneus,False,C\ Salamanca,3.99,3.35,ok,,medium,432328.99,4581378.17,432325.16,4581377.06,1.0,class
+0109505AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.56,6.66,ok,,large,432146.1,4581001.75,432131.11,4580997.57,1.5,class
+0109506AR,Brachychiton populneus,False,C\ Trelawny,13.09,12.69,ok,,large,432742.94,4581817.8,432737.32,4581805.97,1.5,class
+0109507AR,Brachychiton populneus,False,C\ Doctor Aiguader,,95.68,no_facade,30.97,check,,,,,1.0,floor
+0109508AR,Styphnolobium japonicum,False,C\ Baluard,5.02,4.77,ok,,medium,432232.58,4581117.96,432227.75,4581116.57,1.0,class
+0109509AR,Cercis siliquastrum,False,C\ La Maquinista,,3.3,no_kerb,,check,,,,,1.0,floor
+0109510AR,Ficus microcarpa,False,C\ Torrevieja,,4.53,no_kerb,,check,,,,,1.0,floor
+0109511AR,Jacaranda mimosifolia,False,Pl Poeta Boscà,,27.0,median,,check,,,,,1.0,floor
+0109513AR,Platanus × acerifolia,True,C\ Miquel Pedrola i Alegre,7.71,4.21,ok,,large,432258.1,4581146.26,432250.7,4581144.12,1.5,class
+0109514AR,Ficus microcarpa,False,C\ Torrevieja,,6.98,no_kerb,,check,,,,,1.0,floor
+0109517AR,Tipuana tipu,False,C\ Trelawny,17.46,11.5,ok,,large,432753.54,4581812.75,432746.04,4581796.99,1.5,class
+0109518AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.62,14.76,ok,,large,432098.18,4581168.09,432083.17,4581163.76,1.5,class
+0109519AR,Tipuana tipu,False,Pl Pau Vila,,63.97,no_facade,,check,,,,,1.0,floor
+0109520AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.47,7.81,ok,,large,432148.51,4580993.14,432133.64,4580988.9,1.5,class
+0109521AR,Platanus × acerifolia,True,C\ Trelawny,5.06,4.22,ok,,medium,432655.67,4581897.0,432652.03,4581893.49,1.0,class
+0109522AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.67,6.58,ok,,large,432050.94,4581331.41,432035.87,4581327.08,1.5,class
+0109523AR,Tipuana tipu,False,C\ Pinzón,11.29,2.86,ok,,large,432243.48,4581591.5,432254.31,4581594.69,1.5,class
+0109524AR,Tipuana tipu,False,C\ Balboa,2.42,1.55,ok,,none,432205.02,4581517.77,432204.36,4581520.1,1.0,floor
+0109525AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.66,7.18,ok,,large,432139.21,4581025.65,432124.19,4581021.24,1.5,class
+0109526AR,Prunus cerasifera 'Pissardii',False,C\ Ginebra,2.32,1.1,ok,,none,432272.85,4581483.33,432273.46,4581481.09,1.0,floor
+0109527AR,Ficus microcarpa,False,C\ Torrevieja,,14.52,no_kerb,,check,,,,,1.0,floor
+0109528AR,Tipuana tipu,False,C\ Pinzón,15.41,11.66,ok,,large,432262.18,4581527.34,432272.51,4581538.78,1.5,class
+0109530AR,Tipuana tipu,False,Pg Marítim de la Barceloneta,,13.69,median,32.49,check,,,,,1.0,floor
+0109531AR,Pyrus calleryana 'Chanticleer',False,C\ Mariners,,2.57,no_kerb,,check,,,,,1.0,floor
+0109532AR,Platanus × acerifolia,True,Pl Pau Vila,,26.05,no_kerb,,check,,,,,1.0,floor
+0109533AR,Pinus pinea,False,Pl Pompeu Gener,,5.28,no_kerb,,check,,,,,1.0,floor
+0109534AR,Ligustrum lucidum,False,C\ Marquès de la Mina,28.04,1.15,ok,,large,432277.9,4581417.68,432304.79,4581425.59,1.5,class
+0109535AR,Gleditsia triacanthos f. inermis,False,Pg Salvat Papasseit,4.75,3.78,ok,,medium,432364.29,4581548.23,432368.85,4581549.55,1.0,class
+0109536AR,Brachychiton populneus,False,C\ Pepe Rubianes,9.92,6.14,ok,,large,432380.9,4581107.77,432388.59,4581114.04,1.5,class
+0109537AR,Tipuana tipu,False,C\ Doctor Aiguader,,20.2,median,24.48,check,,,,,1.0,floor
+0109538AR,Morus alba,False,Pg Marítim de la Barceloneta,17.52,8.82,ok,,large,432275.54,4580775.38,432287.83,4580762.9,1.5,class
+0109539AR,Styphnolobium japonicum 'Dot',False,C\ Ginebra,1.95,1.21,ok,,none,432041.69,4581406.33,432041.16,4581408.2,1.0,floor
+0109540AR,Tipuana tipu,False,C\ Balboa,2.69,1.76,ok,,small,432018.23,4581463.36,432017.51,4581465.95,1.0,class
+0109542AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,16.81,6.87,ok,,large,432014.18,4581459.38,431997.98,4581454.86,1.5,class
+0109543AR,Gleditsia triacanthos f. inermis,False,Pg Salvat Papasseit,,19.51,median,,check,,,,,1.0,floor
+0109545AR,Tipuana tipu,False,Pl Pau Vila,29.28,18.4,ok,,large,431786.78,4581446.13,431806.78,4581424.74,1.5,class
+0109546AR,Celtis sinensis,False,C\ Ginebra,8.19,3.82,ok,,large,432359.16,4581497.2,432364.81,4581503.12,1.5,class
+0109547AR,Tipuana tipu,False,Pl Mar,,14.19,no_kerb,,check,,,,,1.0,floor
+0109548AR,Tipuana tipu,False,Pl Llagut,14.9,7.28,ok,,large,432252.1,4581445.69,432237.56,4581442.46,1.5,class
+0109550AR,Brachychiton populneus,False,C\ Doctor Aiguader,,47.72,no_facade,6.34,check,,,,,1.0,floor
+0109551AR,Platanus × acerifolia,True,C\ Doctor Aiguader,8.15,7.12,ok,,large,432024.69,4581507.8,432020.51,4581514.79,1.5,class
+0109552AR,Tipuana tipu,False,C\ Doctor Aiguader,,98.36,no_facade,,check,,,,,1.0,floor
+0109554AR,Styphnolobium japonicum,False,C\ Ginebra,2.17,1.18,ok,,none,432156.21,4581449.23,432156.84,4581447.15,1.0,floor
+0109555AR,Platanus × acerifolia,True,Pl Poeta Boscà,,10.43,median,,check,,,,,1.0,floor
+0109556AR,Morus alba 'Fruitless',False,C\ Marina,16.37,9.95,ok,,large,432881.19,4581985.03,432892.84,4581996.53,1.5,class
+0109557AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,,19.62,median,,check,,,,,1.0,floor
+0109558AR,Tipuana tipu,False,C\ Pinzón,11.31,9.83,ok,,large,432251.37,4581564.72,432262.21,4581567.92,1.5,class
+0109559AR,Morus alba,False,Pg Marítim de la Barceloneta,,7.7,no_kerb,,check,,,,,1.0,floor
+0109560AR,Tipuana tipu,False,C\ Doctor Aiguader,,52.29,no_facade,7.4,check,,,,,1.0,floor
+0109561AR,Brachychiton populneus,False,Pg Salvat Papasseit,4.83,4.03,ok,,medium,432394.38,4581443.89,432399.02,4581445.23,1.0,class
+0109562AR,Tamarix gallica,False,Pg Marítim de la Barceloneta,,37.74,no_facade,,check,,,,,1.0,floor
+0109563AR,Pinus pinea,False,Pl Pompeu Gener,,6.33,no_kerb,,check,,,,,1.0,floor
+0109564AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.63,6.33,ok,,large,432024.81,4581421.27,432009.76,4581417.07,1.5,class
+0109565AR,Acer monspessulanum,False,C\ Ginebra,2.07,1.12,ok,,none,432036.89,4581404.94,432036.32,4581406.93,1.0,floor
+0109566AR,Brachychiton populneus,False,C\ Trelawny,16.35,16.01,ok,,large,432750.85,4581814.03,432743.82,4581799.27,1.5,class
+0109569AR,Brachychiton populneus,False,Pg Salvat Papasseit,,19.42,median,,check,,,,,1.0,floor
+0109570AR,Tipuana tipu,False,C\ Doctor Giné i Partagàs,12.18,3.75,ok,,large,432297.9,4581405.44,432309.6,4581408.85,1.5,class
+0109571AR,Ligustrum lucidum,False,C\ Marquès de la Mina,27.97,1.37,ok,,large,432281.01,4581407.08,432307.84,4581414.98,1.5,class
+0109572AR,Phytolacca dioica,False,Pg Marítim de la Barceloneta,,25.32,no_kerb,,check,,,,,1.0,floor
+0109574AR,Ligustrum lucidum,False,C\ Andrea Doria,,5.37,no_kerb,,check,,,,,1.0,floor
+0109577AR,Tipuana tipu,False,C\ Miquel Boera,,5.1,median,,check,,,,,1.0,floor
+0109579AR,Brachychiton populneus,False,C\ Pinzón,3.97,3.6,ok,,medium,432294.12,4581498.05,432290.31,4581496.94,1.0,class
+0109581AR,Platanus × acerifolia,True,C\ Doctor Aiguader,16.06,13.61,ok,,large,432305.0,4581667.33,432317.8,4581677.04,1.5,class
+0109582AR,Morus alba,False,Pg Marítim de la Barceloneta,,19.47,no_kerb,,check,,,,,1.0,floor
+0109583AR,Ligustrum lucidum,False,C\ Sant Josep,17.57,3.31,ok,,large,432225.58,4581404.64,432208.72,4581399.67,1.5,class
+0109584AR,Tipuana tipu,False,C\ Pizarro,2.77,2.32,ok,,small,432109.05,4581538.57,432106.39,4581537.78,1.0,class
+0109585AR,Prunus cerasifera 'Pissardii',False,C\ Ginebra,2.15,1.91,ok,,none,432151.06,4581447.66,432151.69,4581445.6,1.0,floor
+0109586AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,17.14,7.12,ok,,large,432197.52,4580822.84,432181.1,4580817.93,1.5,class
+0109587AR,Lagunaria patersonia,False,C\ Andrea Doria,29.35,6.26,ok,,large,432511.77,4581354.32,432540.95,4581357.51,1.5,class
+0109588AR,Morus alba,False,Pg Marítim de la Barceloneta,,20.55,no_kerb,,check,,,,,1.0,floor
+0109589AR,Tipuana tipu,False,Pl Pau Vila,,55.08,no_facade,,check,,,,,1.0,floor
+0109590AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.63,7.15,ok,,large,432089.03,4581199.78,432074.02,4581195.45,1.5,class
+0109591AR,Brachychiton populneus,False,Pg Salvat Papasseit,4.83,3.82,ok,,medium,432396.77,4581435.62,432401.4,4581436.96,1.0,class
+0109592AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.66,14.29,ok,,large,432049.44,4581336.61,432034.39,4581332.29,1.5,class
+0109593AR,Jacaranda mimosifolia,False,Pl Poeta Boscà,,27.15,median,,check,,,,,1.0,floor
+0109594AR,Platanus × acerifolia,True,C\ Doctor Aiguader,8.47,7.45,ok,,large,432071.06,4581535.28,432066.68,4581542.53,1.5,class
+0109595AR,Citrus × aurantium,False,Pl La Maquinista,16.06,10.28,ok,,large,432348.43,4581480.55,432352.96,4581465.14,1.5,class
+0109596AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.63,14.4,ok,,large,432074.64,4581249.59,432059.63,4581245.25,1.5,class
+0109597AR,Morus alba 'Fruitless',False,C\ Trelawny,12.79,11.61,ok,,large,432657.63,4581856.47,432663.05,4581868.05,1.5,class
+0109598AR,Morus alba,False,Pg Marítim de la Barceloneta,,12.9,no_kerb,39.75,check,,,,,1.0,floor
+0109600AR,Tamarix gallica,False,Pg Marítim de la Barceloneta,,27.52,no_kerb,,check,,,,,1.0,floor
+0109602AR,Platanus × acerifolia,True,C\ Ramon Trias Fargas,9.51,7.39,ok,,large,432732.17,4581974.84,432734.52,4581984.05,1.5,class
+0109603AR,Gleditsia triacanthos f. inermis,False,Pg Salvat Papasseit,4.74,3.77,ok,,medium,432369.64,4581529.7,432374.19,4581531.02,1.0,class
+0109604AR,Pinus pinea,False,Pl Pompeu Gener,,19.39,no_kerb,,check,,,,,1.0,floor
+0109605AR,Styphnolobium japonicum,False,C\ Ginebra,2.53,1.3,ok,,small,432247.69,4581476.21,432248.41,4581473.79,1.0,class
+0109606AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.47,7.5,ok,,large,432187.96,4580855.93,432173.05,4580851.81,1.5,class
+0109607AR,Platanus × acerifolia,True,C\ Miquel Pedrola i Alegre,7.91,3.91,ok,,large,432238.26,4581147.66,432245.89,4581149.73,1.5,class
+0109610AR,Brachychiton populneus,False,C\ Doctor Aiguader,,20.39,median,24.58,check,,,,,1.0,floor
+0109611AR,Styphnolobium japonicum,False,C\ Ginebra,6.46,5.23,ok,,large,432080.99,4581429.75,432077.77,4581424.15,1.5,class
+0109612AR,Tipuana tipu,False,C\ Doctor Giné i Partagàs,12.25,9.41,ok,,large,432292.97,4581422.37,432304.73,4581425.8,1.5,class
+0109614AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.96,13.78,ok,,large,432194.21,4580833.94,432178.91,4580829.38,1.5,class
+0109615AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.65,14.52,ok,,large,432047.77,4581342.42,432032.73,4581338.1,1.5,class
+0109616AR,Platanus × acerifolia,True,C\ Doctor Aiguader,7.87,6.85,ok,,large,432225.26,4581627.03,432221.24,4581633.8,1.5,class
+0109617AR,Tipuana tipu,False,C\ Balboa,2.73,2.29,ok,,small,432226.8,4581534.51,432227.54,4581531.88,1.0,class
+0109618AR,Pinus pinea,False,Pl Pompeu Gener,,10.97,no_kerb,,check,,,,,1.0,floor
+0109619AR,Pinus pinea,False,Pl Pompeu Gener,,10.9,no_kerb,,check,,,,,1.0,floor
+0109620AR,Ligustrum lucidum,False,C\ Andrea Doria,,5.41,no_kerb,,check,,,,,1.0,floor
+0109621AR,Acer monspessulanum,False,C\ Pinzón,13.79,4.59,ok,,large,432268.13,4581506.4,432281.35,4581510.35,1.5,class
+0109623AR,Styphnolobium japonicum,False,C\ Ginebra,2.09,1.98,ok,,none,432170.55,4581453.42,432171.13,4581451.41,1.0,floor
+0109624AR,Pinus pinea,False,Pl Pompeu Gener,,6.26,no_kerb,,check,,,,,1.0,floor
+0109626AR,Brachychiton populneus,False,C\ Doctor Aiguader,,47.64,no_facade,6.19,check,,,,,1.0,floor
+0109627AR,Tipuana tipu,False,Pl Poeta Boscà,,24.65,median,,check,,,,,1.0,floor
+0109628AR,Brachychiton populneus,False,C\ Doctor Aiguader,,50.93,no_facade,6.61,check,,,,,1.0,floor
+0109629AR,Tipuana tipu,False,Pl Llagut,14.83,6.39,ok,,large,432234.51,4581434.3,432248.74,4581438.47,1.5,class
+0109630AR,Morus alba,False,Pg Marítim de la Barceloneta,,9.06,no_kerb,47.5,check,,,,,1.0,floor
+0109631AR,Platanus × acerifolia,True,C\ Miquel Pedrola i Alegre,7.34,3.32,ok,,large,432253.11,4581097.92,432260.19,4581099.86,1.5,class
+0109632AR,Tipuana tipu,False,C\ Doctor Giné i Partagàs,12.44,10.2,ok,,large,432280.94,4581463.61,432292.89,4581467.1,1.5,class
+0109633AR,Morus alba,False,Pg Marítim de la Barceloneta,,25.09,median,,check,,,,,1.0,floor
+0109634AR,Phytolacca dioica,False,Pg Marítim de la Barceloneta,,26.81,no_kerb,,check,,,,,1.0,floor
+0109635AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.21,6.79,ok,,large,432182.43,4580874.22,432167.8,4580870.06,1.5,class
+0109637AR,Tipuana tipu,False,Pl Pau Vila,,56.51,no_facade,,check,,,,,1.0,floor
+0109638AR,Ligustrum lucidum,False,C\ Andrea Doria,,8.79,no_kerb,,check,,,,,1.0,floor
+0109639AR,Morus alba,False,C\ Marina,16.6,4.8,ok,,large,432859.31,4582007.19,432871.17,4582018.8,1.5,class
+0109640AR,Brachychiton populneus,False,C\ Doctor Aiguader,,21.78,median,30.53,check,,,,,1.0,floor
+0109641AR,Tipuana tipu,False,C\ Pizarro,2.75,2.12,ok,,small,432107.63,4581543.32,432105.0,4581542.53,1.0,class
+0109643AR,Brachychiton populneus,False,Pg Salvat Papasseit,4.86,3.9,ok,,medium,432381.38,4581488.88,432386.05,4581490.23,1.0,class
+0109644AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.56,14.46,ok,,large,432099.81,4581162.42,432084.87,4581158.11,1.5,class
+0109645AR,Melia azedarach,False,Pl Llagut,17.28,6.97,ok,,large,432249.73,4581382.7,432266.3,4581387.61,1.5,class
+0109648AR,Jacaranda mimosifolia,False,Pl Poeta Boscà,,29.22,median,,check,,,,,1.0,floor
+0109649AR,Celtis australis,False,C\ Ramon Trias Fargas,6.02,5.56,ok,,large,432782.28,4581959.79,432776.41,4581958.46,1.5,class
+0109650AR,Gleditsia triacanthos,False,Pg Salvat Papasseit,17.0,8.71,ok,,large,432333.96,4581654.35,432335.99,4581671.23,1.5,class
+0109652AR,Tipuana tipu,False,Pl Pau Vila,,60.09,no_facade,29.45,check,,,,,1.0,floor
+0109654AR,Parkinsonia aculeata,False,Pl Pau Vila,,42.63,no_facade,16.99,check,,,,,1.0,floor
+0109655AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.74,6.98,ok,,large,432042.19,4581361.88,432027.06,4581357.53,1.5,class
+0109657AR,Ligustrum lucidum,False,C\ Marquès de la Mina,28.39,1.55,ok,,large,432263.77,4581465.69,432291.01,4581473.7,1.5,class
+0109658AR,Morus alba 'Fruitless',False,C\ Marina,16.45,10.41,ok,,large,432874.0,4581992.3,432885.71,4582003.86,1.5,class
+0109659AR,Tipuana tipu,False,C\ Balboa,2.6,2.23,ok,,small,432091.77,4581495.27,432092.52,4581492.78,1.0,class
+0109662AR,Tipuana tipu,False,C\ Doctor Giné i Partagàs,12.28,3.56,ok,,large,432289.58,4581434.0,432301.37,4581437.44,1.5,class
+0109663AR,Brachychiton populneus,False,C\ Mediterrània,2.67,1.48,ok,,small,432153.19,4581567.0,432155.76,4581567.72,1.0,class
+0109664AR,Morus alba,False,C\ Marina,16.52,10.59,ok,,large,432867.44,4581998.95,432879.19,4582010.56,1.5,class
+0109665AR,Brachychiton populneus,False,C\ Trelawny,,15.34,median,,check,,,,,1.0,floor
+0109666AR,Tipuana tipu,False,C\ Balboa,3.21,2.69,ok,,small,432039.88,4581480.83,432040.78,4581477.74,1.0,class
+0109667AR,Tamarix gallica,False,Pg Marítim de la Barceloneta,,8.94,no_kerb,,check,,,,,1.0,floor
+0109669AR,Liquidambar styraciflua,False,Pl Llagut,,5.95,no_kerb,,check,,,,,1.0,floor
+0109670AR,Bauhinia variegata,False,Pl Pau Vila,,39.95,no_facade,14.34,check,,,,,1.0,floor
+0109671AR,Tipuana tipu,False,C\ Doctor Aiguader,,53.37,no_facade,6.67,check,,,,,1.0,floor
+0109675AR,Brachychiton populneus,False,C\ Pinzón,4.01,3.64,ok,,medium,432284.04,4581532.63,432280.19,4581531.51,1.0,class
+0109676AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.67,6.73,ok,,large,432046.76,4581345.95,432031.7,4581341.62,1.5,class
+0109677AR,Celtis sinensis,False,C\ Ginebra,4.05,1.85,ok,,medium,432369.45,4581500.24,432368.33,4581504.14,1.0,class
+0109678AR,Tamarix gallica,False,Pl Mar,,26.31,no_kerb,,check,,,,,1.0,floor
+0109679AR,Koelreuteria paniculata,False,C\ Balboa,2.6,1.97,ok,,small,432086.99,4581493.83,432087.74,4581491.34,1.0,class
+0109680AR,Tamarix gallica,False,Pg Marítim de la Barceloneta,,14.81,no_kerb,,check,,,,,1.0,floor
+0109681AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.75,14.23,ok,,large,432016.26,4581451.91,432001.09,4581447.67,1.5,class
+0109684AR,Tamarix gallica,False,Pg Marítim de la Barceloneta,,26.7,median,39.47,check,,,,,1.0,floor
+0109685AR,Phytolacca dioica,False,Pg Marítim de la Barceloneta,,10.04,no_kerb,,check,,,,,1.0,floor
+0109687AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.24,6.69,ok,,large,432180.67,4580880.41,432166.01,4580876.24,1.5,class
+0109689AR,Morus alba,False,C\ Marina,16.6,10.35,ok,,large,432858.99,4582007.52,432870.85,4582019.13,1.5,class
+0109690AR,Jacaranda mimosifolia,False,Pl Antoni Genescà i Corominas,,6.19,no_kerb,,check,,,,,1.0,floor
+0109691AR,Platanus × acerifolia,True,C\ Doctor Aiguader,10.37,7.25,ok,,large,432088.11,4581545.59,432082.75,4581554.47,1.5,class
+0109692AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,4.77,2.97,ok,,medium,432363.15,4581552.18,432367.73,4581553.5,1.0,class
+0109693AR,Ulmus pumila,False,Pl Poeta Boscà,,17.34,median,,check,,,,,1.0,floor
+0109694AR,Ficus microcarpa,False,C\ Torrevieja,,16.02,no_kerb,,check,,,,,1.0,floor
+0109695AR,Cercis siliquastrum,False,C\ La Maquinista,,2.33,no_kerb,,check,,,,,1.0,floor
+0109696AR,Tipuana tipu,False,C\ Pinzón,13.61,3.1,ok,,large,432231.91,4581630.99,432243.79,4581637.63,1.5,class
+0109697AR,Platanus × acerifolia,True,Pl Poeta Boscà,,22.77,median,,check,,,,,1.0,floor
+0109701AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.34,6.9,ok,,large,432173.47,4580905.71,432158.68,4580901.64,1.5,class
+0109702AR,Platanus × acerifolia,True,C\ Miquel Pedrola i Alegre,7.42,3.65,ok,,large,432234.77,4581161.65,432241.94,4581163.6,1.5,class
+0109704AR,Tipuana tipu,False,C\ Pinzón,11.31,9.81,ok,,large,432253.33,4581558.05,432264.18,4581561.24,1.5,class
+0109705AR,Tipuana tipu,False,Pl Pau Vila,,10.37,no_kerb,34.39,check,,,,,1.0,floor
+0109706AR,Tipuana tipu,False,Pl Pau Vila,,12.94,no_kerb,35.09,check,,,,,1.0,floor
+0109707AR,Tipuana tipu,False,C\ Doctor Aiguader,,20.28,median,24.51,check,,,,,1.0,floor
+0109710AR,Parkinsonia aculeata,False,Pl Pau Vila,,44.22,no_facade,14.1,check,,,,,1.0,floor
+0109711AR,Morus alba,False,Pg Marítim de la Barceloneta,,8.78,no_kerb,,check,,,,,1.0,floor
+0109717AR,Magnolia grandiflora,False,C\ Magatzems,2.49,1.41,ok,,none,432107.07,4581406.94,432109.47,4581407.61,1.0,floor
+0109718AR,Tipuana tipu,False,C\ Doctor Aiguader,,91.59,no_facade,,check,,,,,1.0,floor
+0109719AR,Jacaranda mimosifolia,False,Pl La Maquinista,,9.51,no_kerb,15.2,check,,,,,1.0,floor
+0109721AR,Tipuana tipu,False,C\ Pinzón,11.3,2.76,ok,,large,432249.39,4581571.44,432260.23,4581574.63,1.5,class
+0109723AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,22.4,17.44,ok,,large,432205.59,4580795.82,432184.13,4580789.41,1.5,class
+0109724AR,Robinia pseudoacacia,False,C\ Atlàntida,3.91,3.15,ok,,medium,432221.91,4581328.29,432225.66,4581329.38,1.0,class
+0109726AR,Tipuana tipu,False,Pl Pau Vila,,22.18,no_kerb,,check,,,,,1.0,floor
+0109727AR,Tamarix gallica,False,Pg Marítim de la Barceloneta,,30.9,no_facade,,check,,,,,1.0,floor
+0109728AR,Brachychiton populneus,False,C\ Balboa,2.48,1.47,ok,,none,432076.32,4581480.41,432075.64,4581482.8,1.0,floor
+0109729AR,Phytolacca dioica,False,Pg Marítim de la Barceloneta,,18.83,median,,check,,,,,1.0,floor
+0109731AR,Tipuana tipu,False,C\ Mediterrània,2.6,2.45,ok,,small,432164.11,4581565.17,432161.62,4581564.45,1.0,class
+0109732AR,Morus alba 'Fruitless',False,C\ Marina,16.55,5.04,ok,,large,432823.25,4582044.06,432835.09,4582055.62,1.5,class
+0109734AR,Platanus × acerifolia,True,C\ Doctor Aiguader,10.53,7.58,ok,,large,432146.75,4581580.09,432141.43,4581589.17,1.5,class
+0109735AR,Cercis siliquastrum,False,C\ La Maquinista,,2.3,no_kerb,,check,,,,,1.0,floor
+0109737AR,Tamarix gallica,False,Pg Marítim de la Barceloneta,,36.84,no_facade,,check,,,,,1.0,floor
+0109738AR,Brachychiton populneus,False,C\ Doctor Aiguader,,64.12,no_facade,8.2,check,,,,,1.0,floor
+0109739AR,Pinus pinea,False,Pl Pompeu Gener,,19.42,no_kerb,,check,,,,,1.0,floor
+0109743AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.58,14.73,ok,,large,432033.14,4581393.13,432018.18,4581388.76,1.5,class
+0109744AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.58,7.27,ok,,large,432114.61,4581111.6,432099.64,4581107.29,1.5,class
+0109745AR,Brachychiton populneus,False,C\ Doctor Aiguader,,21.28,median,25.24,check,,,,,1.0,floor
+0109746AR,Styphnolobium japonicum,False,C\ Ginebra,4.44,2.03,ok,,medium,432366.69,4581499.45,432363.82,4581502.83,1.0,class
+0109747AR,Brachychiton populneus,False,C\ Doctor Aiguader,,20.14,median,24.92,check,,,,,1.0,floor
+0109748AR,Tipuana tipu,False,C\ Mediterrània,,7.58,median,,check,,,,,1.0,floor
+0109749AR,Platanus × acerifolia,True,C\ Pepe Rubianes,5.0,3.8,ok,,medium,432249.45,4581068.55,432248.07,4581073.36,1.0,class
+0109750AR,Tipuana tipu,False,C\ Pinzón,11.31,2.7,ok,,large,432253.33,4581558.06,432264.18,4581561.25,1.5,class
+0109751AR,Morus alba,False,Pg Marítim de la Barceloneta,,13.18,no_kerb,,check,,,,,1.0,floor
+0109752AR,Tipuana tipu,False,Pl Pau Vila,,56.11,no_facade,26.26,check,,,,,1.0,floor
+0109753AR,Tipuana tipu,False,Pl Pau Vila,,24.39,no_kerb,45.24,check,,,,,1.0,floor
+0109755AR,Tipuana tipu,False,Pl Pau Vila,,21.66,no_kerb,,check,,,,,1.0,floor
+0109756AR,Pinus pinea,False,Pl Pompeu Gener,,10.64,no_kerb,,check,,,,,1.0,floor
+0109757AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.18,13.81,ok,,large,432184.2,4580867.98,432169.6,4580863.82,1.5,class
+0109760AR,Brachychiton populneus,False,C\ Pizarro,2.62,1.19,ok,,small,432096.86,4581544.67,432099.37,4581545.4,1.0,class
+0109761AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.79,14.54,ok,,large,432038.58,4581374.42,432023.4,4581370.06,1.5,class
+0109762AR,Tipuana tipu,False,C\ Doctor Giné i Partagàs,12.27,9.88,ok,,large,432291.13,4581428.66,432302.91,4581432.1,1.5,class
+0109763AR,Ficus carica,False,Pl La Maquinista,,6.3,no_kerb,35.57,check,,,,,1.0,floor
+0109764AR,Cercis siliquastrum,False,C\ La Maquinista,,2.56,no_kerb,,check,,,,,1.0,floor
+0109765AR,Styphnolobium japonicum,False,C\ Ginebra,2.22,1.0,ok,,none,432144.63,4581436.26,432144.03,4581438.39,1.0,floor
+0109766AR,Morus alba,False,Pg Marítim de la Barceloneta,,3.88,no_kerb,,check,,,,,1.0,floor
+0109768AR,Styphnolobium japonicum,False,C\ Ginebra,4.2,1.68,ok,,medium,432322.47,4581486.39,432321.29,4581490.41,1.0,class
+0109769AR,Gleditsia triacanthos f. inermis,False,Pg Salvat Papasseit,,19.32,median,,check,,,,,1.0,floor
+0109770AR,Pinus pinea,False,Pl Pompeu Gener,,6.58,no_kerb,,check,,,,,1.0,floor
+0109771AR,Ligustrum lucidum,False,C\ Andrea Doria,,4.76,no_kerb,,check,,,,,1.0,floor
+0109772AR,Platanus × acerifolia,True,C\ Ramon Trias Fargas,5.09,4.91,ok,,medium,432800.4,4581941.18,432796.75,4581937.63,1.0,class
+0109773AR,Bauhinia variegata,False,Pl Pau Vila,29.45,28.07,ok,,large,431787.59,4581447.39,431812.32,4581431.39,1.5,class
+0109774AR,Tipuana tipu,False,C\ Pinzón,11.36,5.81,ok,,large,432254.74,4581548.29,432264.63,4581542.7,1.5,class
+0109775AR,Ficus microcarpa,False,C\ Torrevieja,,16.01,no_kerb,,check,,,,,1.0,floor
+0109776AR,Brachychiton populneus,False,C\ Doctor Aiguader,,60.79,no_facade,8.07,check,,,,,1.0,floor
+0109778AR,Brachychiton populneus,False,C\ Doctor Aiguader,,24.01,median,6.23,check,,,,,1.0,floor
+0109779AR,Morus alba,False,Pg Marítim de la Barceloneta,,22.01,no_kerb,,check,,,,,1.0,floor
+0109780AR,Morus alba,False,Pg Marítim de la Barceloneta,,14.44,no_kerb,,check,,,,,1.0,floor
+0109782AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.46,6.88,ok,,large,432164.84,4580936.04,432149.95,4580931.87,1.5,class
+0109783AR,Liquidambar styraciflua,False,Pl Llagut,,6.17,no_kerb,,check,,,,,1.0,floor
+0109785AR,Tipuana tipu,False,C\ Doctor Giné i Partagàs,12.71,3.9,ok,,large,432287.79,4581440.13,432300.0,4581443.69,1.5,class
+0109787AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.8,6.99,ok,,large,432037.89,4581376.85,432022.7,4581372.49,1.5,class
+0109788AR,Platanus × acerifolia,True,Pl Poeta Boscà,,10.31,median,,check,,,,,1.0,floor
+0109789AR,Pinus pinea,False,Pl Pompeu Gener,,11.11,no_kerb,,check,,,,,1.0,floor
+0109791AR,Celtis sinensis,False,C\ Ginebra,4.2,2.12,ok,,medium,432319.6,4581485.54,432318.41,4581489.57,1.0,class
+0109792AR,Celtis australis,False,C\ Ramon Trias Fargas,5.16,4.81,ok,,medium,432769.74,4581972.67,432766.04,4581969.07,1.0,class
+0109793AR,Celtis australis,False,C\ Ramon Trias Fargas,5.15,4.79,ok,,medium,432775.07,4581967.2,432771.38,4581963.61,1.0,class
+0109794AR,Tipuana tipu,False,C\ Mediterrània,,7.73,median,,check,,,,,1.0,floor
+0109796AR,Cercis siliquastrum,False,C\ La Maquinista,,2.81,no_kerb,,check,,,,,1.0,floor
+0109797AR,Morus alba,False,Pg Marítim de la Barceloneta,,15.05,median,,check,,,,,1.0,floor
+0109798AR,Platanus × acerifolia,True,Pl Pau Vila,,25.1,no_kerb,,check,,,,,1.0,floor
+0109799AR,Ulmus pumila,False,Pl Poeta Boscà,,16.98,median,,check,,,,,1.0,floor
+0109800AR,Koelreuteria paniculata,False,C\ Doctor Aiguader,8.15,7.13,ok,,large,432176.3,4581597.87,432172.13,4581604.87,1.5,class
+0109802AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.73,6.66,ok,,large,432016.35,4581451.57,432001.2,4581447.34,1.5,class
+0109804AR,Morus alba,False,Pg Marítim de la Barceloneta,,14.47,no_kerb,,check,,,,,1.0,floor
+0109805AR,Pinus pinea,False,Pl Pompeu Gener,,6.35,no_kerb,,check,,,,,1.0,floor
+0109806AR,Tipuana tipu,False,C\ Doctor Giné i Partagàs,12.18,9.85,ok,,large,432297.88,4581405.51,432309.58,4581408.92,1.5,class
+0109807AR,Ligustrum lucidum,False,C\ Andrea Doria,22.27,4.28,ok,,large,432493.27,4581349.05,432499.37,4581327.63,1.5,class
+0109808AR,Acer monspessulanum,False,C\ Doctor Giné i Partagàs,12.82,3.28,ok,,large,432282.85,4581457.08,432295.16,4581460.67,1.5,class
+0109810AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.68,14.35,ok,,large,432058.95,4581303.67,432043.94,4581299.13,1.5,class
+0109811AR,Tipuana tipu,False,C\ Doctor Aiguader,,47.16,no_facade,6.22,check,,,,,1.0,floor
+0109812AR,Brachychiton populneus,False,C\ Doctor Aiguader,,52.98,no_facade,7.55,check,,,,,1.0,floor
+0109814AR,Styphnolobium japonicum,False,C\ Ginebra,4.13,1.96,ok,,medium,432351.66,4581494.99,432350.49,4581498.95,1.0,class
+0109816AR,Morus alba 'Fruitless',False,C\ Trelawny,16.61,15.1,ok,,large,432696.33,4581815.0,432712.81,4581816.98,1.5,class
+0109817AR,Tipuana tipu,False,Pg Marítim de la Barceloneta,,14.36,no_kerb,39.25,check,,,,,1.0,floor
+0109818AR,Ligustrum lucidum,False,C\ Andrea Doria,,4.18,no_kerb,,check,,,,,1.0,floor
+0109819AR,Brachychiton populneus,False,C\ Doctor Aiguader,,27.25,median,26.9,check,,,,,1.0,floor
+0109820AR,Platanus × acerifolia,True,Pl Poeta Boscà,,16.31,median,,check,,,,,1.0,floor
+0109821AR,Morus alba,False,C\ Marina,22.64,6.63,ok,,large,432913.07,4581953.03,432935.7,4581953.21,1.5,class
+0109822AR,Tamarix gallica,False,Pl Mar,,43.61,no_facade,,check,,,,,1.0,floor
+0109824AR,Tipuana tipu,False,C\ Balboa,2.63,2.19,ok,,small,432126.66,4581505.29,432127.38,4581502.77,1.0,class
+0109825AR,Pistacia atlantica,False,C\ Doctor Aiguader,,47.44,no_facade,6.16,check,,,,,1.0,floor
+0109826AR,Prunus cerasifera 'Pissardii',False,C\ Ginebra,2.31,1.41,ok,,none,432216.12,4581466.78,432216.78,4581464.56,1.0,floor
+0109831AR,Magnolia grandiflora,False,C\ Magatzems,1.55,2.02,ok,,none,432120.32,4581361.15,432121.81,4581361.58,1.0,floor
+0109832AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.41,7.25,ok,,large,432154.98,4580970.47,432140.17,4580966.24,1.5,class
+0109833AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.71,14.18,ok,,large,432044.02,4581355.49,432028.92,4581351.16,1.5,class
+0109836AR,Ficus microcarpa,False,C\ Torrevieja,,4.11,no_kerb,,check,,,,,1.0,floor
+0109837AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.4,14.19,ok,,large,432155.77,4580967.7,432140.96,4580963.48,1.5,class
+0109838AR,Tipuana tipu,False,C\ Pinzón,11.29,9.97,ok,,large,432243.47,4581591.55,432254.3,4581594.74,1.5,class
+0109839AR,Pinus pinea,False,Pl Pompeu Gener,,10.56,no_kerb,,check,,,,,1.0,floor
+0109840AR,Platanus × acerifolia,True,Pl Poeta Boscà,,9.92,median,,check,,,,,1.0,floor
+0109841AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.45,7.0,ok,,large,432150.53,4580986.07,432135.67,4580981.83,1.5,class
+0109842AR,Brachychiton populneus,False,C\ Doctor Aiguader,,20.17,median,24.48,check,,,,,1.0,floor
+0109843AR,Morus alba,False,Pg Marítim de la Barceloneta,,25.09,no_kerb,,check,,,,,1.0,floor
+0109844AR,Tipuana tipu,False,C\ Balboa,2.65,2.23,ok,,small,432212.86,4581530.39,432213.6,4581527.85,1.0,class
+0109845AR,Pinus pinea,False,Pl Pompeu Gener,,14.61,no_kerb,,check,,,,,1.0,floor
+0109846AR,Tipuana tipu,False,C\ Carbonell,2.85,2.31,ok,,small,432058.92,4581494.92,432056.53,4581493.38,1.0,class
+0109847AR,Brachychiton populneus,False,C\ Doctor Aiguader,,56.19,no_facade,6.74,check,,,,,1.0,floor
+0109848AR,Tipuana tipu,False,Pl Pau Vila,,33.7,no_facade,,check,,,,,1.0,floor
+0109849AR,Platanus × acerifolia,True,C\ Ramon Trias Fargas,5.24,3.75,ok,,medium,432789.63,4581920.03,432793.37,4581923.69,1.0,class
+0109851AR,Platanus × acerifolia,True,C\ Doctor Aiguader,7.67,6.51,ok,,large,432012.34,4581500.42,432008.4,4581507.0,1.5,class
+0109852AR,Platanus × acerifolia,True,C\ Miquel Pedrola i Alegre,7.33,3.96,ok,,large,432252.02,4581166.24,432244.98,4581164.2,1.5,class
+0109853AR,Jacaranda mimosifolia,False,C\ La Maquinista,,7.65,no_kerb,,check,,,,,1.0,floor
+0109854AR,Tipuana tipu,False,C\ Pinzón,11.3,2.8,ok,,large,432247.42,4581578.12,432258.26,4581581.31,1.5,class
+0109855AR,Gleditsia triacanthos f. inermis,False,Pg Salvat Papasseit,,21.55,median,,check,,,,,1.0,floor
+0109856AR,Brachychiton populneus,False,C\ Doctor Aiguader,,47.12,no_facade,6.25,check,,,,,1.0,floor
+0109857AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,,20.03,median,,check,,,,,1.0,floor
+0109858AR,Pinus pinea,False,Pl Pompeu Gener,,10.76,no_kerb,,check,,,,,1.0,floor
+0109859AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.64,14.58,ok,,large,432090.4,4581195.03,432075.38,4581190.7,1.5,class
+0109861AR,Tipuana tipu,False,C\ Doctor Aiguader,,54.74,no_facade,7.12,check,,,,,1.0,floor
+0109862AR,Platanus × acerifolia,True,Pl Poeta Boscà,,10.09,median,,check,,,,,1.0,floor
+0109863AR,Koelreuteria paniculata,False,C\ Balboa,,7.61,median,,check,,,,,1.0,floor
+0109865AR,Gleditsia triacanthos f. inermis,False,Pg Salvat Papasseit,,19.69,median,,check,,,,,1.0,floor
+0109866AR,Pinus pinea,False,Pl Pompeu Gener,,15.75,no_kerb,,check,,,,,1.0,floor
+0109867AR,Platanus × acerifolia,True,C\ Doctor Aiguader,,20.06,median,21.18,check,,,,,1.0,floor
+0109868AR,Styphnolobium japonicum,False,C\ Atlàntida,,2.86,no_kerb,26.46,check,,,,,1.0,floor
+0109869AR,Ligustrum lucidum,False,C\ Marquès de la Mina,28.09,1.43,ok,,large,432274.74,4581428.4,432301.69,4581436.32,1.5,class
+0109871AR,Brachychiton populneus,False,C\ Trelawny,,16.11,median,,check,,,,,1.0,floor
+0109872AR,Brachychiton populneus,False,C\ Doctor Aiguader,,71.77,no_facade,8.21,check,,,,,1.0,floor
+0109873AR,Tamarix gallica,False,Pg Marítim de la Barceloneta,,26.44,no_kerb,,check,,,,,1.0,floor
+0109874AR,Tipuana tipu,False,Pl Mar,,20.27,no_kerb,,check,,,,,1.0,floor
+0109875AR,Morus alba,False,Pg Marítim de la Barceloneta,,11.04,no_kerb,40.22,check,,,,,1.0,floor
+0109876AR,Tamarix gallica,False,Pg Marítim de la Barceloneta,,26.95,median,45.76,check,,,,,1.0,floor
+0109877AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.62,14.52,ok,,large,432064.94,4581283.14,432049.93,4581278.8,1.5,class
+0109878AR,Styphnolobium japonicum,False,C\ Ginebra,2.35,1.47,ok,,none,432221.3,4581468.33,432221.97,4581466.08,1.0,floor
+0109880AR,Styphnolobium japonicum,False,C\ Ginebra,3.84,3.01,ok,,medium,432239.25,4581462.22,432238.18,4581465.91,1.0,class
+0109882AR,Prunus cerasifera 'Pissardii',False,C\ Ginebra,4.06,1.84,ok,,medium,432373.03,4581501.28,432371.91,4581505.18,1.0,class
+0109883AR,Tipuana tipu,False,Pl Pau Vila,,28.24,no_kerb,35.01,check,,,,,1.0,floor
+0109884AR,Tipuana tipu,False,C\ Balboa,2.31,1.59,ok,,none,432186.45,4581512.47,432185.8,4581514.69,1.0,floor
+0109885AR,Tipuana tipu,False,C\ Carbonell,2.5,1.67,ok,,small,432045.48,4581505.1,432047.88,4581505.82,1.0,class
+0109886AR,Magnolia grandiflora,False,C\ Magatzems,2.43,1.19,ok,,none,432104.8,4581415.04,432107.14,4581415.7,1.0,floor
+0109887AR,Morus alba,False,Pg Marítim de la Barceloneta,,20.45,no_kerb,,check,,,,,1.0,floor
+0109889AR,Styphnolobium japonicum,False,C\ Ginebra,3.84,2.73,ok,,medium,432248.5,4581464.92,432247.43,4581468.6,1.0,class
+0109890AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.66,14.5,ok,,large,432076.43,4581243.4,432061.39,4581239.05,1.5,class
+0109891AR,Morus alba 'Fruitless',False,C\ Marina,19.26,5.58,ok,,large,432894.73,4581969.74,432908.33,4581983.38,1.5,class
+0109892AR,Platanus × acerifolia,True,Pl Poeta Boscà,,22.67,median,,check,,,,,1.0,floor
+0109893AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.81,14.46,ok,,large,432036.78,4581380.65,432021.61,4581376.21,1.5,class
+0109894AR,Pinus pinea,False,Pl Pompeu Gener,,6.16,no_kerb,,check,,,,,1.0,floor
+0109895AR,Ligustrum lucidum,False,C\ Sant Josep,17.45,3.08,ok,,large,432220.64,4581421.39,432203.9,4581416.46,1.5,class
+0109896AR,Tipuana tipu,False,C\ Pinzón,11.3,9.96,ok,,large,432245.49,4581584.69,432256.32,4581587.88,1.5,class
+0109897AR,Morus alba,False,Pg Marítim de la Barceloneta,,10.33,median,,check,,,,,1.0,floor
+0109900AR,Tipuana tipu,False,C\ Balboa,4.45,2.24,ok,,medium,432208.2,4581529.04,432209.43,4581524.77,1.0,class
+0109902AR,Acer monspessulanum,False,C\ Miquel Pedrola i Alegre,7.69,4.23,ok,,large,432256.3,4581152.52,432248.91,4581150.39,1.5,class
+0109904AR,Tipuana tipu,False,C\ Pinzón,13.8,4.33,ok,,large,432266.25,4581512.95,432279.52,4581516.7,1.5,class
+0109905AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.63,14.6,ok,,large,432088.46,4581201.77,432073.44,4581197.44,1.5,class
+0109906AR,Platanus × acerifolia,True,C\ Trelawny,5.06,4.51,ok,,medium,432663.49,4581888.91,432659.85,4581885.4,1.0,class
+0109907AR,Pinus pinea,False,Pl Pompeu Gener,,15.54,no_kerb,,check,,,,,1.0,floor
+0109908AR,Platanus × acerifolia,True,C\ Miquel Pedrola i Alegre,7.75,3.9,ok,,large,432244.51,4581126.28,432251.94,4581128.47,1.5,class
+0109910AR,Magnolia grandiflora,False,C\ Magatzems,1.7,1.8,ok,,none,432118.15,4581368.69,432119.78,4581369.16,1.0,floor
+0109911AR,Tipuana tipu,False,C\ Pizarro,2.71,2.2,ok,,small,432113.05,4581524.77,432110.45,4581524.01,1.0,class
+0109912AR,Tipuana tipu,False,Pl Pau Vila,,27.95,no_kerb,34.97,check,,,,,1.0,floor
+0109913AR,Citrus × aurantium,False,Pl La Maquinista,,4.0,no_kerb,,check,,,,,1.0,floor
+0109914AR,Jacaranda mimosifolia,False,Pl La Maquinista,,11.84,median,6.12,check,,,,,1.0,floor
+0109916AR,Ficus microcarpa,False,C\ Torrevieja,,3.95,no_kerb,,check,,,,,1.0,floor
+0109917AR,Morus alba 'Fruitless',False,Pg Marítim de la Barceloneta,,9.32,no_kerb,,check,,,,,1.0,floor
+0109918AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.67,7.18,ok,,large,432086.21,4581209.56,432071.16,4581205.22,1.5,class
+0109919AR,Styphnolobium japonicum,False,C\ Ginebra,3.84,3.05,ok,,medium,432233.23,4581460.46,432232.16,4581464.15,1.0,class
+0109921AR,Platanus × acerifolia,True,Pl Poeta Boscà,,17.29,median,,check,,,,,1.0,floor
+0109922AR,Morus alba 'Fruitless',False,Pg Marítim de la Barceloneta,,15.38,no_kerb,,check,,,,,1.0,floor
+0109923AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.67,7.19,ok,,large,432141.56,4581017.67,432126.53,4581013.25,1.5,class
+0109924AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,,19.61,median,,check,,,,,1.0,floor
+0109925AR,Jacaranda mimosifolia,False,Pl Antoni Genescà i Corominas,,8.57,no_kerb,,check,,,,,1.0,floor
+0109926AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,,19.66,median,,check,,,,,1.0,floor
+0109928AR,Pinus pinea,False,Pl Pompeu Gener,,5.43,no_kerb,,check,,,,,1.0,floor
+0109929AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.66,6.66,ok,,large,432020.44,4581436.95,432005.35,4581432.74,1.5,class
+0109930AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.21,13.67,ok,,large,432182.28,4580874.76,432167.64,4580870.6,1.5,class
+0109932AR,Morus alba,False,Pg Marítim de la Barceloneta,,14.87,no_kerb,,check,,,,,1.0,floor
+0109933AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.45,7.01,ok,,large,432106.13,4581140.52,432091.29,4581136.24,1.5,class
+0109935AR,Ulmus pumila,False,Pl Poeta Boscà,,17.46,median,,check,,,,,1.0,floor
+0109938AR,Robinia pseudoacacia,False,C\ Ginebra,2.0,1.29,ok,,none,432050.44,4581418.04,432051.01,4581416.12,1.0,floor
+0109939AR,Koelreuteria paniculata,False,C\ Balboa,2.62,2.03,ok,,small,432320.09,4581561.44,432320.81,4581558.93,1.0,class
+0109940AR,Brachychiton populneus,False,C\ Cermeño,3.99,3.36,ok,,medium,432314.38,4581428.89,432310.55,4581427.78,1.0,class
+0109942AR,Celtis sinensis,False,C\ Ginebra,4.15,3.01,ok,,medium,432339.41,4581491.38,432338.24,4581495.36,1.0,class
+0109943AR,Brachychiton populneus,False,C\ Cermeño,9.61,7.04,ok,,large,432311.02,4581440.54,432304.54,4581447.64,1.5,class
+0109944AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.66,6.54,ok,,large,432049.05,4581337.96,432034.0,4581333.64,1.5,class
+0109945AR,Tipuana tipu,False,C\ Pizarro,2.71,2.24,ok,,small,432115.81,4581515.4,432113.21,4581514.64,1.0,class
+0109946AR,Styphnolobium japonicum,False,C\ Ginebra,4.19,2.22,ok,,medium,432301.79,4581480.3,432300.6,4581484.32,1.0,class
+0109949AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,,7.55,no_kerb,,check,,,,,1.0,floor
+0109953AR,Platanus × acerifolia,True,Pl Pau Vila,,46.92,no_facade,,check,,,,,1.0,floor
+0109955AR,Tipuana tipu,False,C\ Balboa,2.75,0.62,ok,,small,432162.18,4581505.4,432161.4,4581508.04,1.0,class
+0109957AR,Ligustrum lucidum,False,C\ Andrea Doria,,5.47,no_kerb,,check,,,,,1.0,floor
+0109958AR,Platanus × acerifolia,True,Pl Poeta Boscà,,9.19,median,,check,,,,,1.0,floor
+0109960AR,Tipuana tipu,False,C\ Balboa,2.47,1.83,ok,,none,432211.02,4581519.47,432210.35,4581521.84,1.0,floor
+0109961AR,Tipuana tipu,False,C\ Doctor Aiguader,,47.28,no_facade,6.25,check,,,,,1.0,floor
+0109963AR,Tipuana tipu,False,C\ Balboa,2.89,2.34,ok,,small,432041.75,4581470.08,432040.92,4581472.85,1.0,class
+0109965AR,Tipuana tipu,False,C\ Miquel Boera,,5.23,median,,check,,,,,1.0,floor
+0109966AR,Ligustrum lucidum,False,C\ Sant Josep,17.49,3.22,ok,,large,432222.28,4581415.84,432205.5,4581410.9,1.5,class
+0109967AR,Platanus × acerifolia,True,C\ Doctor Aiguader,8.12,6.94,ok,,large,432196.12,4581609.68,432191.97,4581616.66,1.5,class
+0109968AR,Brachychiton populneus,False,C\ Salamanca,3.96,3.38,ok,,medium,432330.57,4581372.66,432326.77,4581371.57,1.0,class
+0109970AR,Tipuana tipu,False,C\ Doctor Aiguader,,25.6,median,6.17,check,,,,,1.0,floor
+0109972AR,Tipuana tipu,False,Pl Pau Vila,,61.71,no_facade,,check,,,,,1.0,floor
+0109975AR,Phytolacca dioica,False,Pg Marítim de la Barceloneta,29.56,10.11,ok,,large,432304.63,4580882.97,432334.14,4580884.61,1.5,class
+0109976AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.55,7.08,ok,,large,432120.77,4581090.17,432105.83,4581085.87,1.5,class
+0109978AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.73,14.59,ok,,large,432080.34,4581229.88,432065.23,4581225.51,1.5,class
+0109979AR,Platanus × acerifolia,True,C\ Doctor Aiguader,10.2,7.29,ok,,large,432030.58,4581511.32,432025.34,4581520.07,1.5,class
+0109981AR,Platanus × acerifolia,True,Pl Poeta Boscà,,8.74,median,,check,,,,,1.0,floor
+0109982AR,Styphnolobium japonicum,False,C\ Atlàntida,5.0,3.51,ok,,medium,432270.47,4581153.78,432275.28,4581155.15,1.0,class
+0109984AR,Gleditsia triacanthos,False,Pg Salvat Papasseit,,19.58,median,,check,,,,,1.0,floor
+0109985AR,Tipuana tipu,False,C\ Balboa,2.65,2.25,ok,,small,432217.69,4581531.79,432218.43,4581529.25,1.0,class
+0109986AR,Bauhinia variegata,False,Pl Pau Vila,,28.77,median,44.56,check,,,,,1.0,floor
+0109987AR,Bauhinia purpurea,False,Pl Pau Vila,,38.83,no_facade,17.7,check,,,,,1.0,floor
+0109988AR,Tipuana tipu,False,C\ Balboa,3.35,2.46,ok,,small,432015.02,4581473.64,432015.95,4581470.42,1.0,class
+0109989AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,6.27,1.58,ok,,large,432418.1,4581438.44,432412.08,4581436.7,1.5,class
+0109991AR,Brachychiton populneus,False,C\ Doctor Aiguader,,86.16,no_facade,,check,,,,,1.0,floor
+0109992AR,Brachychiton populneus,False,C\ Pepe Rubianes,21.52,13.87,ok,,large,432380.9,4581107.77,432400.18,4581117.32,1.5,class
+0109993AR,Tipuana tipu,False,C\ Balboa,2.49,2.19,ok,,none,432140.04,4581509.1,432140.72,4581506.7,1.0,floor
+0109994AR,Brachychiton populneus,False,C\ Doctor Aiguader,,24.04,median,6.25,check,,,,,1.0,floor
+0109995AR,Citrus × aurantium,False,Pl La Maquinista,16.06,4.0,ok,,large,432348.51,4581480.57,432353.05,4581465.17,1.5,class
+0109996AR,Morus alba,False,Pg Marítim de la Barceloneta,,8.35,no_kerb,,check,,,,,1.0,floor
+0109997AR,Tamarix gallica,False,Pg Marítim de la Barceloneta,,35.4,no_facade,,check,,,,,1.0,floor
+0109998AR,Morus alba,False,Pg Marítim de la Barceloneta,,7.53,no_kerb,,check,,,,,1.0,floor
+0109999AR,Morus alba,False,C\ Marina,19.17,11.09,ok,,large,432901.44,4581963.06,432914.97,4581976.63,1.5,class
+0110000AR,Styphnolobium japonicum,False,C\ Baluard,5.0,4.83,ok,,medium,432235.26,4581108.67,432230.45,4581107.28,1.0,class
+0110002AR,Tipuana tipu,False,Pl Llagut,10.49,8.84,ok,,large,432263.12,4581408.4,432253.55,4581412.68,1.5,class
+0110003AR,Tipuana tipu,False,C\ Carbonell,2.5,1.74,ok,,small,432049.48,4581491.28,432051.89,4581491.95,1.0,class
+0110004AR,Tipuana tipu,False,C\ Pizarro,2.51,1.44,ok,,small,432102.15,4581526.52,432104.56,4581527.22,1.0,class
+0110005AR,Brachychiton populneus,False,C\ Doctor Aiguader,,77.67,no_facade,30.37,check,,,,,1.0,floor
+0110006AR,Morus alba 'Fruitless',False,Pl Antoni Genescà i Corominas,,6.35,no_kerb,,check,,,,,1.0,floor
+0110007AR,Cercis siliquastrum,False,C\ La Maquinista,,3.35,no_kerb,,check,,,,,1.0,floor
+0110009AR,Ulmus pumila,False,Pl Poeta Boscà,,16.17,median,,check,,,,,1.0,floor
+0110011AR,Tipuana tipu,False,C\ Miquel Boera,,4.81,median,3.95,check,,,,,1.0,floor
+0110013AR,Brachychiton populneus,False,Pg Salvat Papasseit,6.66,3.88,ok,,large,432426.67,4581331.33,432433.11,4581333.03,1.5,class
+0110014AR,Platanus × acerifolia,True,Pl Poeta Boscà,,9.36,median,,check,,,,,1.0,floor
+0110015AR,Brachychiton populneus,False,C\ Pinzón,3.98,3.62,ok,,medium,432292.14,4581504.84,432288.32,4581503.73,1.0,class
+0110016AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.27,6.81,ok,,large,432178.15,4580889.26,432163.46,4580885.08,1.5,class
+0110017AR,Gleditsia triacanthos f. inermis,False,Pg Salvat Papasseit,,17.84,no_kerb,,check,,,,,1.0,floor
+0110018AR,Morus alba 'Fruitless',False,C\ Marina,18.26,10.63,ok,,large,432913.07,4581953.03,432930.47,4581958.55,1.5,class
+0110019AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.66,14.39,ok,,large,432139.96,4581023.1,432124.94,4581018.69,1.5,class
+0110021AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.59,7.27,ok,,large,432112.11,4581120.31,432097.13,4581116.0,1.5,class
+0110024AR,Magnolia grandiflora,False,C\ Magatzems,2.23,1.81,ok,,none,432111.53,4581391.48,432113.66,4581392.11,1.0,floor
+0110025AR,Morus alba,False,Pg Marítim de la Barceloneta,,22.74,median,43.74,check,,,,,1.0,floor
+0110026AR,Brachychiton populneus,False,C\ Balboa,2.63,1.76,ok,,small,432240.58,4581538.4,432241.29,4581535.87,1.0,class
+0110027AR,Styphnolobium japonicum,False,C\ Ginebra,2.38,1.5,ok,,none,432226.34,4581469.83,432227.02,4581467.55,1.0,floor
+0110028AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.5,14.53,ok,,large,432128.5,4581063.21,432113.58,4581059.0,1.5,class
+0110029AR,Styphnolobium japonicum,False,C\ Atlàntida,5.0,3.5,ok,,medium,432271.8,4581149.1,432276.61,4581150.47,1.0,class
+0110030AR,Tamarix gallica,False,Pg Marítim de la Barceloneta,,27.47,median,20.78,check,,,,,1.0,floor
+0110031AR,Tipuana tipu,False,C\ Mediterrània,2.6,2.25,ok,,small,432158.75,4581583.6,432156.25,4581582.87,1.0,class
+0110032AR,Styphnolobium japonicum,False,C\ Atlàntida,,2.97,no_kerb,26.68,check,,,,,1.0,floor
+0110033AR,Pinus pinea,False,C\ Pinzón,,17.42,no_kerb,,check,,,,,1.0,floor
+0110034AR,Platanus × acerifolia,True,C\ Trelawny,5.06,4.22,ok,,medium,432674.34,4581877.68,432670.71,4581874.17,1.0,class
+0110037AR,Ligustrum lucidum,False,C\ Andrea Doria,,4.17,no_kerb,,check,,,,,1.0,floor
+0110038AR,Brachychiton populneus,False,Pg Salvat Papasseit,4.83,3.93,ok,,medium,432418.09,4581361.63,432422.73,4581362.97,1.0,class
+0110039AR,Tipuana tipu,False,Pl Pau Vila,29.57,22.32,ok,,large,431788.09,4581448.16,431812.92,4581432.1,1.5,class
+0110040AR,Brachychiton populneus,False,C\ Doctor Aiguader,,20.05,median,25.01,check,,,,,1.0,floor
+0110041AR,Magnolia grandiflora,False,C\ Magatzems,1.23,1.97,ok,,none,432124.82,4581345.49,432126.01,4581345.81,1.0,floor
+0110042AR,Morus alba,False,Pg Marítim de la Barceloneta,,21.53,no_kerb,,check,,,,,1.0,floor
+0110043AR,Brachychiton populneus,False,C\ Doctor Aiguader,,47.42,no_facade,6.24,check,,,,,1.0,floor
+0110045AR,Tipuana tipu,False,C\ Mediterrània,2.6,2.23,ok,,small,432160.08,4581579.04,432157.58,4581578.32,1.0,class
+0110048AR,Tamarix gallica,False,Pg Marítim de la Barceloneta,,23.85,no_kerb,,check,,,,,1.0,floor
+0110049AR,Tipuana tipu,False,C\ Pinzón,13.78,9.92,ok,,large,432268.5,4581505.16,432281.7,4581509.11,1.5,class
+0110051AR,Prunus cerasifera 'Pissardii',False,C\ Ginebra,2.4,1.26,ok,,none,432267.71,4581481.92,432268.34,4581479.6,1.0,floor
+0110052AR,Tipuana tipu,False,C\ Doctor Aiguader,,23.96,median,6.23,check,,,,,1.0,floor
+0110053AR,Brachychiton populneus,False,C\ Balboa,2.57,1.58,ok,,small,432095.13,4581485.82,432094.43,4581488.29,1.0,class
+0110054AR,Styphnolobium japonicum,False,C\ Ginebra,2.34,1.13,ok,,none,432158.95,4581440.36,432158.31,4581442.62,1.0,floor
+0110056AR,Bauhinia variegata,False,Pl Pau Vila,,42.59,no_facade,23.27,check,,,,,1.0,floor
+0110059AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.66,7.19,ok,,large,432143.73,4581010.24,432128.64,4581006.03,1.5,class
+0110060AR,Platanus × acerifolia,True,C\ Doctor Aiguader,,19.58,median,,check,,,,,1.0,floor
+0110061AR,Pinus pinea,False,Pl Pompeu Gener,,5.18,no_kerb,,check,,,,,1.0,floor
+0110062AR,Platanus × acerifolia,True,C\ Doctor Aiguader,8.1,7.21,ok,,large,432019.1,4581504.46,432014.94,4581511.41,1.5,class
+0110064AR,Platanus × acerifolia,True,C\ Doctor Aiguader,8.45,7.21,ok,,large,432118.97,4581563.81,432114.7,4581571.11,1.5,class
+0110065AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.31,6.79,ok,,large,432175.94,4580897.02,432161.22,4580892.83,1.5,class
+0110066AR,Gleditsia triacanthos,False,Pg Salvat Papasseit,4.82,3.71,ok,,medium,432352.66,4581589.13,432357.29,4581590.45,1.0,class
+0110067AR,Platanus × acerifolia,True,C\ Miquel Pedrola i Alegre,7.21,4.41,ok,,large,432272.0,4581096.69,432265.04,4581094.77,1.5,class
+0110069AR,Morus alba,False,Pg Marítim de la Barceloneta,,20.43,no_kerb,,check,,,,,1.0,floor
+0110070AR,Pinus pinea,False,C\ Pinzón,,21.22,median,,check,,,,,1.0,floor
+0110071AR,Tipuana tipu,False,Pl Pau Vila,,42.07,no_facade,21.93,check,,,,,1.0,floor
+0110073AR,Platanus × acerifolia,True,C\ Pepe Rubianes,3.85,2.46,ok,,medium,432358.55,4581101.62,432357.53,4581105.34,1.0,class
+0110074AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,29.15,25.1,ok,,large,432212.05,4580774.18,432184.13,4580765.84,1.5,class
+0110075AR,Platanus × acerifolia,True,C\ Doctor Aiguader,,24.08,median,30.47,check,,,,,1.0,floor
+0110076AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.53,14.63,ok,,large,432126.68,4581069.63,432111.75,4581065.34,1.5,class
+0110077AR,Tipuana tipu,False,Pl Pau Vila,27.44,23.64,ok,,large,431668.89,4581402.99,431669.78,4581375.57,1.5,class
+0110078AR,Gleditsia triacanthos f. inermis,False,Pg Salvat Papasseit,,19.38,median,,check,,,,,1.0,floor
+0110079AR,Pyrus calleryana 'Chanticleer',False,C\ Mariners,,2.24,no_kerb,,check,,,,,1.0,floor
+0110080AR,Pinus pinea,False,Pl Pompeu Gener,,19.42,no_kerb,,check,,,,,1.0,floor
+0110083AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,4.91,3.97,ok,,medium,432335.51,4581648.51,432340.3,4581649.59,1.0,class
+0110084AR,Morus alba 'Fruitless',False,C\ Marina,16.41,4.76,ok,,large,432888.18,4581977.95,432899.86,4581989.48,1.5,class
+0110085AR,Tipuana tipu,False,C\ Balboa,7.4,6.28,ok,,large,432183.24,4581521.82,432190.62,4581521.2,1.5,class
+0110086AR,Tipuana tipu,False,C\ Balboa,2.53,1.74,ok,,small,432224.5,4581523.33,432223.77,4581525.76,1.0,class
+0110088AR,Morus alba,False,Pg Marítim de la Barceloneta,,39.69,no_facade,,check,,,,,1.0,floor
+0110089AR,Acer monspessulanum,False,C\ Doctor Giné i Partagàs,12.79,10.15,ok,,large,432284.36,4581451.91,432296.63,4581455.49,1.5,class
+0110090AR,Tipuana tipu,False,Pl Pau Vila,,41.28,no_facade,23.79,check,,,,,1.0,floor
+0110091AR,Platanus × acerifolia,True,C\ Doctor Aiguader,8.15,7.0,ok,,large,432166.44,4581591.99,432162.26,4581598.99,1.5,class
+0110093AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.72,14.77,ok,,large,432035.18,4581386.14,432020.09,4581381.74,1.5,class
+0110094AR,Gleditsia triacanthos f. inermis,False,Pg Salvat Papasseit,,19.47,median,,check,,,,,1.0,floor
+0110096AR,Bauhinia variegata,False,Pl Pau Vila,,43.24,no_facade,15.83,check,,,,,1.0,floor
+0110097AR,Cercis siliquastrum,False,C\ La Maquinista,,2.62,no_kerb,,check,,,,,1.0,floor
+0110098AR,Tipuana tipu,False,C\ Doctor Giné i Partagàs,12.75,3.99,ok,,large,432286.07,4581446.04,432298.31,4581449.61,1.5,class
+0110099AR,Brachychiton populneus,False,C\ Salamanca,3.88,3.45,ok,,medium,432335.48,4581355.58,432331.75,4581354.51,1.0,class
+0110100AR,Tipuana tipu,False,C\ Doctor Aiguader,,47.27,no_facade,6.25,check,,,,,1.0,floor
+0110101AR,Lagunaria patersonia,False,C\ Andrea Doria,,5.28,no_kerb,,check,,,,,1.0,floor
+0110102AR,Magnolia grandiflora,False,C\ Magatzems,2.44,1.83,ok,,none,432109.26,4581399.13,432111.6,4581399.82,1.0,floor
+0110104AR,Platanus × acerifolia,True,C\ Doctor Aiguader,10.41,7.15,ok,,large,432093.5,4581548.85,432088.11,4581557.76,1.5,class
+0110105AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,18.24,13.28,ok,,large,432199.72,4580815.49,432182.24,4580810.27,1.5,class
+0110106AR,Tipuana tipu,False,Pl Pau Vila,,66.05,no_facade,,check,,,,,1.0,floor
+0110107AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,19.77,14.38,ok,,large,432202.2,4580807.16,432183.26,4580801.5,1.5,class
+0110109AR,Brachychiton populneus,False,C\ Doctor Aiguader,,23.61,median,25.36,check,,,,,1.0,floor
+0110111AR,Platanus × acerifolia,True,C\ Miquel Pedrola i Alegre,7.87,3.66,ok,,large,432240.49,4581139.97,432248.04,4581142.19,1.5,class
+0110114AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.68,14.1,ok,,large,432051.31,4581330.09,432036.25,4581325.77,1.5,class
+0110116AR,Tipuana tipu,False,C\ Doctor Aiguader,,28.8,median,26.52,check,,,,,1.0,floor
+0110117AR,Ligustrum lucidum,False,C\ Sant Josep,17.69,2.89,ok,,large,432231.02,4581386.17,432214.04,4581381.17,1.5,class
+0110118AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.59,14.45,ok,,large,432072.71,4581256.26,432057.73,4581251.93,1.5,class
+0110119AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,26.9,7.28,ok,,large,432210.16,4580780.54,432184.38,4580772.85,1.5,class
+0110120AR,Tipuana tipu,False,Pl Pau Vila,,40.65,no_facade,,check,,,,,1.0,floor
+0110121AR,Brachychiton populneus,False,C\ Cermeño,13.02,10.29,ok,,large,432303.15,4581467.22,432302.67,4581454.21,1.5,class
+0110122AR,Brachychiton populneus,False,Pg Salvat Papasseit,4.82,3.82,ok,,medium,432399.44,4581426.37,432404.07,4581427.71,1.0,class
+0110123AR,Tipuana tipu,False,Pl Llagut,,6.51,no_kerb,,check,,,,,1.0,floor
+0110124AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,6.5,3.81,ok,,large,432373.58,4581516.05,432379.83,4581517.86,1.5,class
+0110125AR,Tipuana tipu,False,Pl Pau Vila,,52.83,no_facade,32.14,check,,,,,1.0,floor
+0110126AR,Tipuana tipu,False,C\ Pizarro,2.72,2.2,ok,,small,432116.95,4581511.54,432114.34,4581510.77,1.0,class
+0110127AR,Morus alba,False,Pg Marítim de la Barceloneta,,11.51,no_kerb,40.46,check,,,,,1.0,floor
+0110128AR,Tipuana tipu,False,C\ Pizarro,2.49,1.65,ok,,none,432103.47,4581522.0,432105.86,4581522.69,1.0,floor
+0110129AR,Styphnolobium japonicum,False,C\ Baluard,5.01,4.87,ok,,medium,432236.59,4581104.03,432231.77,4581102.64,1.0,class
+0110131AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,17.25,13.18,ok,,large,432197.76,4580822.03,432181.24,4580817.1,1.5,class
+0110133AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.87,14.41,ok,,large,432138.5,4581028.51,432122.88,4581025.71,1.5,class
+0110134AR,Tipuana tipu,False,Pl Mar,,26.15,no_kerb,,check,,,,,1.0,floor
+0110135AR,Tipuana tipu,False,C\ Doctor Giné i Partagàs,12.15,3.37,ok,,large,432299.77,4581399.06,432311.43,4581402.46,1.5,class
+0110136AR,Tipuana tipu,False,C\ Balboa,3.24,2.77,ok,,small,432035.26,4581479.49,432036.16,4581476.38,1.0,class
+0110137AR,Tipuana tipu,False,Pl Pau Vila,,28.99,no_kerb,,check,,,,,1.0,floor
+0110138AR,Platanus × acerifolia,True,Pl Pau Vila,,34.66,no_facade,,check,,,,,1.0,floor
+0110139AR,Platanus × acerifolia,True,Pl Barceloneta,,5.42,no_kerb,25.83,check,,,,,1.0,floor
+0110141AR,Koelreuteria paniculata,False,C\ Balboa,8.18,5.94,ok,,large,432311.22,4581548.86,432318.08,4581553.31,1.5,class
+0110143AR,Tipuana tipu,False,Pl Pau Vila,,23.06,no_kerb,,check,,,,,1.0,floor
+0110144AR,Platanus × acerifolia,True,C\ Pepe Rubianes,2.43,1.42,ok,,none,432330.38,4581093.63,432329.73,4581095.97,1.0,floor
+0110145AR,Tipuana tipu,False,C\ Doctor Aiguader,,46.83,no_facade,6.19,check,,,,,1.0,floor
+0110146AR,Brachychiton populneus,False,C\ Doctor Aiguader,,28.92,median,,check,,,,,1.0,floor
+0110147AR,Platanus × acerifolia,True,C\ Doctor Aiguader,8.43,7.62,ok,,large,432113.03,4581560.34,432108.77,4581567.61,1.5,class
+0110148AR,Brachychiton populneus,False,C\ Balboa,2.53,1.22,ok,,small,432219.33,4581521.83,432218.64,4581524.26,1.0,class
+0110149AR,Morus alba 'Fruitless',False,Pg Marítim de la Barceloneta,,21.47,no_kerb,,check,,,,,1.0,floor
+0110150AR,Morus alba,False,Pg Marítim de la Barceloneta,,26.24,median,,check,,,,,1.0,floor
+0110151AR,Morus alba,False,Pl Antoni Genescà i Corominas,,4.23,no_kerb,,check,,,,,1.0,floor
+0110153AR,Ficus microcarpa,False,C\ Torrevieja,,4.34,no_kerb,,check,,,,,1.0,floor
+0110154AR,Tipuana tipu,False,C\ Mediterrània,2.6,2.38,ok,,small,432161.43,4581574.38,432158.94,4581573.66,1.0,class
+0110155AR,Tipuana tipu,False,Pl Pau Vila,,36.51,no_facade,,check,,,,,1.0,floor
+0110156AR,Gleditsia triacanthos,False,Pg Salvat Papasseit,4.78,3.54,ok,,medium,432344.83,4581616.5,432349.43,4581617.81,1.0,class
+0110158AR,Brachychiton populneus,False,C\ Trelawny,7.87,6.25,ok,,large,432670.74,4581849.21,432675.27,4581855.65,1.5,class
+0110159AR,Pinus pinea,False,Pl Pompeu Gener,,14.81,no_kerb,,check,,,,,1.0,floor
+0110160AR,Tipuana tipu,False,Pl Pau Vila,,20.65,no_kerb,,check,,,,,1.0,floor
+0110161AR,Tipuana tipu,False,Pl Hilari Salvadó,,6.88,median,,check,,,,,1.0,floor
+0110162AR,Platanus × acerifolia,True,C\ Doctor Aiguader,8.52,7.57,ok,,large,432065.26,4581531.77,432060.85,4581539.07,1.5,class
+0110163AR,Koelreuteria paniculata,False,C\ Balboa,2.4,2.05,ok,,none,432149.54,4581511.8,432150.19,4581509.5,1.0,floor
+0110164AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,6.29,1.81,ok,,large,432420.66,4581429.56,432414.62,4581427.82,1.5,class
+0110165AR,Pyrus calleryana 'Chanticleer',False,C\ Andrea Doria,,2.49,no_kerb,21.66,check,,,,,1.0,floor
+0110166AR,Ligustrum lucidum,False,C\ Marquès de la Mina,28.61,2.4,ok,,large,432270.28,4581443.57,432297.73,4581451.65,1.5,class
+0110167AR,Liquidambar styraciflua,False,Pl Llagut,,6.17,no_kerb,,check,,,,,1.0,floor
+0110168AR,Prunus cerasifera 'Pissardii',False,C\ Ginebra,2.0,1.42,ok,,none,432055.94,4581419.67,432056.5,4581417.75,1.0,floor
+0110169AR,Tipuana tipu,False,C\ Doctor Giné i Partagàs,12.21,3.72,ok,,large,432296.21,4581411.26,432307.93,4581414.68,1.5,class
+0110170AR,Morus alba,False,C\ Marina,16.45,4.63,ok,,large,432874.24,4581992.07,432885.94,4582003.63,1.5,class
+0110171AR,Platanus × acerifolia,True,C\ Pepe Rubianes,3.06,2.38,ok,,small,432272.23,4581095.86,432273.07,4581092.91,1.0,class
+0110173AR,Platanus × acerifolia,True,C\ Doctor Aiguader,8.36,7.24,ok,,large,432082.37,4581542.12,432078.04,4581549.27,1.5,class
+0110174AR,Platanus × acerifolia,True,C\ Trelawny,5.06,3.8,ok,,medium,432686.85,4581864.74,432683.22,4581861.23,1.0,class
+0110175AR,Styphnolobium japonicum,False,Pl Poeta Boscà,4.04,3.34,ok,,medium,432181.78,4581287.81,432177.91,4581286.63,1.0,class
+0110176AR,Brachychiton populneus,False,C\ Balboa,2.44,2.18,ok,,none,432144.7,4581510.43,432145.37,4581508.07,1.0,floor
+0110178AR,Platanus × acerifolia,True,C\ Ramon Trias Fargas,6.13,5.25,ok,,large,432768.36,4581940.63,432772.74,4581944.92,1.5,class
+0110179AR,Bauhinia variegata,False,Pl Pau Vila,,26.51,median,33.14,check,,,,,1.0,floor
+0110181AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.54,14.85,ok,,large,432122.88,4581082.84,432107.94,4581078.55,1.5,class
+0110182AR,Tipuana tipu,False,C\ Pinzón,11.31,9.09,ok,,large,432255.28,4581551.43,432266.13,4581554.63,1.5,class
+0110183AR,Celtis australis,False,C\ Ramon Trias Fargas,5.18,4.99,ok,,medium,432764.66,4581977.9,432760.95,4581974.29,1.0,class
+0110185AR,Tipuana tipu,False,C\ Balboa,2.4,1.6,ok,,none,432243.37,4581528.97,432242.68,4581531.27,1.0,floor
+0110186AR,Brachychiton populneus,False,C\ Doctor Aiguader,,56.53,no_facade,6.91,check,,,,,1.0,floor
+0110187AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.63,7.03,ok,,large,432097.79,4581169.43,432082.77,4581165.09,1.5,class
+0110188AR,Koelreuteria paniculata,False,C\ Balboa,2.5,2.12,ok,,small,432341.87,4581567.73,432342.57,4581565.32,1.0,class
+0110189AR,Platanus × acerifolia,True,Pl Barceloneta,,6.52,no_kerb,25.68,check,,,,,1.0,floor
+0110190AR,Pinus pinea,False,Pl Pompeu Gener,,5.94,no_kerb,,check,,,,,1.0,floor
+0110191AR,Ficus microcarpa,False,C\ Torrevieja,,4.28,no_kerb,,check,,,,,1.0,floor
+0110192AR,Ficus microcarpa,False,C\ Torrevieja,,11.98,no_kerb,,check,,,,,1.0,floor
+0110193AR,Platanus × acerifolia,True,C\ Pepe Rubianes,5.0,3.77,ok,,medium,432245.32,4581067.37,432243.94,4581072.17,1.0,class
+0110196AR,Acer monspessulanum,False,C\ Miquel Pedrola i Alegre,7.69,3.68,ok,,large,432246.68,4581118.88,432254.06,4581121.05,1.5,class
+0110197AR,Brachychiton populneus,False,C\ Doctor Aiguader,,25.97,median,28.01,check,,,,,1.0,floor
+0110198AR,Lagunaria patersonia,False,Pg Marítim de la Barceloneta,,30.0,no_kerb,,check,,,,,1.0,floor
+0110199AR,Pinus pinea,False,C\ Pinzón,,21.63,median,,check,,,,,1.0,floor
+0110201AR,Morus alba,False,Pl Antoni Genescà i Corominas,17.33,6.2,ok,,large,432346.16,4581335.68,432341.87,4581318.88,1.5,class
+0110202AR,Tipuana tipu,False,C\ Carbonell,2.69,2.0,ok,,small,432054.97,4581508.39,432052.39,4581507.63,1.0,class
+0110204AR,Styphnolobium japonicum,False,C\ Ginebra,4.11,1.92,ok,,medium,432358.78,4581497.09,432357.62,4581501.03,1.0,class
+0110208AR,Tipuana tipu,False,C\ Mediterrània,4.9,4.44,ok,,medium,432174.56,4581529.39,432170.77,4581532.49,1.0,class
+0110209AR,Ligustrum lucidum,False,C\ Andrea Doria,,8.74,no_kerb,,check,,,,,1.0,floor
+0110210AR,Platanus × acerifolia,True,C\ Pepe Rubianes,3.96,2.38,ok,,medium,432344.46,4581097.6,432343.28,4581101.37,1.0,class
+0110211AR,Platanus × acerifolia,True,C\ Doctor Aiguader,8.15,7.13,ok,,large,432181.27,4581600.83,432177.1,4581607.83,1.5,class
+0110212AR,Morus alba 'Fruitless',False,C\ Trelawny,9.22,9.06,ok,,large,432721.53,4581827.98,432712.82,4581831.01,1.5,class
+0110213AR,Tipuana tipu,False,C\ Pinzón,11.26,2.9,ok,,large,432239.57,4581604.89,432250.39,4581608.02,1.5,class
+0110215AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.3,13.82,ok,,large,432135.43,4581037.25,432121.04,4581032.07,1.5,class
+0110216AR,Morus alba 'Fruitless',False,Pg Marítim de la Barceloneta,24.33,11.97,ok,,large,432336.64,4580936.36,432356.6,4580922.45,1.5,class
+0110217AR,Styphnolobium japonicum,False,C\ Ginebra,3.84,2.98,ok,,medium,432244.78,4581463.83,432243.71,4581467.52,1.0,class
+0110218AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,,19.65,median,,check,,,,,1.0,floor
+0110220AR,Tipuana tipu,False,C\ Doctor Giné i Partagàs,12.75,10.12,ok,,large,432286.09,4581445.97,432298.33,4581449.54,1.5,class
+0110221AR,Morus alba,False,Pg Marítim de la Barceloneta,,27.35,no_kerb,,check,,,,,1.0,floor
+0110223AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.64,14.13,ok,,large,432062.96,4581289.97,432047.94,4581285.62,1.5,class
+0110224AR,Ligustrum lucidum,False,C\ Andrea Doria,,9.21,no_kerb,,check,,,,,1.0,floor
+0110225AR,Ficus microcarpa,False,C\ Torrevieja,,4.39,no_kerb,,check,,,,,1.0,floor
+0110226AR,Platanus × acerifolia,True,C\ Ramon Trias Fargas,5.35,4.31,ok,,medium,432842.35,4581898.61,432838.52,4581894.88,1.0,class
+0110228AR,Gleditsia triacanthos f. inermis,False,Pg Salvat Papasseit,,19.43,median,,check,,,,,1.0,floor
+0110229AR,Brachychiton populneus,False,C\ Balboa,2.65,2.22,ok,,small,432198.46,4581526.23,432199.2,4581523.68,1.0,class
+0110230AR,Morus alba,False,C\ Marina,,24.99,no_kerb,,check,,,,,1.0,floor
+0110231AR,Jacaranda mimosifolia,False,Pl La Maquinista,,10.77,no_kerb,17.25,check,,,,,1.0,floor
+0110232AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,8.56,5.14,ok,,large,432333.96,4581654.35,432338.7,4581661.47,1.5,class
+0110233AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,,16.48,no_kerb,,check,,,,,1.0,floor
+0110234AR,Tipuana tipu,False,Pl Pau Vila,,28.6,median,32.33,check,,,,,1.0,floor
+0110235AR,Pinus pinea,False,Pl Pompeu Gener,,14.43,no_kerb,,check,,,,,1.0,floor
+0110236AR,Morus alba,False,Pg Marítim de la Barceloneta,,8.88,no_kerb,43.65,check,,,,,1.0,floor
+0110238AR,Prunus cerasifera 'Pissardii',False,C\ Ginebra,2.1,1.28,ok,,none,432124.7,4581430.4,432124.11,4581432.42,1.0,floor
+0110239AR,Tipuana tipu,False,C\ Mediterrània,2.56,1.0,ok,,small,432160.04,4581543.71,432162.5,4581544.45,1.0,class
+0110240AR,Ligustrum lucidum,False,C\ Sant Josep,17.6,3.37,ok,,large,432227.17,4581399.23,432210.28,4581394.26,1.5,class
+0110241AR,Brachychiton populneus,False,C\ Cermeño,,4.03,no_kerb,,check,,,,,1.0,floor
+0110242AR,Tipuana tipu,False,C\ Pinzón,11.21,9.93,ok,,large,432233.63,4581625.3,432244.36,4581628.54,1.5,class
+0110243AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,15.07,10.67,ok,,large,432412.24,4581489.86,432397.78,4581485.62,1.5,class
+0110245AR,Gleditsia triacanthos,False,Pg Salvat Papasseit,,10.74,median,13.3,check,,,,,1.0,floor
+0110246AR,Cercis siliquastrum,False,C\ La Maquinista,,2.4,no_kerb,,check,,,,,1.0,floor
+0110248AR,Jacaranda mimosifolia,False,Pl Antoni Genescà i Corominas,,8.8,no_kerb,,check,,,,,1.0,floor
+0110249AR,Tipuana tipu,False,Pl Pau Vila,,35.36,no_facade,,check,,,,,1.0,floor
+0110251AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.42,14.04,ok,,large,432153.8,4580974.62,432138.97,4580970.39,1.5,class
+0110252AR,Brachychiton populneus,False,C\ Cermeño,3.71,2.68,ok,,medium,432300.57,4581475.99,432297.02,4581474.95,1.0,class
+0110253AR,Styphnolobium japonicum,False,C\ Ginebra,2.29,2.19,ok,,none,432084.17,4581427.93,432083.92,4581425.65,1.0,floor
+0110254AR,Ficus microcarpa,False,C\ Torrevieja,,5.87,no_kerb,,check,,,,,1.0,floor
+0110255AR,Brachychiton populneus,False,C\ Doctor Aiguader,,47.14,no_facade,6.17,check,,,,,1.0,floor
+0110256AR,Bauhinia forficata subsp. pruinosa,False,Pl Pau Vila,,19.07,median,42.65,check,,,,,1.0,floor
+0110257AR,Tipuana tipu,False,Pl Pau Vila,,15.07,no_kerb,,check,,,,,1.0,floor
+0110258AR,Tipuana tipu,False,C\ Carbonell,2.56,1.61,ok,,small,432044.04,4581509.87,432046.49,4581510.6,1.0,class
+0110259AR,Styphnolobium japonicum,False,Pl Poeta Boscà,3.88,3.26,ok,,medium,432228.88,4581304.38,432232.6,4581305.5,1.0,class
+0110260AR,Platanus × acerifolia,True,Pl Poeta Boscà,,16.15,median,,check,,,,,1.0,floor
+0110261AR,Gleditsia triacanthos f. inermis,False,Pg Salvat Papasseit,,19.35,median,,check,,,,,1.0,floor
+0110262AR,Gleditsia triacanthos,False,Pg Salvat Papasseit,4.78,3.82,ok,,medium,432334.34,4581652.92,432338.96,4581654.15,1.0,class
+0110263AR,Brachychiton populneus,False,C\ Balboa,2.68,1.44,ok,,small,432153.07,4581502.73,432152.31,4581505.3,1.0,class
+0110264AR,Tipuana tipu,False,C\ Pinzón,11.23,2.9,ok,,large,432237.63,4581611.59,432248.42,4581614.71,1.5,class
+0110265AR,Pinus pinea,False,C\ Pinzón,,21.4,median,,check,,,,,1.0,floor
+0110266AR,Tipuana tipu,False,C\ Pinzón,11.23,9.98,ok,,large,432237.67,4581611.48,432248.45,4581614.6,1.5,class
+0110267AR,Tipuana tipu,False,C\ Doctor Giné i Partagàs,12.21,9.85,ok,,large,432296.19,4581411.33,432307.91,4581414.75,1.5,class
+0110268AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.29,13.85,ok,,large,432176.8,4580894.0,432162.09,4580889.82,1.5,class
+0110269AR,Brachychiton populneus,False,C\ Doctor Aiguader,,20.26,median,24.75,check,,,,,1.0,floor
+0110270AR,Tamarix gallica,False,Pg Marítim de la Barceloneta,,41.36,no_facade,,check,,,,,1.0,floor
+0110271AR,Robinia pseudoacacia,False,C\ Ginebra,6.96,5.58,ok,,large,432122.92,4581442.02,432129.02,4581438.68,1.5,class
+0110277AR,Platanus × acerifolia,True,C\ Miquel Pedrola i Alegre,7.65,3.55,ok,,large,432248.84,4581111.53,432256.18,4581113.69,1.5,class
+0110279AR,Brachychiton populneus,False,C\ Doctor Aiguader,,97.43,no_facade,,check,,,,,1.0,floor
+0110281AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.66,14.77,ok,,large,432018.69,4581443.2,432003.61,4581438.99,1.5,class
+0110282AR,Tipuana tipu,False,C\ Mediterrània,5.18,3.14,ok,,medium,432157.96,4581550.66,432159.25,4581555.68,1.0,class
+0110284AR,Pinus pinea,False,Pl Pompeu Gener,,14.78,no_kerb,,check,,,,,1.0,floor
+0110285AR,Phytolacca dioica,False,Pg Marítim de la Barceloneta,,12.97,no_kerb,45.27,check,,,,,1.0,floor
+0110287AR,Platanus × acerifolia,True,C\ Doctor Aiguader,,20.93,median,,check,,,,,1.0,floor
+0110288AR,Platanus × acerifolia,True,C\ Ramon Trias Fargas,4.95,4.18,ok,,medium,432814.85,4581926.2,432811.27,4581922.77,1.0,class
+0110289AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.64,14.9,ok,,large,432144.35,4581008.01,432129.29,4581003.8,1.5,class
+0110290AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.66,14.79,ok,,large,432086.4,4581208.91,432071.35,4581204.57,1.5,class
+0110293AR,Tipuana tipu,False,C\ Doctor Aiguader,,99.34,no_facade,31.14,check,,,,,1.0,floor
+0110296AR,Pinus pinea,False,C\ Pinzón,12.74,4.09,ok,,large,432260.82,4581612.89,432259.97,4581600.19,1.5,class
+0110298AR,Brachychiton populneus,False,C\ Trelawny,8.55,6.94,ok,,large,432692.59,4581825.98,432700.09,4581830.09,1.5,class
+0110299AR,Platanus × acerifolia,True,C\ Miquel Pedrola i Alegre,7.82,4.13,ok,,large,432242.24,4581134.0,432249.74,4581136.2,1.5,class
+0110300AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.67,14.24,ok,,large,432023.23,4581426.93,432008.14,4581422.71,1.5,class
+0110301AR,Prunus cerasifera 'Pissardii',False,C\ Ginebra,4.16,2.65,ok,,medium,432336.55,4581490.54,432335.37,4581494.53,1.0,class
+0110302AR,Tipuana tipu,False,Pl Mar,,33.75,no_facade,,check,,,,,1.0,floor
+0110303AR,Tipuana tipu,False,C\ Balboa,2.92,2.31,ok,,small,432035.37,4581468.17,432034.53,4581470.97,1.0,class
+0110304AR,Koelreuteria paniculata,False,C\ Balboa,2.38,1.68,ok,,none,432302.52,4581546.31,432301.85,4581548.6,1.0,floor
+0110305AR,Pinus pinea,False,Pl Pompeu Gener,,15.48,no_kerb,,check,,,,,1.0,floor
+0110306AR,Brachychiton populneus,False,C\ Doctor Aiguader,,55.57,no_facade,7.02,check,,,,,1.0,floor
+0110307AR,Celtis sinensis,False,C\ Ginebra,4.18,2.09,ok,,medium,432326.73,4581487.64,432325.55,4581491.66,1.0,class
+0110308AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.45,13.37,ok,,large,432188.29,4580854.71,432173.4,4580850.6,1.5,class
+0110310AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.7,7.22,ok,,large,432084.1,4581216.89,432069.01,4581212.54,1.5,class
+0110311AR,Cercis siliquastrum,False,C\ La Maquinista,,2.29,no_kerb,,check,,,,,1.0,floor
+0110312AR,Tipuana tipu,False,C\ Balboa,2.61,1.62,ok,,small,432099.82,4581487.16,432099.11,4581489.67,1.0,class
+0110313AR,Platanus × acerifolia,True,C\ Pepe Rubianes,4.9,3.62,ok,,medium,432293.22,4581081.11,432291.91,4581085.83,1.0,class
+0110314AR,Styphnolobium japonicum,False,C\ Ginebra,6.3,4.99,ok,,large,432065.15,4581424.91,432070.72,4581421.95,1.5,class
+0110316AR,Brachychiton populneus,False,C\ Balboa,2.86,1.01,ok,,small,432048.57,4581472.12,432047.75,4581474.86,1.0,class
+0110317AR,Tipuana tipu,False,Pl Pau Vila,,18.42,median,24.58,check,,,,,1.0,floor
+0110319AR,Tipuana tipu,False,C\ Doctor Aiguader,,83.78,no_facade,30.5,check,,,,,1.0,floor
+0110321AR,Brachychiton populneus,False,C\ Doctor Aiguader,,20.3,median,24.66,check,,,,,1.0,floor
+0110324AR,Tamarix gallica,False,Pl Mar,,32.63,no_facade,,check,,,,,1.0,floor
+0110326AR,Platanus × acerifolia,True,Pl Poeta Boscà,,16.06,median,,check,,,,,1.0,floor
+0110327AR,Styphnolobium japonicum 'Pendulum',False,C\ Ginebra,2.21,1.4,ok,,none,432107.05,4581434.77,432107.66,4581432.65,1.0,floor
+0110329AR,Platanus × acerifolia,True,Pl Poeta Boscà,,9.16,median,,check,,,,,1.0,floor
+0110331AR,Tipuana tipu,False,Pl Poeta Boscà,,19.55,median,,check,,,,,1.0,floor
+0110332AR,Platanus × acerifolia,True,C\ Doctor Aiguader,13.21,11.77,ok,,large,432291.57,4581658.44,432279.93,4581664.68,1.5,class
+0110333AR,Jacaranda mimosifolia,False,Pl Antoni Genescà i Corominas,,4.85,no_kerb,,check,,,,,1.0,floor
+0110335AR,Morus alba 'Fruitless',False,C\ Marina,16.55,10.12,ok,,large,432823.28,4582044.03,432835.12,4582055.59,1.5,class
+0110336AR,Platanus × acerifolia,True,C\ Doctor Aiguader,6.88,6.1,ok,,large,432007.26,4581497.77,432003.36,4581503.43,1.5,class
+0110337AR,Tipuana tipu,False,C\ Doctor Aiguader,,56.34,no_facade,6.94,check,,,,,1.0,floor
+0110338AR,Pinus pinea,False,Pl Pompeu Gener,,10.91,no_kerb,,check,,,,,1.0,floor
+0110339AR,Koelreuteria paniculata,False,C\ Balboa,2.37,1.63,ok,,none,432309.25,4581548.28,432308.58,4581550.55,1.0,floor
+0110341AR,Jacaranda mimosifolia,False,Pl La Maquinista,,10.78,median,6.12,check,,,,,1.0,floor
+0110342AR,Tipuana tipu,False,C\ Pinzón,13.77,9.92,ok,,large,432264.45,4581519.31,432277.7,4581523.05,1.5,class
+0110344AR,Brachychiton populneus,False,C\ Doctor Aiguader,,24.08,median,6.23,check,,,,,1.0,floor
+0110345AR,Celtis sinensis,False,C\ Ginebra,4.09,1.86,ok,,medium,432376.6,4581502.31,432375.46,4581506.23,1.0,class
+0110346AR,Koelreuteria paniculata,False,C\ Balboa,2.6,2.58,ok,,small,432082.96,4581492.62,432083.71,4581490.13,1.0,class
+0110347AR,Tipuana tipu,False,C\ Doctor Aiguader,,20.34,median,24.62,check,,,,,1.0,floor
+0110348AR,Styphnolobium japonicum,False,C\ Baluard,5.03,4.73,ok,,medium,432231.24,4581122.6,432226.41,4581121.21,1.0,class
+0110349AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.55,14.63,ok,,large,432120.91,4581089.69,432105.96,4581085.4,1.5,class
+0110350AR,Styphnolobium japonicum 'Dot',False,C\ Ginebra,2.12,1.57,ok,,none,432052.06,4581409.29,432051.48,4581411.33,1.0,floor
+0110351AR,Brachychiton populneus,False,C\ Pizarro,2.71,2.15,ok,,small,432106.28,4581547.83,432103.69,4581547.05,1.0,class
+0110355AR,Brachychiton populneus,False,C\ Doctor Aiguader,,98.3,no_facade,,check,,,,,1.0,floor
+0110356AR,Ficus microcarpa,False,C\ Torrevieja,,15.63,no_kerb,,check,,,,,1.0,floor
+0110357AR,Platanus × acerifolia,True,Pl Poeta Boscà,,8.09,median,,check,,,,,1.0,floor
+0110359AR,Pinus pinea,False,Pl Pompeu Gener,,10.9,no_kerb,,check,,,,,1.0,floor
+0110360AR,Styphnolobium japonicum,False,C\ Ginebra,2.16,0.98,ok,,none,432139.45,4581434.79,432138.86,4581436.87,1.0,floor
+0110361AR,Styphnolobium japonicum,False,C\ Ginebra,2.24,1.19,ok,,none,432204.99,4581463.46,432205.63,4581461.31,1.0,floor
+0110363AR,Tipuana tipu,False,C\ Carbonell,2.66,2.2,ok,,small,432053.69,4581512.78,432051.13,4581512.03,1.0,class
+0110365AR,Brachychiton populneus,False,C\ Doctor Aiguader,,47.97,no_facade,6.39,check,,,,,1.0,floor
+0110366AR,Tipuana tipu,False,C\ Carbonell,2.46,1.77,ok,,none,432048.2,4581495.85,432050.57,4581496.52,1.0,floor
+0110368AR,Tipuana tipu,False,C\ Mediterrània,2.71,1.6,ok,,small,432154.5,4581562.35,432157.11,4581563.08,1.0,class
+0110369AR,Acer monspessulanum,False,C\ Ginebra,2.09,1.1,ok,,none,432031.95,4581403.52,432031.38,4581405.53,1.0,floor
+0110370AR,Tipuana tipu,False,C\ Mediterrània,2.44,1.28,ok,,none,432164.06,4581530.26,432166.4,4581530.96,1.0,floor
+0110371AR,Koelreuteria paniculata,False,C\ Balboa,2.5,1.98,ok,,small,432347.92,4581569.47,432348.62,4581567.07,1.0,class
+0110372AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.68,7.3,ok,,large,432095.5,4581177.37,432080.44,4581173.03,1.5,class
+0110373AR,Brachychiton populneus,False,C\ Balboa,2.6,1.87,ok,,small,432103.08,4581498.68,432103.83,4581496.18,1.0,class
+0110374AR,Tamarix gallica,False,Pg Marítim de la Barceloneta,,17.98,no_kerb,,check,,,,,1.0,floor
+0110376AR,Ligustrum lucidum,False,C\ Sant Josep,17.37,3.09,ok,,large,432216.97,4581433.87,432200.31,4581428.97,1.5,class
+0110377AR,Celtis sinensis,False,C\ Ginebra,4.19,2.21,ok,,medium,432305.34,4581481.34,432304.16,4581485.37,1.0,class
+0110378AR,Ligustrum lucidum,False,C\ Andrea Doria,,8.67,no_kerb,,check,,,,,1.0,floor
+0110379AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.59,14.31,ok,,large,432109.92,4581127.91,432094.94,4581123.61,1.5,class
+0110380AR,Tipuana tipu,False,C\ Mediterrània,2.77,2.63,ok,,small,432174.86,4581528.22,432172.19,4581527.53,1.0,class
+0110382AR,Tipuana tipu,False,C\ Pinzón,13.71,2.46,ok,,large,432272.64,4581491.3,432285.77,4581495.22,1.5,class
+0110384AR,Tipuana tipu,False,Pl Pau Vila,,26.56,median,42.66,check,,,,,1.0,floor
+0110385AR,Morus alba 'Fruitless',False,C\ Marina,16.37,5.1,ok,,large,432881.25,4581984.97,432892.9,4581996.47,1.5,class
+0110387AR,Brachychiton populneus,False,C\ Doctor Aiguader,,53.74,no_facade,7.2,check,,,,,1.0,floor
+0110388AR,Jacaranda mimosifolia,False,Pl Poeta Boscà,,23.15,median,,check,,,,,1.0,floor
+0110389AR,Tipuana tipu,False,C\ Balboa,3.2,2.72,ok,,small,432044.69,4581482.22,432045.57,4581479.14,1.0,class
+0110391AR,Pinus pinea,False,Pl Pompeu Gener,,19.3,no_kerb,,check,,,,,1.0,floor
+0110392AR,Tipuana tipu,False,C\ Balboa,2.71,1.07,ok,,small,432157.3,4581503.97,432156.54,4581506.57,1.0,class
+0110393AR,Tipuana tipu,False,C\ Doctor Aiguader,16.84,15.93,ok,,large,432007.26,4581497.77,431990.46,4581496.68,1.5,class
+0110394AR,Platanus × acerifolia,True,C\ Ginebra,15.5,7.03,ok,,large,432031.36,4581399.22,432016.48,4581394.87,1.5,class
+0110395AR,Gleditsia triacanthos f. inermis,False,Pg Salvat Papasseit,16.42,11.72,ok,,large,432416.27,4581479.91,432399.93,4581478.3,1.5,class
+0110397AR,Koelreuteria paniculata,False,C\ Doctor Aiguader,9.97,7.38,ok,,large,432041.62,4581517.91,432036.8,4581526.64,1.5,class
+0110399AR,Styphnolobium japonicum,False,C\ Ginebra,2.17,1.18,ok,,none,432086.14,4581419.23,432085.54,4581421.32,1.0,floor
+0110400AR,Platanus × acerifolia,True,Pl Barceloneta,,5.49,no_kerb,25.83,check,,,,,1.0,floor
+0110401AR,Tipuana tipu,False,Pg Joan Borbó Comte Barcelona,27.08,26.89,ok,,large,432007.53,4581481.93,431980.59,4581484.64,1.5,class
+0110402AR,Morus alba,False,C\ Marina,17.33,4.93,ok,,large,432817.26,4582050.2,432825.43,4582065.47,1.5,class
+0110403AR,Styphnolobium japonicum,False,C\ Baluard,5.04,4.7,ok,,medium,432229.91,4581127.25,432225.06,4581125.85,1.0,class
+0110404AR,Brachychiton populneus,False,C\ Salamanca,3.87,3.21,ok,,medium,432338.75,4581344.21,432335.02,4581343.14,1.0,class
+0110405AR,Tipuana tipu,False,Pl Pau Vila,,44.52,no_facade,27.45,check,,,,,1.0,floor
+0110406AR,Brachychiton populneus,False,C\ Balboa,2.6,2.32,ok,,small,432068.33,4581488.22,432069.08,4581485.73,1.0,class
+0110407AR,Tamarix gallica,False,Pg Marítim de la Barceloneta,,14.13,no_kerb,,check,,,,,1.0,floor
+0110408AR,Celtis sinensis,False,C\ Ginebra,4.12,1.94,ok,,medium,432355.23,4581496.04,432354.06,4581499.99,1.0,class
+0110409AR,Tipuana tipu,False,Pl Pau Vila,,39.1,no_facade,19.19,check,,,,,1.0,floor
+0110410AR,Magnolia grandiflora,False,C\ Magatzems,1.39,1.51,ok,,none,432122.57,4581353.33,432123.9,4581353.72,1.0,floor
+0110413AR,Tipuana tipu,False,C\ Balboa,2.36,1.78,ok,,none,432196.31,4581515.29,432195.66,4581517.56,1.0,floor
+0110414AR,Platanus × acerifolia,True,C\ Doctor Aiguader,7.83,7.02,ok,,large,432229.88,4581629.78,432225.87,4581636.51,1.5,class
+0110416AR,Prunus cerasifera 'Pissardii',False,C\ Ginebra,2.33,1.16,ok,,none,432167.14,4581442.8,432166.49,4581445.04,1.0,floor
+0110418AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.59,6.84,ok,,large,432192.5,4580839.67,432177.55,4580835.21,1.5,class
+0110419AR,Pinus pinea,False,Pl Pompeu Gener,,10.11,no_kerb,,check,,,,,1.0,floor
+0110420AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.48,14.54,ok,,large,432101.88,4581155.25,432087.01,4581150.96,1.5,class
+0110421AR,Ficus microcarpa,False,C\ Torrevieja,,4.22,no_kerb,,check,,,,,1.0,floor
+0110423AR,Phytolacca dioica,False,Pl Mar,,6.91,no_kerb,,check,,,,,1.0,floor
+0110425AR,Platanus × acerifolia,True,C\ Doctor Aiguader,,19.62,median,31.04,check,,,,,1.0,floor
+0110427AR,Citrus × aurantium,False,Pl La Maquinista,,12.29,no_kerb,,check,,,,,1.0,floor
+0110428AR,Platanus × acerifolia,True,Pl Pau Vila,,48.66,no_facade,,check,,,,,1.0,floor
+0110429AR,Bauhinia purpurea,False,Pl Pau Vila,29.59,20.6,ok,,large,431727.71,4581405.07,431733.13,4581375.98,1.5,class
+0110430AR,Tipuana tipu,False,Pl Llagut,17.25,6.85,ok,,large,432258.68,4581423.46,432242.14,4581418.54,1.5,class
+0110432AR,Tipuana tipu,False,C\ Pizarro,2.45,1.66,ok,,none,432107.37,4581508.65,432109.72,4581509.33,1.0,floor
+0110433AR,Brachychiton populneus,False,C\ Doctor Aiguader,,26.69,median,27.29,check,,,,,1.0,floor
+0110435AR,Tipuana tipu,False,C\ Doctor Aiguader,,47.73,no_facade,6.47,check,,,,,1.0,floor
+0110437AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.47,7.12,ok,,large,432102.2,4581154.15,432087.34,4581149.86,1.5,class
+0110438AR,Brachychiton populneus,False,C\ Pinzón,3.99,3.73,ok,,medium,432288.1,4581518.7,432284.26,4581517.58,1.0,class
+0110440AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.53,7.36,ok,,large,432126.43,4581070.49,432111.5,4581066.2,1.5,class
+0110442AR,Cercis siliquastrum,False,C\ La Maquinista,,2.06,no_kerb,,check,,,,,1.0,floor
+0110443AR,Tipuana tipu,False,Pg Marítim de la Barceloneta,,17.32,no_kerb,,check,,,,,1.0,floor
+0110444AR,Platanus × acerifolia,True,C\ Doctor Aiguader,4.81,3.75,ok,,medium,432303.66,4581669.09,432304.11,4581673.89,1.0,class
+0110445AR,Brachychiton populneus,False,Pg Salvat Papasseit,16.2,11.16,ok,,large,432412.24,4581489.86,432399.46,4581479.9,1.5,class
+0110446AR,Brachychiton populneus,False,C\ Salamanca,6.77,5.37,ok,,large,432340.41,4581338.43,432338.16,4581332.04,1.5,class
+0110447AR,Pinus pinea,False,Pl Pompeu Gener,,5.14,no_kerb,,check,,,,,1.0,floor
+0110449AR,Gleditsia triacanthos f. inermis,False,Pg Salvat Papasseit,,19.38,median,,check,,,,,1.0,floor
+0110450AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.43,7.51,ok,,large,432152.83,4580978.01,432137.99,4580973.78,1.5,class
+0110452AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,21.76,7.93,ok,,large,432204.85,4580798.3,432184.0,4580792.07,1.5,class
+0110453AR,Tipuana tipu,False,C\ Pinzón,11.19,2.9,ok,,large,432235.7,4581618.3,432246.45,4581621.4,1.5,class
+0110454AR,Styphnolobium japonicum,False,C\ Ginebra,6.25,4.76,ok,,large,432139.31,4581446.5,432136.22,4581441.06,1.5,class
+0110455AR,Morus alba,False,Pg Marítim de la Barceloneta,,5.42,no_kerb,38.31,check,,,,,1.0,floor
+0110456AR,Pyrus calleryana 'Chanticleer',False,C\ Mariners,,2.55,no_kerb,56.06,check,,,,,1.0,floor
+0110458AR,Brachychiton populneus,False,Pg Salvat Papasseit,4.79,3.89,ok,,medium,432408.86,4581393.68,432413.47,4581395.01,1.0,class
+0110459AR,Lagunaria patersonia,False,C\ Andrea Doria,,7.52,no_kerb,,check,,,,,1.0,floor
+0110461AR,Celtis australis,False,C\ Ramon Trias Fargas,6.16,5.09,ok,,large,432753.06,4581956.26,432757.47,4581960.57,1.5,class
+0110463AR,Brachychiton populneus,False,C\ Cermeño,3.72,2.74,ok,,medium,432302.36,4581469.9,432298.79,4581468.85,1.0,class
+0110465AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.46,13.91,ok,,large,432173.47,4580905.71,432158.21,4580903.25,1.5,class
+0110467AR,Ficus microcarpa,False,C\ Torrevieja,,4.6,no_kerb,,check,,,,,1.0,floor
+0110468AR,Tipuana tipu,False,C\ Trelawny,15.53,9.37,ok,,large,432748.86,4581814.98,432742.18,4581800.96,1.5,class
+0110469AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,,19.39,median,,check,,,,,1.0,floor
+0110470AR,Morus alba,False,Pg Marítim de la Barceloneta,,24.91,median,,check,,,,,1.0,floor
+0110471AR,Gleditsia triacanthos f. inermis,False,Pg Salvat Papasseit,,19.49,median,,check,,,,,1.0,floor
+0110473AR,Ficus microcarpa,False,C\ Torrevieja,,15.66,no_kerb,,check,,,,,1.0,floor
+0110474AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,4.81,3.64,ok,,medium,432351.4,4581593.53,432356.03,4581594.85,1.0,class
+0110475AR,Platanus × acerifolia,True,Pl Pau Vila,,30.61,no_facade,,check,,,,,1.0,floor
+0110477AR,Platanus × acerifolia,True,C\ Doctor Aiguader,8.15,7.62,ok,,large,432186.07,4581603.69,432181.9,4581610.69,1.5,class
+0110478AR,Phytolacca dioica,False,Pg Marítim de la Barceloneta,,28.31,no_kerb,,check,,,,,1.0,floor
+0110479AR,Morus alba,False,C\ Marina,19.17,5.72,ok,,large,432901.6,4581962.89,432915.14,4581976.46,1.5,class
+0110480AR,Tipuana tipu,False,Pg Marítim de la Barceloneta,,8.98,median,31.9,check,,,,,1.0,floor
+0110481AR,Phytolacca dioica,False,Pg Marítim de la Barceloneta,28.79,10.04,ok,,large,432304.63,4580882.97,432333.41,4580882.46,1.5,class
+0110483AR,Tipuana tipu,False,C\ Balboa,3.78,3.37,ok,,medium,432195.83,4581525.46,432193.98,4581522.17,1.0,class
+0110484AR,Platanus × acerifolia,True,C\ Doctor Aiguader,8.48,7.38,ok,,large,432130.62,4581570.64,432126.34,4581577.96,1.5,class
+0110485AR,Ligustrum lucidum,False,C\ Andrea Doria,,4.64,no_kerb,,check,,,,,1.0,floor
+0110486AR,Tamarix gallica,False,Pg Marítim de la Barceloneta,,11.6,no_kerb,45.41,check,,,,,1.0,floor
+0110487AR,Styphnolobium japonicum,False,C\ Baluard,5.09,4.56,ok,,medium,432224.56,4581145.82,432219.67,4581144.41,1.0,class
+0110488AR,Gleditsia triacanthos f. inermis,False,Pg Salvat Papasseit,,19.72,median,,check,,,,,1.0,floor
+0110489AR,Styphnolobium japonicum,False,C\ Baluard,5.01,4.8,ok,,medium,432233.92,4581113.32,432229.1,4581111.93,1.0,class
+0110491AR,Tipuana tipu,False,Pl Hilari Salvadó,,6.8,median,6.78,check,,,,,1.0,floor
+0110492AR,Platanus × acerifolia,True,C\ Doctor Aiguader,20.94,19.37,ok,,large,432306.68,4581665.12,432323.36,4581677.78,1.5,class
+0110493AR,Brachychiton populneus,False,C\ Doctor Aiguader,,48.9,no_facade,6.54,check,,,,,1.0,floor
+0110495AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.37,6.91,ok,,large,432159.53,4580954.55,432144.75,4580950.33,1.5,class
+0110497AR,Handroanthus heptaphyllus,False,C\ Miquel Boera,,6.71,median,,check,,,,,1.0,floor
+0110498AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,16.02,11.34,ok,,large,432416.63,4581478.27,432401.4,4581473.3,1.5,class
+0110499AR,Tipuana tipu,False,C\ Doctor Aiguader,,24.12,median,28.39,check,,,,,1.0,floor
+0110500AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,16.54,13.58,ok,,large,432196.02,4580827.89,432180.17,4580823.15,1.5,class
+0110502AR,Tipuana tipu,False,Pl Hilari Salvadó,,6.71,median,5.62,check,,,,,1.0,floor
+0110503AR,Brachychiton populneus,False,C\ Doctor Aiguader,,88.84,no_facade,,check,,,,,1.0,floor
+0110506AR,Platanus × acerifolia,True,Pl Barceloneta,15.19,5.62,ok,,large,432096.64,4581248.18,432100.0,4581233.36,1.5,class
+0110507AR,Pinus pinea,False,Pl Pompeu Gener,,15.35,no_kerb,,check,,,,,1.0,floor
+0110508AR,Brachychiton populneus,False,C\ Balboa,2.32,1.75,ok,,none,432191.46,4581513.92,432190.82,4581516.15,1.0,floor
+0110509AR,Citrus × aurantium,False,Pl La Maquinista,,11.64,median,,check,,,,,1.0,floor
+0110510AR,Tipuana tipu,False,C\ Pizarro,2.57,1.81,ok,,small,432098.08,4581540.46,432100.55,4581541.18,1.0,class
+0110512AR,Citrus × aurantium,False,Pl La Maquinista,,6.31,no_kerb,,check,,,,,1.0,floor
+0110513AR,Platanus × acerifolia,True,Pl Poeta Boscà,,8.91,median,,check,,,,,1.0,floor
+0110515AR,Styphnolobium japonicum,False,Pl Poeta Boscà,4.12,3.61,ok,,medium,432183.49,4581282.24,432179.55,4581281.03,1.0,class
+0110516AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,24.14,7.5,ok,,large,432207.51,4580789.4,432184.38,4580782.49,1.5,class
+0110519AR,Cercis siliquastrum,False,C\ La Maquinista,,2.58,no_kerb,,check,,,,,1.0,floor
+0110520AR,Gleditsia triacanthos f. inermis,False,Pg Salvat Papasseit,6.26,1.67,ok,,large,432414.26,4581451.74,432408.2,4581450.2,1.5,class
+0110521AR,Brachychiton populneus,False,C\ Trelawny,11.85,10.27,ok,,large,432695.25,4581819.77,432706.5,4581823.5,1.5,class
+0110522AR,Platanus × acerifolia,True,C\ Doctor Aiguader,8.07,7.44,ok,,large,432201.24,4581612.73,432197.1,4581619.67,1.5,class
+0110523AR,Prunus cerasifera 'Pissardii',False,C\ Ginebra,2.26,1.27,ok,,none,432208.85,4581464.61,432209.49,4581462.44,1.0,floor
+0110524AR,Cercis siliquastrum,False,C\ La Maquinista,,2.8,no_kerb,,check,,,,,1.0,floor
+0110526AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.48,6.26,ok,,large,432026.89,4581413.81,432011.98,4581409.65,1.5,class
+0110527AR,Phytolacca dioica,False,Pl Mar,,6.65,no_kerb,,check,,,,,1.0,floor
+0110533AR,Ligustrum lucidum,False,C\ Andrea Doria,,10.67,no_kerb,,check,,,,,1.0,floor
+0110534AR,Tipuana tipu,False,C\ Balboa,2.71,2.3,ok,,small,432230.12,4581535.45,432230.85,4581532.84,1.0,class
+0110536AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.46,14.16,ok,,large,432149.94,4580988.15,432135.08,4580983.91,1.5,class
+0110538AR,Platanus × acerifolia,True,C\ Pepe Rubianes,4.54,3.56,ok,,medium,432287.39,4581079.5,432286.18,4581083.88,1.0,class
+0110539AR,Brachychiton populneus,False,C\ Carbonell,2.62,2.07,ok,,small,432051.06,4581521.73,432048.55,4581520.99,1.0,class
+0110540AR,Platanus × acerifolia,True,Pl Poeta Boscà,,8.87,median,,check,,,,,1.0,floor
+0110541AR,Pinus pinea,False,Pl Pompeu Gener,,5.12,no_kerb,,check,,,,,1.0,floor
+0110542AR,Platanus × acerifolia,True,Pl Poeta Boscà,,8.08,median,,check,,,,,1.0,floor
+0110544AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,28.34,18.49,ok,,large,432211.39,4580776.4,432184.24,4580768.29,1.5,class
+0110546AR,Platanus × acerifolia,True,Pl Pau Vila,,22.34,median,25.71,check,,,,,1.0,floor
+0110549AR,Brachychiton populneus,False,C\ Doctor Aiguader,,24.32,median,6.21,check,,,,,1.0,floor
+0110550AR,Brachychiton populneus,False,C\ Doctor Aiguader,,46.95,no_facade,6.24,check,,,,,1.0,floor
+0110551AR,Ficus microcarpa,False,C\ Torrevieja,,4.62,no_kerb,,check,,,,,1.0,floor
+0110552AR,Ligustrum lucidum,False,C\ Andrea Doria,19.94,8.73,ok,,large,432489.04,4581347.85,432494.5,4581328.67,1.5,class
+0110554AR,Koelreuteria paniculata,False,C\ Balboa,2.36,1.46,ok,,none,432335.79,4581555.99,432335.13,4581558.26,1.0,floor
+0110555AR,Morus alba,False,C\ Marina,19.26,10.6,ok,,large,432894.99,4581969.49,432908.58,4581983.12,1.5,class
+0110556AR,Magnolia grandiflora,False,C\ Magatzems,2.03,2.01,ok,,none,432113.6,4581384.45,432115.55,4581385.03,1.0,floor
+0110557AR,Gleditsia triacanthos,False,Pg Salvat Papasseit,4.76,3.7,ok,,medium,432342.22,4581625.62,432346.8,4581626.93,1.0,class
+0110559AR,Styphnolobium japonicum,False,C\ Ginebra,2.46,1.39,ok,,none,432237.78,4581473.25,432238.49,4581470.89,1.0,floor
+0110561AR,Tipuana tipu,False,C\ Pinzón,11.21,2.93,ok,,large,432233.73,4581624.95,432244.46,4581628.19,1.5,class
+0110562AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.45,14.59,ok,,large,432103.8,4581148.6,432088.96,4581144.31,1.5,class
+0110563AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,4.77,3.58,ok,,medium,432343.54,4581621.0,432348.13,4581622.32,1.0,class
+0110564AR,Tipuana tipu,False,C\ Doctor Giné i Partagàs,12.44,3.94,ok,,large,432281.0,4581463.44,432292.94,4581466.92,1.5,class
+0110565AR,Tamarix gallica,False,Pg Marítim de la Barceloneta,,14.43,no_kerb,47.42,check,,,,,1.0,floor
+0110566AR,Platanus × acerifolia,True,C\ Doctor Aiguader,7.99,7.06,ok,,large,432210.7,4581618.37,432206.61,4581625.23,1.5,class
+0110567AR,Morus alba,False,C\ Marina,16.37,4.79,ok,,large,432909.19,4581956.89,432920.75,4581968.48,1.5,class
+0110568AR,Ligustrum lucidum,False,C\ Sant Josep,17.64,3.46,ok,,large,432228.88,4581393.44,432211.95,4581388.45,1.5,class
+0110572AR,Tipuana tipu,False,C\ Doctor Giné i Partagàs,15.01,4.02,ok,,large,432277.84,4581474.26,432292.25,4581478.47,1.5,class
+0110574AR,Lagunaria patersonia,False,Pg Marítim de la Barceloneta,,2.98,no_kerb,44.87,check,,,,,1.0,floor
+0110575AR,Tipuana tipu,False,Pl Pau Vila,,29.15,median,,check,,,,,1.0,floor
+0110576AR,Platanus × acerifolia,True,C\ Miquel Pedrola i Alegre,7.82,4.32,ok,,large,432236.38,4581154.58,432243.92,4581156.62,1.5,class
+0110577AR,Ligustrum lucidum,False,C\ Andrea Doria,17.48,8.68,ok,,large,432484.56,4581346.58,432489.35,4581329.76,1.5,class
+0110578AR,Pinus pinea,False,Pl Pompeu Gener,,5.38,no_kerb,,check,,,,,1.0,floor
+0110579AR,Ficus microcarpa,False,C\ Torrevieja,,4.67,no_kerb,,check,,,,,1.0,floor
+0110580AR,Tipuana tipu,False,C\ Pizarro,2.48,1.44,ok,,none,432104.86,4581517.25,432107.24,4581517.94,1.0,floor
+0110581AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.38,13.85,ok,,large,432169.27,4580920.37,432154.5,4580916.11,1.5,class
+0110584AR,Tipuana tipu,False,C\ Carbonell,2.45,1.43,ok,,none,432046.79,4581500.75,432049.14,4581501.46,1.0,floor
+0110585AR,Koelreuteria paniculata,False,C\ Doctor Aiguader,8.15,7.55,ok,,large,432171.59,4581595.07,432167.42,4581602.07,1.5,class
+0110586AR,Morus alba,False,C\ Marina,16.65,10.36,ok,,large,432817.26,4582050.2,432827.65,4582063.21,1.5,class
+0110588AR,Styphnolobium japonicum,False,C\ Ginebra,2.49,1.59,ok,,none,432242.61,4581474.69,432243.32,4581472.3,1.0,floor
+0110589AR,Brachychiton populneus,False,Pg Salvat Papasseit,4.84,3.84,ok,,medium,432388.97,4581462.6,432393.62,4581463.95,1.0,class
+0110590AR,Morus alba,False,Pg Marítim de la Barceloneta,,15.73,no_kerb,,check,,,,,1.0,floor
+0110591AR,Tipuana tipu,False,Pg Marítim de la Barceloneta,,23.93,no_kerb,,check,,,,,1.0,floor
+0110592AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.38,6.56,ok,,large,432169.18,4580920.69,432154.4,4580916.42,1.5,class
+0110593AR,Jacaranda mimosifolia,False,Pl Antoni Genescà i Corominas,,4.79,no_kerb,,check,,,,,1.0,floor
+0110595AR,Platanus × acerifolia,True,Pl Pau Vila,29.99,28.11,ok,,large,431789.98,4581451.08,431815.16,4581434.79,1.5,class
+0110596AR,Platanus × acerifolia,True,C\ Doctor Aiguader,8.46,7.53,ok,,large,432124.7,4581567.17,432120.42,4581574.47,1.5,class
+0110597AR,Jacaranda mimosifolia,False,Pl La Maquinista,,11.84,median,29.72,check,,,,,1.0,floor
+0110598AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.57,7.0,ok,,large,432068.56,4581270.61,432053.61,4581266.29,1.5,class
+0110600AR,Ficus microcarpa,False,C\ Torrevieja,,4.72,no_kerb,,check,,,,,1.0,floor
+0110601AR,Tipuana tipu,False,C\ Pinzón,15.2,10.72,ok,,large,432255.7,4581549.99,432270.3,4581545.75,1.5,class
+0110603AR,Tipuana tipu,False,C\ Doctor Giné i Partagàs,12.25,3.09,ok,,large,432293.04,4581422.14,432304.8,4581425.56,1.5,class
+0110605AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.45,14.44,ok,,large,432105.58,4581142.45,432090.73,4581138.17,1.5,class
+0110606AR,Metrosideros excelsa,False,Pg Marítim de la Barceloneta,,42.15,no_facade,,check,,,,,1.0,floor
+0110607AR,Ligustrum lucidum,False,C\ Andrea Doria,,7.68,no_kerb,,check,,,,,1.0,floor
+0110608AR,Brachychiton populneus,False,C\ Balboa,2.56,1.56,ok,,small,432085.7,4581483.07,432085.04,4581485.55,1.0,class
+0110609AR,Bauhinia variegata,False,Pl Pau Vila,29.95,28.69,ok,,large,431786.78,4581446.13,431804.51,4581421.99,1.5,class
+0110611AR,Brachychiton populneus,False,C\ Trelawny,6.74,4.75,ok,,large,432676.04,4581845.28,432680.23,4581850.55,1.5,class
+0110612AR,Bauhinia variegata,False,Pl Pau Vila,29.79,27.15,ok,,large,431727.71,4581405.07,431742.16,4581379.02,1.5,class
+0110613AR,Tipuana tipu,False,Pl Pau Vila,,39.64,no_facade,11.73,check,,,,,1.0,floor
+0110614AR,Tipuana tipu,False,C\ Pinzón,11.19,9.85,ok,,large,432235.68,4581618.36,432246.43,4581621.47,1.5,class
+0110615AR,Tipuana tipu,False,C\ Doctor Aiguader,,75.83,no_facade,,check,,,,,1.0,floor
+0110617AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.57,6.98,ok,,large,432071.32,4581261.07,432056.37,4581256.74,1.5,class
+0110619AR,Koelreuteria paniculata,False,C\ Balboa,2.36,1.44,ok,,none,432357.89,4581562.41,432357.23,4581564.68,1.0,floor
+0110620AR,Platanus × acerifolia,True,C\ Pepe Rubianes,3.75,1.59,ok,,medium,432350.48,4581099.49,432349.35,4581103.06,1.0,class
+0110621AR,Platanus × acerifolia,True,C\ Miquel Pedrola i Alegre,7.75,4.31,ok,,large,432262.21,4581132.04,432254.77,4581129.89,1.5,class
+0110622AR,Morus alba,False,Pl Antoni Genescà i Corominas,,8.5,no_kerb,,check,,,,,1.0,floor
+0110623AR,Celtis australis,False,C\ Ramon Trias Fargas,5.2,5.01,ok,,medium,432754.13,4581988.72,432750.4,4581985.09,1.0,class
+0110624AR,Platanus × acerifolia,True,C\ Doctor Aiguader,8.41,7.62,ok,,large,432076.7,4581538.69,432072.35,4581545.89,1.5,class
+0110625AR,Tipuana tipu,False,C\ Doctor Aiguader,,55.23,no_facade,7.75,check,,,,,1.0,floor
+0110626AR,Tipuana tipu,False,Pl Poeta Boscà,,22.96,median,,check,,,,,1.0,floor
+0110627AR,Brachychiton populneus,False,C\ Salamanca,4.02,3.48,ok,,medium,432327.34,4581383.92,432323.48,4581382.81,1.0,class
+0110629AR,Tipuana tipu,False,Pl Pau Vila,,42.66,no_facade,21.1,check,,,,,1.0,floor
+0110630AR,Platanus × acerifolia,True,C\ Doctor Aiguader,,20.11,median,30.47,check,,,,,1.0,floor
+0110631AR,Parkinsonia aculeata,False,Pl Pau Vila,,43.96,no_facade,20.07,check,,,,,1.0,floor
+0110632AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.7,6.81,ok,,large,432044.52,4581353.74,432029.43,4581349.4,1.5,class
+0110633AR,Brachychiton populneus,False,C\ Balboa,2.41,1.48,ok,,none,432133.87,4581497.24,432133.2,4581499.56,1.0,floor
+0110634AR,Brachychiton populneus,False,C\ Doctor Aiguader,,80.97,no_facade,,check,,,,,1.0,floor
+0110635AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,16.58,15.23,ok,,large,432053.59,4581322.17,432040.05,4581312.6,1.5,class
+0110636AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,21.28,8.41,ok,,large,432053.59,4581322.17,432042.53,4581303.98,1.5,class
+0110637AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.7,14.55,ok,,large,432078.46,4581236.39,432063.38,4581232.03,1.5,class
+0110639AR,Styphnolobium japonicum,False,C\ Ginebra,2.24,1.38,ok,,none,432114.27,4581427.43,432113.65,4581429.58,1.0,floor
+0110641AR,Styphnolobium japonicum,False,C\ Ginebra,2.11,1.22,ok,,none,432165.5,4581451.95,432166.09,4581449.92,1.0,floor
+0110642AR,Platanus × acerifolia,True,C\ Doctor Aiguader,8.03,7.74,ok,,large,432205.98,4581615.56,432201.87,4581622.46,1.5,class
+0110643AR,Platanus × acerifolia,True,C\ Ramon Trias Fargas,5.2,3.74,ok,,medium,432821.09,4581887.88,432824.8,4581891.52,1.0,class
+0110644AR,Pinus pinea,False,Pl Pompeu Gener,,6.03,no_kerb,,check,,,,,1.0,floor
+0110645AR,Brachychiton populneus,False,C\ Trelawny,17.64,16.13,ok,,large,432649.32,4581859.65,432655.03,4581876.34,1.5,class
+0110646AR,Tipuana tipu,False,C\ Balboa,2.77,1.93,ok,,small,432023.21,4581464.75,432022.47,4581467.41,1.0,class
+0110647AR,Platanus × acerifolia,True,C\ Pepe Rubianes,6.47,3.57,ok,,large,432278.58,4581076.95,432276.8,4581083.17,1.5,class
+0110648AR,Platanus × acerifolia,True,Pl Pau Vila,,28.16,median,,check,,,,,1.0,floor
+0110653AR,Brachychiton populneus,False,Pg Salvat Papasseit,4.84,3.84,ok,,medium,432391.82,4581452.72,432396.47,4581454.07,1.0,class
+0110655AR,Tipuana tipu,False,C\ Balboa,2.47,1.85,ok,,none,432233.11,4581525.91,432232.4,4581528.27,1.0,floor
+0110656AR,Brachychiton populneus,False,C\ Balboa,2.6,2.48,ok,,small,432073.67,4581489.82,432074.41,4581487.33,1.0,class
+0110659AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.59,8.0,ok,,large,432109.59,4581129.07,432094.6,4581124.76,1.5,class
+0110660AR,Ligustrum lucidum,False,C\ Marquès de la Mina,28.06,2.29,ok,,large,432276.43,4581422.67,432303.35,4581430.59,1.5,class
+0110661AR,Ligustrum lucidum,False,C\ Marquès de la Mina,28.52,1.44,ok,,large,432273.18,4581433.72,432300.54,4581441.77,1.5,class
+0110662AR,Robinia pseudoacacia,False,C\ Atlàntida,3.92,2.87,ok,,medium,432219.58,4581336.28,432223.34,4581337.38,1.0,class
+0110663AR,Tamarix gallica,False,Pg Marítim de la Barceloneta,,44.91,no_facade,,check,,,,,1.0,floor
+0110664AR,Brachychiton populneus,False,C\ Doctor Aiguader,,45.53,no_facade,6.22,check,,,,,1.0,floor
+0110665AR,Morus alba 'Fruitless',False,Pg Marítim de la Barceloneta,,21.68,median,,check,,,,,1.0,floor
+0110666AR,Brachychiton populneus,False,C\ Doctor Aiguader,,56.43,no_facade,6.96,check,,,,,1.0,floor
+0110667AR,Ligustrum lucidum,False,C\ Andrea Doria,,5.4,no_kerb,,check,,,,,1.0,floor
+0110668AR,Ficus microcarpa,False,C\ Torrevieja,,4.39,no_kerb,,check,,,,,1.0,floor
+0110670AR,Jacaranda mimosifolia,False,Pl La Maquinista,,10.81,median,6.12,check,,,,,1.0,floor
+0110671AR,Ulmus RESISTA® 'Sapporo Autumn Gold',False,C\ Andrea Doria,,8.36,no_kerb,,check,,,,,1.0,floor
+0110672AR,Tipuana tipu,False,C\ Pizarro,2.8,2.18,ok,,small,432111.39,4581530.74,432108.7,4581529.94,1.0,class
+0110673AR,Cercis siliquastrum,False,C\ La Maquinista,,2.15,no_kerb,,check,,,,,1.0,floor
+0110675AR,Brachychiton populneus,False,Pg Salvat Papasseit,6.59,3.94,ok,,large,432402.02,4581417.44,432408.35,4581419.27,1.5,class
+0110676AR,Brachychiton populneus,False,C\ Doctor Aiguader,,20.43,median,24.54,check,,,,,1.0,floor
+0110677AR,Morus alba,False,Pg Marítim de la Barceloneta,,13.58,no_kerb,,check,,,,,1.0,floor
+0110678AR,Pinus pinea,False,Pl Pompeu Gener,,5.39,no_kerb,,check,,,,,1.0,floor
+0110681AR,Tipuana tipu,False,Pl Pau Vila,29.32,23.54,ok,,large,431727.71,4581405.07,431737.3,4581377.36,1.5,class
+0110682AR,Platanus × acerifolia,True,C\ Ramon Trias Fargas,5.02,4.02,ok,,medium,432810.35,4581930.89,432806.73,4581927.42,1.0,class
+0110683AR,Tipuana tipu,False,C\ Trelawny,15.4,4.88,ok,,large,432748.53,4581815.13,432741.92,4581801.23,1.5,class
+0110684AR,Jacaranda mimosifolia,False,C\ La Maquinista,,10.01,no_kerb,,check,,,,,1.0,floor
+0110685AR,Pinus pinea,False,C\ Pinzón,17.73,11.32,ok,,large,432260.82,4581612.89,432261.44,4581595.18,1.5,class
+0110687AR,Tipuana tipu,False,C\ Doctor Giné i Partagàs,12.79,4.04,ok,,large,432284.32,4581452.03,432296.6,4581455.61,1.5,class
+0110688AR,Platanus × acerifolia,True,C\ Doctor Aiguader,8.5,7.62,ok,,large,432136.11,4581573.85,432131.82,4581581.19,1.5,class
+0110689AR,Tipuana tipu,False,C\ Doctor Aiguader,,21.22,median,29.17,check,,,,,1.0,floor
+0110690AR,Brachychiton populneus,False,C\ Trelawny,7.29,6.55,ok,,large,432728.68,4581824.58,432725.55,4581817.99,1.5,class
+0110691AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.47,14.2,ok,,large,432148.0,4580994.95,432133.12,4580990.7,1.5,class
+0110692AR,Styphnolobium japonicum,False,C\ Ginebra,4.5,3.52,ok,,medium,432218.51,4581456.85,432214.57,4581459.02,1.0,class
+0110694AR,Parkinsonia aculeata,False,Pl Pau Vila,,47.45,no_facade,,check,,,,,1.0,floor
+0110696AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,,19.52,median,,check,,,,,1.0,floor
+0110697AR,Platanus × acerifolia,True,Pl Barceloneta,,6.53,no_kerb,25.68,check,,,,,1.0,floor
+0110698AR,Ligustrum lucidum,False,C\ Andrea Doria,,8.83,no_kerb,,check,,,,,1.0,floor
+0110700AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.27,13.64,ok,,large,432178.58,4580887.75,432163.9,4580883.57,1.5,class
+0110701AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,24.78,21.78,ok,,large,432208.16,4580787.23,432184.42,4580780.14,1.5,class
+0110702AR,Prunus cerasifera 'Pissardii',False,C\ Ginebra,2.06,1.99,ok,,none,432176.45,4581455.13,432177.02,4581453.15,1.0,floor
+0110703AR,Pinus pinea,False,Pl Pompeu Gener,,6.5,no_kerb,,check,,,,,1.0,floor
+0110705AR,Styphnolobium japonicum,False,C\ Atlàntida,5.0,3.46,ok,,medium,432278.45,4581125.72,432283.26,4581127.08,1.0,class
+0110706AR,Gleditsia triacanthos f. inermis,False,Pg Salvat Papasseit,6.31,2.12,ok,,large,432422.07,4581424.68,432416.01,4581422.93,1.5,class
+0110707AR,Gleditsia triacanthos,False,Pg Salvat Papasseit,4.79,3.63,ok,,medium,432347.44,4581607.39,432352.04,4581608.71,1.0,class
+0110708AR,Tipuana tipu,False,Pl Llagut,,6.6,median,6.96,check,,,,,1.0,floor
+0110709AR,Platanus × acerifolia,True,C\ Ramon Trias Fargas,5.35,4.5,ok,,medium,432837.5,4581903.57,432833.67,4581899.84,1.0,class
+0110710AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.7,6.35,ok,,large,432078.52,4581236.17,432063.44,4581231.81,1.5,class
+0110712AR,Tipuana tipu,False,C\ Balboa,2.39,1.76,ok,,none,432201.04,4581516.64,432200.39,4581518.94,1.0,floor
+0110715AR,Gleditsia triacanthos f. inermis,False,Pg Salvat Papasseit,6.52,3.79,ok,,large,432372.31,4581520.45,432378.58,4581522.26,1.5,class
+0110718AR,Tipuana tipu,False,C\ Miquel Boera,,4.68,median,3.95,check,,,,,1.0,floor
+0110719AR,Tipuana tipu,False,Pl Poeta Boscà,,25.92,median,,check,,,,,1.0,floor
+0110720AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,16.14,7.03,ok,,large,432194.81,4580831.93,432179.34,4580827.31,1.5,class
+0110721AR,Platanus × acerifolia,True,C\ Doctor Aiguader,8.15,7.09,ok,,large,432191.21,4581606.76,432187.04,4581613.76,1.5,class
+0110723AR,Pinus pinea,False,Pl Pompeu Gener,,10.07,no_kerb,,check,,,,,1.0,floor
+0110724AR,Brachychiton populneus,False,Pg Salvat Papasseit,4.88,3.98,ok,,medium,432421.8,4581348.72,432426.5,4581350.05,1.0,class
+0110726AR,Parkinsonia aculeata,False,Pl Pau Vila,,44.54,no_facade,25.34,check,,,,,1.0,floor
+0110728AR,Ligustrum lucidum,False,C\ Sant Josep,17.41,2.8,ok,,large,432218.86,4581427.46,432202.15,4581422.54,1.5,class
+0110731AR,Brachychiton populneus,False,C\ Doctor Aiguader,,98.86,no_facade,31.21,check,,,,,1.0,floor
+0110732AR,Ligustrum lucidum,False,C\ Marquès de la Mina,28.65,2.27,ok,,large,432268.83,4581448.51,432296.32,4581456.59,1.5,class
+0110733AR,Styphnolobium japonicum,False,C\ Ginebra,4.23,3.67,ok,,medium,432262.61,4581468.63,432261.4,4581472.68,1.0,class
+0110734AR,Platanus × acerifolia,True,C\ Pepe Rubianes,6.71,3.81,ok,,large,432258.46,4581071.14,432256.58,4581077.58,1.5,class
+0110736AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.59,14.33,ok,,large,432066.89,4581276.39,432051.91,4581272.06,1.5,class
+0110738AR,Platanus × acerifolia,True,C\ Doctor Aiguader,8.58,7.59,ok,,large,432059.47,4581528.27,432055.03,4581535.62,1.5,class
+0110739AR,Phytolacca dioica,False,Pg Marítim de la Barceloneta,,18.71,median,,check,,,,,1.0,floor
+0110740AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.39,14.27,ok,,large,432167.23,4580927.47,432152.41,4580923.32,1.5,class
+0110742AR,Brachychiton populneus,False,C\ Balboa,4.45,2.45,ok,,medium,432202.26,4581527.32,432203.5,4581523.05,1.0,class
+0110743AR,Pinus pinea,False,Pl Pompeu Gener,,10.25,no_kerb,,check,,,,,1.0,floor
+0110744AR,Prunus cerasifera 'Pissardii',False,C\ Ginebra,2.25,1.67,ok,,none,432118.55,4581438.08,432119.17,4581435.92,1.0,floor
+0110746AR,Tipuana tipu,False,C\ Doctor Aiguader,,20.13,median,25.12,check,,,,,1.0,floor
+0110747AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.68,14.45,ok,,large,432045.9,4581348.93,432030.83,4581344.6,1.5,class
+0110748AR,Platanus × acerifolia,True,Pl Poeta Boscà,,14.53,median,,check,,,,,1.0,floor
+0110749AR,Ligustrum lucidum,False,C\ Andrea Doria,25.64,5.37,ok,,large,432511.77,4581354.32,432531.94,4581338.48,1.5,class
+0110751AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.61,14.16,ok,,large,432025.08,4581420.3,432010.05,4581416.1,1.5,class
+0110752AR,Tipuana tipu,False,C\ Mediterrània,3.78,3.55,ok,,medium,432164.68,4581563.23,432162.93,4581559.87,1.0,class
+0110753AR,Ficus microcarpa,False,C\ Torrevieja,,15.36,no_kerb,,check,,,,,1.0,floor
+0110755AR,Tipuana tipu,False,Pg Marítim de la Barceloneta,,13.85,median,37.37,check,,,,,1.0,floor
+0110756AR,Tipuana tipu,False,Pl Hilari Salvadó,,6.75,median,7.99,check,,,,,1.0,floor
+0110757AR,Tipuana tipu,False,C\ Pinzón,13.74,3.58,ok,,large,432262.56,4581526.03,432275.78,4581529.76,1.5,class
+0110758AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,4.75,3.35,ok,,medium,432365.78,4581543.07,432370.34,4581544.39,1.0,class
+0110760AR,Tipuana tipu,False,Pl Pau Vila,,21.21,no_kerb,34.67,check,,,,,1.0,floor
+0110761AR,Brachychiton populneus,False,Pg Salvat Papasseit,4.85,3.85,ok,,medium,432387.04,4581469.26,432391.7,4581470.61,1.0,class
+0110763AR,Tipuana tipu,False,C\ Mediterrània,2.64,1.39,ok,,small,432151.89,4581571.61,432154.43,4581572.33,1.0,class
+0110764AR,Morus alba,False,Pg Marítim de la Barceloneta,,12.07,no_kerb,38.55,check,,,,,1.0,floor
+0110766AR,Brachychiton populneus,False,Pg Salvat Papasseit,4.79,3.89,ok,,medium,432406.71,4581401.13,432411.31,4581402.46,1.0,class
+0110767AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.53,14.76,ok,,large,432124.76,4581076.3,432109.83,4581072.01,1.5,class
+0110771AR,Morus alba,False,Pg Marítim de la Barceloneta,,6.28,no_kerb,,check,,,,,1.0,floor
+0110772AR,Platanus × acerifolia,True,C\ Trelawny,5.57,4.95,ok,,medium,432653.3,4581899.57,432648.11,4581897.54,1.0,class
+0110774AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.67,6.41,ok,,large,432058.72,4581304.41,432043.72,4581299.86,1.5,class
+0110776AR,Morus alba,False,Pg Marítim de la Barceloneta,,8.07,no_kerb,,check,,,,,1.0,floor
+0110777AR,Styphnolobium japonicum,False,C\ Baluard,5.06,4.62,ok,,medium,432227.23,4581136.53,432222.37,4581135.13,1.0,class
+0110778AR,Platanus × acerifolia,True,C\ Pepe Rubianes,3.07,2.29,ok,,small,432245.04,4581088.13,432245.86,4581085.17,1.0,class
+0110779AR,Morus alba,False,Pg Marítim de la Barceloneta,,12.03,median,27.93,check,,,,,1.0,floor
+0110780AR,Platanus × acerifolia,True,C\ Doctor Aiguader,17.58,15.66,ok,,large,432276.38,4581645.84,432275.71,4581663.41,1.5,class
+0110781AR,Tipuana tipu,False,Pl Pau Vila,,39.46,no_facade,16.1,check,,,,,1.0,floor
+0110782AR,Brachychiton populneus,False,C\ Cermeño,4.0,3.31,ok,,medium,432319.32,4581411.8,432315.47,4581410.69,1.0,class
+0110784AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.32,13.83,ok,,large,432174.81,4580900.99,432160.07,4580896.8,1.5,class
+0110785AR,Ligustrum lucidum,False,C\ Andrea Doria,,4.55,no_kerb,,check,,,,,1.0,floor
+0110786AR,Tamarix gallica,False,Pg Marítim de la Barceloneta,,15.24,no_kerb,33.39,check,,,,,1.0,floor
+0110787AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,,13.09,no_kerb,,check,,,,,1.0,floor
+0110790AR,Tipuana tipu,False,C\ Pizarro,2.54,1.55,ok,,small,432099.51,4581535.57,432101.95,4581536.28,1.0,class
+0110792AR,Handroanthus heptaphyllus,False,C\ Miquel Boera,,6.66,median,,check,,,,,1.0,floor
+0110793AR,Platanus × acerifolia,True,C\ Miquel Pedrola i Alegre,7.63,3.75,ok,,large,432250.93,4581104.41,432258.25,4581106.56,1.5,class
+0110794AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.35,14.2,ok,,large,432161.2,4580948.7,432146.43,4580944.48,1.5,class
+0110795AR,Pinus pinea,False,Pl Pompeu Gener,,10.07,no_kerb,,check,,,,,1.0,floor
+0110796AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.39,7.11,ok,,large,432157.22,4580962.65,432142.42,4580958.43,1.5,class
+0110797AR,Tamarix gallica,False,Pl Mar,,37.48,no_facade,,check,,,,,1.0,floor
+0110798AR,Phytolacca dioica,False,Pl Hilari Salvadó,13.14,8.79,ok,,large,432409.91,4581192.36,432397.5,4581188.04,1.5,class
+0110800AR,Celtis australis,False,C\ Ginebra,4.2,1.91,ok,,medium,432311.54,4581483.17,432310.35,4581487.2,1.0,class
+0110801AR,Tipuana tipu,False,C\ Pizarro,2.46,1.59,ok,,none,432106.19,4581512.68,432108.55,4581513.37,1.0,floor
+0110803AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.68,14.27,ok,,large,432096.17,4581175.05,432081.1,4581170.71,1.5,class
+0110804AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.64,7.27,ok,,large,432090.7,4581194.0,432075.68,4581189.66,1.5,class
+0110805AR,Tipuana tipu,False,C\ Balboa,2.31,2.4,ok,,none,432158.34,4581514.31,432158.98,4581512.09,1.0,floor
+0110806AR,Platanus × acerifolia,True,Pl Poeta Boscà,,11.71,median,,check,,,,,1.0,floor
+0110809AR,Tipuana tipu,False,C\ Pinzón,13.59,3.33,ok,,large,432274.81,4581484.05,432287.83,4581487.94,1.5,class
+0110810AR,Platanus × acerifolia,True,C\ Trelawny,5.06,4.73,ok,,medium,432670.55,4581881.61,432666.91,4581878.09,1.0,class
+0110811AR,Jacaranda mimosifolia,False,Pl Poeta Boscà,,24.3,median,,check,,,,,1.0,floor
+0110813AR,Tipuana tipu,False,C\ Doctor Aiguader,,27.16,median,27.67,check,,,,,1.0,floor
+0110814AR,Brachychiton populneus,False,C\ Trelawny,6.69,4.3,ok,,large,432688.54,4581832.46,432693.93,4581836.42,1.5,class
+0110815AR,Gleditsia triacanthos f. inermis,False,Pg Salvat Papasseit,17.52,12.69,ok,,large,432417.41,4581476.75,432403.54,4581466.05,1.5,class
+0110816AR,Tipuana tipu,False,C\ Balboa,2.86,1.28,ok,,small,432029.84,4581466.6,432029.07,4581469.36,1.0,class
+0110818AR,Brachychiton populneus,False,C\ Pizarro,2.67,1.35,ok,,small,432095.7,4581548.62,432098.26,4581549.37,1.0,class
+0110821AR,Ficus microcarpa,False,C\ Torrevieja,,4.2,no_kerb,,check,,,,,1.0,floor
+0110823AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,4.8,3.63,ok,,medium,432348.8,4581602.64,432353.41,4581603.96,1.0,class
+0110824AR,Prunus cerasifera 'Pissardii',False,C\ Ginebra,4.15,2.73,ok,,medium,432343.78,4581492.67,432342.61,4581496.64,1.0,class
+0110825AR,Citrus × aurantium,False,Pl La Maquinista,16.04,10.45,ok,,large,432355.67,4581482.68,432360.2,4581467.29,1.5,class
+0110827AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.24,13.78,ok,,large,432180.51,4580880.97,432165.85,4580876.8,1.5,class
+0110828AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.56,14.27,ok,,large,432070.87,4581262.64,432055.92,4581258.32,1.5,class
+0110830AR,Platanus × acerifolia,True,C\ Ramon Trias Fargas,5.07,4.56,ok,,medium,432805.77,4581935.66,432802.13,4581932.12,1.0,class
+0110831AR,Ficus microcarpa,False,C\ Torrevieja,,4.65,no_kerb,,check,,,,,1.0,floor
+0110832AR,Citrus × aurantium,False,Pl La Maquinista,,9.96,median,,check,,,,,1.0,floor
+0110833AR,Platanus × acerifolia,True,C\ Pepe Rubianes,6.66,3.79,ok,,large,432264.29,4581072.84,432262.43,4581079.23,1.5,class
+0110834AR,Ligustrum lucidum,False,C\ Andrea Doria,,4.25,no_kerb,,check,,,,,1.0,floor
+0110836AR,Platanus × acerifolia,True,C\ Ramon Trias Fargas,5.23,3.87,ok,,medium,432805.45,4581903.86,432809.19,4581907.52,1.0,class
+0110837AR,Tipuana tipu,False,C\ Mediterrània,2.51,1.32,ok,,small,432161.94,4581537.36,432164.34,4581538.08,1.0,class
+0110838AR,Pinus pinea,False,Pl Pompeu Gener,,15.63,no_kerb,,check,,,,,1.0,floor
+0110840AR,Brachychiton populneus,False,C\ Salamanca,3.85,3.63,ok,,medium,432337.15,4581349.77,432333.45,4581348.71,1.0,class
+0110841AR,Tipuana tipu,False,C\ Pinzón,13.7,9.74,ok,,large,432272.67,4581491.21,432285.8,4581495.13,1.5,class
+0110842AR,Platanus × acerifolia,True,C\ Pepe Rubianes,3.14,2.45,ok,,small,432239.44,4581086.59,432240.27,4581083.57,1.0,class
+0110844AR,Tipuana tipu,False,C\ Doctor Giné i Partagàs,12.24,8.78,ok,,large,432294.64,4581416.62,432306.39,4581420.05,1.5,class
+0110845AR,Tipuana tipu,False,C\ Pinzón,13.71,3.51,ok,,large,432270.64,4581498.0,432283.78,4581501.92,1.5,class
+0110846AR,Styphnolobium japonicum,False,C\ Ginebra,2.11,2.0,ok,,none,432093.34,4581430.63,432093.94,4581428.61,1.0,floor
+0110848AR,Tipuana tipu,False,C\ Mediterrània,2.6,1.63,ok,,small,432150.6,4581576.21,432153.1,4581576.91,1.0,class
+0110849AR,Morus alba,False,Pg Marítim de la Barceloneta,,9.27,no_kerb,,check,,,,,1.0,floor
+0110850AR,Brachychiton populneus,False,Pg Salvat Papasseit,4.85,3.85,ok,,medium,432384.01,4581479.77,432388.67,4581481.12,1.0,class
+0110851AR,Tipuana tipu,False,C\ Trelawny,20.77,13.59,ok,,large,432754.17,4581812.45,432758.66,4581792.18,1.5,class
+0110852AR,Platanus × acerifolia,True,C\ Pepe Rubianes,,15.44,median,,check,,,,,1.0,floor
+0110854AR,Platanus × acerifolia,True,C\ Ramon Trias Fargas,5.23,4.03,ok,,medium,432815.88,4581893.21,432819.62,4581896.87,1.0,class
+0110855AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.65,14.56,ok,,large,432092.34,4581188.32,432077.3,4581183.98,1.5,class
+0110857AR,Tipuana tipu,False,C\ Doctor Aiguader,,67.61,no_facade,8.26,check,,,,,1.0,floor
+0110858AR,Gleditsia triacanthos f. inermis,False,Pg Salvat Papasseit,,20.02,median,,check,,,,,1.0,floor
+0110859AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,18.27,8.11,ok,,large,432199.77,4580815.32,432182.27,4580810.09,1.5,class
+0110860AR,Platanus × acerifolia,True,Pl Poeta Boscà,,14.37,median,,check,,,,,1.0,floor
+0110861AR,Phytolacca dioica,False,Pg Marítim de la Barceloneta,,21.6,no_kerb,,check,,,,,1.0,floor
+0110862AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.56,14.26,ok,,large,432119.25,4581095.45,432104.3,4581091.15,1.5,class
+0110863AR,Brachychiton populneus,False,C\ Pinzón,4.0,3.69,ok,,medium,432286.08,4581525.62,432282.24,4581524.5,1.0,class
+0110864AR,Jacaranda mimosifolia,False,Pl La Maquinista,,10.8,median,6.12,check,,,,,1.0,floor
+0110866AR,Tipuana tipu,False,Pg Marítim de la Barceloneta,,10.65,no_kerb,,check,,,,,1.0,floor
+0110867AR,Tipuana tipu,False,C\ Pinzón,11.32,10.05,ok,,large,432231.91,4581630.99,432242.41,4581635.21,1.5,class
+0110870AR,Brachychiton populneus,False,C\ Cermeño,3.99,3.03,ok,,medium,432313.03,4581433.59,432309.2,4581432.48,1.0,class
+0110871AR,Platanus × acerifolia,True,C\ Miquel Pedrola i Alegre,7.43,3.06,ok,,large,432254.81,4581091.7,432261.98,4581093.67,1.5,class
+0110872AR,Pinus pinea,False,Pl Pompeu Gener,,9.98,no_kerb,,check,,,,,1.0,floor
+0110873AR,Tipuana tipu,False,C\ Doctor Giné i Partagàs,12.82,10.06,ok,,large,432282.69,4581457.65,432294.99,4581461.23,1.5,class
+0110874AR,Morus alba,False,C\ Marina,16.41,9.78,ok,,large,432888.16,4581977.97,432899.84,4581989.5,1.5,class
+0110876AR,Platanus × acerifolia,True,C\ Pepe Rubianes,3.12,2.45,ok,,small,432279.56,4581097.98,432280.43,4581094.99,1.0,class
+0110877AR,Prunus cerasifera 'Pissardii',False,C\ Ginebra,2.21,1.43,ok,,none,432112.69,4581436.39,432113.29,4581434.27,1.0,floor
+0110878AR,Platanus × acerifolia,True,C\ Ramon Trias Fargas,5.16,3.88,ok,,medium,432826.34,4581882.51,432830.03,4581886.12,1.0,class
+0110879AR,Styphnolobium japonicum,False,Pg Salvat Papasseit,,19.48,median,,check,,,,,1.0,floor
+0110880AR,Ligustrum lucidum,False,C\ Sant Josep,17.37,2.82,ok,,large,432215.3,4581439.53,432198.64,4581434.62,1.5,class
+0110881AR,Tipuana tipu,False,C\ Pizarro,2.71,2.49,ok,,small,432114.41,4581520.16,432111.81,4581519.4,1.0,class
+0110882AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.67,14.1,ok,,large,432021.49,4581433.17,432006.4,4581428.96,1.5,class
+0110884AR,Morus alba,False,Pg Marítim de la Barceloneta,,15.53,median,,check,,,,,1.0,floor
+0110885AR,Brachychiton populneus,False,C\ Salamanca,3.9,3.34,ok,,medium,432333.88,4581361.15,432330.13,4581360.07,1.0,class
+0110886AR,Styphnolobium japonicum,False,C\ Ginebra,2.24,1.93,ok,,none,432142.1,4581444.92,432142.01,4581442.68,1.0,floor
+0110888AR,Tipuana tipu,False,Pl Mar,,19.0,no_kerb,,check,,,,,1.0,floor
+0110889AR,Pinus pinea,False,C\ Pinzón,17.08,10.9,ok,,large,432259.27,4581621.97,432249.46,4581635.95,1.5,class
+0110890AR,Morus alba,False,C\ Marina,,26.7,no_kerb,,check,,,,,1.0,floor
+0110891AR,Citrus × aurantium,False,Pl La Maquinista,16.05,3.99,ok,,large,432351.96,4581481.59,432356.5,4581466.19,1.5,class
+0110893AR,Tipuana tipu,False,C\ Doctor Giné i Partagàs,12.15,9.69,ok,,large,432299.7,4581399.29,432311.36,4581402.69,1.5,class
+0110895AR,Tipuana tipu,False,C\ Mediterrània,2.57,1.57,ok,,small,432149.4,4581580.47,432151.88,4581581.16,1.0,class
+0110897AR,Styphnolobium japonicum 'Dot',False,C\ Ginebra,2.24,1.53,ok,,none,432056.42,4581410.53,432055.81,4581412.69,1.0,floor
+0110899AR,Morus alba,False,Pg Marítim de la Barceloneta,,8.66,no_kerb,,check,,,,,1.0,floor
+0110900AR,Ficus microcarpa,False,C\ Torrevieja,,4.58,no_kerb,,check,,,,,1.0,floor
+0110901AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.38,6.98,ok,,large,432171.17,4580913.81,432156.47,4580909.27,1.5,class
+0110902AR,Citrus × aurantium,False,Pl La Maquinista,16.04,4.0,ok,,large,432355.37,4581482.59,432359.9,4581467.2,1.5,class
+0110903AR,Styphnolobium japonicum,False,C\ Baluard,5.74,3.51,ok,,medium,432218.81,4581152.72,432218.93,4581146.98,1.0,class
+0110904AR,Brachychiton populneus,False,C\ Balboa,2.43,1.65,ok,,none,432238.84,4581527.62,432238.15,4581529.95,1.0,floor
+0110905AR,Lagunaria patersonia,False,Pl Pau Vila,,25.47,no_kerb,,check,,,,,1.0,floor
+0110906AR,Styphnolobium japonicum,False,C\ Atlàntida,5.0,3.45,ok,,medium,432279.78,4581121.04,432284.59,4581122.4,1.0,class
+0113295AR,Celtis australis,False,C\ Doctor Aiguader,,64.18,no_facade,,check,,,,,1.0,floor
+0113325AR,Platanus × acerifolia,True,Pl Pau Vila,,12.0,median,,check,,,,,1.0,floor
+0113364AR,Platanus × acerifolia,True,Pl Pau Vila,9.8,7.04,ok,,large,431843.56,4581526.57,431849.17,4581534.6,1.5,class
+0113498AR,Tipuana tipu,False,Pl Pau Vila,,6.1,no_kerb,,check,,,,,1.0,floor
+0113633AR,Platanus × acerifolia,True,Pl Pau Vila,,27.02,median,6.16,check,,,,,1.0,floor
+0113687AR,Parkinsonia aculeata,False,Pl Pau Vila,,6.05,no_kerb,44.02,check,,,,,1.0,floor
+0113725AR,Platanus × acerifolia,True,Pl Pau Vila,10.58,7.9,ok,,large,431827.05,4581491.88,431823.23,4581482.01,1.5,class
+0113791AR,Platanus × acerifolia,True,Pl Pau Vila,10.38,7.11,ok,,large,431823.44,4581494.25,431817.74,4581485.57,1.5,class
+0113792AR,Platanus × acerifolia,True,Pl Pau Vila,10.66,7.68,ok,,large,431817.67,4581498.33,431811.83,4581489.42,1.5,class
+0113965AR,Bauhinia variegata,False,Pl Pau Vila,,9.73,no_kerb,,check,,,,,1.0,floor
+0114004AR,Tipuana tipu,False,Pl Pau Vila,16.61,6.29,ok,,large,431799.9,4581466.41,431814.76,4581473.83,1.5,class
+0114008AR,Platanus × acerifolia,True,Pl Pau Vila,,15.63,median,10.87,check,,,,,1.0,floor
+0114120AR,Platanus × acerifolia,True,Pl Pau Vila,,33.04,no_facade,6.56,check,,,,,1.0,floor
+0114176AR,Tipuana tipu,False,Pl Pau Vila,14.29,7.09,ok,,large,431798.56,4581467.28,431806.32,4581479.28,1.5,class
+0114206AR,Tipuana tipu,False,Pl Pau Vila,14.26,7.86,ok,,large,431793.73,4581470.4,431801.48,4581482.38,1.5,class
+0114219AR,Platanus × acerifolia,True,Pl Pau Vila,10.01,7.33,ok,,large,431838.01,4581529.93,431843.46,4581538.33,1.5,class
+0114348AR,Tipuana tipu,False,Pl Pau Vila,,12.53,no_kerb,,check,,,,,1.0,floor
+0114383AR,Platanus × acerifolia,True,Pl Pau Vila,13.26,10.55,ok,,large,431847.77,4581523.63,431860.51,4581527.33,1.5,class
+0114572AR,Platanus × acerifolia,True,Pl Pau Vila,,21.59,median,15.19,check,,,,,1.0,floor
+0114952AR,Celtis australis,False,C\ Doctor Aiguader,,68.63,no_facade,,check,,,,,1.0,floor
+0284112AR,Phoenix dactylifera,False,C\ Marina,,144.91,no_facade,,check,,,,,1.0,floor
+0284193AR,Tipuana tipu,False,Pl Pau Vila,,56.67,no_facade,36.63,check,,,,,1.0,floor
+0284201AR,Ceiba chodatii,False,Pl Pau Vila,,16.81,no_kerb,,check,,,,,1.0,floor
+0284206AR,Tipuana tipu,False,Pl Pau Vila,,40.0,no_facade,,check,,,,,1.0,floor
+0284234AR,Ceiba chodatii,False,Pl Pau Vila,,21.94,median,,check,,,,,1.0,floor
+0284235AR,Ceiba chodatii,False,Pl Pau Vila,29.69,5.93,ok,,large,431788.63,4581449.0,431813.56,4581432.87,1.5,class
+0284243AR,Bauhinia purpurea,False,Pl Pau Vila,,46.68,no_facade,35.3,check,,,,,1.0,floor
+0284244AR,Bauhinia forficata subsp. pruinosa,False,Pl Pau Vila,,56.35,no_facade,43.17,check,,,,,1.0,floor
+0284254AR,Parkinsonia aculeata,False,Pl Pau Vila,29.42,10.23,ok,,large,431787.43,4581447.14,431812.13,4581431.16,1.5,class
+0284259AR,Ceiba chodatii,False,Pl Pau Vila,,8.37,no_kerb,,check,,,,,1.0,floor
+0284265AR,Ceiba chodatii,False,Pl Pau Vila,,21.61,median,44.5,check,,,,,1.0,floor
+0284286AR,Platanus × acerifolia,True,Pl Poeta Boscà,,15.06,median,,check,,,,,1.0,floor
+0284312AR,Jacaranda mimosifolia,False,Pl Poeta Boscà,,23.06,median,,check,,,,,1.0,floor
+0284321AR,Jacaranda mimosifolia,False,Pl Poeta Boscà,,23.83,median,,check,,,,,1.0,floor
+0284348AR,Platanus × acerifolia,True,Pl Pau Vila,,57.41,no_facade,,check,,,,,1.0,floor
+0284355AR,Ceiba chodatii,False,Pl Pau Vila,,11.11,no_kerb,,check,,,,,1.0,floor
+0284369AR,Robinia pseudoacacia 'Bessoniana',False,Pl Poeta Boscà,,17.26,median,,check,,,,,1.0,floor
+0284420AR,Bauhinia purpurea,False,Pl Pau Vila,,42.87,no_facade,,check,,,,,1.0,floor
+0284495AR,Ceiba chodatii,False,Pl Pau Vila,29.9,11.22,ok,,large,431789.58,4581450.46,431814.68,4581434.21,1.5,class
+0284499AR,Ceiba chodatii,False,Pl Pau Vila,,22.03,median,42.17,check,,,,,1.0,floor
+0284507AR,Ceiba chodatii,False,Pl Pau Vila,,21.82,median,43.41,check,,,,,1.0,floor
+0284541AR,Ceiba chodatii,False,Pl Pau Vila,,24.51,median,44.92,check,,,,,1.0,floor
+0284556AR,Jacaranda mimosifolia,False,Pl Poeta Boscà,,17.65,median,,check,,,,,1.0,floor
+0284564AR,Platanus × acerifolia,True,Pl Pau Vila,,49.52,no_facade,43.23,check,,,,,1.0,floor
+0284575AR,Ceiba chodatii,False,Pl Pau Vila,,12.51,no_kerb,,check,,,,,1.0,floor
+0284583AR,Parkinsonia aculeata,False,Pl Pau Vila,,57.48,no_facade,32.04,check,,,,,1.0,floor
+0284588AR,Ceiba chodatii,False,Pl Pau Vila,,13.82,no_kerb,43.62,check,,,,,1.0,floor
+0284621AR,Tipuana tipu,False,Pl Pau Vila,,52.94,no_facade,32.01,check,,,,,1.0,floor
+0284641AR,Ceiba chodatii,False,Pl Pau Vila,,15.36,no_kerb,44.33,check,,,,,1.0,floor
+0284648AR,Ceiba chodatii,False,Pl Pau Vila,,13.0,no_kerb,38.38,check,,,,,1.0,floor
+0284663AR,Ceiba chodatii,False,Pl Pau Vila,,7.47,no_kerb,,check,,,,,1.0,floor
+0284676AR,Parkinsonia aculeata,False,Pl Pau Vila,,54.18,no_facade,26.22,check,,,,,1.0,floor
+0284707AR,Tipuana tipu,False,Pl Pau Vila,,49.92,no_facade,,check,,,,,1.0,floor
+0284713AR,Tipuana tipu,False,Pl Pau Vila,,58.0,no_facade,43.86,check,,,,,1.0,floor
+0284721AR,Platanus × acerifolia,True,Pl Poeta Boscà,,17.33,median,,check,,,,,1.0,floor
+0284741AR,Ceiba chodatii,False,Pl Pau Vila,,10.37,no_kerb,29.18,check,,,,,1.0,floor
+0284743AR,Platanus × acerifolia,True,Pl Pau Vila,,45.21,no_facade,,check,,,,,1.0,floor
+0284744AR,Ceiba chodatii,False,Pl Pau Vila,,13.39,no_kerb,,check,,,,,1.0,floor
+0284771AR,Ceiba chodatii,False,Pl Pau Vila,,9.15,no_kerb,,check,,,,,1.0,floor
+0284781AR,Tipuana tipu,False,Pl Pau Vila,,13.11,no_kerb,,check,,,,,1.0,floor
+0284782AR,Cercis siliquastrum,False,Pl Pau Vila,,51.84,no_facade,40.06,check,,,,,1.0,floor
+0284790AR,Jacaranda mimosifolia,False,Pl Poeta Boscà,,15.33,median,,check,,,,,1.0,floor
+0286977AR,Styphnolobium japonicum,False,C\ Ginebra,4.18,1.62,ok,,medium,432329.46,4581488.45,432328.28,4581492.45,1.0,class
+0289319AR,Brachychiton populneus,False,Pg Salvat Papasseit,4.79,3.79,ok,,medium,432379.28,4581496.14,432383.88,4581497.47,1.0,class
+0289320AR,Gleditsia triacanthos f. inermis,False,Pg Salvat Papasseit,,10.66,median,13.2,check,,,,,1.0,floor
+0292199AR,Morus alba,False,Pg Marítim de la Barceloneta,,9.21,no_kerb,,check,,,,,1.0,floor
+0292202AR,Tamarix ramosissima,False,C\ Judici,,5.78,median,,check,,,,,1.0,floor
+0292203AR,Tamarix ramosissima,False,C\ Judici,,0.35,no_kerb,,check,,,,,1.0,floor
+0292208AR,Ligustrum japonicum 'Texanum',False,C\ Judici,2.89,0.42,ok,,small,432237.01,4580872.35,432236.23,4580875.13,1.0,class
+0292210AR,Ligustrum japonicum 'Texanum',False,C\ Judici,2.84,0.84,ok,,small,432222.65,4580868.35,432221.88,4580871.09,1.0,class
+0292211AR,Tamarix ramosissima,False,C\ Judici,2.85,1.25,ok,,small,432213.93,4580865.89,432213.15,4580868.62,1.0,class
+0292212AR,Ligustrum japonicum 'Texanum',False,C\ Judici,2.86,1.09,ok,,small,432208.04,4580864.21,432207.25,4580866.95,1.0,class
+0292220AR,Platanus × acerifolia,True,Pl Poeta Boscà,,16.34,median,,check,,,,,1.0,floor
+0292225AR,Brachychiton populneus,False,C\ Doctor Aiguader,,24.08,median,6.4,check,,,,,1.0,floor
+0292226AR,Brachychiton populneus,False,C\ Doctor Aiguader,,24.01,median,6.38,check,,,,,1.0,floor
+0301545AR,Tamarix ramosissima,False,C\ Andrea Doria,,2.64,no_kerb,,check,,,,,1.0,floor
+0301546AR,Pyrus calleryana 'Chanticleer',False,C\ Andrea Doria,,1.95,no_kerb,,check,,,,,1.0,floor
+0301547AR,Pyrus calleryana 'Chanticleer',False,C\ Andrea Doria,,2.78,no_kerb,,check,,,,,1.0,floor
+0301548AR,Pyrus calleryana 'Chanticleer',False,C\ Andrea Doria,,2.73,no_kerb,,check,,,,,1.0,floor
+0301549AR,Tamarix ramosissima,False,C\ Andrea Doria,,2.16,no_kerb,,check,,,,,1.0,floor
+0301550AR,Tamarix ramosissima,False,C\ Andrea Doria,,2.1,no_kerb,,check,,,,,1.0,floor
+0301551AR,Pyrus calleryana 'Chanticleer',False,C\ Andrea Doria,,2.12,no_kerb,,check,,,,,1.0,floor
+0301554AR,Tamarix ramosissima,False,C\ Andrea Doria,,2.06,no_kerb,15.6,check,,,,,1.0,floor
+0301557AR,Tamarix ramosissima,False,C\ Andrea Doria,,2.42,no_kerb,,check,,,,,1.0,floor
+0301558AR,Pyrus calleryana 'Chanticleer',False,C\ Andrea Doria,,2.12,no_kerb,,check,,,,,1.0,floor
+0301559AR,Pyrus calleryana 'Chanticleer',False,C\ Andrea Doria,,2.1,no_kerb,,check,,,,,1.0,floor
+0301560AR,Pyrus calleryana 'Chanticleer',False,C\ Andrea Doria,,2.03,no_kerb,,check,,,,,1.0,floor
+0301561AR,Pyrus calleryana 'Chanticleer',False,C\ Andrea Doria,,2.63,no_kerb,,check,,,,,1.0,floor
+0301562AR,Pyrus calleryana 'Chanticleer',False,C\ Andrea Doria,,2.29,no_kerb,,check,,,,,1.0,floor
+0301563AR,Ligustrum lucidum,False,C\ Andrea Doria,,2.14,no_kerb,,check,,,,,1.0,floor
+0301565AR,Pyrus calleryana 'Chanticleer',False,C\ Andrea Doria,24.51,4.16,ok,,large,432408.71,4581322.16,432432.46,4581316.08,1.5,class
+0301566AR,Tamarix ramosissima,False,C\ Andrea Doria,,4.92,no_kerb,31.84,check,,,,,1.0,floor
+0301571AR,Styphnolobium japonicum,False,C\ La Maquinista,,5.98,no_kerb,,check,,,,,1.0,floor
+0301573AR,Styphnolobium japonicum,False,C\ La Maquinista,,3.82,no_kerb,,check,,,,,1.0,floor
+0301574AR,Styphnolobium japonicum,False,C\ La Maquinista,,4.27,no_kerb,,check,,,,,1.0,floor
+0301575AR,Styphnolobium japonicum,False,C\ La Maquinista,,6.28,no_kerb,,check,,,,,1.0,floor
+0301576AR,Styphnolobium japonicum,False,C\ La Maquinista,,5.17,median,,check,,,,,1.0,floor
+0301577AR,Styphnolobium japonicum,False,C\ La Maquinista,,3.87,no_kerb,,check,,,,,1.0,floor
+0301578AR,Styphnolobium japonicum,False,C\ La Maquinista,,4.14,no_kerb,40.3,check,,,,,1.0,floor
+0301580AR,Ligustrum japonicum,False,C\ La Maquinista,,2.01,no_kerb,,check,,,,,1.0,floor
+0301581AR,Ligustrum japonicum,False,C\ La Maquinista,,1.97,no_kerb,,check,,,,,1.0,floor
+0301582AR,Ligustrum japonicum,False,C\ La Maquinista,,1.77,no_kerb,,check,,,,,1.0,floor
+0301584AR,Ligustrum japonicum,False,C\ La Maquinista,13.55,1.81,ok,,large,432255.42,4581364.94,432251.62,4581377.96,1.5,class
+0301585AR,Ligustrum japonicum,False,C\ La Maquinista,,1.86,no_kerb,,check,,,,,1.0,floor
+0301586AR,Ligustrum japonicum,False,C\ La Maquinista,27.22,1.87,ok,,large,432270.65,4581369.48,432262.82,4581395.55,1.5,class
+0301587AR,Ligustrum japonicum 'Texanum',False,C\ La Maquinista,13.58,1.99,ok,,large,432259.21,4581366.05,432255.41,4581379.08,1.5,class
+0301588AR,Ligustrum japonicum,False,C\ La Maquinista,,1.29,no_kerb,,check,,,,,1.0,floor
+0301591AR,Ligustrum japonicum,False,C\ La Maquinista,,1.89,no_kerb,43.77,check,,,,,1.0,floor
+0301592AR,Pyrus calleryana 'Chanticleer',False,C\ La Maquinista,,2.14,no_kerb,14.33,check,,,,,1.0,floor
+0301593AR,Pyrus calleryana 'Chanticleer',False,C\ La Maquinista,,2.29,no_kerb,,check,,,,,1.0,floor
+0301595AR,Pyrus calleryana 'Chanticleer',False,C\ La Maquinista,,2.23,no_kerb,,check,,,,,1.0,floor
+0301597AR,Pyrus calleryana 'Chanticleer',False,C\ La Maquinista,,2.18,no_kerb,,check,,,,,1.0,floor
+0301598AR,Pyrus calleryana 'Chanticleer',False,C\ La Maquinista,7.61,2.14,ok,,large,432117.22,4581324.37,432115.11,4581331.68,1.5,class
+0301726AR,Pyrus calleryana 'Chanticleer',False,C\ La Maquinista,,2.13,no_kerb,13.44,check,,,,,1.0,floor
+0301727AR,Pyrus calleryana 'Chanticleer',False,C\ La Maquinista,,1.99,no_kerb,13.57,check,,,,,1.0,floor
+0301728AR,Pyrus calleryana 'Chanticleer',False,C\ La Maquinista,,1.99,no_kerb,15.83,check,,,,,1.0,floor
+0301729AR,Pyrus calleryana 'Chanticleer',False,C\ La Maquinista,,2.04,no_kerb,13.54,check,,,,,1.0,floor
+0301730AR,Pyrus calleryana 'Chanticleer',False,C\ La Maquinista,,1.89,no_kerb,,check,,,,,1.0,floor
+0301734AR,Tamarix ramosissima,False,C\ Andrea Doria,,4.83,no_kerb,,check,,,,,1.0,floor
+0301735AR,Tamarix ramosissima,False,C\ Andrea Doria,,4.03,no_kerb,,check,,,,,1.0,floor
+0305231AR,Morus alba,False,Pg Marítim de la Barceloneta,,8.77,median,,check,,,,,1.0,floor
+0309981AR,Morus alba 'Fruitless',False,Pl Mar,,30.53,no_facade,,check,,,,,1.0,floor
+0309982AR,Lagunaria patersonia,False,Pg Marítim de la Barceloneta,15.07,0.3,ok,,large,432273.71,4580759.91,432288.16,4580764.21,1.5,class
+0309983AR,Lagunaria patersonia,False,Pg Marítim de la Barceloneta,21.21,0.28,ok,,large,432270.73,4580769.92,432291.06,4580775.96,1.5,class
+0309984AR,Lagunaria patersonia,False,Pg Marítim de la Barceloneta,18.12,13.94,ok,,large,432275.12,4580776.84,432292.53,4580781.87,1.5,class
+0309985AR,Morus alba 'Fruitless',False,Pg Marítim de la Barceloneta,,24.99,no_kerb,35.45,check,,,,,1.0,floor
+0309986AR,Morus alba 'Fruitless',False,Pg Marítim de la Barceloneta,,23.99,no_kerb,,check,,,,,1.0,floor
+0309987AR,Lagunaria patersonia,False,Pg Marítim de la Barceloneta,,10.58,no_kerb,48.64,check,,,,,1.0,floor
+0309992AR,Morus alba 'Fruitless',False,Pl Mar,,19.65,no_kerb,,check,,,,,1.0,floor
+0309993AR,Lagunaria patersonia,False,Pl Mar,,21.38,no_kerb,,check,,,,,1.0,floor
+0309994AR,Lagunaria patersonia,False,Pl Mar,27.89,8.7,ok,,large,432271.56,4580755.35,432279.38,4580728.57,1.5,class
+0309995AR,Morus alba 'Fruitless',False,Pg Marítim de la Barceloneta,17.58,6.83,ok,,large,432275.38,4580775.95,432292.27,4580780.83,1.5,class
+0309996AR,Lagunaria patersonia,False,Pg Marítim de la Barceloneta,,12.28,no_kerb,30.8,check,,,,,1.0,floor
+0311992AR,Liquidambar styraciflua,False,Pl Llagut,,4.99,no_kerb,,check,,,,,1.0,floor
+0311995AR,Jacaranda mimosifolia,False,C\ La Maquinista,,7.89,no_kerb,,check,,,,,1.0,floor
+0312007AR,Tipuana tipu,False,Pl Poeta Boscà,,29.01,median,,check,,,,,1.0,floor
+0312024AR,Grevillea robusta,False,C\ Doctor Aiguader,7.75,5.56,ok,,large,432569.16,4581846.45,432564.62,4581852.73,1.5,class
+0312025AR,Grevillea robusta,False,C\ Doctor Aiguader,7.83,7.26,ok,,large,432516.76,4581799.46,432511.0,4581804.77,1.5,class
+0312034AR,Tipuana tipu,False,Pl Pau Vila,,45.34,no_facade,41.66,check,,,,,1.0,floor
+0314494AR,Phytolacca dioica,False,Pl Hilari Salvadó,,20.08,median,,check,,,,,1.0,floor
+0314495AR,Tamarix gallica,False,Pl Hilari Salvadó,15.0,13.88,ok,,large,432409.91,4581192.36,432397.14,4581184.48,1.5,class
+0314496AR,Tamarix gallica,False,Pl Hilari Salvadó,,18.3,median,2.03,check,,,,,1.0,floor
+0314497AR,Tamarix gallica,False,Pl Hilari Salvadó,,18.19,median,5.03,check,,,,,1.0,floor
+0321725AR,Tipuana tipu,False,Pas Sota Muralla,,30.07,no_facade,,check,,,,,1.0,floor
+0321744AR,Brachychiton populneus,False,C\ Doctor Aiguader,,58.86,no_facade,7.97,check,,,,,1.0,floor
+0321745AR,Brachychiton populneus,False,C\ Doctor Aiguader,,52.83,no_facade,7.28,check,,,,,1.0,floor
+0321746AR,Brachychiton populneus,False,C\ Doctor Aiguader,,47.4,no_facade,6.17,check,,,,,1.0,floor
+0321846AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.42,7.43,ok,,large,432190.39,4580847.11,432175.53,4580843.0,1.5,class
+0321847AR,Platanus × acerifolia,True,Pg Joan Borbó Comte Barcelona,15.49,13.72,ok,,large,432191.9,4580841.66,432177.07,4580837.22,1.5,class
+0324405AR,Lagunaria patersonia,False,Pl Pau Vila,29.89,17.92,ok,,large,431727.71,4581405.07,431742.72,4581379.22,1.5,class
+0324406AR,Lagunaria patersonia,False,Pl Pau Vila,,31.12,no_facade,,check,,,,,1.0,floor
+0324415AR,Acer monspessulanum,False,C\ Ginebra,2.52,1.81,ok,,small,432257.6,4581479.09,432258.28,4581476.67,1.0,class
+0324497AR,Styphnolobium japonicum 'Dot',False,C\ Atlàntida,5.0,4.29,ok,,medium,432273.19,4581144.21,432278.0,4581145.57,1.0,class
+0335202AR,Celtis australis,False,Pg Salvat Papasseit,22.28,9.83,ok,,large,432419.0,4581475.13,432406.24,4581456.87,1.5,class
+0335203AR,Celtis australis,False,Pg Salvat Papasseit,16.07,6.51,ok,,large,432416.63,4581478.27,432401.65,4581472.45,1.5,class
+0335204AR,Brachychiton populneus,False,Pg Salvat Papasseit,17.93,8.34,ok,,large,432416.32,4581481.43,432398.48,4581483.24,1.5,class
+0335205AR,Morus alba,False,Pg Salvat Papasseit,,2.35,no_kerb,44.16,check,,,,,1.0,floor
+0335206AR,Morus alba,False,Pg Salvat Papasseit,,3.18,no_kerb,,check,,,,,1.0,floor
+0335207AR,Morus alba,False,Pg Salvat Papasseit,,3.43,no_kerb,,check,,,,,1.0,floor
+0335228AR,Tamarix gallica,False,C\ Atlàntida,,14.41,no_kerb,,check,,,,,1.0,floor
+0335236AR,Brachychiton populneus,False,Pg Salvat Papasseit,19.19,3.53,ok,,large,432412.24,4581489.86,432401.14,4581474.2,1.5,class
+0341478AR,Grevillea robusta,False,C\ Doctor Aiguader,17.82,17.28,ok,,large,432603.2,4581856.95,432592.97,4581871.54,1.5,class
+0341672AR,Washingtonia filifera var. robusta,False,Pg Marítim de la Barceloneta,27.65,24.19,ok,,large,432473.46,4581263.53,432483.93,4581237.94,1.5,class

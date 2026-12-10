@@ -56,13 +56,15 @@ else:
         if not f.exists():
             print("downloading", f.name)
             with requests.get(URL.format(k=t[:2] + t[3:5], t=t), stream=True, timeout=600) as r:
+                if r.status_code == 404:             # ICGC publishes no tile for open sea (la Barceloneta, 432578)
+                    print("no ICGC tile (sea):", t); continue
                 r.raise_for_status()
                 with open(f.with_suffix(".part"), "wb") as o:
                     for chunk in r.iter_content(1 << 22):
                         o.write(chunk)
             f.with_suffix(".part").rename(f)
     parts, dates = [], []
-    for t in tiles:
+    for t in [t for t in tiles if (LID / f"lidar_{t}.laz").exists()]:
         gmin, gmax = np.inf, -np.inf
         with laspy.open(LID / f"lidar_{t}.laz") as f:
             adjusted = bool(f.header.global_encoding.gps_time_type)
