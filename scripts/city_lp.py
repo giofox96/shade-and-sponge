@@ -10,7 +10,9 @@ Usage (PC, project env; needs the site caches and databases/barcelona/arbrat_via
     python scripts/city_lp.py --local-ceiling         # also: in each barri no species above today's plane share
     python scripts/city_lp.py --all [--local-ceiling] # every barri of barris_summary.csv (the city-palette runs)
     python scripts/city_lp.py --all --totals          # city totals only, from the files already written (no LP)
---all: Sants and Vilapicina are not in barris_summary.csv (city palette infeasible there, PR #208), so they are left out.
+--all: also Sants and Vilapicina (EXTRA), which are not in barris_summary.csv: their own run is infeasible with the city
+palette (PR #208: the 15% cap of one barri), but in the joint LP the cap is city-wide (user, 10 Dec). Their per-barri
+numbers come from the Barcelona-palette run.
 --local-ceiling (user, 30 Oct): the city cap alone let one species reach 48.5% of a barri (notes/citywide_plan.md §6.8),
 so a replacement may not create a larger single-species share than the planes it removes: per barri, species count
 after replacement <= today's plane count (ASSUMPTION). Outputs then carry the suffix _local.
@@ -33,6 +35,7 @@ from shade_sponge.site import load_site, DB  # noqa: E402
 TRUNK, SIZE = "TERCERA", "exact"                          # Porta's reference options (run_barris.py)
 OUT = DB / "citylp"
 TAG = "_sizeexact_trunkTERCERA"
+EXTRA = ["Sants", "Vilapicina i la Torre Llobeta"]        # per-barri city palette infeasible: joint LP only (user, 10 Dec)
 ADD_ONLY = ["la Clota", "Ciutat Meridiana", "Torre Baró"]   # no planes: trees added in free spots only (user, 28 Nov)
 
 
@@ -73,6 +76,8 @@ def city_totals(barris, sfx):
     best_lp = None
     for name, s in barris:
         f = DB / (f"tool_v0_summary{TAG}.csv" if s == "porta" else f"tool_v0_summary_{s}{TAG}.csv")
+        if not f.exists():                                # EXTRA: per-barri run with the Barcelona palette only
+            f = DB / f"tool_v0_summary_{s}_barcelona{TAG}.csv"
         if not f.exists():
             print(f"no per-barri run: {name}"); continue
         d = pd.read_csv(f)
@@ -118,11 +123,44 @@ def setup(name):
     return site, sun, lit, pal, pos, pot
 
 
+def part(arg):
+    """Step 1 for one barri (a worker process with --jobs): potentials and fit."""
+    name, s = arg
+    print(f"setup {name}", flush=True)
+    site, sun, lit, pal, pos, pot = setup(name if s != "porta" else "porta")
+    kept = site.trees[~site.trees.is_plane].sp.value_counts().reindex(pal.species).fillna(0).values
+    p = runoff.design_storm(2, 60)
+    return dict(name=name, slug=s, pal=pal, pos=pos, local=(len(pos) - kept).clip(0), summer=pot["summer"], winter=pot["winter"],
+                water=layout.water_potential(site, pos, pal, p), fit=layout.fits(site, pos, pal, SIZE))
+
+
+def score(arg):
+    """Step 4 for one barri (a worker process with --jobs): S0 and every swept layout re-scored with the full models."""
+    q, lay, species, sfx = arg
+    print(f"evaluate {q['name']}", flush=True)
+    site = load_site(q["name"] if q["slug"] != "porta" else "porta")
+    sun = {s: heat.design_suns(site, s) for s in heat.SEASONS}
+    lit = {s: [heat.sunlit(site, *x) for x in sun[s]] for s in sun}
+    p = runoff.design_storm(2, 60)
+    res, counts = [dict(scenario="S0_current", **layout.evaluate(site, site.trees[site.trees.flag == "ok"], sun, lit, p))], []
+    for w, c in lay.items():
+        sc = "S4_s{:.2f}_w{:.2f}_r{:.2f}".format(*w)
+        n = {sp: int((c == j).sum()) for j, sp in enumerate(species)}
+        res.append(dict(scenario=sc, **layout.evaluate(site, layout.apply(site, q["pos"], q["pal"], c), sun, lit, p),
+                        eff_species=layout.eff_species(c, len(species)), **n))
+        counts.append(dict(barri=q["name"], scenario=sc, **n))
+    res = pd.DataFrame(res).set_index("scenario")
+    res.round(1).to_csv(OUT / f"tool_v0_citylp{sfx}_{q['slug']}.csv")
+    return res, counts
+
+
 if __name__ == "__main__":
+    from concurrent.futures import ProcessPoolExecutor
+    jobs = int(next((a[7:] for a in sys.argv if a.startswith("--jobs=")), 1))   # --jobs=N: barris in N processes (same results)
     args = [a for a in sys.argv[1:] if not a.startswith("--")] or ["Eixample", "Sant Martí"]
     idx = pd.read_csv(DB / "lidar_tiles_barris.csv").drop_duplicates("barri")
     if "--all" in sys.argv:
-        args = [b for b in pd.read_csv(DB / "barris_summary.csv").barri.unique() if b != "Porta"]
+        args = [b for b in pd.read_csv(DB / "barris_summary.csv").barri.unique() if b != "Porta"] + EXTRA
     dist = [a for a in args if a not in set(idx.barri)]  # a name that is also a barri ("Sant Andreu") means the barri only
     sel = idx[idx.district.isin(dist) | idx.barri.isin(args)]
     barris = [("Porta", "porta")] + list(zip(sel.barri, sel.slug))
@@ -136,13 +174,8 @@ if __name__ == "__main__":
         sys.exit()
 
     # 1. potentials and fit per barri (palette species are the same everywhere; their traits are each barri's medians)
-    parts = []
-    for name, s in barris:
-        print(f"setup {name}", flush=True)
-        site, sun, lit, pal, pos, pot = setup(name if s != "porta" else "porta")
-        kept = site.trees[~site.trees.is_plane].sp.value_counts().reindex(pal.species).fillna(0).values
-        parts.append(dict(name=name, slug=s, pal=pal, pos=pos, local=(len(pos) - kept).clip(0), summer=pot["summer"], winter=pot["winter"],
-                          water=layout.water_potential(site, pos, pal, p), fit=layout.fits(site, pos, pal, SIZE)))
+    with ProcessPoolExecutor(jobs) as ex:
+        parts = list(ex.map(part, barris))
     species = list(parts[0]["pal"].species)
     if relax:                                         # positions that fit one species only: never blocked by the ceiling
         for q in parts:
@@ -180,21 +213,11 @@ if __name__ == "__main__":
     # 4. re-score each barri with the full models
     OUT.mkdir(exist_ok=True)
     allres, counts = {}, []
-    for k, q in enumerate(parts):
-        print(f"evaluate {q['name']}", flush=True)
-        site = load_site(q["name"] if q["slug"] != "porta" else "porta")
-        sun = {s: heat.design_suns(site, s) for s in heat.SEASONS}
-        lit = {s: [heat.sunlit(site, *x) for x in sun[s]] for s in sun}
-        res = [dict(scenario="S0_current", **layout.evaluate(site, site.trees[site.trees.flag == "ok"], sun, lit, p))]
-        for w, ch in lay.items():
-            c = ch[cut[k]:cut[k + 1]]
-            sc = "S4_s{:.2f}_w{:.2f}_r{:.2f}".format(*w)
-            n = {sp: int((c == j).sum()) for j, sp in enumerate(species)}
-            res.append(dict(scenario=sc, **layout.evaluate(site, layout.apply(site, q["pos"], q["pal"], c), sun, lit, p),
-                            eff_species=layout.eff_species(c, len(species)), **n))
-            counts.append(dict(barri=q["name"], scenario=sc, **n))
-        allres[q["name"]] = res = pd.DataFrame(res).set_index("scenario")
-        res.round(1).to_csv(OUT / f"tool_v0_citylp{sfx}_{q['slug']}.csv")
+    args = [(q, {w: ch[cut[k]:cut[k + 1]] for w, ch in lay.items()}, species, sfx) for k, q in enumerate(parts)]
+    with ProcessPoolExecutor(jobs) as ex:
+        for q, (res, n) in zip(parts, ex.map(score, args)):
+            allres[q["name"]] = res
+            counts += n
     # one joint layout for every barri (the per-barri best would mix weights and break the city cap): most summer shade in total
     best = pd.concat([r.shade_summer_m2h.iloc[1:] for r in allres.values()], axis=1).sum(1).idxmax()
     rows = []

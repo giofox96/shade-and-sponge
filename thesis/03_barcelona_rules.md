@@ -31,7 +31,7 @@ The official documents give several reasons for the cap:
 - a varied landscape with local identity [@ajuntament2011gestio, pp. 5, 21];
 - fewer disservices such as allergenic, invasive or brittle species [@ajuntament2017arbres, §1.3.4, p. 14; @ajuntament2011gestio, p. 16].
 
-![Barcelona: the share of planes among the street trees of each barri (darker is higher). Planes are 29% of the city's street trees and above 15% in 46 of 73 barris (outlined). Source: Open Data BCN, street-tree inventory](fig/ch3_planes_share_barris.png){#fig:planes-share}
+![Barcelona: the share of planes among the street trees of each barri (darker is higher). Planes are 29% of the city's street trees and above 15% in 46 of 73 barris (outlined in black; Porta in rust). Source: Open Data BCN, street-tree inventory](fig/ch3_planes_share_barris.png){#fig:planes-share}
 
 None of them comes with a derivation of the number 15. The plane tree, *Platanus × acerifolia*, is the only species above the cap. The 2011 guide describes its dominance as a "position of vulnerability due to monoculture" [@ajuntament2011gestio, p. 17]. The guide also records the plane's pests, the lace bug *Corythucha ciliata* and powdery mildew, and its sudden summer leaf loss under water stress [@ajuntament2011gestio, pp. 37–38].
 

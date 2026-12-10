@@ -16,7 +16,7 @@ When a street project in Barcelona must replace trees, a trait-based layout meth
 - For the 513 planes in the city's own per-tree plan, the method gives 101.4% against the plan's 98.2%, at the same diversity.
 - Against what the city really planted in 26 groups between 2018 and 2026, the method gives more summer shade in 23, 1.7 times the shade per tree at the median, and never more runoff.
 - Across the city, it is ahead of city practice in all 68 barris run one at a time, and in 64 of 67 with one city-wide cap: 89.9% of today's summer shade against 81.4%, for the same cost.
-- It travels: in Mataró it wins on six of six streets, and in Florence on ten of ten sites, against Barcelona's practice and against each city's own.
+- It travels: in Mataró it wins on six of six streets, and in Florence on ten of ten sites, against each city's own practice.
 - Infrared City confirms the direction in felt temperature: 0.12 °C cooler than city practice in Porta, 0.45 °C on Av. Rio de Janeiro, within model error.
 
 H1, "do no harm, improve where possible", is supported in Porta, and at city scale with a layout that weights winter sun. H2, that heat and runoff call for different species, is supported in species but not in outcome: the heat-best and runoff-best layouts lead with different large crowns, but give almost the same shade and runoff. The real trade-off the method finds is between summer shade and winter sun. Runoff stays a check. The choice of species moves it by less than the model can resolve, so the method can promise "no worse", never "better".
