@@ -234,7 +234,7 @@ for kind in ("replaced", "planes", "canopy"):
         cb.set_ticks([0, 15, 50]); cb.set_ticklabels(["0", "15", "50%"]); cb.outline.set_visible(False)
         cax.tick_params(labelsize=6.5, length=2, colors=MUTED)
         cax.set_title("planes, share\nof street trees", fontsize=6.5, color=MUTED, loc="left", pad=3)
-        a.plot([0.73, 0.77], [0.06, 0.06], transform=a.transAxes, color=INK, lw=0.6)
+        a.add_patch(plt.Rectangle((0.735, 0.045), 0.03, 0.03, transform=a.transAxes, fill=False, ec=INK, lw=0.6))   # square (Giovanni 10 Dec)
         a.text(0.785, 0.06, "outlined: > 15%", transform=a.transAxes, fontsize=6.5, color=MUTED, va="center")
     if kind == "canopy":
         bld.plot(ax=a, color="#E2DED5", linewidth=0)                  # Porta itself fills the panel: canopy today
