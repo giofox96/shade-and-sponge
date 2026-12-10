@@ -17,14 +17,14 @@ Three numbers on the map. Ten thousand replacements, spread over the whole city.
 ### 3. Problem: same trunk, different shade (0:45)
 And that choice matters. Here are trees with the same trunk size, from the city's own LiDAR scan. Same trunk size, and yet their crowns are very different: some wide and dense, some narrow and light. The species decides how cool the sidewalk will be.
 
-### 4. The gap (0:45)
-Barcelona has a tree master plan, and it is a good one. It says how much of each species the city may have: no species above 15%, for pests, climate and diversity. Its public text does not say which species goes where, and gives no numbers for heat or rainwater. In a street project, some things are fixed: the street layout, the 15% cap, the sidewalk width, traffic lights and driveways. What is free is what happens to each tree: keep it, move it, replace it, or add one. The team that drafts the project, and the Parcs i Jardins technicians who review it, have rules and experience, but no tool that puts a number on each option. Underground utilities also decide where a tree can go. Real data are confidential, so the tool uses a synthetic layer, and whoever has the utility plans can load them.
+### 4. Who uses it (0:30)
+Who makes that choice in a street project? The team that drafts it, usually a consultancy commissioned by BIMSA. Parcs i Jardins reviews every project with trees and orients the species. The tool gives both the same rules and the same numbers to compare. It does not replace the technicians.
 
-### 4b. The rules on one street (0:20)
+### 4b. The gap (0:45)
+Barcelona has a tree master plan, and it is a good one. It says how much of each species the city may have: no species above 15%, for pests, climate and diversity. Its public text does not say which species goes where, and gives no numbers for heat or rainwater. In a street project, some things are fixed: the street layout, the 15% cap, the sidewalk width, traffic lights and driveways. What is free is what happens to each tree: keep it, move it, replace it, or add one. Both teams have rules and experience, but no tool that puts a number on each option. Underground utilities also decide where a tree can go. Real data are confidential, so the tool uses a synthetic layer, and whoever has the utility plans can load them.
+
+### 4c. The rules on one street (0:20)
 These are the rules every new tree has to follow, from the Parcs i Jardins specification of 2024: the sidewalk width sets the tree size and the spacing, and every tree keeps clear of traffic lights and signs.
-
-### 4c. Who uses it (0:30)
-The method is for the team that drafts a street project, usually a consultancy commissioned by BIMSA. Parcs i Jardins reviews every project with trees and orients the species. The tool gives both the same rules and the same numbers to compare. It does not replace the technicians.
 
 ### 5. Question and hypotheses (1:00)
 So my question is: when a street project must replace trees, can a method choose the species and positions, inside the city's own rules, so that the street gets cooler and holds more rain, or at least does not get worse, than what the city does today?
