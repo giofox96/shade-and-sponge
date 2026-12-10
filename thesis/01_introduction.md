@@ -157,7 +157,7 @@ The thesis follows the IAAC structure in four parts.
 - **Chapter 5** describes the method: the data, the tree model from LiDAR, the heat proxy, the runoff model, the rules as constraints, the optimiser, the scenarios and the web tool.
 - **Chapter 6** validates it: the interception calibration, the heat proxy against Ladybug, what the runoff model can resolve, the felt temperature with Infrared City, a back-test against 26 groups of trees the city really replaced, and transfer tests in Mataró and Florence.
 
-**Results (Chapter 7):** Porta, the city's own per-tree plan, the diversity floor, the co-benefits, new planting spots, 68 barris one at a time, the whole city under one cap, and the cost.
+**Results (Chapter 7):** Porta, the city's own per-tree plan, the diversity floor, the co-benefits, new planting spots, 69 barris one at a time, the whole city under one cap, and the cost.
 
 **Discussion and conclusions (Chapters 8–9).** Chapter 8 answers the sub-questions and hypotheses and states the limits. Chapter 9 states the contribution and the future work.
 

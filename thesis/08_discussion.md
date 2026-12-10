@@ -14,7 +14,7 @@ All numbers are for the balanced layout (summer 0.50, winter 0.25, runoff 0.25),
 
 | Question | Verdict | Main evidence |
 |---|---|---|
-| SQ1 heat (shade) | Supported | Porta 103.2% of today's summer shade vs 97.6% for city practice; 23 of 26 back-test groups; 68 of 68 barris; 64 of 67 with one city-wide cap |
+| SQ1 heat (shade) | Supported | Porta 103.2% of today's summer shade vs 97.6% for city practice; 23 of 26 back-test groups; 69 of 69 barris; 65 of 68 with one city-wide cap |
 | SQ1 heat (UTCI) | Direction supported, size within model error | Infrared City: −0.12 °C vs city practice in Porta, −0.24 °C vs the city's plan near its 513 changed positions (−0.09 over the area), −0.45 °C on Av. Rio de Janeiro; +0.12 °C vs today |
 | SQ2 runoff | Equal (do no harm holds) | Total runoff −14 m³ vs city practice in Porta, below the 91 m³ the model resolves; never above city practice in the back-test and the barris, or above local practice in Mataró and Florence |
 | SQ3 trade-off | Heat–runoff: different species, same outcome; summer–winter: a real trade-off | Summer-only and runoff-only layouts within 0.8 pts of summer shade and within model resolution on runoff; winter-only layout at 75% summer shade |
@@ -29,14 +29,14 @@ All numbers are for the balanced layout (summer 0.50, winter 0.25, runoff 0.25),
 - **Porta:** replacing the 832 planes, the method keeps 103.2% of today's summer shade, against 97.6% for city practice and 98.3% for the announced mix. A random choice of fitting species keeps 91.4%, so the gain comes from the choice, not from the palette alone.
 - **The city's own plan:** for the 513 planes Parcs i Jardins plans to change, the method at the plan's diversity gives 101.4%, against the plan's 98.2%.
 - **Back-test:** in 23 of the 26 groups the city really replaced, the method's species, at the same positions and trunk size, give more summer shade, 1.7 times as much per new tree at the median.
-- **The city:** ahead of city practice in all 68 barris run one at a time, and in 64 of 67 with one city-wide cap (89.9% against 81.4%).
+- **The city:** ahead of city practice in all 69 barris run one at a time, and in 65 of 68 with one city-wide cap (90.0% against 81.7%).
 
 The question was asked in UTCI. Two engines answer it. Ladybug agrees with the proxy on which points are hotter (r = −0.73) and which layout change cools more (r = −0.82). Infrared City, on the final layouts, finds the method 0.12 °C cooler than city practice over Porta, 0.24 °C cooler than the city's plan near its 513 positions, and 0.45 °C cooler than the city's choice on Av. Rio de Janeiro. The direction is the one the proxy predicts. The size is below 0.8 °C, the lower end of the UTCI bias between Ladybug and ENVI-met [@mannucci2025], so the thesis claims the direction and not the size.
 
 **SQ2, runoff.** The method does no harm, and it does no measurable good.
 
 - In Porta, total runoff in the 2-year, 60-minute storm is 17,647 m³ for the method and 17,660 m³ for city practice. The smallest difference the model can resolve is 91 m³ (Chapter 6), so the honest verdict is "equal".
-- In the back-test, the method's hotspot runoff is never higher than the city's choice (0 of 26 groups). In the 68 barris the method's runoff is never above city practice's, and in Mataró and Florence never above each city's own practice.
+- In the back-test, the method's hotspot runoff is never higher than the city's choice (0 of 26 groups). In the 69 barris the method's runoff is never above city practice's, and in Mataró and Florence never above each city's own practice.
 
 This is why runoff is a check in H1 and not a target. At the scale of a design storm, the choice of species among trees of the same trunk size moves interception by a small share of the rain. Pits, grouping and sealed surfaces matter more (Chapter 2).
 
@@ -53,7 +53,7 @@ This is why runoff is a check in H1 and not a target. At the scale of a design s
 - better in summer (+5.6 points of shade; −0.12 °C UTCI);
 - no more winter shade than today (98.4% of today; city practice casts 106.4%).
 
-It also holds against the city's per-tree plan (+3.2 points in summer, 98% against 104% winter shade, equal runoff). At city scale, the balanced layout keeps the summer gain but casts 5% more winter shade than today, so H1 is not met by that layout. A layout with more weight on winter sun meets it, at 88.9% summer and 99.6% winter shade, still 7.5 points above city practice. H1 is therefore supported, with the weights as the designer's lever.
+It also holds against the city's per-tree plan (+3.2 points in summer, 98% against 104% winter shade, equal runoff). At city scale, the balanced layout keeps the summer gain but casts 5% more winter shade than today, so H1 is not met by that layout. A layout with more weight on winter sun meets it, at 88.8% summer and 99.1% winter shade, still 7.1 points above city practice. H1 is therefore supported, with the weights as the designer's lever.
 
 **H2, the heat-best and runoff-best layouts differ in species.** Supported in species, not in outcome. The two corner layouts lead with different species, as H2 predicted. But H2 assumed that the difference would matter: that species would trade cooling against interception, through leaf habit or transpiration. In the method as built, both objectives follow crown area and leaf density, transpiration is not modelled, and the large crowns win on both. The trade-off that matters is between summer and winter, and that is where a designer's choice of weights has an effect.
 
@@ -63,7 +63,7 @@ It also holds against the city's per-tree plan (+3.2 points in summer, 98% again
 
 A method that wins everywhere should be distrusted. This one does not.
 
-- **It loses in some places.** In 3 of the 26 back-test groups, the city's choice gave more summer shade than the method's. With a stricter reading of the sizing rule, the method wins 20 of 26; with only the façade test, 15 of 26. The margin depends on how the city's rules are read, and the headline reading is the city's own sizing rule. With one city-wide cap, it loses in 2 of 67 barris.
+- **It loses in some places.** In 3 of the 26 back-test groups, the city's choice gave more summer shade than the method's. With a stricter reading of the sizing rule, the method wins 20 of 26; with only the façade test, 15 of 26. The margin depends on how the city's rules are read, and the headline reading is the city's own sizing rule. With one city-wide cap, it loses in 2 of 68 barris.
 - **Runoff does not move.** Every total-runoff difference in Porta is below what the model resolves. The method can claim "no worse", never "better".
 - **Diversity falls without a floor.** Left free, the balanced layout puts 376 of Porta's 832 positions, 45%, on one species. Its effective number of species is 7.1, against 15.8 for city practice. The 15% cap is respected, but a neighbourhood with nearly half its new trees of one species repeats the plane's problem on a smaller scale. A diversity floor fixes this cheaply: matching city practice's diversity costs 1 point of summer shade, and the method still beats practice. The thesis therefore recommends running the method with a floor at least equal to the baseline's diversity, and treats the result without a floor as a bound.
 - **Winter is a cost.** Any layout that maximises summer shade also casts more winter shade, unless winter is weighted. At city scale the balanced weights are not enough.
@@ -107,7 +107,7 @@ The code is site-agnostic. The evidence is not. Moving the method means rebuildi
 
 | Degree | Case | What it needs | Status in this thesis |
 |---|---|---|---|
-| T0 | Another Barcelona neighbourhood | Nothing new: the same inventory, LiDAR, rainfall curves and flood model cover the city | Done: 68 barris, the whole city, back-test across the city |
+| T0 | Another Barcelona neighbourhood | Nothing new: the same inventory, LiDAR, rainfall curves and flood model cover the city | Done: 69 barris, the whole city, back-test across the city |
 | T1 | Another Catalan city with the same regional data | A new site adapter; the same LiDAR survey; local practice from the inventory | Done: Mataró, 6 of 6 streets |
 | T2 | A city in another country, other rules and other data | As T1, plus a local point cloud and declared approximations for what is missing | Done: Florence, 10 of 10 sites |
 | T3 | Another climate | Interception rate, leaf calendar, storm season and design days all lose their anchors | Not claimed |
