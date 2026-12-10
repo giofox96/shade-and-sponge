@@ -101,7 +101,7 @@ const winterRange = computed(() => {
     <template v-else>Point at the bar to see each species</template></p>
   <template v-if="!compact">
   <p v-if="state.added.length" class="note live">Includes {{ state.added.length }} added tree{{ state.added.length > 1 ? 's' : '' }}, estimated with the same calibration.</p>
-  <p v-if="state.scenarioId === AREA" class="note live">
+  <p v-if="state.scenarioId === AREA && state.area" class="note live">
     Project area: {{ state.area.all ? `all ${state.area.idx.length + state.area.keptIdx.length} trees` : `${state.area.idx.length} plane positions` }}
     replaced, today's trees everywhere else. "vs city practice" = the mix the city planted in place of planes 2018–2026, on the same positions (expected value).
     New trees are scored at the selected stage ({{ state.meta.run?.trunk_class === 'SEGONA' ? '≈ 10 years' : 'established' }}), today's at their measured
