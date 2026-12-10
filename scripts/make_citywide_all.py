@@ -54,7 +54,7 @@ def fig():
     b = ""
     for name, r in rings:
         v = gain.get(key(name))
-        fill, op = (HEAT, 0.6) if key(name) in added else (GRID, 1.0) if v is None else (WARN, 0.9) if v < 0 else (TREE, 0.15 + 0.85 * v / hi)
+        fill, op = (HEAT, 0.6) if key(name) in added else (GRID, 1.0) if v is None or v != v else (WARN, 0.9) if v < 0 else (TREE, 0.15 + 0.85 * v / hi)
         pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in map(px, r))
         b += f'<polygon points="{pts}" fill="{fill}" fill-opacity="{op:.2f}" stroke="{BG}" stroke-width="0.8"/>'
 

@@ -194,7 +194,7 @@ def t_transfer(s):
 def t_everywhere(s):
     head(s, "It works everywhere we tested it", "Method vs what the city really plants")
     vs(s, "S1b")
-    cards = [("23 of 26", "real past projects in Barcelona"), ("64 of 67", "Barcelona neighbourhoods, every plane replaced"),
+    cards = [("23 of 26", "real past projects in Barcelona"), ("65 of 68", "Barcelona neighbourhoods, every plane replaced"),
              ("6 of 6", "streets in Mataró"), ("10 of 10", "sites in Florence")]
     cw = (W - 2 * M - 0.3) / 2
     for k, (big, small) in enumerate(cards):
