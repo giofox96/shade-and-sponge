@@ -43,22 +43,19 @@ a.set_aspect("equal"); frame(a)
 fig.savefig(OUT / "keymap_bcn_fi.png", dpi=300, bbox_inches="tight", facecolor="white")
 plt.close(fig)
 
-# 2. Firenze Nova in Florence (EPSG:7791, as the Florence LiDAR)
+# 2. Novoli in Florence (EPSG:7791, as the Florence LiDAR): same criterion as the Porta locator on the context slide
+#    (Giovanni 9 Dec): municipality only, no streets, the area in rust, page background, very thin light-grey frame, no label
 com = gpd.read_file(C / "firenze_comune.geojson").to_crs(7791)
 area = gpd.read_file("databases/florence/area_lidar_firenze_nova.geojson").to_crs(7791)
-fig, a = plt.subplots(figsize=(3.2, 2.4))
-com.plot(ax=a, color=LAND, edgecolor="#CFC9BC", linewidth=0.6)
-rd = gpd.read_parquet("databases/florence/raw/overture_roads_20261118.parquet").to_crs(7791).clip(com)
-for c, lw in {"motorway": 0.9, "trunk": 0.9, "primary": 0.7, "secondary": 0.5}.items():   # main roads only (Overture, ODbL)
-    rd[rd["class"] == c].plot(ax=a, color="white", linewidth=lw)
+fig, a = plt.subplots(figsize=(2.4, 2.4), facecolor="#F2F0EA")
+com.plot(ax=a, color="#D6D1C6", edgecolor="white", linewidth=0.4)
 area.plot(ax=a, color=HEAT)
-c = area.geometry.iloc[0].centroid
-a.annotate("Novoli", (c.x, c.y), xytext=(0, 9), textcoords="offset points", ha="center", va="bottom",
-           fontsize=14, color=HEAT, fontweight="bold")
 x0, y0, x1, y1 = com.total_bounds
-a.set_xlim(x0 - 500, x1 + 500); a.set_ylim(y0 - 500, y1 + 500)
-a.set_aspect("equal"); frame(a)
-fig.savefig(OUT / "keymap_firenze_nova.png", dpi=300, bbox_inches="tight", facecolor="white")
+a.set_xlim(x0 - 0.06 * (x1 - x0), x1 + 0.06 * (x1 - x0)); a.set_ylim(y0 - 0.06 * (y1 - y0), y1 + 0.06 * (y1 - y0))
+a.set_aspect("equal"); a.set_xticks([]); a.set_yticks([]); a.set_xlabel(""); a.set_ylabel(""); a.set_facecolor("#F2F0EA")
+for sp in a.spines.values():
+    sp.set_color("#CFC9BC"); sp.set_linewidth(0.3)
+fig.savefig(OUT / "keymap_firenze_nova.png", dpi=300, bbox_inches="tight", pad_inches=0.01, facecolor="#F2F0EA")
 plt.close(fig)
 
 
@@ -72,7 +69,7 @@ def even_margin(png, pad=14):
     out.save(png)
 
 
-for n in ("keymap_bcn_fi", "keymap_firenze_nova"):
+for n in ("keymap_bcn_fi",):
     even_margin(OUT / f"{n}.png")
 print("wrote keymaps")
 
