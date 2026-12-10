@@ -8,7 +8,7 @@ This chapter reports what the method does, from one neighbourhood to the whole c
 
 - **Porta, the 832 planes,** against today (S0), the announced mix (S1a) and city practice (S1b);
 - **the city's own plan** for 513 of those planes (S1c);
-- **68 barris, one at a time,** against S1a and S1b;
+- **69 barris, one at a time,** against S1a and S1b;
 - **the whole city with one shared cap,** against S1a and S1b;
 - **cost and scale.**
 
@@ -182,21 +182,21 @@ Underground services are not in the open data, so the free spots are an upper bo
 
 Three barris have no planes at all: la Clota, Ciutat Meridiana and Torre Baró. There the method can only add trees in free spots. Filling them, it raises the summer shade of the street trees by 42%, 317% and 222% of today, against 38%, 281% and 195% for city practice on the same spots: 843 new trees in all.
 
-## Barcelona: 68 barris, one at a time {#sec:res-barris}
+## Barcelona: 69 barris, one at a time {#sec:res-barris}
 
-The method was run on 68 barris besides Porta, each on its own, with the same rules and the same 30-species palette.
+The method was run on 69 barris besides Porta, each on its own, with the same rules and the same 30-species palette.
 
-| Median of 68 barris | Value |
+| Median of 69 barris | Value |
 |---|---|
 | Method (balanced), summer shade, % of today | 93.7 |
 | Announced mix (S1a) | 89.3 |
-| City practice (S1b) | 88.5 |
+| City practice (S1b) | 88.8 |
 | Gain over city practice, points | +3.9 |
-| Barris where the method beats S1a / S1b | 68 / 68 |
+| Barris where the method beats S1a / S1b | 69 / 69 |
 | Barris where total runoff is above city practice's | 0 |
 | Winter shade, method / city practice, % of today | 97.4 / 101.7 |
 
-: The 68 barris, 30-species palette, balanced layout, medians. Each barri reads the 15% cap within its own street trees. {#tbl:barris}
+: The 69 barris, 30-species palette, balanced layout, medians. Each barri reads the 15% cap within its own street trees. {#tbl:barris}
 
 - In every barri the method keeps more summer shade than both baselines, with runoff never above city practice's.
 - In most barris, any replacement loses shade against today's planes. The planes are large, and the rules allow only smaller species on many sidewalks. The method loses less.
@@ -204,23 +204,23 @@ The method was run on 68 barris besides Porta, each on its own, with the same ru
 
 ## The whole city: one shared cap {#sec:res-city}
 
-The barri runs read the 15% cap barri by barri. The city's cap, though, is city-wide (Chapter 3). The whole-city run solves one linear programme over every plane in 67 barris, 39,133 trees, with **one 15% cap for the whole city**. It uses the city's narrow palette of seven species, so that it compares directly with the species the city plants.
+The barri runs read the 15% cap barri by barri. The city's cap, though, is city-wide (Chapter 3). The whole-city run solves one linear programme over every plane in 70 barris, 40,137 trees, with **one 15% cap for the whole city**. It uses the city's narrow palette of seven species, so that it compares directly with the species the city plants.
 
 | Layout | Summer % | Winter % | Effective species |
 |---|---|---|---|
-| S1a announced mix | [83.1]{custom-style="Better"} | [99.3]{custom-style="Worse"} | [5.9]{custom-style="Worse"} |
-| S1b city practice | 81.4 | 95.6 | 6.3 |
-| Method, each barri on its own, summed | [88.4]{custom-style="Better"} | [106.8]{custom-style="Worse"} | [6.4]{custom-style="Better"} |
-| **Method, one city-wide cap, balanced** | [**89.9**]{custom-style="Better"} | [**105.0**]{custom-style="Worse"} | [**5.1**]{custom-style="Worse"} |
+| S1a announced mix | [83.3]{custom-style="Better"} | [99.3]{custom-style="Worse"} | [6.0]{custom-style="Worse"} |
+| S1b city practice | 81.7 | 95.7 | 6.3 |
+| Method, each barri on its own, summed | [88.5]{custom-style="Better"} | [106.6]{custom-style="Worse"} | [6.4]{custom-style="Better"} |
+| **Method, one city-wide cap, balanced** | [**90.0**]{custom-style="Better"} | [**104.9**]{custom-style="Worse"} | [**5.2**]{custom-style="Worse"} |
 
-: The whole city, 67 barris and 39,133 planes replaced, seven-species palette, summer and winter shade as a % of today's. Green: better than city practice (S1b); terracotta: worse. {#tbl:city}
+: The whole city, 70 barris and 40,137 planes replaced, seven-species palette, summer and winter shade as a % of today's. Green: better than city practice (S1b); terracotta: worse. {#tbl:city}
 
-![Barcelona: summer shade gain of the method over city practice per barri, whole-city run with one 15% cap, balanced layout. Brown: below city practice; light rust: no planes, trees added in free spots](fig/ch7_city_map.png){#fig:city-map}
+![Barcelona: summer shade gain of the method over city practice per barri, whole-city run with one 15% cap, balanced layout. Brown: below city practice; light grey: no barri-by-barri baseline (Sants and Vilapicina, infeasible on their own under the 15% cap); light rust: no planes, trees added in free spots](fig/ch7_city_map.png){#fig:city-map}
 
-- With one city-wide cap the method keeps **89.9%** of today's summer shade, against **81.4%** for city practice. It wins in **64 of 67** barris, ties in one and loses in two (@fig:city-map).
+- With one city-wide cap the method keeps **90.0%** of today's summer shade, against **81.7%** for city practice. It wins in **65 of the 68** barris that have a barri-by-barri baseline, ties in one (Can Baró) and loses in two, la Salut and Sants-Badal, by 0.7 points (@fig:city-map). Sants and Vilapicina have no such baseline: under a 15% cap of their own the seven-species palette cannot replace their planes, while the city-wide cap can.
 - Sharing the cap puts each species where it does most: the city-wide layout gains 1.5 points over the sum of the barri-by-barri layouts.
-- It is less diverse: 5.1 effective species against 6.3, within a palette of seven.
-- **Winter.** The balanced city-wide layout casts 5% more winter shade than today, against 4% less for city practice. A layout with more weight on winter sun (0.50 / 0.50 / 0) keeps winter shade at today's level (99.6%) for one point of summer shade (88.9%).
+- It is less diverse: 5.2 effective species against 6.3, within a palette of seven.
+- **Winter.** The balanced city-wide layout casts 5% more winter shade than today, against 4% less for city practice. A layout with more weight on winter sun (0.50 / 0.50 / 0) keeps winter shade just below today's level (99.1%) for 1.2 points of summer shade (88.8%).
 
 ## Cost and scale {#sec:res-cost}
 
@@ -229,11 +229,11 @@ The barri runs read the 15% cap barri by barri. The city's cap, though, is city-
 | Case | Trees replaced | Cost, low–high (M€) | Summer shade, practice → method (% of today) | Extra cost of the method |
 |---|---|---|---|---|
 | Porta | 832 | 0.15–0.89 | 97.6 → 103.2 | 0 |
-| Whole city | 39,133 | 7.2–41.9 | 81.4 → 89.9 | 0 |
+| Whole city | 40,137 | 7.4–42.9 | 81.7 → 90.0 | 0 |
 
 : Cost of replacing every plane, the same for the method and city practice. {#tbl:cost}
 
-**What 10 million euros would change.** At the high unit cost, with every pit widened (1,170 € per tree), 10 M€ pays for about **8,500 replacements**. Chosen with the method, at the whole-city gain per tree (6.8 m² of average shaded area), they shade about **6 ha** more open ground than city practice on a summer afternoon, at no extra cost. The figure excludes watering and the value of the trees that are cut, and the gain grows as the trees grow.
+**What 10 million euros would change.** At the high unit cost, with every pit widened (1,170 € per tree), 10 M€ pays for about **8,500 replacements**. Chosen with the method, at the whole-city gain per tree (6.7 m² of average shaded area), they shade about **6 ha** more open ground than city practice on a summer afternoon, at no extra cost. The figure excludes watering and the value of the trees that are cut, and the gain grows as the trees grow.
 
 ## Sensitivity to crown segmentation {#sec:res-robustness}
 
@@ -256,7 +256,7 @@ A critical reading of the results has to say where the method does not help.
 
 | Question | Result | Compared with |
 |---|---|---|
-| Does the method keep more summer shade than city practice? | Yes: 103.2% vs 97.6% in Porta; 68 of 68 barris; 64 of 67 with one city-wide cap | S1b |
+| Does the method keep more summer shade than city practice? | Yes: 103.2% vs 97.6% in Porta; 69 of 69 barris; 65 of 68 with one city-wide cap | S1b |
 | Does it keep more than the city's own plan? | Yes, +3.2 points at the same diversity | S1c |
 | Does it cost winter sun? | No in Porta (98.4% vs 106.4%); at city scale the balanced layout does, a winter-weighted one does not | S1b, S0 |
 | Does it worsen runoff? | No; differences are below model resolution | S1b |
@@ -269,7 +269,7 @@ A critical reading of the results has to say where the method does not help.
 ARITHMETIC (average shaded area = m² h ÷ 6 hourly sun positions, 12:00–17:00 CEST, heat.py hours_utc=range(10,16)):
 S0 360,119 / 6 = 60,020; S1a 354,135 / 6 = 59,023; S1b 351,548 / 6 = 58,591; random 329,221 / 6 = 54,870; method 371,591 / 6 = 61,932.
 Method − S1b = 3,341 m²; method − S0 = 1,912 m².
-Whole city per tree: (16,927,244 − 15,321,828) / 6 / 39,133 = 6.84 m²; 8,547 × 6.84 = 58,450 m² ≈ 5.8 ha (deck "≈ 6 ha" uses the summer-only LP, 7.3 m², 6.2 ha).
+Whole city per tree: (17,432,832 − 15,821,557) / 6 / 40,137 = 6.69 m²; 8,547 × 6.69 = 57,180 m² ≈ 5.7 ha (summer-only LP: (17,550,229 − 15,821,557) / 6 / 40,137 = 7.18 m², 6.1 ha).
 Random gap: 103.2 − 91.4 = 11.8 pts; practice − random = 6.2 pts ≈ half.
 Summer only → s0.75 w0.25: 103.80 → 103.22 summer (−0.6), 130.6 → 99.3 winter (−31.3).
 Florence/Mataró: Chapter 6.

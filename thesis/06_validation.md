@@ -271,7 +271,7 @@ The two tests share a set of approximations, which must be stated whenever they 
 
 | Claim | Evidence | Verdict |
 |---|---|---|
-| The method chooses species that give more summer shade than the city's choice | Back-test 23 of 26; 68 of 68 barris; Mataró 6 of 6; Florence 10 of 10 | Supported, at equal trunk size |
+| The method chooses species that give more summer shade than the city's choice | Back-test 23 of 26; 69 of 69 barris; Mataró 6 of 6; Florence 10 of 10 | Supported, at equal trunk size |
 | The proxy ranks points and layout changes as UTCI does | Proxy vs Ladybug r = −0.73 (points), −0.82 (change) | Supported for ranking |
 | More shade is cooler to stand in | Infrared City: −0.12 °C vs city practice in Porta, −0.45 °C on Av. Rio de Janeiro | Direction supported; size within model error |
 | The method is no warmer than today | Infrared City: +0.12 °C in Porta | Not supported in the first years |

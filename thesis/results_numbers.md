@@ -81,26 +81,26 @@ Source: `backtest_works_guide.csv` (25 Nov, post-fix). Guide sizing on measured 
 - **Survival of the species chosen** (`backtest_survival_species.csv`, age-standardised share still standing in the latest inventory, species with ≥ 30 plantings, 58 species): method 84.7% vs city 83.7% on the 366 positions (`backtest_works_guide_positions.csv`); small-species-capped variant 86.7% vs 83.7% (the deck's 87% vs 84%). All 10,976 replacements 2018–2026: 79.3% still stand, 68.6% of those planted 5+ years earlier (`backtest_survival_age.csv`).
 - **Infrared City on two groups** (`infrared_backtest.csv`, deck branch): Av. Rio de Janeiro (group 6128) mean UTCI before 27.91, city 27.59, method 27.15 °C (**−0.45 °C** vs the city); C. Piquer (4506) before 26.85, city 27.19, method 27.06 (−0.13 °C).
 
-## 7. Barcelona: 68 barris, one at a time (30-species palette)
-Source: `tool_v0_summary_<barri>_barcelona_sizeexact_trunkTERCERA.csv` (68 barris, re-run 28 Nov–4 Dec after the fix; Porta not included).
-- Medians, balanced layout: method **93.7%** of today's summer shade, S1a 89.3, S1b 88.5; margin over S1b **+3.9 pts** (over S1a +3.3).
-- The method beats S1b and S1a in **68 of 68**; total runoff never above S1b's (68/68); winter shade ≤ today in 59 of 68 (median 97.4% vs S1b 101.7%).
-- Narrow palette (7 species) instead of 30, best summer layout per barri: median 1.3 pts less (range −4.3 to +12.5) over 66 barris.
-- City-palette (7 species) runs, best summer layout each (`barris_summary.csv`): 68/68 wins, median margin over S1b 4.6 pts.
+## 7. Barcelona: 69 barris, one at a time (30-species palette)
+Source: `tool_v0_summary_<barri>_barcelona_sizeexact_trunkTERCERA.csv` (69 barris incl. la Barceloneta (PR #269); Porta not included).
+- Medians, balanced layout: method **93.7%** of today's summer shade, S1a 89.3, S1b 88.8; margin over S1b **+3.9 pts** (over S1a +3.2).
+- The method beats S1b and S1a in **69 of 69**; total runoff never above S1b's (69/69); winter shade ≤ today in 59 of 69 (median 97.4% vs S1b 101.7%).
+- Narrow palette (7 species) instead of 30, best summer layout per barri: median 1.2 pts less (range −4.3 to +12.4) over 67 barris.
+- City-palette (7 species) runs, best summer layout each (`barris_summary.csv`): 69/69 wins (incl. Porta), median margin over S1b 4.5 pts.
 
-## 8. The whole city: one city-wide 15% cap (67 barris)
-Source: `citylp_city_balanced.csv` (deck branch; `scripts/citylp_balanced.py`) from `citylp_city.csv`. City palette (7 species), every plane in 67 barris (39,133 trees).
+## 8. The whole city: one city-wide 15% cap (70 barris)
+Source: `citylp_city_balanced.csv` (10 Dec run, deck PR #270; `scripts/citylp_balanced.py`) from `citylp_city.csv` and `citylp/` (PR #269). City palette (7 species), every plane in 70 barris (40,137 trees; la Barceloneta, Sants and Vilapicina added).
 
 | Layout | Summer % | Winter % | Runoff hot change % | Effective species |
 |---|---|---|---|---|
-| S1a announced mix | 83.1 | 99.3 | +0.87 | 5.9 |
-| S1b city practice | 81.4 | 95.6 | +0.95 | 6.3 |
-| Method, per barri, summed | 88.4 | 106.8 | +0.65 | 6.4 |
-| Method, city LP, summer only | 90.5 | 113.2 | +0.61 | 5.5 |
-| **Method, city LP, balanced (headline)** | **89.9** | **105.0** | **+0.58** | **5.1** |
+| S1a announced mix | 83.3 | 99.3 | +0.85 | 6.0 |
+| S1b city practice | 81.7 | 95.7 | +0.92 | 6.3 |
+| Method, per barri, summed | 88.5 | 106.6 | +0.64 | 6.4 |
+| Method, city LP, summer only | 90.6 | 113.2 | +0.70 | 5.5 |
+| **Method, city LP, balanced (headline)** | **90.0** | **104.9** | **+0.52** | **5.2** |
 
-- Balanced city LP vs S1b per barri: **64 wins, 1 tie, 2 losses** of 67.
-- A layout that keeps winter shade at or below today exists: s0.50 w0.50 gives summer 88.9%, winter 99.6% (deck, 28 Nov).
+- Balanced city LP vs S1b per barri: **65 wins, 1 tie (Can Baró), 2 losses (la Salut, Sants-Badal, −0.7 pts each)** of the 68 barris with a per-barri S1b. Sants and Vilapicina have none (city palette infeasible under a per-barri cap) and are grey on the map.
+- A layout that keeps winter shade at or below today exists: s0.50 w0.50 gives summer 88.8%, winter 99.1% (summed from `citylp/`, 70 barris).
 - Three barris have no planes (la Clota, Ciutat Meridiana, Torre Baró): add-only runs on free spots (`citylp_add_only.csv`), 843 trees, summer shade +41.8% / +316.7% / +222.1% of today vs S1b +38.2 / +280.7 / +194.7; the last two only with the Barcelona palette (city palette infeasible). Not in the city totals.
 
 ## 9. Mataró transfer test (real LiDAR crowns)
@@ -130,8 +130,8 @@ Source: `porta_planting_spots.csv`, `porta_spots_utilities_synthetic.csv`.
 - **Flow routing vs RESCCUE:** AUC 0.52 overall; the top 0.5% of open ground by upstream area is wet in 58–80% of cases (1.7–2.6× random).
 
 ## 14. Cost and scale
-Source: `cost_per_layout.csv`, `scripts/cost_per_layout.py`; the whole-city row of that CSV is the summer-only city LP (90.5%), so the balanced whole-city gain (89.9%, 6.8 m² per tree) comes from `citylp_city_balanced.csv`.
+Source: `cost_per_layout.csv`, `scripts/cost_per_layout.py`; the whole-city row of that CSV is the summer-only city LP (90.5%), so the balanced whole-city gain (90.0%, 6.7 m² per tree) comes from `citylp_city_balanced.csv`.
 - Planting a street tree: **185 €** excl. VAT, average of Parcs i Jardins' latest planting contract (pers. comm. 7 Dec 2026). High bound 1,070 € with a large stump (CYPE); widening a pit +100 €.
-- Replacing every plane, same cost for the method and city practice: **Porta 832 trees, 0.15–0.89 M€; whole city 39,133 trees, 7.2–41.9 M€** (45.8 M€ with every pit widened). The method's extra cost over city practice is **0**.
-- **10 M€** at the high unit cost (1,170 €/tree) ≈ **8,500 replacements**; at the city-wide gain per tree (6.8 m² balanced, 7.3 m² summer only) the method shades **≈ 6 ha** more than city practice on summer afternoons (5.8–6.2 ha), at no extra cost.
+- Replacing every plane, same cost for the method and city practice: **Porta 832 trees, 0.15–0.89 M€; whole city 40,137 trees, 7.4–42.9 M€** (47.0 M€ with every pit widened). The method's extra cost over city practice is **0**.
+- **10 M€** at the high unit cost (1,170 €/tree) ≈ **8,500 replacements**; at the city-wide gain per tree (6.7 m² balanced, 7.2 m² summer only) the method shades **≈ 6 ha** more than city practice on summer afternoons (5.7–6.1 ha). The deck's budget slide uses the 10,976 observed replacements × 6.7 m² ≈ 7.3 ha, at no extra cost.
 - City replacements 2018–2026: 10,976 observed, 13% of them planes; 47% of replacements are isolated single trees (`notes/tutor_feedback_10nov.md`).

@@ -15,7 +15,7 @@ When a street project in Barcelona must replace trees, a trait-based layout meth
 - In Porta, replacing the 832 planes, the method keeps 103.2% of today's summer shade, against 97.6% for city practice. Winter shade stays below today's (98.4%), and total runoff is equal within what the model resolves.
 - For the 513 planes in the city's own per-tree plan, the method gives 101.4% against the plan's 98.2%, at the same diversity.
 - Against what the city really planted in 26 groups between 2018 and 2026, the method gives more summer shade in 23, 1.7 times the shade per tree at the median, and never more runoff.
-- Across the city, it is ahead of city practice in all 68 barris run one at a time, and in 64 of 67 with one city-wide cap: 89.9% of today's summer shade against 81.4%, for the same cost.
+- Across the city, it is ahead of city practice in all 69 barris run one at a time, and in 65 of 68 with one city-wide cap: 90.0% of today's summer shade against 81.7%, for the same cost.
 - It travels: in Mataró it wins on six of six streets, and in Florence on ten of ten sites, against each city's own practice.
 - Infrared City confirms the direction in felt temperature: 0.12 °C cooler than city practice in Porta, 0.45 °C on Av. Rio de Janeiro, within model error.
 
@@ -53,7 +53,7 @@ The contribution has four parts:
 
 Six extensions follow from the limits of this thesis:
 
-- **The whole city in full detail.** The whole-city run of Chapter 7 uses the city's seven usual species and one balanced weight set. The next step is to run every barri with the full palette, the free planting spots and the diversity floor, under one city-wide cap, and to open all of it in the web tool. The tool's data for 68 barris already take about 680 MB, so the whole city needs hosting outside GitHub Pages, and the computation would benefit from running on a server rather than a laptop.
+- **The whole city in full detail.** The whole-city run of Chapter 7 uses the city's seven usual species and one balanced weight set. The next step is to run every barri with the full palette, the free planting spots and the diversity floor, under one city-wide cap, and to open all of it in the web tool. The tool's data for 69 barris already take about 680 MB, so the whole city needs hosting outside GitHub Pages, and the computation would benefit from running on a server rather than a laptop.
 - **Growth over time.** New trees enter at today's crown for their trunk size. A growth model per species would show which choices keep their advantage over decades, and when a small young tree costs more shade than its adult form suggests.
 - **Felt temperature in the loop.** Infrared City confirms the direction of the result, but only as a check on finished layouts. An on-demand UTCI check inside the web tool, for one project area at a time, would let a designer see degrees as well as shade.
 - **More objectives, as modules.** Carbon and biodiversity are reported today as co-benefits, not optimised. They could enter the optimiser as further objectives. With more than two or three objectives, a genetic algorithm such as NSGA-II would replace the weighted-sum sweep.
