@@ -204,9 +204,9 @@ A method built in one district could fit that district alone. The transfer tests
 Both are **forward what-ifs**, not back-tests. Neither city has a series of inventories from which a replacement could be replayed. Instead, on each test site, every plane is replaced at the same positions, with the new species at the method's equal trunk size, by:
 
 - **the method:** the same core as in Barcelona, with the 30-species palette, the 15% cap, façade clearance and the balanced weights;
-- **S1a and S1b:** Barcelona's announced mix and Barcelona's city practice;
-- **the city's own practice:** the species mix of its youngest trees (trunk girth below 30 cm), read as recent plantings (`ASSUMPTION`): S1m in Mataró, S1f in Florence;
-- **a random palette.**
+- **the city's own practice, the baseline:** the species mix of its youngest trees (trunk girth below 30 cm), read as recent plantings (`ASSUMPTION`): S1m in Mataró, S1f in Florence;
+- **a random palette;**
+- **Barcelona's mixes, S1a and S1b, for reference only:** Barcelona's practice is not a baseline in another city, but it shows how much of the gain comes from the palette rather than from the place.
 
 Each practice and the random palette are drawn five times. Summer shade is given as a share of the shade of today's planes as measured by LiDAR, pooled over the sites and weighted by the number of trees.
 
@@ -214,23 +214,23 @@ Each practice and the random palette are drawn five times. Summer shade is given
 
 Mataró, a coastal city 30 km north-east of Barcelona, was chosen because it publishes a full design storm, its tree inventory could be obtained, and its LiDAR comes from the same regional survey as Barcelona's (ICGC, flight of 20 July 2021, leaf-on). Every existing tree takes its own LiDAR crown, and buildings take their LiDAR roof heights. The test sites are the six streets with the most plane trees, 640 positions in five barris.
 
-| Street (barri, planes) | Method | S1a | S1b | S1m (Mataró) | Random |
+| Street (barri, planes) | Method | S1m, Mataró's practice | Random | S1a (Barcelona) | S1b (Barcelona) |
 |---|---|---|---|---|---|
-| Jaume Isern (Eixample, 76) | [179]{custom-style="Better"} | [145]{custom-style="Worse"} | 150 | [121]{custom-style="Worse"} | [124]{custom-style="Worse"} |
-| Ronda Alfons X el Savi (Eixample, 124) | [94]{custom-style="Better"} | [75]{custom-style="Better"} | 74 | [62]{custom-style="Worse"} | [60]{custom-style="Worse"} |
-| Francesc Layret (Pla d'en Boet, 137) | [131]{custom-style="Better"} | [111]{custom-style="Better"} | 107 | [89]{custom-style="Worse"} | [82]{custom-style="Worse"} |
-| Foneria (Vista Alegre, 150) | [90]{custom-style="Better"} | [71]{custom-style="Worse"} | 72 | [56]{custom-style="Worse"} | [57]{custom-style="Worse"} |
-| València (Cerdanyola, 89) | [123]{custom-style="Better"} | [98]{custom-style="Worse"} | 106 | [91]{custom-style="Worse"} | [88]{custom-style="Worse"} |
-| Ronda Miguel de Cervantes (Palau-Escorxador, 64) | [176]{custom-style="Better"} | [123]{custom-style="Worse"} | 141 | [114]{custom-style="Worse"} | [116]{custom-style="Worse"} |
-| **All six streets, pooled** | [**123**]{custom-style="Better"} | [**98**]{custom-style="Worse"} | **101** | [**83**]{custom-style="Worse"} | [**81**]{custom-style="Worse"} |
+| Jaume Isern (Eixample, 76) | [179]{custom-style="Better"} | 121 | [124]{custom-style="Better"} | 145 | 150 |
+| Ronda Alfons X el Savi (Eixample, 124) | [94]{custom-style="Better"} | 62 | [60]{custom-style="Worse"} | 75 | 74 |
+| Francesc Layret (Pla d'en Boet, 137) | [131]{custom-style="Better"} | 89 | [82]{custom-style="Worse"} | 111 | 107 |
+| Foneria (Vista Alegre, 150) | [90]{custom-style="Better"} | 56 | [57]{custom-style="Better"} | 71 | 72 |
+| València (Cerdanyola, 89) | [123]{custom-style="Better"} | 91 | [88]{custom-style="Worse"} | 98 | 106 |
+| Ronda Miguel de Cervantes (Palau-Escorxador, 64) | [176]{custom-style="Better"} | 114 | [116]{custom-style="Better"} | 123 | 141 |
+| **All six streets, pooled** | [**123**]{custom-style="Better"} | **83** | [**81**]{custom-style="Worse"} | **98** | **101** |
 
-: Mataró transfer test: summer shade of the new trees as a % of the shade of today's planes, as measured by Mataró's LiDAR. Green: better than S1b, city practice; terracotta: worse. {#tbl:mataro}
+: Mataró transfer test: summer shade of the new trees as a % of the shade of today's planes, as measured by Mataró's LiDAR. Green: better than S1m, Mataró's own practice; terracotta: worse. Barcelona's mixes are shown for reference and not coloured. {#tbl:mataro}
 
-![Mataró: the six streets with the most plane trees, summer shade of the method against Barcelona's city practice (S1b), as a share of the planes' shade](fig/ch6_mataro_map.png){#fig:mataro-map}
+![Mataró: the six streets with the most plane trees, summer shade of the method against Mataró's own practice (S1m), as a share of the planes' shade](fig/ch6_mataro_map.png){#fig:mataro-map}
 
-- **Summer shade:** the method wins on **all six streets**, with 123% of the planes' shade against 101% for Barcelona's city practice and 83% for Mataró's own recent plantings. Several streets exceed 100%: there the new trees cast more shade than today's planes as LiDAR measures them.
-- **Runoff:** the method's runoff is below Barcelona's city practice on all six streets, and within ±1.3% of today's planes.
-- **Winter shade:** the method casts less winter shade than S1b on all six streets.
+- **Summer shade:** the method beats Mataró's own practice on **all six streets**, with 123% of the planes' shade against 83%. Several streets exceed 100%: there the new trees cast more shade than today's planes as LiDAR measures them. For reference, Barcelona's practice would reach 101%.
+- **Runoff:** the method's runoff is below Mataró's practice on all six streets, and within ±1.3% of today's planes.
+- **Winter shade:** the method casts less winter shade than Mataró's practice on five of the six streets.
 
 ### Florence {#sec:val-florence}
 
@@ -244,17 +244,17 @@ Florence is the harder test: another country, no species cap, no sizing rule by 
 |---|---|
 | **Method, diversity floor 9.4 (headline)** | [**91.7**]{custom-style="Better"} |
 | Method, no floor | [97.5]{custom-style="Better"} |
-| S1b, Barcelona's city practice | 73.6 |
-| S1a, Barcelona's announced mix | [70.5]{custom-style="Worse"} |
-| S1f, Florence's recent plantings | [62.6]{custom-style="Worse"} |
+| **S1f, Florence's recent plantings (baseline)** | **62.6** |
 | Random palette | [59.2]{custom-style="Worse"} |
+| S1b, Barcelona's city practice (reference) | 73.6 |
+| S1a, Barcelona's announced mix (reference) | 70.5 |
 
-: Florence transfer test, Firenze Nova: summer shade of the new trees as a % of the shade of today's planes, as measured by the Comune's LiDAR. Green: better than S1b, Barcelona's city practice; terracotta: worse. {#tbl:florence}
+: Florence transfer test, Firenze Nova: summer shade of the new trees as a % of the shade of today's planes, as measured by the Comune's LiDAR. Green: better than S1f, Florence's own practice; terracotta: worse. Barcelona's mixes are shown for reference and not coloured. {#tbl:florence}
 
 ![Florence, Firenze Nova: the ten test sites](fig/ch6_florence_map.png){#fig:florence-map}
 
-- **Summer shade:** the method wins on **all ten sites**, with or without the diversity floor. With the floor at the announced mix's level (9.4 effective species over the pooled project), it keeps 91.7% of the planes' shade against 73.6% for Barcelona's city practice and 62.6% for Florence's own recent plantings.
-- **Runoff and winter:** the method's runoff is below S1b on all ten sites, with or without the floor. Its winter shade is lower than S1b on all ten sites without the floor, and on seven of ten with the floor at 9.4.
+- **Summer shade:** the method beats Florence's own practice on **all ten sites**, with or without the diversity floor. With the floor at Barcelona's announced-mix level (9.4 effective species over the pooled project), it keeps 91.7% of the planes' shade against 62.6% for Florence's recent plantings. For reference, Barcelona's practice would reach 73.6%.
+- **Runoff and winter:** the method's runoff is below Florence's practice on all ten sites, with or without the floor. Its winter shade is lower than Florence's practice on all ten sites without the floor, and on eight of ten with the floor at 9.4.
 
 ### What the transfer tests carry {#sec:val-transfer-limits}
 

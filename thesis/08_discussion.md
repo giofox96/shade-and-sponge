@@ -16,7 +16,7 @@ All numbers are for the balanced layout (summer 0.50, winter 0.25, runoff 0.25),
 |---|---|---|
 | SQ1 heat (shade) | Supported | Porta 103.2% of today's summer shade vs 97.6% for city practice; 23 of 26 back-test groups; 68 of 68 barris; 64 of 67 with one city-wide cap |
 | SQ1 heat (UTCI) | Direction supported, size within model error | Infrared City: −0.12 °C vs city practice in Porta, −0.24 °C vs the city's plan near its 513 changed positions (−0.09 over the area), −0.45 °C on Av. Rio de Janeiro; +0.12 °C vs today |
-| SQ2 runoff | Equal (do no harm holds) | Total runoff −14 m³ vs city practice in Porta, below the 91 m³ the model resolves; never above city practice in the back-test, the barris, Mataró or Florence |
+| SQ2 runoff | Equal (do no harm holds) | Total runoff −14 m³ vs city practice in Porta, below the 91 m³ the model resolves; never above city practice in the back-test and the barris, or above local practice in Mataró and Florence |
 | SQ3 trade-off | Heat–runoff: different species, same outcome; summer–winter: a real trade-off | Summer-only and runoff-only layouts within 0.8 pts of summer shade and within model resolution on runoff; winter-only layout at 75% summer shade |
 | SQ4 additions | Partly answered | 267 candidate spots in Porta, 153 free; add-only runs in three barris without planes |
 | H1 | Supported in Porta; at city scale with a winter-weighted layout | Better than practice in summer and in UTCI, equal runoff, winter shade 98.4% of today |
@@ -36,7 +36,7 @@ The question was asked in UTCI. Two engines answer it. Ladybug agrees with the p
 **SQ2, runoff.** The method does no harm, and it does no measurable good.
 
 - In Porta, total runoff in the 2-year, 60-minute storm is 17,647 m³ for the method and 17,660 m³ for city practice. The smallest difference the model can resolve is 91 m³ (Chapter 6), so the honest verdict is "equal".
-- In the back-test, the method's hotspot runoff is never higher than the city's choice (0 of 26 groups). In the 68 barris, in Mataró and in Florence, the method's runoff is never above city practice's.
+- In the back-test, the method's hotspot runoff is never higher than the city's choice (0 of 26 groups). In the 68 barris the method's runoff is never above city practice's, and in Mataró and Florence never above each city's own practice.
 
 This is why runoff is a check in H1 and not a target. At the scale of a design storm, the choice of species among trees of the same trunk size moves interception by a small share of the rain. Pits, grouping and sealed surfaces matter more (Chapter 2).
 
