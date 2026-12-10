@@ -12,13 +12,13 @@
 Between 2018 and 2026, Barcelona replaced 10,976 street trees. Each one was a choice that will shape a street for decades: how much shade it gets, how much rain it holds. The city's experts choose the species, but the published plan gives no numbers for what each choice means in shade or rain. What if a tool could show that, tree by tree?
 
 ### 2. Problem: one tree at a time (0:45)
-The city does not replace trees street by street. Almost half of the replacements, 47%, are a single tree on its own: one tree dies or a works project removes it, and a new one goes in the same pit. So the real decision in Barcelona is small and constant: which species goes into this pit, here, now.
+Three numbers on the map. Ten thousand replacements, spread over the whole city. Plane trees are 29% of the street trees, almost twice the 15% the plan allows for one species, so many of them will be replaced. And Porta, my site, has 20% canopy, where the city wants 30%. Almost half of the replacements are a single tree in its pit, following the city's list. But when a street project redoes a whole stretch, the choice is open again: which species, and where.
 
 ### 3. Problem: same trunk, different shade (0:45)
 And that choice matters. Here are trees with the same trunk size, from the city's own LiDAR scan. Same trunk size, and yet their crowns are very different: some wide and dense, some narrow and light. The species decides how cool the sidewalk will be.
 
 ### 4. The gap (0:45)
-Barcelona has a tree master plan, and it is a good one. It says how much of each species the city may have: no species above 15%, for pests, climate and diversity. Its public text does not say which species goes where, and gives no numbers for heat or rainwater. So the team that drafts a street project, and the Parcs i Jardins technicians who review it, have rules and experience, but no tool that puts a number on each option. Underground utilities also decide where a tree can go. Real data are confidential, so the tool uses a synthetic layer, and whoever has the utility plans can load them.
+Barcelona has a tree master plan, and it is a good one. It says how much of each species the city may have: no species above 15%, for pests, climate and diversity. Its public text does not say which species goes where, and gives no numbers for heat or rainwater. In a street project, some things are fixed: the street layout, the 15% cap, the sidewalk width, traffic lights and driveways. What is free is what happens to each tree: keep it, move it, replace it, or add one. The team that drafts the project, and the Parcs i Jardins technicians who review it, have rules and experience, but no tool that puts a number on each option. Underground utilities also decide where a tree can go. Real data are confidential, so the tool uses a synthetic layer, and whoever has the utility plans can load them.
 
 ### 4b. The rules on one street (0:20)
 These are the rules every new tree has to follow, from the Parcs i Jardins specification of 2024: the sidewalk width sets the tree size and the spacing, and every tree keeps clear of traffic lights and signs.
@@ -57,7 +57,7 @@ So I rebuilt what the city really plants. From the inventory, 1,444 plane trees 
 For Porta, Parcs i Jardins has a plan: the species planned for every tree. Five hundred and thirteen planes change. On exactly those trees, at exactly the same diversity, the method gives 101% of today's summer shade. The city's plan gives 98%. This list is the city's official reference today, applied when a tree dies. But when works redo a whole stretch, the city says other options may be considered. That is exactly where the method fits.
 
 ### 13. Is more shade really cooler? (0:45)
-Shade is not temperature. So I checked Porta with Infrared City, which computes how hot it feels to a person. The method's street is cooler than the city's practice, and cooler than the city's own plan. The differences are small, a few tenths of a degree, and different simulation models disagree by more than that. So this confirms the direction, not the size.
+Shade is not temperature. So I checked Porta with Infrared City, which computes how hot it feels to a person. The method's street is cooler than the city's practice, and cooler than the city's own plan. Against today's adult planes, every new layout is a little warmer, the method by a tenth of a degree, because the new trees are young. The differences are small, a few tenths of a degree, and different simulation models disagree by more than that. So this confirms the direction, not the size.
 
 ### 14. Fix 4: real projects (0:30)
 But Porta is one place. So I went back in time. Twenty-six real projects where the city replaced trees, and I asked: what would the method have chosen there? It wins in 23 of 26.
@@ -72,7 +72,7 @@ Here is one of them, Avenida Rio de Janeiro. With the same simulator, the street
 Then the whole city. Every plane tree in 67 neighbourhoods, almost 40,000 trees, one 15% cap for all of Barcelona. The method keeps 90% of today's summer shade, the city's practice 81%. It wins in 64 of 67 neighbourhoods.
 
 ### 18. Beyond Barcelona (0:45)
-Does it only work in Barcelona? I took it to Mataró, with its own LiDAR: it wins on 6 of 6 streets. And to Florence, a different country, different rules: it wins on 10 of 10 sites, 92% of today's summer shade against 74% for Barcelona's practice.
+Does it only work in Barcelona? I took it to Mataró, with its own LiDAR: it wins on 6 of 6 streets. And to Novoli, in Florence, a different country, different rules: it wins on 10 of 10 sites, 92% of today's summer shade against 74% for Barcelona's practice.
 
 ### 19. Back to the question (0:45)
 So, can a method choose better trees inside the city's rules? Yes. It beats what the city announces, what it really does, and what it plans, in Porta, in 23 of 26 real projects, in 64 of 67 neighbourhoods, and in two other cities. Hypothesis one holds.
@@ -82,7 +82,7 @@ Hypothesis two surprised me: the best tree for heat and the best tree for rain a
 Three limits. The new trees are young, so on the first day every option, mine included, is a little hotter than today's adult planes. At city scale, my balanced layout gives 5% more winter shade than today; a layout that keeps winter at today's level exists, and costs one point of summer shade. And in Florence and Mataró, I borrowed Barcelona's crowns for the new species.
 
 ### 21. What it buys (0:30)
-And the best part: it costs nothing extra. The method changes the species, not the works. With ten million euros, about 8,500 replacements, the city would get about six more hectares of shade on summer afternoons, for the same money. And every year, as the trees grow, that gain grows with them. Thank you.
+And the best part: it costs nothing extra. The method changes the species, not the works. With ten million euros, about 8,500 replacements, the city would get about six more hectares of shade on summer afternoons, for the same money. Thank you.
 
 ---
 
@@ -116,7 +116,7 @@ It wins in 23 of 26 real past projects, in 64 of 67 Barcelona neighbourhoods, on
 So, yes. The method chooses better trees inside the city's own rules. And one surprise: the best tree for heat is also the best for rain; the real choice is summer shade against winter sun.
 
 ### 10. Close (0:15)
-Same works, same money, more shade, and it grows every year with the trees. Thank you.
+Same works, same money, more shade. Thank you.
 
 ---
 
