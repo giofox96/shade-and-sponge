@@ -85,10 +85,22 @@ export async function switchSite(site, keep = true) {
   planePotCache.clear()
   planeScale = null
   await load(site)
+  // the picker follows the loaded site (user 10 Dec: a project file opened from another barri moved the data to Porta, but
+  // the picker and the map's whole-city layer stayed on the old barri)
+  const b = !state.error && (await barriOf(site))
+  if (b) state.barri = b
   if (!carry || state.error || state.meta.site.name !== oldName) return
   const names = state.meta.palette.map((p) => p.species)
   carry.rules.exclude = carry.rules.exclude.filter((x) => names.includes(x)) // species the new palette lacks drop out
   await loadConfig({ ...carry, site })
+}
+
+// the picker's barri name of a site ('porta-barcelona' -> 'Porta'): the longest `site` prefix in barris.geojson
+let barriSites = null
+async function barriOf(site) {
+  barriSites ??= fetch('./data/barris.geojson').then((r) => r.json())
+    .then((fc) => fc.features.map((f) => f.properties).filter((p) => p.site)).catch(() => [])
+  return (await barriSites).filter((p) => site.startsWith(p.site)).sort((a, b) => b.site.length - a.site.length)[0]?.name
 }
 
 // Leaf habit of every species drawn (web/public/data/leaf_habit.json, scripts/web_leaf_habit.py): colour code of today's
@@ -580,7 +592,7 @@ async function applyArea(poly, keep = {}) {
   await ensureGrid()
   Object.assign(state, { drawing: false, editing: false, draft: [], addMsg: null })
   state.area = { poly, inPlanes, keptIdx, spotIdx, all: !!keep.all || !inPlanes.length, none: !!keep.none, weights: keep.weights ?? weightsNow(), layout: [],
-    keptLayout: [], metrics: null, counts: {}, edited: !!keep.weights }
+    keptLayout: [], metrics: null, counts: {}, edited: !!keep.weights && !keep.frame } // frame: a loaded project, framed like a new area
   areaSets(state.area)
   await runArea(state.area.weights)
   // a new area opens on today's trees (user 10 Dec); its result shows from guided step 3, or a priority click in expert mode
@@ -784,7 +796,7 @@ export async function loadConfig(cfg) {
     }
     state.addedVersion++
     state.selected = null
-    if (cfg.area) await applyArea(cfg.area.poly, { all: cfg.area.all, none: cfg.area.none, weights: cfg.area.weights })
+    if (cfg.area) await applyArea(cfg.area.poly, { all: cfg.area.all, none: cfg.area.none, weights: cfg.area.weights, frame: true })
     else if (cfg.scenarioId === LIVE && cfg.weights) await runLive(cfg.weights)
     else if (state.trees.layouts[cfg.scenarioId]) state.scenarioId = cfg.scenarioId
   } finally {
@@ -811,7 +823,8 @@ export async function loadScheduleCsv(text) {
   let n = 0
   for (const r of rows) {
     const get = (c) => r[col(c)] || undefined
-    const e = Object.fromEntries(Object.entries({ action: get('action'), reason: get('reason'), note: get('reason_text'), check: get('field_check') })
+    const e = Object.fromEntries(Object.entries({ action: get('action'), reason: get('reason'), note: get('reason_text'), check: get('field_check'),
+      to: get('action') === 'move' && S.id.includes(get('move_to')) ? get('move_to') : undefined })
       .filter(([, v]) => v != null))
     if (!Object.keys(e).length || get('decided_by') === 'tool') continue // the tool's own picks are not decisions
     const id = get('id')
@@ -842,9 +855,11 @@ export async function loadScheduleCsv(text) {
 // The schedule as CSV: one row per tree (existing and new) and per spot, in the project area or the whole site
 export function scheduleCsv(rows) {
   const q = (v) => (v == null ? '' : /[",\n]/.test(String(v)) ? `"${String(v).replaceAll('"', '""')}"` : v)
-  const head = 'tab,id,lon,lat,species_today,species_new,sidewalk_m,size_class,status,in_the_way,action,decided_by,reason,reason_text,field_check'
+  const head = 'tab,id,lon,lat,species_today,species_new,sidewalk_m,size_class,status,in_the_way,action,decided_by,reason,reason_text,field_check,move_to'
+  // move_to: the free spot a moved tree goes to (user 10 Dec: a Move loaded from the CSV had lost its destination)
+  const to = (r) => (r.tab === 'tree' && r.action === 'move' ? state.schedule.trees[r.key]?.to : null)
   return [head, ...rows.map((r) => [r.tab, r.id, r.lon.toFixed(6), r.lat.toFixed(6), r.today, r.next, r.width?.toFixed?.(2), r.size, r.status,
-    r.inWay, r.action, r.action ? (r.auto ? 'tool' : 'you') : '', r.reason, r.note, r.check].map(q).join(','))].join(String.fromCharCode(10))
+    r.inWay, r.action, r.action ? (r.auto ? 'tool' : 'you') : '', r.reason, r.note, r.check, to(r)].map(q).join(','))].join(String.fromCharCode(10))
 }
 
 // ---- canopy cover against the tree master plan's 30% target ------------------------------------------------
