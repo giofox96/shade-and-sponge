@@ -73,7 +73,8 @@ def flow_overview():
         b += box(MX, y, lab, c, 110, 44)
         b += curve(X[4] + 100, 490, MX - 57, y, GRID) + curve(X[4] + 100, 570, MX - 57, y, GRID)
     b += i_radar(RX, ye) + t(RX, ye + 59, "vs today", 14, MUTED, anchor="middle")
-    b += t(RX, ye + 77, "vs city practice", 14, MUTED, anchor="middle")
+    b += t(RX, ye + 77, "vs the city: announced,", 14, MUTED, anchor="middle")
+    b += t(RX, ye + 95, "practice, plan", 14, MUTED, anchor="middle")   # all three city scenarios (Giovanni 10 Dec)
     for k in range(3):
         b += curve(MX + 57, 476 + 60 * k, RX - 40, ye, GRID)
     # Keep and Move are not optimised but are evaluated: the radar scores the whole layout. Each arrow starts from its own

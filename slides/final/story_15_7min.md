@@ -9,10 +9,13 @@
 ## Version 15 minutes (about 1,850 words of talk + 1 minute of demo)
 
 ### 1. Hook (0:30)
-Between 2018 and 2026, Barcelona replaced 10,976 street trees. Each one was a choice that will shape a street for decades: how much shade it gets, how much rain it holds. The city's experts choose the species, but the published plan gives no numbers for what each choice means in shade or rain. What if a tool could show that, tree by tree?
+Between 2018 and 2026, Barcelona replaced almost eleven thousand street trees. Each one was a choice that will shape a street for decades: how much shade it gets, how much rain it holds. The city's experts choose the species, but the published plan gives no numbers for what each choice means in shade or rain. What if a tool could show that, tree by tree?
 
 ### 2. Problem: one tree at a time (0:45)
-Three numbers on the map. Ten thousand replacements, spread over the whole city. Plane trees are 29% of the street trees, almost twice the 15% the plan allows for one species, so many of them will be replaced. And Porta, my site, has 20% canopy, where the city wants 30%. Almost half of the replacements are a single tree in its pit, following the city's list. But when a street project redoes a whole stretch, the choice is open again: which species, and where.
+Three numbers on the map. Of those replacements, 1,444 were plane trees, spread over the whole city. Plane trees are 29% of the street trees, almost twice the 15% the plan allows for one species, so many of them will be replaced. And Porta, my site, has 20% canopy, where the city wants 30%. Almost half of the replacements are a single tree in its pit, following the city's list. But when a street project redoes a whole stretch, the choice is open again: which species, and where.
+
+### 2b. Why Porta (0:30)
+Why Porta? I wrote the rule before ranking. A neighbourhood qualifies only if flood hazard, summer heat and plane trees are all above the city's sixtieth percentile. Seven of seventy-two qualify, and Porta, in Nou Barris, comes first.
 
 ### 3. Problem: same trunk, different shade (0:45)
 And that choice matters. Here are trees with the same trunk size, from the city's own LiDAR scan. Same trunk size, and yet their crowns are very different: some wide and dense, some narrow and light. The species decides how cool the sidewalk will be.
@@ -72,7 +75,7 @@ Here is one of them, Avenida Rio de Janeiro. With the same simulator, the street
 Then the whole city. Every plane tree in 67 neighbourhoods, almost 40,000 trees, one 15% cap for all of Barcelona. The method keeps 90% of today's summer shade, the city's practice 81%. It wins in 64 of 67 neighbourhoods.
 
 ### 18. Beyond Barcelona (0:45)
-Does it only work in Barcelona? I took it to Mataró, with its own LiDAR: it wins on 6 of 6 streets. And to Novoli, in Florence, a different country, different rules: it wins on 10 of 10 sites, 92% of today's summer shade against 74% for Barcelona's practice.
+Does it only work in Barcelona? I took it to Mataró, with its own LiDAR: against Mataró's own practice, it wins on 6 of 6 streets. And to Novoli, in Florence, a different country, different rules: against Florence's own practice, it wins on 10 of 10 sites, 92% of today's summer shade against 63%.
 
 ### 19. Back to the question (0:45)
 So, can a method choose better trees inside the city's rules? Yes. It beats what the city announces, what it really does, and what it plans, in Porta, in 23 of 26 real projects, in 64 of 67 neighbourhoods, and in two other cities. Hypothesis one holds.
@@ -82,14 +85,14 @@ Hypothesis two surprised me: the best tree for heat and the best tree for rain a
 Six limits, all on the slide. The new trees are drawn at their median Barcelona crown, from LiDAR; growth is not modelled. Heat is shade on a hot day: a fast proxy, checked with Ladybug and Infrared City, not a full simulation for every layout. Interception uses one rate per unit of leaf area; species rates would not change the ranking. Runoff barely moves, below what the model resolves, so it is a do-no-harm check. The free spots are an upper bound: there is no open data on underground services, and the conditional spots need a field check. And I read the 15% cap locally, on street trees, while the city applies it city-wide.
 
 ### 21. What it buys (0:30)
-And the best part: it costs nothing extra. The method changes the species, not the works. With ten million euros, about 8,500 replacements, the city would get about six more hectares of shade on summer afternoons, for the same money. Thank you.
+And the best part: it costs nothing extra. The method changes the species, not the works. Remember the almost eleven thousand trees Barcelona replaced: at about 1,200 euros each, that is roughly thirteen million euros. Chosen with the method, the same trees would give about seven and a half more hectares of shade on summer afternoons, for the same money. Thank you.
 
 ---
 
 ## Version 7 minutes (about 780 words of talk + 1 minute of demo)
 
 ### 1. Hook (0:30)
-Between 2018 and 2026, Barcelona replaced 10,976 street trees, each a choice that shapes a street for decades. The published plan gives no numbers for what each choice means in shade or rain. What if a tool could show that?
+Between 2018 and 2026, Barcelona replaced almost eleven thousand street trees, each a choice that shapes a street for decades. The published plan gives no numbers for what each choice means in shade or rain. What if a tool could show that?
 
 ### 2. Problem (0:30)
 Almost half of these replacements are one tree on its own. The city's master plan says how much of each species it may have, but its public text does not say which species goes where, nor gives numbers for heat or rain.

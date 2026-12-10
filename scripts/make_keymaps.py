@@ -43,6 +43,27 @@ a.set_aspect("equal"); frame(a)
 fig.savefig(OUT / "keymap_bcn_fi.png", dpi=300, bbox_inches="tight", facecolor="white")
 plt.close(fig)
 
+# 1b. Barcelona (Porta) and Mataró with the distance (Giovanni 10 Dec), drawn like the Novoli key map: page background,
+#     land in light grey, Mataró in rust, very thin light-grey frame
+pm = gpd.GeoDataFrame(geometry=gpd.points_from_xy([2.178, 2.444], [41.437, 41.540]), crs=4326).to_crs(3035)
+(xb, yb), (xm, ym) = [(p.x, p.y) for p in pm.geometry]
+fig, a = plt.subplots(figsize=(2.6, 2.0), facecolor="#F2F0EA")
+land.plot(ax=a, color="#D6D1C6", linewidth=0)
+a.plot([xb, xm], [yb, ym], color=MUTED, linewidth=0.8, linestyle=(0, (3, 2)))
+a.scatter([xb], [yb], s=30, color=INK, zorder=3)
+a.scatter([xm], [ym], s=30, color=HEAT, zorder=3)
+a.annotate("Barcelona", (xb, yb), xytext=(-2, -9), textcoords="offset points", ha="right", va="top", fontsize=12)
+a.annotate("Mataró", (xm, ym), xytext=(-7, 5), textcoords="offset points", ha="right", va="bottom", fontsize=12,
+           color=HEAT, fontweight="bold")
+a.annotate("25 km", ((xb + xm) / 2, (yb + ym) / 2), xytext=(8, -5), textcoords="offset points", ha="left", va="top",
+           fontsize=10, color=MUTED)
+a.set_xlim(xb - 45e3, xm + 30e3); a.set_ylim(yb - 25e3, ym + 22e3)
+a.set_aspect("equal"); a.set_xticks([]); a.set_yticks([]); a.set_xlabel(""); a.set_ylabel(""); a.set_facecolor("#F2F0EA")
+for sp in a.spines.values():
+    sp.set_color("#CFC9BC"); sp.set_linewidth(0.3)
+fig.savefig(OUT / "keymap_bcn_mataro.png", dpi=300, bbox_inches="tight", pad_inches=0.01, facecolor="#F2F0EA")
+plt.close(fig)
+
 # 2. Novoli in Florence (EPSG:7791, as the Florence LiDAR): same criterion as the Porta locator on the context slide
 #    (Giovanni 9 Dec): municipality only, no streets, the area in rust, page background, very thin light-grey frame, no label
 com = gpd.read_file(C / "firenze_comune.geojson").to_crs(7791)
