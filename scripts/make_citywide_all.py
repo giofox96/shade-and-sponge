@@ -63,7 +63,7 @@ def fig():
         b += rect(980 + i * 50, 180, 50, 22, TREE, rx=0, op=0.15 + 0.85 * v / hi) + t(980 + i * 50, 222, f"{v:.0f}", 13, MUTED)
     b += t(980, 168, "Summer shade gain over city practice (points)", 16, INK, "bold")
     b += rect(980, 236, 22, 22, WARN, rx=0, op=0.9) + t(1010, 253, "below city practice", 14, MUTED)
-    b += rect(1180, 236, 22, 22, GRID, rx=0) + t(1210, 253, "not computed", 14, MUTED)
+    b += rect(1180, 236, 22, 22, GRID, rx=0) + t(1210, 253, "no barri baseline" if BAL else "not computed", 14, MUTED)
     if len(add):
         b += rect(1380, 236, 22, 22, HEAT, rx=0, op=0.6) + t(1410, 253, "no planes: trees added", 14, MUTED)
 
@@ -78,7 +78,7 @@ def fig():
         b += t(1150 + w + 8, yy + 22, f"{r.summer_pct_of_today:.1f}%", 17, INK, "bold" if i == 0 else "normal")
     y += 220
     n_win = int((d.gain > 0).sum())
-    for big, small in [(f"{n_win} of {len(d)}", "barris where the method beats city practice"),
+    for big, small in [(f"{n_win} of {d.gain.notna().sum()}", "barris where the method beats city practice"),
                        (f"{c.loc[m].eff_species:.1f} vs {c.loc['S1b_city_practice'].eff_species:.1f}",
                         "effective species of the new trees, method vs city practice")]:
         b += t(980, y, big, 40, TREE, "bold")
