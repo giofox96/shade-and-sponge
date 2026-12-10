@@ -10,7 +10,9 @@ Usage (PC, project env; needs the site caches and databases/barcelona/arbrat_via
     python scripts/city_lp.py --local-ceiling         # also: in each barri no species above today's plane share
     python scripts/city_lp.py --all [--local-ceiling] # every barri of barris_summary.csv (the city-palette runs)
     python scripts/city_lp.py --all --totals          # city totals only, from the files already written (no LP)
---all: Sants and Vilapicina are not in barris_summary.csv (city palette infeasible there, PR #208), so they are left out.
+--all: also Sants and Vilapicina (EXTRA), which are not in barris_summary.csv: their own run is infeasible with the city
+palette (PR #208: the 15% cap of one barri), but in the joint LP the cap is city-wide (user, 10 Dec). Their per-barri
+numbers come from the Barcelona-palette run.
 --local-ceiling (user, 30 Oct): the city cap alone let one species reach 48.5% of a barri (notes/citywide_plan.md §6.8),
 so a replacement may not create a larger single-species share than the planes it removes: per barri, species count
 after replacement <= today's plane count (ASSUMPTION). Outputs then carry the suffix _local.
@@ -33,6 +35,7 @@ from shade_sponge.site import load_site, DB  # noqa: E402
 TRUNK, SIZE = "TERCERA", "exact"                          # Porta's reference options (run_barris.py)
 OUT = DB / "citylp"
 TAG = "_sizeexact_trunkTERCERA"
+EXTRA = ["Sants", "Vilapicina i la Torre Llobeta"]        # per-barri city palette infeasible: joint LP only (user, 10 Dec)
 ADD_ONLY = ["la Clota", "Ciutat Meridiana", "Torre Baró"]   # no planes: trees added in free spots only (user, 28 Nov)
 
 
@@ -73,6 +76,8 @@ def city_totals(barris, sfx):
     best_lp = None
     for name, s in barris:
         f = DB / (f"tool_v0_summary{TAG}.csv" if s == "porta" else f"tool_v0_summary_{s}{TAG}.csv")
+        if not f.exists():                                # EXTRA: per-barri run with the Barcelona palette only
+            f = DB / f"tool_v0_summary_{s}_barcelona{TAG}.csv"
         if not f.exists():
             print(f"no per-barri run: {name}"); continue
         d = pd.read_csv(f)
@@ -122,7 +127,7 @@ if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")] or ["Eixample", "Sant Martí"]
     idx = pd.read_csv(DB / "lidar_tiles_barris.csv").drop_duplicates("barri")
     if "--all" in sys.argv:
-        args = [b for b in pd.read_csv(DB / "barris_summary.csv").barri.unique() if b != "Porta"]
+        args = [b for b in pd.read_csv(DB / "barris_summary.csv").barri.unique() if b != "Porta"] + EXTRA
     dist = [a for a in args if a not in set(idx.barri)]  # a name that is also a barri ("Sant Andreu") means the barri only
     sel = idx[idx.district.isin(dist) | idx.barri.isin(args)]
     barris = [("Porta", "porta")] + list(zip(sel.barri, sel.slug))

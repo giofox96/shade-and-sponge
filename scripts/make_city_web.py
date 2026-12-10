@@ -1,5 +1,6 @@
 """City view data for the web app: one light file with every barri's numbers and the method's new trees.
-Numbers: databases/barcelona/barris_summary.csv (per-barri runs: method, S1a, S1b, % of today's summer shade),
+Numbers: databases/barcelona/barris_summary.csv (per-barri runs: method, S1a, S1b, % of today's summer shade; Sants and
+         Vilapicina, in the city LP but infeasible alone with the city palette, from their Barcelona-palette run, "palette"),
          citylp_summary.csv (the joint city LP with one city-wide 15% cap, python scripts/city_lp.py --all) and
          citylp_add_only.csv when present (barris with no planes: shade added in free spots).
 Trees:   the method's layout with the most summer shade in each barri's own run, from the Grasshopper export
@@ -21,6 +22,15 @@ to_ll = Transformer.from_crs(25831, 4326, always_xy=True).transform
 
 b = pd.read_csv(DB / "barris_summary.csv").drop_duplicates("barri").set_index("barri")
 c = pd.read_csv(DB / "citylp_summary.csv").set_index("barri") if (DB / "citylp_summary.csv").exists() else pd.DataFrame()
+# barris of the city LP with no city-palette run of their own (scripts/city_lp.py EXTRA): own numbers from the Barcelona palette
+bcn = {name: "_barcelona" for name in c.index.difference(b.index)} if len(c) else {}
+for name in bcn:
+    t = pd.read_csv(DB / f"tool_v0_summary_{slug(name)}_barcelona{TAG}.csv")
+    s0, opt = t.iloc[0], t[t.scenario.str.startswith("S4_")]
+    pct = lambda r: 100 * r.shade_summer_m2h / s0.shade_summer_m2h          # as scripts/run_barris.py summarise()
+    b.loc[name, ["summer_pct_tool", "summer_pct_s1a", "summer_pct_s1b"]] = [
+        pct(opt.loc[opt.shade_summer_m2h.idxmax()]), pct(t[t.scenario.str.startswith("S1a")].mean(numeric_only=True)),
+        pct(t[t.scenario.str.startswith("S1b")].mean(numeric_only=True))]
 a = pd.read_csv(DB / "citylp_add_only.csv").set_index("barri") if (DB / "citylp_add_only.csv").exists() else pd.DataFrame()
 num = lambda v: None if pd.isna(v) else round(float(v), 1)
 
@@ -30,8 +40,11 @@ for name, r in b.iterrows():
     d = dict(summer_pct_method=num(r.summer_pct_tool), summer_pct_s1a=num(r.summer_pct_s1a), summer_pct_s1b=num(r.summer_pct_s1b),
              summer_pct_citylp=num(c.summer_pct_citylp.get(name)) if len(c) else None,
              planes=int(c.planes.get(name)) if len(c) and name in c.index else None)
-    summ = DB / (f"tool_v0_summary{TAG}.csv" if s == "porta" else f"tool_v0_summary_{s}{TAG}.csv")
-    lays = sorted(TG.glob(f"layouts_tool_v0{'' if s == 'porta' else '_' + s}{TAG}_2*.csv"))
+    p = bcn.get(name, "")
+    if p:
+        d["palette"] = "barcelona"
+    summ = DB / (f"tool_v0_summary{TAG}.csv" if s == "porta" else f"tool_v0_summary_{s}{p}{TAG}.csv")
+    lays = sorted(TG.glob(f"layouts_tool_v0{'' if s == 'porta' else '_' + s}{p}{TAG}_2*.csv"))
     if summ.exists() and lays:
         t = pd.read_csv(summ)
         opt = t[t.scenario.str.startswith("S4_")]
