@@ -526,7 +526,7 @@ def n_city(s):
     Balanced layout S4_s0.50_w0.25_r0.25 (user, 28 Nov): citylp_city_balanced.csv (citylp_balanced.py); map make_citywide_all.py --balanced.
     Costs: 39,133 trees, 185-1,070 EUR each (cost_per_layout.csv, PR #239); gain (16,927,244 - 15,321,828) m2h / 6 / 39,133 = 6.8 m2 per tree."""
     from pptx.enum.shapes import MSO_SHAPE
-    head(s, "The whole city", "Every plane in 67 barris replaced, one city-wide 15% cap, balanced layout")
+    head(s, "The whole city", "Every plane in 70 barris replaced, one city-wide 15% cap, balanced layout")
     pic_h(s, "city_all_map", M, 1.3, 4.75, 4.6)
     y = 6.05
     text(s, M, y - 0.05, 4.6, 0.3, "Gain over city practice (points)", 11, MUTED, True)
@@ -542,13 +542,13 @@ def n_city(s):
     x = M + 5.2
     text(s, x, 1.35, W - M - x, 0.4, "Summer shade of the whole city, % of today", 15, INK, True)
     # bar colours = the scenario colour code (method TREE, S1a GREY, S1b RAIN), Giovanni 9 Dec
-    bars(s, x - 0.1, 1.75, W - M - x + 0.1, 1.75, ["Method", "City announced mix", "City practice"], [89.9, 83.1, 81.4],
+    bars(s, x - 0.1, 1.75, W - M - x + 0.1, 1.75, ["Method", "City announced mix", "City practice"], [90.0, 83.3, 81.7],
          [TREE, GREY, RAIN], axis_min=60, axis_max=108).has_title = False
-    for k, (big, small) in enumerate((("64 of 67", "barris where the method beats city practice (1 tie)"),
-                                      ("5.1 vs 6.3", "effective species, method vs city practice"))):
+    for k, (big, small) in enumerate((("65 of 68", "barris where the method beats city practice (1 tie)"),
+                                      ("5.2 vs 6.3", "effective species, method vs city practice"))):
         text(s, x + k * 3.6, 3.6, 3.4, 1.1, [[(big, {"bold": True, "color": TREE, "size": 30})], small], 13, INK)
     # budget box removed (Giovanni 9 Dec): the budget slide (n_impact) already carries 10 M€, 8,500 replacements, +6 ha
-    text(s, x, 4.9, W - M - x, 0.5, "Winter shade 105% of today (city practice 96%). No planes in la Clota, Ciutat Meridiana, Torre Baró: 843 trees added in free spots (not in the totals).", 11, MUTED)
+    text(s, x, 4.9, W - M - x, 0.5, "Winter shade 105% of today (city practice 96%). Sants, Vilapicina: city-wide plan only, no barri comparison (grey). No planes in la Clota, Ciutat Meridiana, Torre Baró: 843 trees added in free spots (not in the totals).", 11, MUTED)
     source(s, "Open Data BCN, arbrat viari and barri outlines; ICGC, LiDAR 2021; Pla director de l'arbrat 2017–2037.")
 
 
@@ -585,7 +585,7 @@ def n_impact(s):
     x = 7.0
     for k, (big, small, c) in enumerate((("≈ 1,950 m²", "more shaded ground on summer afternoons in Porta, if the 513 planes the city plans to change followed the method: same cost, same diversity", TREE),
                                          ("≈ 8,500", "replacements with 10 M€ at ~1,170 € each (tree + wider pit)", HEAT),
-                                         ("≈ 6 ha", "more shaded ground for the same 10 M€, at the whole city's gain per tree (6.8 m²)", TREE))):
+                                         ("≈ 6 ha", "more shaded ground for the same 10 M€, at the whole city's gain per tree (6.7 m²)", TREE))):
         y = 1.5 + k * 1.55
         box(s, x, y, W - M - x, 1.4, tint(c, 0.10))
         text(s, x + 0.25, y, W - M - x - 0.4, 1.4, [[(big, {"bold": True, "color": c, "size": 24})], [(small, {"size": 12})]], 12, INK,
