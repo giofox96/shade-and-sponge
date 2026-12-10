@@ -75,7 +75,7 @@ Here is one of them, Avenida Rio de Janeiro. With the same simulator, the street
 Then the whole city. Every plane tree in 67 neighbourhoods, almost 40,000 trees, one 15% cap for all of Barcelona. The method keeps 90% of today's summer shade, the city's practice 81%. It wins in 64 of 67 neighbourhoods.
 
 ### 18. Beyond Barcelona (0:45)
-Does it only work in Barcelona? I took it to Mataró, with its own LiDAR: it wins on 6 of 6 streets. And to Novoli, in Florence, a different country, different rules: it wins on 10 of 10 sites, 92% of today's summer shade against 74% for Barcelona's practice.
+Does it only work in Barcelona? I took it to Mataró, with its own LiDAR: against Mataró's own practice, it wins on 6 of 6 streets. And to Novoli, in Florence, a different country, different rules: against Florence's own practice, it wins on 10 of 10 sites, 92% of today's summer shade against 63%.
 
 ### 19. Back to the question (0:45)
 So, can a method choose better trees inside the city's rules? Yes. It beats what the city announces, what it really does, and what it plans, in Porta, in 23 of 26 real projects, in 64 of 67 neighbourhoods, and in two other cities. Hypothesis one holds.

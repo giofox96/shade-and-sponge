@@ -2,7 +2,7 @@
 notes/catalan_transfer_city.md). Rendered images, as for every map in the deck.
 - mataro_locator.png: land/sea from global-land-mask (GLOBE 1 km land mask, pip global-land-mask), Barcelona (Porta) and Mataró.
 - mataro_streets.png: every inventory tree as a light dot, the planes of the six test streets in colour, labelled with the
-  result (summer shade of the new trees, % of planes of the same trunk size; method vs city practice S1b) from
+  result (summer shade of the new trees, % of planes of the same trunk size; method vs Mataró's own practice S1m, Giovanni 10 Dec) from
   databases/mataro/transfer_test.csv. Only this derived image goes in the repo: the inventory is not sublicensable
   (databases/RESTRICTED_DATA.md) and is read from outside the repo.
 Run from the repo root: python scripts/make_midterm_mataro.py [path/to/mataro_t_c_arbrat.csv]
@@ -98,7 +98,7 @@ def streets():
         m = d[(d.ubicacio == r.street) & (d.barri == r.barri) & d.especie.str.startswith("Platanus")]
         ax.scatter(m.lon, m.lat, s=12, color=TREE, lw=0, zorder=3)
         name = r.street.split(",")[0].title().replace("D'", "d'").replace(" De ", " de ")
-        ax.annotate(f"{name}\n{r.summer_pct_method_bal:.0f}% vs {r.summer_pct_S1b:.0f}%", (m.lon.mean(), m.lat.mean()),
+        ax.annotate(f"{name}\n{r.summer_pct_method_bal:.0f}% vs {r.summer_pct_S1m:.0f}%", (m.lon.mean(), m.lat.mean()),
                     xytext=LABEL[r.street], textcoords="data", fontsize=12, ha="center", va="center",
                     arrowprops=dict(arrowstyle="-", color=TREE, lw=0.8, shrinkA=0, shrinkB=4), color=INK, weight="semibold",
                     zorder=4, bbox=dict(boxstyle="round,pad=0.25", fc="white", ec=TREE, lw=0.8))

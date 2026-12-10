@@ -4,7 +4,7 @@ Starts from slides/final/fig/florence_sites_map.png (species dots, F labels), wh
 erased and every species dot is recoloured to one green, then roads go underneath as in make_keymaps.py.
 Georeference (make_keymaps.py): 0.79 m per pixel, top-left 678855.9, 4852975.5 (EPSG:32632). Sites = the 200 m squares of
 florence_transfer_test.py (multiples of 200 m in EPSG:7791, within 1 m of EPSG:32632 here); CELL below.
-Numbers: databases/florence/transfer_test.csv, summer_pct_method_div (method, diversity floor 9.4) vs summer_pct_S1b.
+Numbers: databases/florence/transfer_test.csv, summer_pct_method_div (method, diversity floor 9.4) vs summer_pct_S1f (Florence's own practice, Giovanni 10 Dec).
 Output: slides/final/fig/florence_sites_map_talk.png. Run from the repo root: python scripts/make_florence_talk_map.py"""
 import sys
 from pathlib import Path
@@ -89,7 +89,7 @@ def main():
         bx, by = BOX[s.site]
         left = bx < sx
         anchor = (sx if left else sx + TILE, min(max(by, sy + 25), sy + TILE - 25))
-        a.annotate(f"{s.site}\n{s.summer_pct_method_div:.0f}% vs {s.summer_pct_S1b:.0f}%", anchor, xytext=(bx, by), textcoords="data",
+        a.annotate(f"{s.site}\n{s.summer_pct_method_div:.0f}% vs {s.summer_pct_S1f:.0f}%", anchor, xytext=(bx, by), textcoords="data",
                    fontsize=17, ha="center", va="center", color="#2A2622", weight="semibold", zorder=5,
                    arrowprops=dict(arrowstyle="-", color="#3F663E", lw=1.0, shrinkA=0, shrinkB=0),
                    bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="#3F663E", lw=1.0))
