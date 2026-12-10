@@ -95,8 +95,6 @@ def main():
                    bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="#3F663E", lw=1.0))
     sx, sy = 679900, 4852900                                      # 200 m scale bar, top right (the old one sat under F9)
     a.plot([sx, sx + 200], [sy, sy], color="#2A2622", linewidth=3, solid_capstyle="butt", zorder=4)
-    for xx in (sx, sx + 200):
-        a.plot([xx, xx], [sy - 6, sy + 6], color="#2A2622", linewidth=1.5, zorder=4)
     a.text(sx + 100, sy + 14, "200 m", ha="center", va="bottom", fontsize=14, color="#2A2622", zorder=4)
     a.set_xlim(ext[0], ext[1]); a.set_ylim(ext[2], ext[3])
     fig.savefig(FIG / "florence_sites_map_talk.png", dpi=200, facecolor="#F2F0EA")

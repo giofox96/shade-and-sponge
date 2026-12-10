@@ -105,8 +105,7 @@ P = [p for p in json.load(open("web/public/data/porta-barcelona/meta.json"))["pa
 P.sort(key=lambda p: -p["crown_diam_m"])
 name = lambda p: p["species"].replace(" x ", " × ").replace(" ", "\n", 1)          # genus on one line, epithet below
 PL = next(p for p in json.load(open("web/public/data/porta-barcelona/meta.json"))["palette"] if p["species"].startswith("Platanus"))
-PERSON = plt.imread(OUT / "person_silhouette.png")
-SIL_W = 1.7 * PERSON.shape[1] / PERSON.shape[0] / 0.85                  # width in metres at 1.7 m height
+from pictogram import person                                              # road-sign pedestrian (Giovanni 9 Dec)
 for kind in ("top", "elev", "vsplane", "elevplane"):
     ncol = 10                                                          # 3 rows of 10 in both views (Giovanni 30 Nov)
     fig, a = plt.subplots(figsize=(15.0 if kind.startswith("elev") else 12.2, 4.9), facecolor=BG)
@@ -127,7 +126,7 @@ for kind in ("top", "elev", "vsplane", "elevplane"):
             a.add_patch(Ellipse((cx, gy + (h + cb) / 2), d, h - cb, color=c, alpha=0.85, lw=0))
             a.plot([x0 + 0.5, x0 + cw - 0.5], [gy, gy], color=MUTED, lw=0.6)
             px = cx + max(d / 2, 2) + 1.0                                # 1.7 m person (silhouette given by Giovanni)
-            a.imshow(PERSON, extent=(px - 0.85 * SIL_W / 2, px + 0.85 * SIL_W / 2, gy, gy + 1.7), zorder=3)
+            person(a, px, gy, color=INK)
             a.text(x0 + cw / 2, gy - 0.4, name(p), ha="center", va="top", fontsize=7, style="italic", linespacing=1.0)
     if kind == "elevplane":                                            # variant (Giovanni 8 Dec): today's plane on the left, same scale
         x0, gy = -1.45 * cw, -ch + 1.5
@@ -137,7 +136,7 @@ for kind in ("top", "elev", "vsplane", "elevplane"):
         a.add_patch(Ellipse((cx, gy + (h + cb) / 2), d, h - cb, color=GREY, alpha=0.85, lw=0))
         a.plot([x0 + 0.5, x0 + cw - 0.5], [gy, gy], color=MUTED, lw=0.6)
         px = cx + max(d / 2, 2) + 1.0
-        a.imshow(PERSON, extent=(px - 0.85 * SIL_W / 2, px + 0.85 * SIL_W / 2, gy, gy + 1.7), zorder=3)
+        person(a, px, gy, color=INK)
         a.text(x0 + cw / 2, gy - 0.4, "Platanus ×\nhispanica", ha="center", va="top", fontsize=7, style="italic", linespacing=1.0)
         a.text(x0 + cw / 2, gy - 4.6, "today", ha="center", va="top", fontsize=8, weight="bold", color=INK)
         a.plot([-0.2 * cw] * 2, [-2.3 * ch, ch * 0.95], color=GRID, lw=0.8)
@@ -156,14 +155,21 @@ for kind in ("top", "elev", "vsplane", "elevplane"):
             return [Rectangle((x0 + k * w / len(cs), y0), w / len(cs), hgt, color=c, alpha=0.85, lw=0, transform=trans)
                     for k, c in enumerate(cs)]
     hs = []
+    if kind == "vsplane":                                       # first in the legend, as a dashed circle (Giovanni 9 Dec)
+        hs.append(Patch(label=f"median plane crown, Ø {PL['crown_diam_m']:.1f} m"))
     for cols, lab in ((("#d9b871", "#b08a2e", "#7a5c14"), "deciduous"), (("#a3a35a",), "semi-deciduous"),
                       (("#9dbb8f", "#5e8f55", "#2f5230"), "evergreen")):
         h = Patch(label=lab); h.cols = cols; hs.append(h)
     hs.append(Patch(color="none", label="light to dark: median crown of all its trees, young ones included"))   # two sources, said in one line (Giovanni 1 Dec)
-    hmap = {h: Strip() for h in hs[:3]}
-    if kind == "vsplane":
-        hs.append(Line2D([], [], color=INK, lw=0.8, ls=(0, (3, 2)), label=f"median plane crown, Ø {PL['crown_diam_m']:.1f} m"))
-    a.legend(handles=hs, handler_map=hmap, loc="upper center", bbox_to_anchor=(0.5, -0.1),
+    class Ring(HandlerBase):
+        def create_artists(self, legend, h, x0, y0, w, hgt, fs, trans):
+            r = hgt * 0.75
+            return [Circle((x0 + w / 2, y0 + hgt / 2), r, fill=False, ec=INK, lw=0.8, ls=(0, (2, 1.5)), transform=trans)]
+    off = 1 if kind == "vsplane" else 0
+    hmap = {h: Strip() for h in hs[off:off + 3]}
+    if off:
+        hmap[hs[0]] = Ring()
+    a.legend(handles=hs, handler_map=hmap, loc="upper center", bbox_to_anchor=(0.5, -0.06 if off else -0.1),
              ncol=len(hs), frameon=False, fontsize=9, handlelength=2.4, columnspacing=1.6)
     fig.savefig(OUT / f"species30_{kind}.png", dpi=250, bbox_inches="tight", facecolor=BG)
     plt.close(fig)
@@ -228,9 +234,9 @@ for kind in ("replaced", "planes", "canopy"):
         cb.set_ticks([0, 15, 50]); cb.set_ticklabels(["0", "15", "50%"]); cb.outline.set_visible(False)
         cax.tick_params(labelsize=6.5, length=2, colors=MUTED)
         cax.set_title("planes, share\nof street trees", fontsize=6.5, color=MUTED, loc="left", pad=3)
-        a.plot([0.73, 0.77], [0.06, 0.06], transform=a.transAxes, color=INK, lw=0.6)
+        a.add_patch(plt.Rectangle((0.735, 0.045), 0.03, 0.03, transform=a.transAxes, fill=False, ec=INK, lw=0.6))   # square (Giovanni 10 Dec)
         a.text(0.785, 0.06, "outlined: > 15%", transform=a.transAxes, fontsize=6.5, color=MUTED, va="center")
-    else:
+    if kind == "canopy":
         bld.plot(ax=a, color="#E2DED5", linewidth=0)                  # Porta itself fills the panel: canopy today
         cimg = np.zeros((gr["H"], gr["W"], 4))
         cimg[C["C"]] = to_rgba(TREE, 0.9)
@@ -247,6 +253,9 @@ for kind in ("replaced", "planes", "canopy"):
         loc.set_xlim(x0 - 0.06 * (x1 - x0), x1 + 0.06 * (x1 - x0)); loc.set_ylim(y0 - 0.06 * (y1 - y0), y1 + 0.06 * (y1 - y0))
     a.set_aspect("equal"); a.set_axis_off()
     fig.savefig(OUT / f"context_{kind}.png", dpi=600, bbox_inches="tight", facecolor=BG)   # 600: the hook shows it large
+    if kind != "canopy":            # slide 3 only: Porta = project area, rust outline; never on the hook (Giovanni 9 Dec)
+        porta_g.boundary.plot(ax=a, color=HEAT, linewidth=1.3, zorder=5)
+        fig.savefig(OUT / f"context_{kind}_porta.png", dpi=600, bbox_inches="tight", facecolor=BG)
     plt.close(fig)
 print("wrote context maps; barris with planes > 15% of street trees:", int((gb.share > 15).sum()), "of", len(gb),
       "; city plane share", round(100 * gb.planes.sum() / gb.street_trees.sum(), 1))
@@ -330,7 +339,7 @@ sc = a.scatter(q.x, q.y, s=12 * q.n + 20, c=q.over / q.n, cmap=LinearSegmentedCo
                vmin=0, vmax=1, edgecolor=INK, linewidths=0.5, zorder=3)
 for lab, c in (("all within the rule", TREE), ("all larger than the sidewalk allows", HEAT)):
     a.scatter([], [], s=80, color=c, edgecolor=INK, linewidths=0.5, label=lab)
-a.legend(loc="upper center", bbox_to_anchor=(0.5, 0.02), ncol=2, frameon=False, fontsize=10)
+a.legend(loc="upper center", bbox_to_anchor=(0.5, -0.06 if off else -0.1), ncol=2, frameon=False, fontsize=10)
 a.set_aspect("equal"); a.set_axis_off()
 fig.savefig(OUT / "city_practice_rule.png", dpi=250, bbox_inches="tight", facecolor=BG)
 print("wrote city_practice_rule", int(bt.ok.sum()), int(bt.over.sum()), len(q), "groups")
@@ -345,7 +354,7 @@ pid = pd.Series(TB["positions"]["tree_id"])
 xl = xl[xl.CODI_ELEM.isin(pid) & xl.NOM_SUBST.notna() & (xl.NOM_SUBST != xl.NOM_ESPECIE) & ~xl.NOM_SUBST.str.startswith("Eliminar")]
 nm = lambda s: re.sub(r"\s*'[^']*'|\s+\S*®", "", s).strip().replace("Platanus × acerifolia", "Platanus (new clone)")
 xy = pd.DataFrame({"x": px_, "y": py_}, index=pid)
-PANELS = [("City plan", xl.set_index("CODI_ELEM").NOM_SUBST.map(nm), RAIN)]
+PANELS = [("City plan", xl.set_index("CODI_ELEM").NOM_SUBST.map(nm), WARN)]   # S1c ochre, scenario colour code (Giovanni 9 Dec)
 mf = PJ / "porta_plan_method_div9.7.csv"
 if mf.exists():
     PANELS.append(("Method", pd.read_csv(mf).set_index("tree_id").species.map(nm), TREE))

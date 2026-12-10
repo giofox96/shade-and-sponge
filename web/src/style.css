@@ -139,3 +139,12 @@ main .tabs { left: 24px; } /* clear of the left panel's fold button */
 
 /* a barri other than Porta: the tool applied, not validated (user 28 Nov) */
 .notval { margin-left: 10px; font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; opacity: 0.8; }
+
+/* expert mode: the guided flow's steps as numbered sections (user 10 Dec) */
+section.step h3 { justify-content: flex-start; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+section.step h3 > i { font-style: normal; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--text); color: var(--bg, #fff); font-size: 11px; font-weight: 600; flex: none; }
+section.step h3 > .muted { margin-left: auto; font-weight: 400; font-size: 11px; }
+section.step .lead { font-size: 12px; color: var(--muted); margin: -4px 0 8px 28px; }
+section.step .sub { margin: 10px 0 6px; font-size: 12px; font-weight: 500; display: flex; justify-content: space-between; }
+details.sub-group > summary { font-size: 12px; font-weight: 500; cursor: pointer; margin: 4px 0; }
