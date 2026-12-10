@@ -10,6 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
 from matplotlib.patches import Circle, Ellipse, Rectangle, FancyBboxPatch
+from pictogram import person
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 for f in glob.glob(str(ROOT / "thesis_layout/Document Fonts/IBMPlexSans-*.ttf")):
@@ -19,8 +20,6 @@ BG, INK, MUTED, GROUND = "#F2F0EA", "#2A2622", "#665E4F", "#B9B3A6"
 OUT = ROOT / "slides/final/fig"
 P = {p["species"]: p for p in json.load(open(ROOT / "web/public/data/porta-barcelona/meta.json"))["palette"]}
 PLAN, LEFT = 0.5, -10.5                                               # plan at half scale; panel left edge, m
-PERSON = plt.imread(OUT / "person_silhouette.png")
-SIL_W = 1.7 * PERSON.shape[1] / PERSON.shape[0]
 # (title, species, sidewalk drawn m, kerb-trunk m, clear label, width label, spacing m)
 TYPES = [("Narrow sidewalk", "Pyrus calleryana", 3.0, 0.9, "1.6–2.6 m", "2.5–3.5 m", 7, "small tree"),
          ("Medium sidewalk", "Melia azedarach", 4.5, 1.0, "2.6–5 m", "3.5–6 m", 9, "medium tree"),
@@ -51,7 +50,7 @@ for a, (title, sp, sw, kt, clear, width, spacing, size) in zip(ax, TYPES):
     cr = a.add_patch(Ellipse((kt, 0.15 + (h + cb) / 2), d, h - cb, color=c, alpha=0.85, lw=0))
     cr.set_clip_path(Rectangle((-50, -5), 50 + sw, 40, transform=a.transData))     # the facade stops the crown
     px = min(sw - 0.6, kt + max(d / 2, 1.5) + 0.4)
-    a.imshow(PERSON, extent=(px - SIL_W / 2, px + SIL_W / 2, 0.15, 1.85), zorder=3)
+    person(a, px, 0.15)
     # plan at half scale: two crowns at the spacing, to the left of the road
     k = PLAN
     pxc = road - 2.5 - k * d / 2

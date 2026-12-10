@@ -53,7 +53,7 @@ for c, lw in {"motorway": 0.9, "trunk": 0.9, "primary": 0.7, "secondary": 0.5}.i
     rd[rd["class"] == c].plot(ax=a, color="white", linewidth=lw)
 area.plot(ax=a, color=HEAT)
 c = area.geometry.iloc[0].centroid
-a.annotate("Firenze Nova", (c.x, c.y), xytext=(0, 9), textcoords="offset points", ha="center", va="bottom",
+a.annotate("Novoli", (c.x, c.y), xytext=(0, 9), textcoords="offset points", ha="center", va="bottom",
            fontsize=14, color=HEAT, fontweight="bold")
 x0, y0, x1, y1 = com.total_bounds
 a.set_xlim(x0 - 500, x1 + 500); a.set_ylim(y0 - 500, y1 + 500)

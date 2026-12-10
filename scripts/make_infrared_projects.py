@@ -28,6 +28,7 @@ D = ROOT / "databases/barcelona/infrared_backtest"
 OUT = ROOT / "slides/final/fig"
 pos = pd.read_csv(ROOT / "databases/barcelona/backtest_works_guide_capsmall_positions.csv")
 IN_PER_M = 0.03                                                    # same scale for both maps
+SQ_M = 230                                                         # side of the square Rio de Janeiro map, m
 
 for g in (6128, 4506):
     meta = json.load(open(D / f"{g}_city.json"))
@@ -45,6 +46,19 @@ for g in (6128, 4506):
     a.set_xlim(x0, x0 + w); a.set_ylim(y0, y0 + h)
     fig.savefig(OUT / f"infrared_{g}_diff.png", dpi=250, facecolor=BG)
     plt.close(fig)
+    if g == 6128:                   # square, wider context, computed area outlined (Giovanni 9 Dec): SQ_M metres a side
+        cx, cy = x0 + w / 2, y0 + h / 2
+        e = (cx - SQ_M / 2, cx + SQ_M / 2, cy - SQ_M / 2, cy + SQ_M / 2)
+        fig = plt.figure(figsize=(6, 6), facecolor=BG)
+        a = fig.add_axes([0, 0, 1, 1]); a.set_axis_off(); a.set_facecolor(BG)
+        a.imshow(d, origin="lower", extent=(x0, x0 + w, y0, y0 + h), cmap=DIV, norm=TwoSlopeNorm(0, -1.5, 1.5),
+                 interpolation="nearest")
+        buildings_of(p.barri.iloc[0]).clip((e[0], e[2], e[1], e[3])).plot(ax=a, color=BLD, edgecolor=BG, linewidth=0.4)
+        a.plot([x0, x0 + w, x0 + w, x0, x0], [y0, y0, y0 + h, y0 + h, y0], color=MUTED, lw=0.8, ls=(0, (4, 2)))
+        a.scatter(p.x, p.y, s=22, facecolor="none", edgecolor=INK, linewidth=0.9, zorder=4)
+        a.set_xlim(e[0], e[1]); a.set_ylim(e[2], e[3])
+        fig.savefig(OUT / f"infrared_{g}_diff_sq.png", dpi=250, facecolor=BG)
+        plt.close(fig)
 
 # shared compact legend
 fig = plt.figure(figsize=(3.0, 0.55), facecolor=BG)

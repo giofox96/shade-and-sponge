@@ -181,8 +181,10 @@ def t_transfer(s):
     iw, ih = Image.open(mp).size
     mw = min(hw, 4.1 * iw / ih)
     R.picture(s, mp, M + (hw - mw) / 2, 1.35, mw, crop_top=0)
-    pic_h(s, "florence_sites_map_talk", M + hw + 0.4, 1.35, 4.1, hw)     # sites outlined, Mataró-style labels (Giovanni 8 Dec)
-    for k, (city, big, small) in enumerate((("Mataró", "6 of 6", "streets won"), ("Florence", "10 of 10", "sites won: 92% of today's summer shade, vs 74%"))):
+    fp = pic_h(s, "florence_sites_map_talk", M + hw + 0.4, 1.35, 4.1, hw)     # sites outlined, Mataró-style labels (Giovanni 8 Dec)
+    R.picture(s, ROOT / "slides/final/fig/keymap_firenze_nova.png", (fp.left + fp.width) / 914400 - 1.35, 1.8, 1.25,
+              crop_top=0)                                       # Florence key plan, empty area under the scale bar (Giovanni 9 Dec)
+    for k, (city, big, small) in enumerate((("Mataró", "6 of 6", "streets won"), ("Florence, Novoli", "10 of 10", "sites won: 92% of today's summer shade, vs 74%"))):
         x = M + k * (hw + 0.4)
         text(s, x, 5.55, hw, 1.0, [[(city + "  ", {"bold": True, "color": INK, "size": 18}), (big, {"bold": True, "color": TREE, "size": 30})],
                                   [(small, {"size": 14, "color": MUTED})]], 14, INK, align=PP_ALIGN.CENTER)   # centred under its map

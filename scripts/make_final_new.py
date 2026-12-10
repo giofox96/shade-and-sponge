@@ -137,7 +137,8 @@ def dumbbell(s, x, y, w, ic, label, city, method, city_lab, lo=90, hi=112, c=HEA
     if city != method:
         a, b = sorted((px(city), px(method)))
         box(s, a, ty - 0.05, b - a, 0.1, tint(TREE, 0.35), radius=0)
-    for v, col, lab, up in ((city, RAIN, city_lab, True), (method, TREE, "Method", False)):
+    cc = {"Announced mix": GREY, "City plan": WARN}.get(city_lab, RAIN)   # scenario colour code, as the pills (Giovanni 9 Dec)
+    for v, col, lab, up in ((city, cc, city_lab, True), (method, TREE, "Method", False)):
         d = 0.28 if col == TREE else 0.22
         o = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(px(v) - d / 2), Inches(ty - d / 2), Inches(d), Inches(d))
         o.fill.solid(); o.fill.fore_color.rgb = rgb(col); o.line.fill.background()
@@ -183,13 +184,14 @@ def n_cityplan(s):
 
 def n_backtest(s):
     head(s, "Back-test: what the city really did", "26 groups of trees the city replaced, 2018–2026: its species vs the method's, same positions")
-    box(s, M, 1.55, 5.9, 2.1, tint(TREE, 0.10))
-    text(s, M + 0.4, 1.55, 5.2, 2.1, [[("23 of 26", {"bold": True, "color": TREE, "size": 44})], "groups where the method gives more summer shade"],
+    bx = W - M - 5.9                                                # map left, numbers right (Giovanni 9 Dec)
+    box(s, bx, 1.55, 5.9, 2.1, tint(TREE, 0.10))
+    text(s, bx + 0.4, 1.55, 5.2, 2.1, [[("23 of 26", {"bold": True, "color": TREE, "size": 44})], "groups where the method gives more summer shade"],
          16, INK, anchor=MSO_ANCHOR.MIDDLE)
-    box(s, M, 3.85, 5.9, 2.1, tint(HEAT, 0.10))
-    text(s, M + 0.4, 3.85, 5.2, 2.1, [[("1.7 ×", {"bold": True, "color": HEAT, "size": 44})], "the summer shade per tree (median), method vs city"],
+    box(s, bx, 3.85, 5.9, 2.1, tint(HEAT, 0.10))
+    text(s, bx + 0.4, 3.85, 5.2, 2.1, [[("1.7 ×", {"bold": True, "color": HEAT, "size": 44})], "the summer shade per tree (median), method vs city"],
          16, INK, anchor=MSO_ANCHOR.MIDDLE)
-    R.picture(s, ROOT / "slides/fig_backtest/overview.png", 7.0, 1.4, 5.3, crop_top=0)
+    R.picture(s, ROOT / "slides/fig_backtest/overview.png", M, 1.4, 5.3, crop_top=0)
     text(s, M, 6.15, W - 2 * M, 0.4, "Runoff at flood spots: never worse than the city's choice (26 of 26).", 15, MUTED)
     source(s, "Open Data BCN, arbrat viari 2018–2026 (quarterly inventory); ICGC, LiDAR 2021.")
 
@@ -320,9 +322,9 @@ def n_contribution(s):
 
 def n_context_maps(s):
     head(s, "Context: replacing trees one at a time", "Barcelona, three numbers on the map")
-    for k, (big, small, name, c) in enumerate((("10,976", "street trees replaced, 2018–2026, one dot each", "context_replaced", WARN),
+    for k, (big, small, name, c) in enumerate((("10,976", "street trees replaced, 2018–2026, one dot each", "context_replaced_porta", WARN),
                                               ("15%", "max per species; planes are 29% of street trees, above 15% in 46 of 73 barris (outlined)",
-                                               "context_planes", TREE),
+                                               "context_planes_porta", TREE),
                                               ("20%", "Porta's canopy today; city target 30%", "context_canopy", HEAT))):
         x = M + k * 4.13
         pic_h(s, name, x, 1.4, 3.9, 3.93)
@@ -532,7 +534,7 @@ def n_city(s):
         box(s, M + k * 0.32, y + 0.3, 0.32, 0.18, c, radius=0)
     for v, al in (("0", PP_ALIGN.LEFT), ("19", PP_ALIGN.RIGHT)):     # numbers under the ramp's two ends (Giovanni 8 Dec)
         text(s, M, y + 0.5, 1.92, 0.25, v, 10, MUTED, align=al, anchor=MSO_ANCHOR.TOP)
-    for k, (c, lab) in enumerate((("#967837", "below practice"), ("#79869B", "no planes: trees added"))):
+    for k, (c, lab) in enumerate((("#967837", "below practice"), ("#9E8274", "no planes: trees added"))):
         yy = y + 0.3 + k * 0.28
         o = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(M + 2.2), Inches(yy), Inches(0.18), Inches(0.18))
         o.fill.solid(); o.fill.fore_color.rgb = rgb(c); o.line.fill.background()
@@ -643,8 +645,9 @@ def n_limits(s):
             ("chart-pie", "15% cap read locally", "the city applies it city-wide, maybe per district later; street trees only", MUTED)]
     for k, (ic, b, t, c) in enumerate(rows):
         x, y = M + (k % 2) * 6.2, 1.6 + (k // 2) * 1.6
-        ico(s, ic, c, x + 0.05, y + 0.1, 0.5)
-        text(s, x + 0.8, y, 5.2, 1.5, [[(b, {"bold": True, "color": c, "size": 17})], t], 14, INK)
+        box(s, x, y, 6.0, 1.45, tint(c, 0.10))                       # coloured tiles, as the results slide (Giovanni 9 Dec)
+        ico(s, ic, c, x + 0.25, y + 0.45, 0.55)
+        text(s, x + 1.05, y, 4.8, 1.45, [[(b, {"bold": True, "color": c, "size": 17})], t], 14, INK, anchor=MSO_ANCHOR.MIDDLE)
     source(s, "Anys & Weiler 2024; ICGC, LiDAR 2021; Ladybug Tools; Infrared City; " + BCN)
 
 
@@ -707,16 +710,19 @@ def utci_site(s, g, title, sub, n, w_m, h_m, vals, delta, note):
     Run on the OMEN, infrared_backtest.py (60 tokens for both); mean UTCI 12-17 h CEST, 15 July, cells within 4 m of the
     positions; maps make_infrared_projects.py."""
     head(s, title, sub)
-    tall = h_m > w_m
+    sq = ROOT / f"slides/final/fig/infrared_{g}_diff_sq.png"       # square map, wider context (Giovanni 9 Dec)
+    if sq.exists():
+        w_m = h_m = 230                                              # = SQ_M in make_infrared_projects.py
+    tall = h_m >= w_m
     mw, mh = (5.4 * w_m / h_m, 5.4) if tall else (7.4, 7.4 * h_m / w_m)
-    R.picture(s, ROOT / f"slides/final/fig/infrared_{g}_diff.png", M, 1.4, mw, crop_top=0)
+    R.picture(s, sq if sq.exists() else ROOT / f"slides/final/fig/infrared_{g}_diff.png", M, 1.4, mw, crop_top=0)
     sc = mw / w_m
     lx, ly = (M + mw + 0.4, 5.6) if tall else (M, 1.55 + mh)        # legend: beside a tall map, under a wide one
     R.picture(s, ROOT / "slides/final/fig/infrared_diff_legend.png", lx, ly, 2.6, crop_top=0)
     bar = s.shapes.add_connector(1, Inches(lx + 2.9), Inches(ly + 0.2), Inches(lx + 2.9 + 20 * sc), Inches(ly + 0.2))
     bar.line.color.rgb, bar.line.width = rgb(INK), Pt(2.5)
     text(s, lx + 2.9, ly + 0.25, 1.2, 0.3, "20 m", 11, MUTED)
-    text(s, lx + 2.9 + 20 * sc + 0.9, ly + 0.05, 2.2, 0.3, "○ replaced position", 11, MUTED)
+    text(s, lx + 2.9 + 20 * sc + 0.9, ly + 0.05, 2.2, 0.6, ["○ replaced position"] + (["- - area computed"] if sq.exists() else []), 11, MUTED)
     x = M + mw + 0.6 if tall else M + mw + 0.5
     text(s, x, 1.5, W - M - x, 1.2, [[(delta, {"bold": True, "color": TREE, "size": 44})],
                                      f"felt temperature, method vs city practice, near the {n} positions"], 15, INK)
