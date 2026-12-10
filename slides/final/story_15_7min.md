@@ -72,13 +72,13 @@ Here is one of them, Avenida Rio de Janeiro. With the same simulator, the street
 *[Recorded demo, preloaded area: draw the project, see the species, see the gain.]*
 
 ### 17. The whole city (0:45)
-Then the whole city. Every plane tree in 67 neighbourhoods, almost 40,000 trees, one 15% cap for all of Barcelona. The method keeps 90% of today's summer shade, the city's practice 81%. It wins in 64 of 67 neighbourhoods.
+Then the whole city. Every plane tree in 70 neighbourhoods, almost 40,000 trees, one 15% cap for all of Barcelona. The method keeps 90% of today's summer shade, the city's practice 82%. It wins in 65 of 68 neighbourhoods.
 
 ### 18. Beyond Barcelona (0:45)
 Does it only work in Barcelona? I took it to Mataró, with its own LiDAR: against Mataró's own practice, it wins on 6 of 6 streets. And to Novoli, in Florence, a different country, different rules: against Florence's own practice, it wins on 10 of 10 sites, 92% of today's summer shade against 63%.
 
 ### 19. Back to the question (0:45)
-So, can a method choose better trees inside the city's rules? Yes. It beats what the city announces, what it really does, and what it plans, in Porta, in 23 of 26 real projects, in 64 of 67 neighbourhoods, and in two other cities. Hypothesis one holds.
+So, can a method choose better trees inside the city's rules? Yes. It beats what the city announces, what it really does, and what it plans, in Porta, in 23 of 26 real projects, in 65 of 68 neighbourhoods, and in two other cities. Hypothesis one holds.
 Hypothesis two surprised me: the best tree for heat and the best tree for rain are the same tree, a big dense crown. The real trade-off is another one: summer shade against winter sun. And that is the trade-off the method lets the designer choose.
 
 ### 20. Honest limits (0:45)
@@ -113,7 +113,7 @@ In Porta, 832 plane trees to replace. The method gives 103% of today's summer sh
 *[Recorded demo.]*
 
 ### 8. It works everywhere (0:45)
-It wins in 23 of 26 real past projects, in 64 of 67 Barcelona neighbourhoods, on 6 of 6 streets in Mataró and on 10 of 10 sites in Florence, always against what the city really does.
+It wins in 23 of 26 real past projects, in 65 of 68 Barcelona neighbourhoods, on 6 of 6 streets in Mataró and on 10 of 10 sites in Florence, always against what the city really does.
 
 ### 9. Answer (0:30)
 So, yes. The method chooses better trees inside the city's own rules. And one surprise: the best tree for heat is also the best for rain; the real choice is summer shade against winter sun.
@@ -135,4 +135,4 @@ Same works, same money, more shade. Thank you.
 
 **Durate.** Il 15 minuti ha circa 1.850 parole: a un ritmo tranquillo (130 al minuto) sono 14 minuti, più la demo, quindi siamo al limite. Se alle prove sfora, il primo taglio è unire 10 e 11. Il 7 minuti ha circa 780 parole, cioè 6 minuti più la demo.
 
-**Numeri.** Uso tutti quelli attuali. Porta: 103,2% metodo, 97,6% pratica, 98,3% mix annunciato. Tutta la città: 64 di 67. Budget: 8.500 sostituzioni.
+**Numeri.** Uso tutti quelli attuali. Porta: 103,2% metodo, 97,6% pratica, 98,3% mix annunciato. Tutta la città: 65 di 68. Budget: 8.500 sostituzioni.
