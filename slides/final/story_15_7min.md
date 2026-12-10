@@ -9,10 +9,10 @@
 ## Version 15 minutes (about 1,850 words of talk + 1 minute of demo)
 
 ### 1. Hook (0:30)
-Between 2018 and 2026, Barcelona replaced 10,976 street trees. Each one was a choice that will shape a street for decades: how much shade it gets, how much rain it holds. The city's experts choose the species, but the published plan gives no numbers for what each choice means in shade or rain. What if a tool could show that, tree by tree?
+Between 2018 and 2026, Barcelona replaced almost eleven thousand street trees. Each one was a choice that will shape a street for decades: how much shade it gets, how much rain it holds. The city's experts choose the species, but the published plan gives no numbers for what each choice means in shade or rain. What if a tool could show that, tree by tree?
 
 ### 2. Problem: one tree at a time (0:45)
-Three numbers on the map. Ten thousand replacements, spread over the whole city. Plane trees are 29% of the street trees, almost twice the 15% the plan allows for one species, so many of them will be replaced. And Porta, my site, has 20% canopy, where the city wants 30%. Almost half of the replacements are a single tree in its pit, following the city's list. But when a street project redoes a whole stretch, the choice is open again: which species, and where.
+Three numbers on the map. Of those replacements, 1,444 were plane trees, spread over the whole city. Plane trees are 29% of the street trees, almost twice the 15% the plan allows for one species, so many of them will be replaced. And Porta, my site, has 20% canopy, where the city wants 30%. Almost half of the replacements are a single tree in its pit, following the city's list. But when a street project redoes a whole stretch, the choice is open again: which species, and where.
 
 ### 2b. Why Porta (0:30)
 Why Porta? I wrote the rule before ranking. A neighbourhood qualifies only if flood hazard, summer heat and plane trees are all above the city's sixtieth percentile. Seven of seventy-two qualify, and Porta, in Nou Barris, comes first.
@@ -92,7 +92,7 @@ And the best part: it costs nothing extra. The method changes the species, not t
 ## Version 7 minutes (about 780 words of talk + 1 minute of demo)
 
 ### 1. Hook (0:30)
-Between 2018 and 2026, Barcelona replaced 10,976 street trees, each a choice that shapes a street for decades. The published plan gives no numbers for what each choice means in shade or rain. What if a tool could show that?
+Between 2018 and 2026, Barcelona replaced almost eleven thousand street trees, each a choice that shapes a street for decades. The published plan gives no numbers for what each choice means in shade or rain. What if a tool could show that?
 
 ### 2. Problem (0:30)
 Almost half of these replacements are one tree on its own. The city's master plan says how much of each species it may have, but its public text does not say which species goes where, nor gives numbers for heat or rain.

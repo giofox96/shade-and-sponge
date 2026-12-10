@@ -216,15 +216,19 @@ fig.savefig(OUT / "porta_water.png", dpi=250, bbox_inches="tight", facecolor=BG)
 print("wrote porta_water")
 
 # 6. context: three Barcelona numbers on maps (replacements 2018-2026; plane share vs the 15% cap; Porta canopy today)
-rep = pd.read_csv("databases/barcelona/inventory_replacements.csv", usecols=["x", "y"])
+rep = pd.read_csv("databases/barcelona/inventory_replacements.csv", usecols=["x", "y", "species_out"])
+rep_pl = rep[rep.species_out.str.startswith("Platanus", na=False)]   # 1,444 planes replaced (slide 3, Giovanni 10 Dec)
 gb = gpd.read_file("web/public/data/barris.geojson").to_crs(25831)
 gb["share"] = 100 * gb.planes / gb.street_trees
 porta_g = gb[gb.name == "Porta"]
-for kind in ("replaced", "planes", "canopy"):
+for kind in ("replaced", "replaced_planes", "planes", "canopy"):
     fig, a = plt.subplots(figsize=(4, 4), facecolor=BG)
     if kind == "replaced":
         gb.plot(ax=a, color="#E2DED5", edgecolor=BG, linewidth=0.4)
         a.scatter(rep.x, rep.y, s=0.4, color=WARN, linewidths=0, alpha=0.7)
+    elif kind == "replaced_planes":
+        gb.plot(ax=a, color="#E2DED5", edgecolor=BG, linewidth=0.4)
+        a.scatter(rep_pl.x, rep_pl.y, s=0.8, color=WARN, linewidths=0, alpha=0.8)
     elif kind == "planes":
         gb.plot(ax=a, column="share", cmap=ramp(TREE), edgecolor=BG, linewidth=0.4, vmin=0, vmax=50)
         gb[gb.share > 15].boundary.plot(ax=a, color=INK, linewidth=0.5)
