@@ -78,8 +78,8 @@ Does it only work in Barcelona? I took it to Mataró, with its own LiDAR: it win
 So, can a method choose better trees inside the city's rules? Yes. It beats what the city announces, what it really does, and what it plans, in Porta, in 23 of 26 real projects, in 64 of 67 neighbourhoods, and in two other cities. Hypothesis one holds.
 Hypothesis two surprised me: the best tree for heat and the best tree for rain are the same tree, a big dense crown. The real trade-off is another one: summer shade against winter sun. And that is the trade-off the method lets the designer choose.
 
-### 20. Honest limits (0:30)
-Three limits. The new trees are young, so on the first day every option, mine included, is a little hotter than today's adult planes. At city scale, my balanced layout gives 5% more winter shade than today; a layout that keeps winter at today's level exists, and costs one point of summer shade. And in Florence and Mataró, I borrowed Barcelona's crowns for the new species.
+### 20. Honest limits (0:45)
+Six limits, all on the slide. The new trees are drawn at their median Barcelona crown, from LiDAR; growth is not modelled. Heat is shade on a hot day: a fast proxy, checked with Ladybug and Infrared City, not a full simulation for every layout. Interception uses one rate per unit of leaf area; species rates would not change the ranking. Runoff barely moves, below what the model resolves, so it is a do-no-harm check. The free spots are an upper bound: there is no open data on underground services, and the conditional spots need a field check. And I read the 15% cap locally, on street trees, while the city applies it city-wide.
 
 ### 21. What it buys (0:30)
 And the best part: it costs nothing extra. The method changes the species, not the works. With ten million euros, about 8,500 replacements, the city would get about six more hectares of shade on summer afternoons, for the same money. Thank you.
