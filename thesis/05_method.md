@@ -40,7 +40,7 @@ The tool also reports canopy cover and the largest genus and family shares, as i
 
 **Design principles.** The software follows two principles. There is one core, in Python, with two front-ends: Grasshopper for computational designers, and a web application for non-specialists. And every parameter in the code is either taken from a cited source or marked as an assumption, with the range used to test it where it has been tested. The assumptions are collected in Appendix A.
 
-![The method in one diagram: the data, the city screening, the project area, the design actions (keep, move, replace, add), the evaluation on heat, runoff and canopy, and the validation](fig/ch5_method_flow.png){#fig:method-flow}
+![The method in one diagram: the data, the city screening, the project area, the design actions (keep, move, replace, add), the evaluation on heat, runoff and canopy against today and the city's baselines, and the validation](fig/ch5_method_flow.png){#fig:method-flow}
 
 ## Data {#sec:method-data}
 
