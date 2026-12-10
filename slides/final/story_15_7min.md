@@ -14,6 +14,9 @@ Between 2018 and 2026, Barcelona replaced 10,976 street trees. Each one was a ch
 ### 2. Problem: one tree at a time (0:45)
 Three numbers on the map. Ten thousand replacements, spread over the whole city. Plane trees are 29% of the street trees, almost twice the 15% the plan allows for one species, so many of them will be replaced. And Porta, my site, has 20% canopy, where the city wants 30%. Almost half of the replacements are a single tree in its pit, following the city's list. But when a street project redoes a whole stretch, the choice is open again: which species, and where.
 
+### 2b. Why Porta (0:30)
+Why Porta? I wrote the rule before ranking. A neighbourhood qualifies only if flood hazard, summer heat and plane trees are all above the city's sixtieth percentile. Seven of seventy-two qualify, and Porta, in Nou Barris, comes first.
+
 ### 3. Problem: same trunk, different shade (0:45)
 And that choice matters. Here are trees with the same trunk size, from the city's own LiDAR scan. Same trunk size, and yet their crowns are very different: some wide and dense, some narrow and light. The species decides how cool the sidewalk will be.
 
