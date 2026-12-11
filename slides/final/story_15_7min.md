@@ -68,11 +68,11 @@ But Porta is one place. So I went back in time. Twenty-six real projects where t
 ### 15. Av. Rio de Janeiro (0:30)
 Here is one of them, Avenida Rio de Janeiro. With the same simulator, the street with the method's trees feels almost half a degree cooler to people walking there than with the city's choice.
 
-### 16. Demo (1:00)
-*[Recorded demo, preloaded area: draw the project, see the species, see the gain.]*
-
-### 17. The whole city (0:45)
+### 16. The whole city (0:45)
 Then the whole city. Every plane tree in 70 neighbourhoods, almost 40,000 trees, one 15% cap for all of Barcelona. The method keeps 90% of today's summer shade, the city's practice 82%. It wins in 65 of 68 neighbourhoods.
+
+### 17. Demo (1:00)
+*[Recorded demo, preloaded area: draw the project, see the species, see the gain.]*
 
 ### 18. Beyond Barcelona (0:45)
 Does it only work in Barcelona? I took it to Mataró, with its own LiDAR: against Mataró's own practice, it wins on 6 of 6 streets. And to Novoli, in Florence, a different country, different rules: against Florence's own practice, it wins on 10 of 10 sites, 92% of today's summer shade against 63%.
