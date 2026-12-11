@@ -51,13 +51,13 @@ And the city's own internal list, tree by tree, is the closest comparison of all
 Every result I show you says which of these it is compared with.
 
 ### 10. Fix 1: the announced mix (0:45)
-I tested the method in Porta, a neighbourhood of Nou Barris where 832 plane trees will have to be replaced. Against the announced mix, the method wins: 103% of today's summer shade, against 98%. But an announcement is not what happens in the street.
+I tested the method in Porta, a neighbourhood of Nou Barris where 832 plane trees will have to be replaced. Against the announced mix, the method wins: 103% of today's summer shade, against 98%. The runoff is practically the same: six cubic metres less in a two-year storm, well inside the model's error. But an announcement is not what happens in the street.
 
 ### 11. Fix 2: what the city really does (0:45)
 So I rebuilt what the city really plants. From the inventory, 1,444 plane trees replaced between 2018 and 2026, and the species that took their place. That is city practice. Against it, the method still wins: 103% of today's summer shade, against 98%. More shade in summer, and more sun in winter: 98% of today's winter shade, against 106%. And the rain stays the same.
 
 ### 12. Fix 3: the city's own plan (0:45)
-For Porta, Parcs i Jardins has a plan: the species planned for every tree. Five hundred and thirteen planes change. On exactly those trees, at exactly the same diversity, the method gives 101% of today's summer shade. The city's plan gives 98%. This list is the city's official reference today, applied when a tree dies. But when works redo a whole stretch, the city says other options may be considered. That is exactly where the method fits.
+For Porta, Parcs i Jardins has a plan: the species planned for every tree. Five hundred and thirteen planes change. On exactly those trees, at exactly the same diversity, the method gives 101% of today's summer shade. The city's plan gives 98%, with practically the same runoff. This list is the city's official reference today, applied when a tree dies. But when works redo a whole stretch, the city says other options may be considered. That is exactly where the method fits.
 
 ### 13. Is more shade really cooler? (0:45)
 Shade is not temperature. So I checked Porta with Infrared City, which computes how hot it feels to a person. The method's street is cooler than the city's practice, and cooler than the city's own plan. Against today's adult planes, every new layout is a little warmer, the method by a tenth of a degree, because the new trees are young. The differences are small, a few tenths of a degree, and different simulation models disagree by more than that. So this confirms the direction, not the size.
@@ -68,24 +68,24 @@ But Porta is one place. So I went back in time. Twenty-six real projects where t
 ### 15. Av. Rio de Janeiro (0:30)
 Here is one of them, Avenida Rio de Janeiro. With the same simulator, the street with the method's trees feels almost half a degree cooler to people walking there than with the city's choice.
 
-### 16. Demo (1:00)
-*[Recorded demo, preloaded area: draw the project, see the species, see the gain.]*
+### 16. The whole city (0:45)
+Then the whole city. Every plane tree in 70 neighbourhoods, almost 40,000 trees, one 15% cap for all of Barcelona. The method keeps 90% of today's summer shade, the city's practice 82%. It wins in 65 neighbourhoods, loses 2 by less than a point, ties 1; two more can only be solved in the city-wide plan, so they have no neighbourhood comparison.
 
-### 17. The whole city (0:45)
-Then the whole city. Every plane tree in 70 neighbourhoods, almost 40,000 trees, one 15% cap for all of Barcelona. The method keeps 90% of today's summer shade, the city's practice 82%. It wins in 65 of 68 neighbourhoods.
+### 17. Demo (1:00)
+*[Recorded demo, preloaded area: draw the project, see the species, see the gain.]*
 
 ### 18. Beyond Barcelona (0:45)
 Does it only work in Barcelona? I took it to Mataró, with its own LiDAR: against Mataró's own practice, it wins on 6 of 6 streets. And to Novoli, in Florence, a different country, different rules: against Florence's own practice, it wins on 10 of 10 sites, 92% of today's summer shade against 63%.
 
 ### 19. Back to the question (0:45)
-So, can a method choose better trees inside the city's rules? Yes. It beats what the city announces, what it really does, and what it plans, in Porta, in 23 of 26 real projects, in 65 of 68 neighbourhoods, and in two other cities. Hypothesis one holds.
+So, can a method choose better trees inside the city's rules? Yes. It beats what the city announces, what it really does, and what it plans, in Porta, in 23 of 26 real projects, in 65 of 68 neighbourhoods, and in two other cities, with practically the same runoff. Hypothesis one holds.
 Hypothesis two surprised me: the best tree for heat and the best tree for rain are the same tree, a big dense crown. The real trade-off is another one: summer shade against winter sun. And that is the trade-off the method lets the designer choose.
 
 ### 20. Honest limits (0:45)
 Six limits, all on the slide. The new trees are drawn at their median Barcelona crown, from LiDAR; growth is not modelled. Heat is shade on a hot day: a fast proxy, checked with Ladybug and Infrared City, not a full simulation for every layout. Interception uses one rate per unit of leaf area; species rates would not change the ranking. Runoff barely moves, below what the model resolves, so it is a do-no-harm check. The free spots are an upper bound: there is no open data on underground services, and the conditional spots need a field check. And I read the 15% cap locally, on street trees, while the city applies it city-wide.
 
 ### 21. What it buys (0:30)
-And the best part: it costs nothing extra. The method changes the species, not the works. Remember the almost eleven thousand trees Barcelona replaced: at about 1,200 euros each, that is roughly thirteen million euros. Chosen with the method, the same trees would give over seven more hectares of shade on summer afternoons, for the same money. Thank you.
+Remember the almost eleven thousand trees Barcelona replaced. One replacement costs about 1,200 euros, mostly removing the old stump; the young tree itself is less than a hundred. That is roughly thirteen million euros. Chosen with the method, the same trees would give over seven more hectares of shade on summer afternoons. And it costs almost nothing extra: the works are the same, only the nursery price of the species changes, about one percent. In Porta alone, the city's own plan would gain almost two thousand square metres. Thank you.
 
 ---
 

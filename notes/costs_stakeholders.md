@@ -73,5 +73,7 @@ Real scale: one street project in Porta costs more than all these replacements. 
 2. Barcelona BEDEC prices (ITeC licence) instead of CYPE and Arenys.
 3. Transplanting mature planes (crane, boxed ball) and their survival.
 4. Full relocation of a street lamp (foundation, cables, re-installation) and the sign post.
-5. Nursery prices for all 30 palette species.
+5. Nursery prices for all 30 palette species. Partial: see the Zaragoza 2008 note below.
 6. Who drafts each project (external firm or municipal technicians): verify project by project.
+
+**Nursery price by species (11 Dec 2026, partial).** Ajuntament de Zaragoza, *Pliego de condiciones para la adquisición de arbolado*, Feb 2008, Annex I (https://www.zaragoza.es/sede/servicio/contratacion-publica/anuncio/211/document.pdf), 16–18 cm girth, € per tree: Melia 61.52, Platanus 100.15, Tilia platyphyllos 109.34, Celtis australis 116.84, Acer campestre 120.46, Sophora (Styphnolobium) japonica 130.48, Gleditsia triacanthos 134.65, Koelreuteria 142.44, Prunus cerasifera 'Nigra' 172.12. No Jacaranda, Grevillea, Brachychiton, Pyrus, Tipuana. Weighted over the priced species of Porta's layouts: method ≈ 125 € (649 of 832 trees priced), city practice draw 0 ≈ 112 € (442 of 832): ≈ +13 € a tree, ≈ 1% of a ~1,170 € replacement. 2008 prices, another city: order of magnitude only.

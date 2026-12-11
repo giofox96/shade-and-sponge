@@ -23,7 +23,7 @@ def flow_overview():
     y0 = 470
     b += i_heat(X[0], 360) + caption(X[0], 422, "Heat stress", HEAT)
     b += i_rain(X[0], 580) + caption(X[0], 642, "Pluvial floods", RAIN)
-    data = [("Tree inventory", TREE, None), ("LiDAR 2021", TREE, "crowns, buildings"), ("Hot day", HEAT, None),
+    data = [("Tree inventory", TREE, None), ("LiDAR 2021", TREE, "crowns, buildings"), ("Sun, two days", HEAT, "15 July, 15 January"),
             ("Terrain (DTM)", RAIN, "0.5 m, ground in 3D"), ("Flood hotspots", RAIN, None),
             ("Design storm", RAIN, None), ("Sidewalks, objects", WARN, "width, traffic lights, driveways")]
     ys = [245, 315, 385, 455, 525, 595, 665]
@@ -73,8 +73,9 @@ def flow_overview():
         b += box(MX, y, lab, c, 110, 44)
         b += curve(X[4] + 100, 490, MX - 57, y, GRID) + curve(X[4] + 100, 570, MX - 57, y, GRID)
     b += i_radar(RX, ye) + t(RX, ye + 59, "vs today", 14, MUTED, anchor="middle")
-    b += t(RX, ye + 77, "vs the city: announced,", 14, MUTED, anchor="middle")
-    b += t(RX, ye + 95, "practice, plan", 14, MUTED, anchor="middle")   # all three city scenarios (Giovanni 10 Dec)
+    b += t(RX, ye + 77, "vs the city:", 14, MUTED, anchor="middle")          # short lines: clear of the dashed box (Giovanni 11 Dec)
+    b += t(RX, ye + 95, "announced,", 14, MUTED, anchor="middle")
+    b += t(RX, ye + 113, "practice, plan", 14, MUTED, anchor="middle")   # all three city scenarios (Giovanni 10 Dec)
     for k in range(3):
         b += curve(MX + 57, 476 + 60 * k, RX - 40, ye, GRID)
     # Keep and Move are not optimised but are evaluated: the radar scores the whole layout. Each arrow starts from its own
@@ -87,7 +88,7 @@ def flow_overview():
           'stroke-width="1.6" stroke-dasharray="7 5"/>')
     b += t(1044, 648, "Optimisation: HiGHS, one exact solve", 14, INK, "bold", "middle")   # centred on the frame
     b += i_check(X[6], ye) + caption(X[6], ye + 65, "Porta") + t(X[6], ye + 87, "26 city projects", 14, MUTED, anchor="middle")
-    b += t(X[6], ye + 105, "whole city (67 barris)", 14, MUTED, anchor="middle")   # Sant Antoni dropped: never run (Giovanni 1 Dec)
+    b += t(X[6], ye + 105, "whole city (70 barris)", 14, MUTED, anchor="middle")   # Sant Antoni dropped: never run (Giovanni 1 Dec)
     b += t(X[6], ye + 123, "Mataró, Florence", 14, MUTED, anchor="middle")
     b += curve(RX + 40, ye, X[6] - 40, ye, GRID)
     b += t(800, 815, "The designer sets an action per tree; the optimiser picks the species for every Replace and Add, within the city's rules.",
