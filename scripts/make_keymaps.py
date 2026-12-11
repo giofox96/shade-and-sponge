@@ -131,3 +131,22 @@ def roads_under(png, out, roads, crs, x0, y0, res, bg=(242, 240, 234)):
 roads_under(OUT / "florence_sites_map.png", OUT / "florence_sites_map_roads.png",
             "databases/florence/raw/overture_roads_20261118.parquet", 32632, 678855.9, 4852975.5, 0.79)
 print("wrote florence_sites_map_roads")
+
+
+# 4. Av. Rio de Janeiro in Porta (Giovanni 11 Dec): same graphics as the other Porta key maps (Porta in light grey, the area
+#    in rust, page background, very thin light-grey frame, no label). Area = the computed Infrared area of back-test group 6128.
+if __name__ == "__main__":
+    import json
+    from shapely.geometry import box
+    porta = gpd.read_file("web/public/data/barris.geojson").to_crs(25831).query("name == 'Porta'")
+    b = json.load(open("databases/barcelona/infrared_backtest/6128_city.json"))["bounds_25831"]
+    fig, a = plt.subplots(figsize=(2.4, 2.4), facecolor="#F2F0EA")
+    porta.plot(ax=a, color="#D6D1C6", edgecolor="white", linewidth=0.4)
+    gpd.GeoSeries([box(*b)], crs=25831).plot(ax=a, color=HEAT)
+    x0, y0, x1, y1 = porta.total_bounds
+    a.set_xlim(x0 - 0.06 * (x1 - x0), x1 + 0.06 * (x1 - x0)); a.set_ylim(y0 - 0.06 * (y1 - y0), y1 + 0.06 * (y1 - y0))
+    a.set_aspect("equal"); a.set_xticks([]); a.set_yticks([]); a.set_xlabel(""); a.set_ylabel(""); a.set_facecolor("#F2F0EA")
+    for sp in a.spines.values():
+        sp.set_color("#CFC9BC"); sp.set_linewidth(0.3)
+    fig.savefig(OUT / "keymap_porta_rio.png", dpi=300, bbox_inches="tight", pad_inches=0.01, facecolor="#F2F0EA")
+    plt.close(fig)
