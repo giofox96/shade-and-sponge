@@ -578,6 +578,7 @@ export async function loadAreaFile(cfg) {
   if (cfg.site && cfg.site !== state.site) await switchSite(cfg.site, false)
   const ring = poly.length > 3 && poly[0][0] === poly.at(-1)[0] && poly[0][1] === poly.at(-1)[1] ? poly.slice(0, -1) : poly
   await applyArea(ring.map(([lon, lat]) => [lon, lat]), { all: !!cfg.area?.all, none: !!cfg.area?.none })
+  state.scenarioId = 'S0_current' // a loaded area shows today; the method's result shows once the decisions are loaded (user 11 Dec)
 }
 
 // Set the project area to a polygon (drawn, or edited: keep its "replace all" choice and priorities)
@@ -595,8 +596,9 @@ async function applyArea(poly, keep = {}) {
     keptLayout: [], metrics: null, counts: {}, edited: !!keep.weights && !keep.frame } // frame: a loaded project, framed like a new area
   areaSets(state.area)
   await runArea(state.area.weights)
-  // a new area opens on today's trees (user 10 Dec); its result shows from guided step 3, or a priority click in expert mode
-  if (!keep.weights && !(ui.mode === 'guided' && ui.step >= 3)) state.scenarioId = 'S0_current'
+  // a new area opens on today's trees (user 10 Dec); its result shows from guided step 5, after a decision (Replace/Add
+  // choice, a loaded schedule) or a priority click in expert mode (user 11 Dec)
+  if (!keep.weights && !(ui.mode === 'guided' && ui.step >= 5)) state.scenarioId = 'S0_current'
 }
 
 // The area's decision rows, after the schedule: planes unless marked Keep; other street trees when "replace all" (unless Keep)

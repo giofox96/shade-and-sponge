@@ -44,7 +44,7 @@ const nextName = computed(() => STEPS[ui.step + 1]?.[0])
 // what each step shows on the map and in the views
 watch(() => ui.step, (k) => {
   if (k === 2) Object.assign(state, { scenarioId: 'S0_current', showStreets: true, showSpots: true })
-  if (k >= 3 && k <= 7 && A.value?.metrics) state.scenarioId = AREA
+  if (k >= 5 && k <= 7 && A.value?.metrics) state.scenarioId = AREA // steps 3-4 stay on today until a decision is made (user 11 Dec)
   if (k !== 3 && k !== 4) state.showSchedule = false
   if (k !== 4 && state.addMode) setAddMode(false)
   state.view = k === 8 ? 'report' : 'map'
