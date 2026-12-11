@@ -1,4 +1,4 @@
-# Builds the web app (web/) and publishes it to the gh-pages branch, which GitHub Pages serves at
+# Builds the web app (web/) and deploys it with GitHub Actions (Settings > Pages > Source: GitHub Actions) to
 # https://giofox96.github.io/shade-and-sponge/ (frozen releases under /<tag>/). Runs when web/ changes on main or claude/web-ui.
 name: Pages
 on:
@@ -8,7 +8,9 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
 concurrency:
   group: pages
@@ -17,7 +19,10 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v4
@@ -46,11 +51,10 @@ jobs:
       # last gate: nothing from the real underground-service plans reaches the public site (synthetic layer only)
       - name: Check the public data
         run: python3 scripts/check_public_data.py web/dist
-      - name: Publish web/dist to gh-pages
-        working-directory: web/dist
-        run: |
-          touch .nojekyll
-          git init -q -b gh-pages
-          git add -A
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Deploy ${GITHUB_SHA::7}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
+      # the old publish from the gh-pages branch timed out once the site passed ~800 MB (user 11 Dec): upload the build directly
+      - run: touch web/dist/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+      - id: deployment
+        uses: actions/deploy-pages@v4
