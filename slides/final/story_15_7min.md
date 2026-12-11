@@ -51,7 +51,7 @@ And the city's own internal list, tree by tree, is the closest comparison of all
 Every result I show you says which of these it is compared with.
 
 ### 10. Fix 1: the announced mix (0:45)
-I tested the method in Porta, a neighbourhood of Nou Barris where 832 plane trees will have to be replaced. Against the announced mix, the method wins: 103% of today's summer shade, against 98%. But an announcement is not what happens in the street.
+I tested the method in Porta, a neighbourhood of Nou Barris where 832 plane trees will have to be replaced. Against the announced mix, the method wins: 103% of today's summer shade, against 98%. The runoff is practically the same: six cubic metres less in a two-year storm, well inside the model's error. But an announcement is not what happens in the street.
 
 ### 11. Fix 2: what the city really does (0:45)
 So I rebuilt what the city really plants. From the inventory, 1,444 plane trees replaced between 2018 and 2026, and the species that took their place. That is city practice. Against it, the method still wins: 103% of today's summer shade, against 98%. More shade in summer, and more sun in winter: 98% of today's winter shade, against 106%. And the rain stays the same.
@@ -78,7 +78,7 @@ Then the whole city. Every plane tree in 70 neighbourhoods, almost 40,000 trees,
 Does it only work in Barcelona? I took it to Mataró, with its own LiDAR: against Mataró's own practice, it wins on 6 of 6 streets. And to Novoli, in Florence, a different country, different rules: against Florence's own practice, it wins on 10 of 10 sites, 92% of today's summer shade against 63%.
 
 ### 19. Back to the question (0:45)
-So, can a method choose better trees inside the city's rules? Yes. It beats what the city announces, what it really does, and what it plans, in Porta, in 23 of 26 real projects, in 65 of 68 neighbourhoods, and in two other cities. Hypothesis one holds.
+So, can a method choose better trees inside the city's rules? Yes. It beats what the city announces, what it really does, and what it plans, in Porta, in 23 of 26 real projects, in 65 of 68 neighbourhoods, and in two other cities, with practically the same runoff. Hypothesis one holds.
 Hypothesis two surprised me: the best tree for heat and the best tree for rain are the same tree, a big dense crown. The real trade-off is another one: summer shade against winter sun. And that is the trade-off the method lets the designer choose.
 
 ### 20. Honest limits (0:45)
