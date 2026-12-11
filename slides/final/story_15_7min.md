@@ -85,7 +85,7 @@ Hypothesis two surprised me: the best tree for heat and the best tree for rain a
 Six limits, all on the slide. The new trees are drawn at their median Barcelona crown, from LiDAR; growth is not modelled. Heat is shade on a hot day: a fast proxy, checked with Ladybug and Infrared City, not a full simulation for every layout. Interception uses one rate per unit of leaf area; species rates would not change the ranking. Runoff barely moves, below what the model resolves, so it is a do-no-harm check. The free spots are an upper bound: there is no open data on underground services, and the conditional spots need a field check. And I read the 15% cap locally, on street trees, while the city applies it city-wide.
 
 ### 21. What it buys (0:30)
-And the best part: it costs nothing extra. The method changes the species, not the works. Remember the almost eleven thousand trees Barcelona replaced: at about 1,200 euros each, that is roughly thirteen million euros. Chosen with the method, the same trees would give over seven more hectares of shade on summer afternoons, for the same money. Thank you.
+Remember the almost eleven thousand trees Barcelona replaced. One replacement costs about 1,200 euros, mostly removing the old stump; the young tree itself is less than a hundred. That is roughly thirteen million euros. Chosen with the method, the same trees would give over seven more hectares of shade on summer afternoons. And it costs almost nothing extra: the works are the same, only the nursery price of the species changes, about one percent. In Porta alone, the city's own plan would gain almost two thousand square metres. Thank you.
 
 ---
 
