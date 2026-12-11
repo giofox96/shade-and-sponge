@@ -416,7 +416,8 @@ function layers() {
     // 3D ground: the relief, then the basemap drawn on it (the MapLibre basemap below stays flat, outside the site)
     g3 &&
       new SimpleMeshLayer({ id: 'terrain', data: [0], mesh: reliefMesh(), _instanced: false, getPosition: [0, 0, 0], pickable: true, ...local(),
-        getColor: themeColors.value.ground, updateTriggers: { getColor: isDark.value }, operation: 'terrain+draw' }),
+        getColor: themeColors.value.ground, updateTriggers: { getColor: isDark.value }, operation: 'terrain+draw',
+        material: { ambient: 0.75, diffuse: 0.35, shininess: 0, specularColor: [0, 0, 0] } }), // bright, so it reads apart from the buildings
     // the street map has no keyless raster tiles (CARTO's carry an "API key required" watermark): plain ground colour instead
     g3 && state.basemap === 'satellite' &&
       new TileLayer({ id: 'ground-tiles', data: ORTO,
