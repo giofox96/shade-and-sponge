@@ -44,17 +44,28 @@ opt = dict(a[2:].split("=") for a in sys.argv[1:] if a.startswith("--") and "=" 
 size_rule, trunk = opt.get("size"), opt.get("trunk")
 ptag = "" if kind == "city" else "_barcelona"
 tag = ("" if porta else f"_{name}") + ptag + (f"_size{size_rule}" if size_rule else "") + (f"_trunk{trunk}" if trunk else "")   # as __main__
+# --scenario=A: a barri with no planes (la Clota, Ciutat Meridiana, Torre Baró; user 11 Dec): today's trees and the free
+# spots only, from its add-only run (python -m shade_sponge "<barri>" --scenario=A ...). Same files, no positions or layouts.
+add_only = opt.get("scenario") == "A"
+tag += "_scA" if add_only else ""
 stage = "" if trunk in (None, "TERCERA") else "-" + trunk.lower()     # growth stage: SEGONA ≈ 10 years after planting
 out = ROOT / "web/public/data" / (name + ptag.replace("_", "-") + stage)
 out.mkdir(parents=True, exist_ok=True)
 site = load_site(name)
 o = json.load(open(EX / "site_origin.json"))
 to_ll = Transformer.from_crs(25831, 4326, always_xy=True).transform
-day = sorted(glob.glob(str(EX / f"to_gh/positions_tool_v0{tag}_2*.csv")))[-1][-12:-4]
-P = pd.read_csv(EX / f"to_gh/positions_tool_v0{tag}_{day}.csv")
-L = pd.read_csv(EX / f"to_gh/layouts_tool_v0{tag}_{day}.csv")
 S = pd.read_csv(DB / f"tool_v0_summary{tag}.csv")
 pal = layout.palette(site, kind, trunk)
+if add_only:                                   # no planes: empty positions and layouts; today (S0) is the only scenario
+    g_ = [layout.slug(s) for s in pal.species]
+    P = pd.DataFrame(columns=["tree_id", "sun_share_summer", "sun_share_winter", "drains_to_hotspot", "water_convergence_m2"]
+                     + [f"{k}_{x}" for k in ("shade_summer_m2h", "shade_winter_m2h", "water_m3") for x in g_])
+    L = pd.DataFrame(columns=["scenario", "tree_id", "species", "crown_diam_m", "height_m", "crown_base_m"])
+    S = S[S.scenario == "S0_current"]
+else:
+    day = sorted(glob.glob(str(EX / f"to_gh/positions_tool_v0{tag}_2*.csv")))[-1][-12:-4]
+    P = pd.read_csv(EX / f"to_gh/positions_tool_v0{tag}_{day}.csv")
+    L = pd.read_csv(EX / f"to_gh/layouts_tool_v0{tag}_{day}.csv")
 pos = site.trees[site.trees.is_plane].reset_index(drop=True)
 assert list(pos.tree_id) == list(P.tree_id)
 r6 = lambda a: np.round(np.asarray(a, float), 6).tolist()
@@ -95,6 +106,8 @@ for sc, d in L.groupby("scenario"):
     d = d.set_index("tree_id").loc[P.tree_id]
     layouts[sc] = [idx[s] for s in d.species.map(lambda x: x if x in idx else PLANE)]
 s0 = L[L.scenario == "S0_current"].set_index("tree_id").loc[P.tree_id]
+if add_only:
+    layouts["S0_current"] = []
 
 # positions, kept trees
 lon, lat = to_ll(pos.x.values, pos.y.values)
@@ -175,7 +188,7 @@ json.dump(dict(type="FeatureCollection", features=edges), open(out / "sidewalks.
 g = [layout.slug(s) for s in pal.species]
 kept_n = site.trees[~site.trees.is_plane].sp.value_counts().reindex(pal.species).fillna(0).astype(int)   # as layout.palette()
 pot = dict(species=list(pal.species), cap=pal.cap.tolist(), n_total=len(site.trees), kept=kept_n.tolist(),
-           max_share=layout.MAX_SHARE, fit=layout.fits(site, pos, pal, size_rule).astype(int).tolist(),
+           max_share=layout.MAX_SHARE, fit=[] if add_only else layout.fits(site, pos, pal, size_rule).astype(int).tolist(),
            shade_summer=P[[f"shade_summer_m2h_{x}" for x in g]].values.tolist(),
            shade_winter=P[[f"shade_winter_m2h_{x}" for x in g]].values.tolist(),
            water=P[[f"water_m3_{x}" for x in g]].values.tolist())
