@@ -69,7 +69,7 @@ But Porta is one place. So I went back in time. Twenty-six real projects where t
 Here is one of them, Avenida Rio de Janeiro. With the same simulator, the street with the method's trees feels almost half a degree cooler to people walking there than with the city's choice.
 
 ### 16. The whole city (0:45)
-Then the whole city. Every plane tree in 70 neighbourhoods, almost 40,000 trees, one 15% cap for all of Barcelona. The method keeps 90% of today's summer shade, the city's practice 82%. It wins in 65 of 68 neighbourhoods.
+Then the whole city. Every plane tree in 70 neighbourhoods, almost 40,000 trees, one 15% cap for all of Barcelona. The method keeps 90% of today's summer shade, the city's practice 82%. It wins in 65 neighbourhoods, loses 2 by less than a point, ties 1; two more can only be solved in the city-wide plan, so they have no neighbourhood comparison.
 
 ### 17. Demo (1:00)
 *[Recorded demo, preloaded area: draw the project, see the species, see the gain.]*
