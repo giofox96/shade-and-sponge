@@ -23,7 +23,7 @@ def flow_overview():
     y0 = 470
     b += i_heat(X[0], 360) + caption(X[0], 422, "Heat stress", HEAT)
     b += i_rain(X[0], 580) + caption(X[0], 642, "Pluvial floods", RAIN)
-    data = [("Tree inventory", TREE, None), ("LiDAR 2021", TREE, "crowns, buildings"), ("Hot day", HEAT, None),
+    data = [("Tree inventory", TREE, None), ("LiDAR 2021", TREE, "crowns, buildings"), ("Sun, two days", HEAT, "15 July, 15 January"),
             ("Terrain (DTM)", RAIN, "0.5 m, ground in 3D"), ("Flood hotspots", RAIN, None),
             ("Design storm", RAIN, None), ("Sidewalks, objects", WARN, "width, traffic lights, driveways")]
     ys = [245, 315, 385, 455, 525, 595, 665]
@@ -87,7 +87,7 @@ def flow_overview():
           'stroke-width="1.6" stroke-dasharray="7 5"/>')
     b += t(1044, 648, "Optimisation: HiGHS, one exact solve", 14, INK, "bold", "middle")   # centred on the frame
     b += i_check(X[6], ye) + caption(X[6], ye + 65, "Porta") + t(X[6], ye + 87, "26 city projects", 14, MUTED, anchor="middle")
-    b += t(X[6], ye + 105, "whole city (67 barris)", 14, MUTED, anchor="middle")   # Sant Antoni dropped: never run (Giovanni 1 Dec)
+    b += t(X[6], ye + 105, "whole city (70 barris)", 14, MUTED, anchor="middle")   # Sant Antoni dropped: never run (Giovanni 1 Dec)
     b += t(X[6], ye + 123, "Mataró, Florence", 14, MUTED, anchor="middle")
     b += curve(RX + 40, ye, X[6] - 40, ye, GRID)
     b += t(800, 815, "The designer sets an action per tree; the optimiser picks the species for every Replace and Add, within the city's rules.",
