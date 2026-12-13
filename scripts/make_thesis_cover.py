@@ -3,6 +3,7 @@ their LiDAR size, the planes replaced by the method's balanced layout and colour
 the water-convergence paths of the app's water layer. Bands of the ground colour at top and bottom carry the text, which
 the layout sets (thesis/layout/build_layout.py). Writes thesis/fig/cover_trees.png. Run from the repo root."""
 import json
+import sys
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -20,6 +21,9 @@ INK, BLDG, WATER = "#2A2622", "#36312C", "#8FB3D9"
 to_m = Transformer.from_crs(4326, 25831, always_xy=True).transform   # site grid CRS (EPSG:25831)
 W, H = 595.28, 841.89                                                 # A4 in pt, full bleed
 TOP, BOT = 0.30, 0.17                                                 # text bands (fraction of page height)
+# band opacity, soft-edge length (fraction of page height, 0 = sharp edge), output: optional args for variants
+ALPHA, EDGE = (float(sys.argv[1]), float(sys.argv[2])) if len(sys.argv) > 2 else (0.88, 0.02)
+OUT = sys.argv[3] if len(sys.argv) > 3 else "thesis/fig/cover_trees.png"
 
 fig = plt.figure(figsize=(W / 72, H / 72), dpi=300)
 a = fig.add_axes([0, 0, 1, 1])
@@ -54,10 +58,10 @@ a.set_xlim(cx - span / 2, cx + span / 2), a.set_ylim(cy - span / 2 * H / W, cy +
 a.set_aspect("equal"), a.set_axis_off()
 # text bands: the ground colour at 88% over the map, soft 6 mm edge
 for y0, y1_, up in ((1 - TOP, 1, True), (0, BOT, False)):
-    ramp = np.linspace(0, 1, 64)[:, None] if up else np.linspace(1, 0, 64)[:, None]
-    edge = 0.02
-    ax = fig.add_axes([0, (y0 - edge) if up else y1_, 1, edge]); ax.set_axis_off()
-    ax.imshow(np.dstack([np.full((64, 1, 3), [42 / 255, 38 / 255, 34 / 255]), ramp * 0.88]), aspect="auto",
-              extent=(0, 1, 0, 1), origin="lower")
-    fig.add_artist(plt.Rectangle((0, y0), 1, y1_ - y0, transform=fig.transFigure, color=INK, alpha=0.88, lw=0))
-fig.savefig("thesis/fig/cover_trees.png", facecolor=INK)
+    if EDGE > 0:
+        ramp = np.linspace(0, 1, 256)[:, None] if up else np.linspace(1, 0, 256)[:, None]
+        ax = fig.add_axes([0, (y0 - EDGE) if up else y1_, 1, EDGE]); ax.set_axis_off()
+        ax.imshow(np.dstack([np.full((256, 1, 3), [42 / 255, 38 / 255, 34 / 255]), ramp * ALPHA]), aspect="auto",
+                  extent=(0, 1, 0, 1), origin="lower")
+    fig.add_artist(plt.Rectangle((0, y0), 1, y1_ - y0, transform=fig.transFigure, color=INK, alpha=ALPHA, lw=0))
+fig.savefig(OUT, facecolor=INK)

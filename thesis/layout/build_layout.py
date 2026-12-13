@@ -87,7 +87,7 @@ def cover():
           j("file.place", path=str(Path("thesis/fig/cover_trees.png").resolve()), embed=True, spread=0, x=0, y=0, width=595.28),
           j("object.fit", mode="fitContentToFrame", ids=["$last.id"]),   # the image fills the page exactly (A4 art)
           j("object.arrange", to="front", ids=[260, 261, 262]), j("object.arrange", to="back", ids=[259]),
-          j("file.place", path=logo, embed=True, spread=0, x=411, y=770, width=150),
+          j("file.place", path=logo, embed=True, spread=0, x=411, y=746.4, width=150),  # logo baseline = last credits baseline
           j("file.place", path=logo, embed=True, spread=BACK_SPREAD, x=(595.28 - 240) / 2, y=700, width=240)]
     return L
 
