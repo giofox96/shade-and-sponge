@@ -1,6 +1,6 @@
 """Thesis cover art ("Notte", Giovanni 13 Dec): Porta from above on a dark ground, full A4 page. Street-tree crowns at
 their LiDAR size, the planes replaced by the method's balanced layout and coloured by species (web app palette), over
-the water-convergence paths of the app's water layer. Bands of the ground colour at top and bottom carry the text, which
+the water-convergence paths of the app's water layer. Blurred bands of the ground colour at top and bottom carry the text, which
 the layout sets (thesis/layout/build_layout.py). Writes thesis/fig/cover_trees.png. Run from the repo root."""
 import json
 import sys
@@ -10,7 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.collections import PatchCollection
 from matplotlib.patches import Circle, Polygon
-from PIL import Image
+from PIL import Image, ImageFilter
 from pyproj import Transformer
 
 D = "web/public/data/porta-barcelona/"
@@ -21,8 +21,8 @@ INK, BLDG, WATER = "#2A2622", "#36312C", "#8FB3D9"
 to_m = Transformer.from_crs(4326, 25831, always_xy=True).transform   # site grid CRS (EPSG:25831)
 W, H = 595.28, 841.89                                                 # A4 in pt, full bleed
 TOP, BOT = 0.30, 0.17                                                 # text bands (fraction of page height)
-# band opacity, soft-edge length (fraction of page height, 0 = sharp edge), output: optional args for variants
-ALPHA, EDGE = (float(sys.argv[1]), float(sys.argv[2])) if len(sys.argv) > 2 else (0.88, 0.02)
+# band opacity, blur radius under the bands (pt), output: optional args for variants
+ALPHA, BLUR = (float(sys.argv[1]), float(sys.argv[2])) if len(sys.argv) > 2 else (0.88, 4.0)
 OUT = sys.argv[3] if len(sys.argv) > 3 else "thesis/fig/cover_trees.png"
 
 fig = plt.figure(figsize=(W / 72, H / 72), dpi=300)
@@ -56,12 +56,14 @@ cx, cy = (min(px) + max(px)) / 2 + 40, (min(py) + max(py)) / 2 - 40
 span = 760  # m across the page
 a.set_xlim(cx - span / 2, cx + span / 2), a.set_ylim(cy - span / 2 * H / W, cy + span / 2 * H / W)
 a.set_aspect("equal"), a.set_axis_off()
-# text bands: the ground colour at 88% over the map, soft 6 mm edge
-for y0, y1_, up in ((1 - TOP, 1, True), (0, BOT, False)):
-    if EDGE > 0:
-        ramp = np.linspace(0, 1, 256)[:, None] if up else np.linspace(1, 0, 256)[:, None]
-        ax = fig.add_axes([0, (y0 - EDGE) if up else y1_, 1, EDGE]); ax.set_axis_off()
-        ax.imshow(np.dstack([np.full((256, 1, 3), [42 / 255, 38 / 255, 34 / 255]), ramp * ALPHA]), aspect="auto",
-                  extent=(0, 1, 0, 1), origin="lower")
-    fig.add_artist(plt.Rectangle((0, y0), 1, y1_ - y0, transform=fig.transFigure, color=INK, alpha=ALPHA, lw=0))
-fig.savefig(OUT, facecolor=INK)
+# text bands (Giovanni 14 Dec): sharp edge, the map blurred under them (frosted glass), then the ground colour at ALPHA
+fig.patch.set_facecolor(INK)
+fig.canvas.draw()
+img = Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[..., :3].copy())
+plt.close(fig)
+h = img.height
+for y0, y1_ in ((0, round(h * TOP)), (h - round(h * BOT), h)):          # pixel rows, top band then bottom band
+    band = img.crop((0, y0, img.width, y1_)).filter(ImageFilter.GaussianBlur(BLUR * 300 / 72))
+    ink = Image.new("RGB", band.size, INK)
+    img.paste(Image.blend(band, ink, ALPHA), (0, y0))
+img.save(OUT, dpi=(300, 300))

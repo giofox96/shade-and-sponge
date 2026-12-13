@@ -33,7 +33,7 @@ CREDITS = ("Giovanni Carlo Volpe\nSupervisor: Angelos Chronis\n"
 SWATCHES = {"SS Green": "#3F663E", "SS Blue": "#283F66", "SS Terracotta": "#8A3E22",
             "SS Cream": "#F2F0EA", "SS Ink": "#2A2622", "SS Grey": "#A8A293", "SS Ochre": "#8C6A24",
             "SS Leaf": "#C9D9B4", "SS Sky": "#B9CDE6", "SS Sand": "#CFC6B4"}  # Leaf, Sky, Sand: cover title on the dark ground
-AND_SIZE, AND_FILL = 36, "SS Sand"  # the "and" of the cover title
+AND_SIZE, AND_FILL = 28, "SS Grey"  # the "and" of the cover title
 # scenario colour code of the talk decks (scripts/make_talk_decks.py): S0 ink, S1a grey, S1b blue, S1c ochre
 SCENARIO_FILL = {"S0": "SS Ink", "S1a": "SS Grey", "S1b": "SS Blue", "S1c": "SS Ochre", "S1-2004": "SS Ink"}
 MARGINS = {"top": 62, "bottom": 78, "inside": 78, "outside": 62}  # book: wider inside margin for the binding
