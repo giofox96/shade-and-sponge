@@ -271,7 +271,7 @@ A critical reading of the results has to say where the method does not help.
 <!--
 ARITHMETIC (average shaded area = m² h ÷ 6 hourly sun positions, 12:00–17:00 CEST, heat.py hours_utc=range(10,16)):
 S0 360,119 / 6 = 60,020; S1a 354,135 / 6 = 59,023; S1b 351,548 / 6 = 58,591; random 329,221 / 6 = 54,870; method 371,591 / 6 = 61,932.
-Method − S1b = 3,341 m²; method − S0 = 1,912 m². Floor 15.6 (tool_v0_summary_barcelona_div15.6_sizeexact_trunkTERCERA.csv): 368,111 / 6 = 61,352; − S1b = 2,761 m²; − S0 = 1,332 m²; total runoff 17,648.0 vs S1b 17,660.5 (−12.5), S1a 17,653.2 (−5.2). Pollen: databases/traits/allergen_carinanos2021_README.md.
+Method − S1b = 3,341 m²; method − S0 = 1,912 m². Floor 15.6 (tool_v0_summary_barcelona_div15.6_sizeexact_trunkTERCERA.csv): 368,111 / 6 = 61,352; − S1b = 2,761 m²; − S0 = 1,332 m²; total runoff 17,648.0 vs S1b 17,660.5 (−12.5), S1a 17,653.2 (−5.2). Pollen: databases/traits/pollen_class_carinanos2021_README.md.
 Whole city per tree: (17,432,832 − 15,821,557) / 6 / 40,137 = 6.69 m²; 8,547 × 6.69 = 57,180 m² ≈ 5.7 ha (summer-only LP: (17,550,229 − 15,821,557) / 6 / 40,137 = 7.18 m², 6.1 ha).
 Random gap: 102.2 − 91.4 = 10.8 pts; practice − random = 6.2 pts, more than half (no floor: 11.8).
 Summer only → s0.75 w0.25: 103.80 → 103.22 summer (−0.6), 130.6 → 99.3 winter (−31.3).
