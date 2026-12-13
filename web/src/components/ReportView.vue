@@ -226,8 +226,8 @@ const cardScale = computed(() => 84 / Math.max(...pal.value.map((p) => p.height_
 const maxLai = computed(() => Math.max(...pal.value.map((p) => p.lai)))
 
 // ---- co-benefits of the area's trees, today, this project and the city's mix (user 1 Dec: "if they can be computed").
-// Same indicators as scripts/cobenefits.py: pollen load = sum of ap * pe * ppp * crown area * height class (Cariñanos et
-// al. 2014), unscored species counted 0 (low) or 36 (high); carbon = 0.5 * a * (H * CD)^b (Jucker et al. 2017); diversity
+// Pollen load = sum of allergenic class (0-4, Cariñanos & Marinangeli 2021; user 13 Dec, one class for every palette species)
+// * crown area * height class, unclassed species counted 0 (low) or 4 (high); carbon = 0.5 * a * (H * CD)^b (Jucker et al. 2017); diversity
 // = exp(Shannon) over all the area's street trees. New trees at the palette's crowns (the same basis as the shade results).
 const coef = ref(null)
 onMounted(async () => { coef.value = await fetch('./species/cobenefits.json').then((r) => (r.ok ? r.json() : null)).catch(() => null) })
@@ -236,10 +236,10 @@ function indicators(ts) {
   const C = coef.value, n = new Map()
   let lo = 0, hi = 0, carbon = 0
   for (const [sp, cd, h] of ts) {
-    const c = C[sp], w = c?.[0] != null ? c[0] * c[1] * c[2] : null, gym = !!c?.[3]
+    const c = C[sp], w = c?.[4] ?? null, gym = !!c?.[3]
     const hc = H_CLASSES.reduce((a, v) => (Math.abs(v - h) < Math.abs(a - h) ? v : a)), area = (Math.PI * cd * cd) / 4
     lo += (w ?? 0) * area * hc
-    hi += (w ?? 36) * area * hc
+    hi += (w ?? 4) * area * hc
     carbon += (0.5 * (gym ? 0.109 : 0.016) * (h * cd) ** (gym ? 1.79 : 2.013)) / 1000
     n.set(sp, (n.get(sp) ?? 0) + 1)
   }
@@ -475,12 +475,12 @@ onBeforeUnmount(() => window.removeEventListener('print-report', printReport))
           <thead><tr><th></th><th v-for="c in cobenefits" :key="c.k">{{ c.l }}</th></tr></thead>
           <tbody>
             <tr><td>Tree diversity <span class="muted">effective species</span></td><td v-for="c in cobenefits" :key="c.k">{{ c.eff.toFixed(1) }}</td></tr>
-            <tr><td>Pollen load <span class="muted">% of today</span></td><td v-for="c in cobenefits" :key="c.k">{{ Math.round(c.loP) }}–{{ Math.round(c.hiP) }}</td></tr>
+            <tr><td>Pollen load <span class="muted">% of today</span></td><td v-for="c in cobenefits" :key="c.k">{{ Math.round(c.loP) === Math.round(c.hiP) ? Math.round(c.loP) : `${Math.round(c.loP)}–${Math.round(c.hiP)}` }}</td></tr>
             <tr><td>Carbon stock <span class="muted">t of carbon</span></td><td v-for="c in cobenefits" :key="c.k">{{ c.carbon.toFixed(1) }} <span class="muted">({{ Math.round(c.cP) }}%)</span></td></tr>
           </tbody>
         </table>
-        <p class="small muted">Diversity: exp(Shannon) over all the area's street trees. Pollen: allergenic load after Cariñanos et al. (2014),
-          species without a published score counted as 0 and as the scale maximum, hence a range. Carbon: above-ground, from height and
+        <p class="small muted">Diversity: exp(Shannon) over all the area's street trees. Pollen: allergenic class (0-4, Cariñanos and Marinangeli 2021)
+          times crown area and height class; a range only where a tree's species has no class (counted as 0 and as 4). Carbon: above-ground, from height and
           crown width (Jucker et al. 2017), a lower bound. New trees at the palette's crowns, today's at their measured ones.</p>
       </section>
 
