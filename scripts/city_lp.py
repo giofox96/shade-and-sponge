@@ -35,6 +35,7 @@ from shade_sponge.site import load_site, DB  # noqa: E402
 TRUNK, SIZE = "TERCERA", "exact"                          # Porta's reference options (run_barris.py)
 OUT = DB / "citylp"
 TAG = "_sizeexact_trunkTERCERA"
+PAL = "barcelona" if "--palette=barcelona" in sys.argv else "city"   # --palette=barcelona: the Barcelona shortlist palette (user, 13 Dec)
 EXTRA = ["Sants", "Vilapicina i la Torre Llobeta"]        # per-barri city palette infeasible: joint LP only (user, 10 Dec)
 ADD_ONLY = ["la Clota", "Ciutat Meridiana", "Torre Baró"]   # no planes: trees added in free spots only (user, 28 Nov)
 
@@ -68,11 +69,11 @@ def add_only():
         print(out.to_string(index=False))
 
 
-def city_totals(barris, sfx):
+def city_totals(barris, sfx, species=()):
     """Sum over barris of shade (m²h), hotspot runoff (m³) and new trees per species, for each scenario. S1a, S1b = mean of
     their draws; per-barri tool = each barri's own best summer layout (as barris_summary.csv); city LP = the joint layout
     chosen below. Effective species = exp(Shannon) of the summed new trees."""
-    acc, sp = {}, list(layout.CITY_PALETTE)
+    acc, sp = {}, list(dict.fromkeys(list(layout.CITY_PALETTE) + list(species)))
     best_lp = None
     for name, s in barris:
         f = DB / (f"tool_v0_summary{TAG}.csv" if s == "porta" else f"tool_v0_summary_{s}{TAG}.csv")
@@ -117,7 +118,7 @@ def setup(name):
     site = load_site(name)
     sun = {s: heat.design_suns(site, s) for s in heat.SEASONS}
     lit = {s: [heat.sunlit(site, *x) for x in sun[s]] for s in sun}
-    pal = layout.palette(site, "city", TRUNK)
+    pal = layout.palette(site, PAL, TRUNK)
     pos = site.trees[site.trees.is_plane].reset_index(drop=True)
     pot = {s: layout.shade_potential(site, pos, pal, sun[s], lit[s], heat.SEASONS[s]["month"]) for s in sun}
     return site, sun, lit, pal, pos, pot
@@ -167,7 +168,7 @@ if __name__ == "__main__":
     p = runoff.design_storm(2, 60)
     loc = "--local-ceiling" in sys.argv
     relax = loc                                       # user decision (15 Nov): the single-fit exception is part of the local ceiling
-    sfx = "_local" if loc else ""
+    sfx = ("_local" if loc else "") + ("_barcelona" if PAL == "barcelona" else "")   # outputs of the other runs untouched
     if "--totals" in sys.argv:
         city_totals(barris, sfx)
         add_only()
@@ -238,5 +239,5 @@ if __name__ == "__main__":
     pd.concat([c, tot, pd.DataFrame([dict(barri="CITY_CAP", scenario="", **dict(zip(species, cap)))])]).to_csv(
         DB / f"citylp{sfx}_species.csv", index=False)
     print(out.to_string(index=False))
-    city_totals(barris, sfx)
+    city_totals(barris, sfx, species)
     add_only()
