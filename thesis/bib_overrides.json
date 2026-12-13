@@ -769,5 +769,28 @@
   "url": "https://contractacio.ajsabadell.cat/licitacion/documento?numExpediente=OTU/2025/277&idDoc=R0250711",
   "_check": "WEB",
   "langid": "catalan"
+ },
+ "jucker2017": {
+  "type": "article",
+  "author": "Jucker, Tommaso and Caspersen, John and Chave, Jérôme and others",
+  "year": "2017",
+  "title": "Allometric equations for integrating remote sensing imagery into forest monitoring programmes",
+  "journal": "Global Change Biology",
+  "volume": "23",
+  "number": "1",
+  "pages": "177--190",
+  "doi": "10.1111/gcb.13388",
+  "_check": "memory, verify"
+ },
+ "carinanos2021": {
+  "type": "article",
+  "author": "Cariñanos, Paloma and Marinangeli, Francesca",
+  "year": "2021",
+  "title": "An updated proposal of the Potential Allergenicity of 150 ornamental Trees and shrubs in Mediterranean Cities",
+  "journal": "Urban Forestry & Urban Greening",
+  "volume": "63",
+  "pages": "127218",
+  "doi": "10.1016/j.ufug.2021.127218",
+  "_check": "README"
  }
 }
