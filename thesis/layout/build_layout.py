@@ -7,6 +7,8 @@ Usage:
 
 TEMPLATE is the IAAC "A4 - Activity Report.indd" saved once as .designcraft (file.open + --save).
 Fonts (IBM Plex Sans, OFL) must sit in a "Document Fonts" folder next to TEMPLATE.
+They must also be installed for the PDF export (e.g. ~/.local/share/fonts + fc-cache), else it falls back to Source Sans.
+Build with DesignCraft 0.21.0 (commit d9eba17ef~1): 0.22 reflows the text and moves tables.
 Writes OUT_DIR/thesis_layout.{designcraft,pdf,idml}.
 DesignCraft drops the images of a placed .docx, so with body.md given each figure that exists under thesis/
 is placed again as an anchored graphic, one column wide, above its "Figure X.Y." caption.
@@ -22,20 +24,22 @@ from pathlib import Path
 from PIL import Image
 
 DC = os.environ.get("DESIGNCRAFT_CLI", "designcraft-cli")
-TITLE = "Shade and Sponge"
+TITLE = "Shade\nand Sponge"
 SUBTITLE = ("A computational method for choosing street-tree replacements "
             "that keep shade and rain interception in Barcelona")
-AUTHOR = "Giovanni Carlo Volpe  |  MaCAD 2025 - 2026"
+CREDITS = ("Giovanni Carlo Volpe\nSupervisor: Angelos Chronis\n"
+           "MaCAD - Master in Advanced Computation\nfor Architecture & Design\n2025 - 2026")
 # Web app palette (web/src styles)
 SWATCHES = {"SS Green": "#3F663E", "SS Blue": "#283F66", "SS Terracotta": "#8A3E22",
-            "SS Cream": "#F2F0EA", "SS Ink": "#2A2622", "SS Grey": "#A8A293", "SS Ochre": "#8C6A24"}
+            "SS Cream": "#F2F0EA", "SS Ink": "#2A2622", "SS Grey": "#A8A293", "SS Ochre": "#8C6A24",
+            "SS Leaf": "#C9D9B4", "SS Sky": "#B9CDE6"}  # Leaf, Sky: cover title on the dark ground
 # scenario colour code of the talk decks (scripts/make_talk_decks.py): S0 ink, S1a grey, S1b blue, S1c ochre
 SCENARIO_FILL = {"S0": "SS Ink", "S1a": "SS Grey", "S1b": "SS Blue", "S1c": "SS Ochre", "S1-2004": "SS Ink"}
 MARGINS = {"top": 62, "bottom": 78, "inside": 78, "outside": 62}  # book: wider inside margin for the binding
 COLS, GUTTER = 1, 0  # one column (Giovanni 8 Dec): tables and figures at full text width
 # Template object ids (IAAC A4 template): cover/back background frames and grey masks,
 # IAAC pixel-art groups, cover title/subtitle/author stories and frames.
-COVER_FILLS, PIXEL_ART = [259, 412, 743, 892], [263, 744]
+COVER_FILLS, PIXEL_ART, LOGOS, BACK_SPREAD = [259, 412, 743, 892], [263, 744], [413, 893], 13
 BOTTOM = 841.89 - MARGINS["bottom"]
 FRONT_PAGES = 4  # contents (2 pages) + list of tables/figures (2 pages, short titles)
 
@@ -66,18 +70,30 @@ def set_story(story, text, chars):
             j("type.char", attrs=chars)]
 
 
+def cover():
+    """Front and back cover, "Notte" (Giovanni 13 Dec): full-bleed map on the ink ground, light title, white IAAC logo."""
+    logo = str(Path("thesis/layout/iaac_logo_white.png").resolve())   # IAAC white logo (IAAC publication guidelines)
+    L = set_story(2, TITLE, font("SemiBold", 64, 66, "SS Leaf"))
+    i = TITLE.index("\n") + 1                                          # second line ("and Sponge") in the water colour
+    L += [j("text.select", story=2, anchor=i, focus=len(TITLE.encode())), j("type.char", attrs={"fill": "SS Sky"}),
+          j("transform.resize", ids=[260], **{"from": [32.598, 34.016, 548.504, 267.874], "to": [36, 36, 562, 190]}),
+          j("transform.resize", ids=[262], **{"from": [32.598, 248.274, 380.094, 287.474], "to": [38, 196, 400, 262]})]
+    L += set_story(4, SUBTITLE, font("Regular", 11.5, 16, "SS Cream")) + [j("type.para", attrs={"hyphenate": False})]
+    L += [j("transform.resize", ids=[261], **{"from": [32.598, 580.492, 145.782, 599.692], "to": [38, 716, 330, 806]})]
+    L += set_story(3, CREDITS, {**font("Regular", 8.5, 13, "SS Cream"), "fontFamily": "IBM Plex Mono"})
+    L += [j("type.para", attrs={"spaceAfter": 0})]
+    L += [j("object.fill", swatch="SS Ink", ids=COVER_FILLS), j("edit.clear", ids=PIXEL_ART + LOGOS),
+          # cover art: Porta from above, planes replaced by the method, water paths (scripts/make_thesis_cover.py)
+          j("file.place", path=str(Path("thesis/fig/cover_trees.png").resolve()), embed=True, spread=0, x=0, y=0, width=595.28),
+          j("object.fit", mode="fitContentToFrame", ids=["$last.id"]),   # the image fills the page exactly (A4 art)
+          j("object.arrange", to="front", ids=[260, 261, 262]), j("object.arrange", to="back", ids=[259]),
+          j("file.place", path=logo, embed=True, spread=0, x=411, y=770, width=150),
+          j("file.place", path=logo, embed=True, spread=BACK_SPREAD, x=(595.28 - 240) / 2, y=700, width=240)]
+    return L
+
+
 def setup(docx):
     L = [j("swatch.create", name=n, color=c) for n, c in SWATCHES.items()]
-    L += set_story(2, TITLE, font("SemiBold", 60, 62, "SS Green"))
-    L += [j("transform.resize", ids=[262], **{"from": [32.598, 248.274, 380.094, 287.474], "to": [32.6, 190, 562, 290]})]
-    L += set_story(4, SUBTITLE, font("Regular", 15, 20, "SS Ink")) + [j("type.para", attrs={"hyphenate": False})]
-    L += [j("transform.resize", ids=[261], **{"from": [32.598, 580.492, 145.782, 599.692], "to": [32.6, 712, 330, 740]})]
-    L += set_story(3, AUTHOR, font("Medium", 10.5, 15, "SS Ink"))
-    L += [j("object.fill", swatch="SS Cream", ids=COVER_FILLS), j("edit.clear", ids=PIXEL_ART),
-          # cover art: Porta's street trees from above, planes replaced by the method (scripts/make_thesis_cover.py)
-          j("file.place", path=str(Path("thesis/fig/cover_trees.png").resolve()), embed=True, spread=0, x=0, y=296, width=595.28),
-          j("frame.create", spread=0, rect=[0, 676, 595.28, 682], content="graphic"),
-          j("object.fill", swatch="SS Green", ids=["$last.id"])]
     span = {"spanColumns": {"kind": "span", "columns": 0}}
     L += [j("style.paragraph.edit", name="[Basic Paragraph]", para={"spaceAfter": 5},
             chars=font("Regular", 9, 13.5, "SS Ink")),
@@ -94,6 +110,7 @@ def setup(docx):
         L.append(j("style.paragraph.create", name=cap, basedOn="[Basic Paragraph]",
                    para={"spaceBefore": 8, "spaceAfter": 4, **span, **({"keepWithNext": 2} if cap == "Table Caption" else {})},
                    chars=font("Medium", 8.5, 12, "SS Blue")))
+    L += cover()  # after the style edits, which would reset its local type overrides; before the page changes
     n_old = 24  # template pages 1..24; page 0 = cover, last = back cover
     # parent "B-Folio": page number at the outer bottom corner of each text page (facing pages)
     yb = 841.89 - MARGINS["bottom"] / 2 - 6
