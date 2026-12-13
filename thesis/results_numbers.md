@@ -72,7 +72,7 @@ Source: `cobenefits_porta.csv` (27 Nov; S1a/S1b draw 0). Carbon from Jucker et a
 | S1b city practice | 45.2 | 7.9 | 15.7 |
 | Method (balanced) | 56.0 | 11.0 | 7.1 |
 
-- **Allergenic load (13 Dec, replaces the 2014 range):** Cariñanos & Marinangeli (2021) class 0–4 for all 30 species (`databases/traits/allergen_carinanos2021*.csv/md`), load = class × crown area × height class, % of today's planes: method floor 15.6 **29.3**, no floor 28.8, S1b 24.9, S1a 25.0 (10 draws). Carbon floor 15.6: **52.6** (§4).
+- **Allergenic load (13 Dec, replaces the 2014 range):** Cariñanos & Marinangeli (2021) class 0–4 for all 30 species (`databases/traits/pollen_class_carinanos2021*.csv/md`), load = class × crown area × height class, % of today's planes: method floor 15.6 **29.3**, no floor 28.8, S1b 24.9, S1a 25.0 (10 draws). Carbon floor 15.6: **52.6** (§4).
 - Pollen is a range (unscored species at 0 to the index maximum); quote it only with that caveat.
 
 ## 6. Back-test: 26 groups the city really replaced (2018–2026)
