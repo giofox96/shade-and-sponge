@@ -48,6 +48,10 @@ The gap is therefore not a lack of rules. Barcelona's rules fix how many trees o
 
 ## Why it matters {#sec:intro-why}
 
+Heat and rain both reach Barcelona's residents directly. From May to September 2025, about 370 deaths in the city were attributable to heat (95% CI 189–533), 7.7% of all deaths in those months, and about 300 of them were people aged 75 or over [@aspb2025calor]. On 4 October 2026 the Raval gauge recorded 190.8 L/m² in one day, the city's wettest day in at least twenty years (press: @euronews2026rain). In Font del Gos, on the slope next to Nou Barris, families were rescued by boat, while the city's stormwater tanks kept flooding in most of the city to a minimum (press: @ara2026fontdelgos). The drainage network does much of the work; street trees add shade in summer and hold part of the rain where it falls.
+
+<!-- slides/final/hook_sources_12dec.md (verified 12 Dec). 75+: 297 of ~370 (ASPB table), share is our calculation. -->
+
 A question asked at the review of 20 October was simple: does Barcelona have enough trees? In Porta, the answer is no, and the shortfall sits where the planes are.
 
 - **Porta's tree cover was 20.1%** of its 83.7 ha in 2021, measured from the leaf-on LiDAR flight of 26 September 2021 (canopy taller than 2 m). That is about ten points below the city's 2037 target of 30%.

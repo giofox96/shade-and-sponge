@@ -731,5 +731,43 @@
   "volume": "10",
   "pages": "119--142",
   "_check": "9 Dec: fields as cited in the deck scripts (Math. Prog. Comp. 10:119-142); DOI not re-verified online (crossref blocked from cloud)"
+ },
+ "aspb2025calor": {
+  "type": "report",
+  "author": "Oliveras, Laura and Marí-Dell'Olmo, Marc and Gómez-Gutiérrez, Anna",
+  "year": "2025",
+  "title": "Mortalitat atribuïble a la calor a la ciutat de Barcelona: actualització 2025",
+  "institution": "Agència de Salut Pública de Barcelona",
+  "date": "2025-12-18",
+  "url": "https://www.aspb.cat/wp-content/uploads/2026/02/Mortalitat-atribuible-calor-Barcelona-2025.pdf",
+  "_check": "WEB",
+  "langid": "catalan"
+ },
+ "euronews2026rain": {
+  "type": "online",
+  "author": "{Euronews}",
+  "year": "2026",
+  "title": "Two people have died in {Catalonia} as the region is hit by torrential rain and flooding",
+  "date": "2026-10-04",
+  "url": "https://www.euronews.com/2026/10/04/two-people-have-died-in-catalonia-as-the-region-is-hit-by-torrential-rain-and-flooding",
+  "_check": "WEB"
+ },
+ "ara2026fontdelgos": {
+  "type": "online",
+  "author": "{Ara}",
+  "year": "2026",
+  "title": "It was terrifying: the night that the rain turned the Barcelona neighborhood of {Font del Gos} into a river",
+  "date": "2026-10-06",
+  "url": "https://en.ara.cat/society/it-was-terrifying-the-night-that-the-rain-turned-the-barcelona-neighborhood-of-font-gos-into-river_1_5871827.html",
+  "_check": "WEB"
+ },
+ "sabadell2025arbrat": {
+  "type": "report",
+  "author": "{Ajuntament de Sabadell}",
+  "year": "2025",
+  "title": "Expedient OTU/2025/277: annex 1 (unit prices of nursery trees)",
+  "url": "https://contractacio.ajsabadell.cat/licitacion/documento?numExpediente=OTU/2025/277&idDoc=R0250711",
+  "_check": "WEB",
+  "langid": "catalan"
  }
 }
