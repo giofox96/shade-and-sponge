@@ -24,6 +24,7 @@ TOP, BOT = 0.30, 0.17                                                 # text ban
 # band opacity, blur radius under the bands (pt), output: optional args for variants
 ALPHA, BLUR = (float(sys.argv[1]), float(sys.argv[2])) if len(sys.argv) > 2 else (0.88, 4.0)
 OUT = sys.argv[3] if len(sys.argv) > 3 else "thesis/fig/cover_trees.png"
+SYM = sys.argv[4] if len(sys.argv) > 4 else None   # folder of hand-drawn crown symbols (sym_NN.npy): one shape per species
 
 fig = plt.figure(figsize=(W / 72, H / 72), dpi=300)
 a = fig.add_axes([0, 0, 1, 1])
@@ -51,9 +52,12 @@ circ = [Circle((x, y), d / 2) for x, y, d in zip(kx, ky, k["crown_diam_m"])]
 cols = [col.get(s, "#9DBB8F") for s in k["species"]]
 circ += [Circle((x, y), pal[i]["crown_diam_m"] / 2) for x, y, i in zip(px, py, lay)]
 cols += [pal[i]["color"] for i in lay]
-a.add_collection(PatchCollection(circ, facecolors=cols, edgecolors="none", alpha=0.95))
+spp = list(k["species"]) + [pal[i]["species"] for i in lay]
+dia = list(k["crown_diam_m"]) + [pal[i]["crown_diam_m"] for i in lay]
+if not SYM:
+    a.add_collection(PatchCollection(circ, facecolors=cols, edgecolors="none", alpha=0.95))
 cx, cy = (min(px) + max(px)) / 2 + 40, (min(py) + max(py)) / 2 - 40
-span = 760  # m across the page
+span = float(sys.argv[5]) if len(sys.argv) > 5 else 760  # m across the page
 a.set_xlim(cx - span / 2, cx + span / 2), a.set_ylim(cy - span / 2 * H / W, cy + span / 2 * H / W)
 a.set_aspect("equal"), a.set_axis_off()
 # text bands (Giovanni 14 Dec): sharp edge, the map blurred under them (frosted glass), then the ground colour at ALPHA
@@ -61,6 +65,31 @@ fig.patch.set_facecolor(INK)
 fig.canvas.draw()
 img = Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[..., :3].copy())
 plt.close(fig)
+if SYM:   # each crown drawn with its species' symbol, tinted with the species colour, white veins kept light
+    import glob
+    syms = [np.load(f) for f in sorted(glob.glob(SYM + "/sym_*.npy"))]
+    names = sorted(set(spp))
+    pick = {n: syms[(i * 7) % len(syms)] for i, n in enumerate(names)}
+    base = np.asarray(img).astype(np.float32) / 255
+    (x0_, x1_), (y0_, y1_) = a.get_xlim(), a.get_ylim()
+    sx = base.shape[1] / (x1_ - x0_)
+    light = np.array([0xF2, 0xF0, 0xEA]) / 255
+    for x, y, d, c, n in sorted(zip(TX := list(kx) + list(px), list(ky) + list(py), dia, cols, spp), key=lambda t: -t[2]):
+        sz = max(int(round(d * sx)), 3)
+        sm = np.asarray(Image.fromarray((pick[n] * 255).clip(0, 255).astype(np.uint8)).resize((sz, sz), Image.LANCZOS)).astype(np.float32) / 255
+        rgb = np.array([int(c[i:i + 2], 16) for i in (1, 3, 5)]) / 255
+        tex = np.clip(rgb * (1 + 0.6 * sm[..., 1:2]), 0, 1)
+        tint = tex * (1 - sm[..., :1] * 0.55) + light * sm[..., :1] * 0.55
+        al = sm[..., 2:3] * 0.95
+        cx_, cy_ = int((x - x0_) * sx), int((y1_ - y) * sx)
+        r0, c0 = cy_ - sz // 2, cx_ - sz // 2
+        rs, cs = max(r0, 0), max(c0, 0)
+        re, ce = min(r0 + sz, base.shape[0]), min(c0 + sz, base.shape[1])
+        if re <= rs or ce <= cs:
+            continue
+        t, al = tint[rs - r0:re - r0, cs - c0:ce - c0], al[rs - r0:re - r0, cs - c0:ce - c0]
+        base[rs:re, cs:ce] = base[rs:re, cs:ce] * (1 - al) + t * al
+    img = Image.fromarray((base * 255).astype(np.uint8))
 h = img.height
 for y0, y1_ in ((0, round(h * TOP)), (h - round(h * BOT), h)):          # pixel rows, top band then bottom band
     band = img.crop((0, y0, img.width, y1_)).filter(ImageFilter.GaussianBlur(BLUR * 300 / 72))
