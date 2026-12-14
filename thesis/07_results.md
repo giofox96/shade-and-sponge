@@ -39,9 +39,9 @@ The back-test and the transfer tests are in Chapter 6.
 
 **Chance.** A random choice from the same palette, under the same rules, gives 91.4%. Choosing species well is worth about 11 points of summer shade over choosing them at random, and city practice already captures more than half of that gain.
 
-![Porta: the species planted at the 832 plane positions by city practice (S1b, one draw, left) and by the method (balanced layout without a diversity floor, right)](fig/ch7_porta_practice_vs_method.png){#fig:porta-map}
+![Porta: the species planted at the 832 plane positions by city practice (S1b, one draw, left) and by the method (balanced layout with the diversity floor of 15.6, right)](fig/ch7_porta_practice_vs_method.png){#fig:porta-map}
 
-@fig:porta-map places the two layouts on the map. City practice spreads many species evenly over the streets. The method puts the large, dense crowns of *Gleditsia triacanthos* and *Celtis australis* on the wide sidewalks, and smaller species where the sidewalk allows only those.
+@fig:porta-map places the two layouts on the map. City practice spreads many species evenly over the streets. The method groups species by street: the large, dense crowns of *Gleditsia triacanthos* and *Celtis australis* go on the wide sidewalks, and smaller species where the sidewalk allows only those.
 
 ### The trade-off between the objectives {#sec:res-tradeoff}
 
@@ -78,7 +78,7 @@ The method and city practice fill the same positions, under the same rules. The 
 | *Melia azedarach* | 8.01 | 2.92 | medium | deciduous | 42 | 112 |
 | *Platanus × hispanica* (today) | 8.69 | 2.81 | large | deciduous | — | — |
 
-: The species behind the result, at equal trunk size, and how many of each the method and city practice (draw 0) plant in Porta. Crown and LAI are medians of the species' Barcelona street trees measured by LiDAR. {#tbl:why-species}
+: The species behind the result, at equal trunk size, and how many of each the method (balanced, no floor) and city practice (draw 0) plant in Porta. With the floor of 15.6 the method plants 176 *Gleditsia*, 127 *Celtis*, 72 *Melia* and 63 *Grevillea*. Crown and LAI are medians of the species' Barcelona street trees measured by LiDAR. {#tbl:why-species}
 
 ![The plane and the five species the method plants most in Porta. Photographs from Wikimedia Commons: Platanus, Richard Croft (CC BY-SA 2.0); Gleditsia, Plant Image Library (CC BY-SA 2.0); Celtis, Friedrich Haag (CC BY-SA 4.0); Grevillea, James H (CC BY 4.0); Tilia, Ptelea (CC BY-SA 4.0); Melia, O Tupinólogo (CC BY 4.0)](fig/ch7_species_photos.png){#fig:species-photos}
 
