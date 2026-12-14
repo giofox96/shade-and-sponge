@@ -32,7 +32,8 @@ CREDITS = ("Giovanni Carlo Volpe\nSupervisor: Angelos Chronis\n"
 # Web app palette (web/src styles)
 SWATCHES = {"SS Green": "#3F663E", "SS Blue": "#283F66", "SS Terracotta": "#8A3E22",
             "SS Cream": "#F2F0EA", "SS Ink": "#2A2622", "SS Grey": "#A8A293", "SS Ochre": "#8C6A24",
-            "SS Leaf": "#C9D9B4", "SS Sky": "#B9CDE6"}  # Leaf, Sky: cover title on the dark ground
+            "SS Leaf": "#C9D9B4", "SS Sky": "#B9CDE6", "SS Sand": "#CFC6B4"}  # Leaf, Sky, Sand: cover title on the dark ground
+AND_SIZE, AND_FILL = 28, "SS Grey"  # the "and" of the cover title
 # scenario colour code of the talk decks (scripts/make_talk_decks.py): S0 ink, S1a grey, S1b blue, S1c ochre
 SCENARIO_FILL = {"S0": "SS Ink", "S1a": "SS Grey", "S1b": "SS Blue", "S1c": "SS Ochre", "S1-2004": "SS Ink"}
 MARGINS = {"top": 62, "bottom": 78, "inside": 78, "outside": 62}  # book: wider inside margin for the binding
@@ -76,6 +77,8 @@ def cover():
     L = set_story(2, TITLE, font("SemiBold", 64, 66, "SS Leaf"))
     i = TITLE.index("\n") + 1                                          # second line ("and Sponge") in the water colour
     L += [j("text.select", story=2, anchor=i, focus=len(TITLE.encode())), j("type.char", attrs={"fill": "SS Sky"}),
+          # "and" smaller and neutral (Giovanni 14 Dec), so the two key words carry the title
+          j("text.select", story=2, anchor=i, focus=i + 4), j("type.char", attrs={"size": AND_SIZE, "fill": AND_FILL}),
           j("transform.resize", ids=[260], **{"from": [32.598, 34.016, 548.504, 267.874], "to": [36, 36, 562, 190]}),
           j("transform.resize", ids=[262], **{"from": [32.598, 248.274, 380.094, 287.474], "to": [38, 196, 400, 262]})]
     L += set_story(4, SUBTITLE, font("Regular", 11.5, 16, "SS Cream")) + [j("type.para", attrs={"hyphenate": False})]
@@ -87,7 +90,7 @@ def cover():
           j("file.place", path=str(Path("thesis/fig/cover_trees.png").resolve()), embed=True, spread=0, x=0, y=0, width=595.28),
           j("object.fit", mode="fitContentToFrame", ids=["$last.id"]),   # the image fills the page exactly (A4 art)
           j("object.arrange", to="front", ids=[260, 261, 262]), j("object.arrange", to="back", ids=[259]),
-          j("file.place", path=logo, embed=True, spread=0, x=411, y=770, width=150),
+          j("file.place", path=logo, embed=True, spread=0, x=411, y=746.4, width=150),  # logo baseline = last credits baseline
           j("file.place", path=logo, embed=True, spread=BACK_SPREAD, x=(595.28 - 240) / 2, y=700, width=240)]
     return L
 
