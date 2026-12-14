@@ -24,6 +24,7 @@ TOP, BOT = 0.30, 0.17                                                 # text ban
 # band opacity, blur radius under the bands (pt), output: optional args for variants
 ALPHA, BLUR = (float(sys.argv[1]), float(sys.argv[2])) if len(sys.argv) > 2 else (0.88, 4.0)
 OUT = sys.argv[3] if len(sys.argv) > 3 else "thesis/fig/cover_trees.png"
+TREE_A = float(sys.argv[6]) if len(sys.argv) > 6 else 0.95   # crown opacity
 SYM = sys.argv[4] if len(sys.argv) > 4 else None   # folder of hand-drawn crown symbols (sym_NN.npy): one shape per species
 
 fig = plt.figure(figsize=(W / 72, H / 72), dpi=300)
@@ -80,7 +81,7 @@ if SYM:   # each crown drawn with its species' symbol, tinted with the species c
         rgb = np.array([int(c[i:i + 2], 16) for i in (1, 3, 5)]) / 255
         tex = np.clip(rgb * (1 + 0.6 * sm[..., 1:2]), 0, 1)
         tint = tex * (1 - sm[..., :1] * 0.55) + light * sm[..., :1] * 0.55
-        al = sm[..., 2:3] * 0.95
+        al = sm[..., 2:3] * TREE_A
         cx_, cy_ = int((x - x0_) * sx), int((y1_ - y) * sx)
         r0, c0 = cy_ - sz // 2, cx_ - sz // 2
         rs, cs = max(r0, 0), max(c0, 0)
