@@ -68,5 +68,6 @@
  "tbl:transfer": "Four degrees of transfer",
  "tbl:rules": "The placement rules and how the tool applies them",
  "tbl:city30": "The whole city with the 30-species palette",
- "fig:city-map30": "The whole city, 30 species at city practice's diversity: gain per barri"
+ "fig:city-map30": "The whole city, 30 species at city practice's diversity: gain per barri",
+ "fig:city-screening": "The screening table: one row per position, a score per species"
 }
