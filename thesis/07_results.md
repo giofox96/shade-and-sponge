@@ -76,7 +76,7 @@ The method and city practice fill the same positions, under the same rules. The 
 | *Grevillea robusta* | 8.12 | 2.96 | large | evergreen | 84 | 72 |
 | *Tilia × europaea* | 7.61 | 3.83 | large | deciduous | 64 | — |
 | *Melia azedarach* | 8.01 | 2.92 | medium | deciduous | 42 | 112 |
-| *Platanus × acerifolia* (today) | 8.69 | 2.81 | large | deciduous | — | — |
+| *Platanus × hispanica* (today) | 8.69 | 2.81 | large | deciduous | — | — |
 
 : The species behind the result, at equal trunk size, and how many of each the method and city practice (draw 0) plant in Porta. Crown and LAI are medians of the species' Barcelona street trees measured by LiDAR. {#tbl:why-species}
 
