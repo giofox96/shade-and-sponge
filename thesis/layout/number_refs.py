@@ -19,14 +19,15 @@ REF = re.compile(r"@(tbl|fig|sec):([\w-]+)")
 def main(out, files):
     labels, texts = {}, []
     for f in files:
-        ch = int(re.match(r"(\d+)", Path(f).name).group(1))
+        m0 = re.match(r"(\d+)", Path(f).name)
+        ch = int(m0.group(1)) if m0 else Path(f).name[0]  # appendix files: A_*.md -> "A.1"
         s = re.sub(r"<!--.*?-->", "", Path(f).read_text(encoding="utf-8"), flags=re.S)
         for kind, rx in (("tbl", TBL), ("fig", FIG)):
             for n, m in enumerate(rx.finditer(s), 1):
                 labels[(kind, m.group(m.lastindex))] = f"{ch}.{n}"
         s = TBL.sub(lambda m: f": Table {labels[('tbl', m.group(2))]}. {m.group(1)}", s)
         s = FIG.sub(lambda m: f"![Figure {labels[('fig', m.group(3))]}. {m.group(1)}]({m.group(2)})", s)
-        if ch:  # chapter and section numbers in the headings (Giovanni 9 Dec): "3 Title", "3.5 Title", "3.5.2 Title"
+        if isinstance(ch, int) and ch:  # chapter and section numbers in the headings (Giovanni 9 Dec): "3 Title", "3.5 Title", "3.5.2 Title"
             n = [ch, 0, 0]
 
             def num(m):

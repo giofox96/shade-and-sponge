@@ -117,10 +117,6 @@ The plane is the first case, and the validated one. The logic covers any tree a 
 - **H1 (do no harm, improve where possible):** for the trees a project must replace, the method's layout is no worse than city practice on heat or runoff, better on summer heat, and casts no more winter shade than today. Winter shade counts as a cost, because a crown that shades in January takes the winter sun from the street. Runoff is a check, not a target: in our runs the choice of species moves hotspot runoff by less than the model can resolve (Chapter 6), and tree pits matter at least as much as the crown (Chapter 2).
 - **H2 (trade-off):** the heat-best and runoff-best layouts differ in species.
 
-Two earlier formulations were dropped:
-
-- a third hypothesis, that the runoff benefit shrinks as the storm grows, withdrawn: in the interception model every crown is full at every design storm, so the claim is true by construction, an identity rather than a hypothesis;
-- the wording "jointly reduce heat stress and runoff", replaced by "retain" and then by "improve, or at least do no harm". At equal trunk size the plane has one of the largest crowns in the palette, so almost every replacement loses some shade against today, and "reduce" would be misleading.
 
 <!-- H1 wording: notes/topic_decision.md §11.4 (amended 26 Nov, Giovanni: "no more winter shade than today"; final-deck
 commit c4018de; scripts/make_final_new.py n_question). H2: §11.4. H3 withdrawn: notes/topic_decision.md §8 point 2 (v5, 19 Oct). "Reduce" →

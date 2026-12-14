@@ -3,7 +3,7 @@
 # Usage: DESIGNCRAFT_CLI=... bash thesis/layout/build.sh TEMPLATE.designcraft OUT_DIR
 set -euo pipefail
 TPL=$1; OUT=$2; B=${BUILD_DIR:-/tmp/thesis_build}; mkdir -p "$B"
-python thesis/layout/number_refs.py "$B/body.md" thesis/0*.md
+python thesis/layout/number_refs.py "$B/body.md" thesis/0*.md thesis/A_*.md
 # scenario codes in table cells get the slides' colour code (Giovanni 9 Dec): mark them here, colour them in build_layout
 python - "$B/body.md" <<'P'
 import re, sys
@@ -11,7 +11,14 @@ p = sys.argv[1]; code = re.compile(r"(?<![\w-])(S1-2004|S1[abc]|S0)(?![\w-])")
 lines = [code.sub("⟪\\1⟫", l) if l.startswith("|") else l for l in open(p, encoding="utf-8").read().split("\n")]
 open(p, "w", encoding="utf-8").write("\n".join(lines))
 P
-printf '\n\n# References {.unnumbered}\n\n::: {#refs}\n:::\n' >> "$B/body.md"
+# references go before the appendices (the first "# Appendix" heading), else at the end
+python - "$B/body.md" <<'P'
+import sys
+p = sys.argv[1]; s = open(p, encoding="utf-8").read(); refs = "# References {.unnumbered}\n\n::: {#refs}\n:::\n\n"
+i = s.find("\n# Appendix")
+s = s[:i + 1] + refs + s[i + 1:] if i >= 0 else s + "\n\n" + refs
+open(p, "w", encoding="utf-8").write(s)
+P
 pandoc "$B/body.md" --citeproc --bibliography thesis/references.bib --csl thesis/harvard-cite-them-right.csl \
   --resource-path=thesis -t docx -o "$B/body.docx"
 # list indents: pandoc's 0.5 in per level is too deep for the layout (Giovanni 8 Dec); use 12 pt + 12 pt per level
