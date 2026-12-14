@@ -73,7 +73,7 @@ Porta, in the district of Nou Barris, was chosen by a non-compensatory screening
 - its summer daytime surface-temperature anomaly;
 - its density of plane street trees.
 
-A strong value on one hazard could not make up for the absence of the other. The eligible neighbourhoods were then ranked on these indicators plus social heat vulnerability. Porta came first at the 50th, 60th and 70th percentile thresholds.
+A strong value on one hazard could not make up for the absence of the other. The eligible neighbourhoods were then ranked on these indicators plus social heat vulnerability. Porta came first at the 50th, 60th and 70th percentile thresholds. The screening maps are in Chapter 5 (@fig:site-screening).
 
 <!-- notes/site_selection.md §2–§4 (scripts bcn_site_screening.py → bcn_heat_check.py → bcn_site_select.py). Sources of
 the indicators: Barcelona Regional impact study via the Resilience Atlas; Landsat 8/9 C2 L2, Jun–Aug 2022–2025, own
@@ -85,7 +85,6 @@ Porta covers 0.84 km² and has 2,825 street trees of 53 taxa, of which 832 are p
 
 ![A street in Porta in winter, with community vegetable gardens and leafless street trees. Photograph: Julio Manuel Merino, via Google Maps (Local Guides)](fig/ch1_porta_street.jpg){#fig:porta-street}
 
-![Site selection over Barcelona's barris. From left: share of area at high flood hazard, summer surface temperature above the city median, street planes per km², and the barris in the top 40% on all three (7 of 72, Porta first). Outlined barris are in the top 40%. Sources: Barcelona Resilience Atlas; Landsat 8/9 land-surface temperature; Open Data BCN, street-tree inventory](fig/ch1_site_screening.png){#fig:site-screening}
 
 Sant Antoni, which ranks first for flood hazard but below the city median for surface heat, failed the both-hazards condition. Two other cities test whether the method travels: Mataró, a Catalan city on the same coast, and Florence (Chapter 6).
 

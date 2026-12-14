@@ -42,6 +42,14 @@ The tool also reports canopy cover and the largest genus and family shares, as i
 
 ![The method in one diagram: the data, the city screening, the project area, the design actions (keep, move, replace, add), the evaluation on heat, runoff and canopy against today and the city's baselines, and the validation](fig/ch5_method_flow.png){#fig:method-flow}
 
+**Site screening.** The method starts from the city. Every barri is ranked on three layers: summer surface heat, the share of its area at high flood hazard, and the density of street planes. A barri qualifies when it is in the top 40% on all three; Porta qualifies and ranks first (@fig:site-screening). The screening chooses where the method is first tested; a design team applying the tool starts from its own project area.
+
+![Site selection over Barcelona's barris. From left: summer surface temperature above the city median, share of area at high flood hazard, street planes per km², and the barris in the top 40% on all three (7 of 72, Porta first). Outlined barris are in the top 40%. Sources: Barcelona Resilience Atlas; Landsat 8/9 land-surface temperature; Open Data BCN, street-tree inventory](fig/ch1_site_screening.png){#fig:site-screening}
+
+**The solver.** The choice of one species for every position is solved with HiGHS, an open-source solver for linear and mixed-integer programmes [@huangfu2018], called through SciPy. Each position scores each palette species; the city's rules become constraints (one species per position, only species that fit the sidewalk, no species above its cap); HiGHS returns the layout with the highest total score and, with it, a proof that no layout obeying the rules scores higher (@fig:highs). A greedy choice, the best species position by position, can break the cap or miss the best total; heuristic searches such as genetic or ant-colony algorithms obey the rules but cannot tell whether they found the best. Because the problem has the structure of a transportation problem, the solution comes out in whole trees, and in Porta it takes 0.1–0.3 s in the browser. The optimiser section below gives the details.
+
+![How the exact solver works, with illustrative scores: each position scores each species, the city's rules become constraints, and HiGHS returns the best layout that obeys them together with a proof that no other scores higher. A greedy, position-by-position choice can break the cap or miss the best total. The time shown is the re-solve in the web application. Solver: HiGHS [@huangfu2018]](fig/ch5_highs.png){#fig:highs}
+
 ## Data {#sec:method-data}
 
 All layers are reprojected to ETRS89 / UTM 31N (EPSG:25831) on a 1 m grid over Porta (83.7 ha).
@@ -314,7 +322,6 @@ The optimiser works in three steps.
 
 ![The 15 weight sets on the simplex of summer shade, winter sun and runoff, in steps of 0.25; the large point is the balanced set (summer 0.5, winter 0.25, runoff 0.25)](fig/ch5_weight_triangle.png){#fig:weights}
 
-![How the exact solver works, with illustrative scores: each position scores each species, the city's rules become constraints, and HiGHS returns the best layout that obeys them together with a proof that no other scores higher. A greedy, position-by-position choice can break the cap or miss the best total. The time shown is the re-solve in the web application. Solver: HiGHS [@huangfu2018]](fig/ch5_highs.png){#fig:highs}
 
 **3. Re-scoring.** Every resulting layout is re-scored with the full raster models, overlaps included. The Pareto front is taken over all replacement layouts, the baselines included.
 
