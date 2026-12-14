@@ -29,7 +29,7 @@ So the question of which species goes back is asked thousands of times, street b
 
 ## The problem {#sec:intro-problem}
 
-**In one sentence.** Barcelona replaces street trees one at a time, at least about 1,300 a year with a change of species, and the planes are the largest single case; the only published rule for which species goes back is qualitative, and no published document estimates whether a replacement keeps, loses or improves a street's shade and rain interception.
+**In one sentence.** Barcelona replaces street trees one at a time, at least about 1,300 a year with a change of species, and the planes are the largest single case; the only published rule for which species goes back is qualitative, and no published document that we found estimates whether a replacement keeps, loses or improves a street's shade and rain interception.
 
 The problem has five parts.
 

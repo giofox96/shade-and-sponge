@@ -51,7 +51,7 @@ The contribution has four parts:
 
 ## Future work {#sec:concl-future}
 
-Six extensions follow from the limits of this thesis:
+Ten extensions follow from the limits of this thesis:
 
 - **The whole city in full detail.** The whole-city run of Chapter 7 already uses the full palette and a diversity floor under one city-wide cap, and every barri, with its free planting spots, can already be opened in the web tool one at a time. The next step is one joint programme that also fills the free spots, opened as a single layout in the tool. The data for all the barris already fill most of what GitHub Pages can host, so the whole city in one view needs hosting outside it, and the computation would benefit from running on a server rather than a laptop.
 - **Park and square trees.** The city's 15% cap counts the trees of parks and squares too. The method reads it over street trees only; adding the other trees would make the cap exact.

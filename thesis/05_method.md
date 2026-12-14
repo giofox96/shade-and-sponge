@@ -38,7 +38,7 @@ Its results for Porta follow in Chapter 7, and its validation in Chapter 6.
 
 The tool also reports canopy cover and the largest genus and family shares, as indicators, not objectives.
 
-**Design principles.** The software follows two principles. There is one core, in Python, with two front-ends: Grasshopper for computational designers, and a web application for non-specialists. And every parameter in the code is either taken from a cited source or marked as an assumption, with the range used to test it where it has been tested. The assumptions are collected in Appendix A.
+**Design principles.** The software follows two principles. There is one core, in Python, with two front-ends: Grasshopper for computational designers, and a web application for non-specialists. And every parameter in the code is either taken from a cited source or marked as an assumption, with the range used to test it where it has been tested. The assumptions are marked `ASSUMPTION` in the open code.
 
 ![The method in one diagram: the data, the city screening, the project area, the design actions (keep, move, replace, add), the evaluation on heat, runoff and canopy against today and the city's baselines, and the validation](fig/ch5_method_flow.png){#fig:method-flow}
 
@@ -66,7 +66,7 @@ All layers are reprojected to ETRS89 / UTM 31N (EPSG:25831) on a 1 m grid over P
 | Leaf calendar per species | `phenology_palette.csv`: literature, species guides and Barcelona iNaturalist photos (Chapter 2) | Leaf-on fraction per month |
 | Sidewalk widths | 1:1000 topographic base map, read as SVG vectors from its WMS in 250 m tiles (CC BY 4.0) | Size class per position |
 
-: Input data. Sources and licences are listed in full in Appendix B. {#tbl:input-data}
+: Input data, with sources and licences. {#tbl:input-data}
 
 The LiDAR flight covering Porta is entirely from 26 September 2021, which falls in the leaf-on season. Crowns and LAI are therefore measured in full leaf, and the leaf calendar scales them for other months.
 
