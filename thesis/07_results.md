@@ -234,7 +234,9 @@ The barri runs read the 15% cap barri by barri. The city's cap, though, is city-
 
 : The whole city with the 30-species palette, 70 barris and 40,137 planes, one city-wide 15% cap, as a % of today's shade. Green: better than city practice (S1b); terracotta: worse. {#tbl:city30}
 
-- At city practice's diversity the balanced layout gives **91.4%** of today's summer shade against **86.6%**, 4.8 points more, and casts less winter shade than today (96.0%). The floor costs 0.9 points of summer shade.
+![Barcelona: summer shade gain of the method over city practice per barri, whole-city run with one 15% cap, 30-species palette, diversity floor 17.7, balanced layout. Brown: below city practice; light rust: no planes, trees added in free spots](fig/ch7_city_map_bcn30.png){#fig:city-map30}
+
+- At city practice's diversity the balanced layout gives **91.4%** of today's summer shade against **86.6%**, 4.8 points more. It beats city practice in **69 of 70** barris, with a median margin of 3.3 points; the one loss is Can Baró, by 0.1 points (@fig:city-map30). It casts less winter shade than today (96.0%). The floor costs 0.9 points of summer shade.
 - With the full palette the balanced weights are enough to keep winter shade below today's, which they were not with the seven-species palette.
 - The layout that maximises summer shade alone casts more winter shade than today once the floor is set (108.4%); the balanced weights avoid this.
 
@@ -245,13 +247,13 @@ The barri runs read the 15% cap barri by barri. The city's cap, though, is city-
 | Case | Trees replaced | Cost, low–high (M€) | Summer shade, practice → method (% of today) | Extra cost of the method |
 |---|---|---|---|---|
 | Porta | 832 | 0.15–0.89 | 97.6 → 102.2 | 0 |
-| Whole city | 40,137 | 7.4–42.9 | 81.7 → 90.0 | 0 |
+| Whole city | 40,137 | 7.4–42.9 | 86.6 → 91.4 | 0 |
 
 : Cost of replacing every plane, the same for the method and city practice. {#tbl:cost}
 
-**What the species costs.** Most of a replacement's cost is the work: felling the old tree and removing its stump. The young tree is the cheapest part. The Plec asks for street trees with a trunk circumference of 18–20 cm (small), 20–25 cm (medium) or 25–30 cm (large) and a clear trunk of 2.25–2.5 m [@parcsjardins2024plec, Fig. 42]. A 2025 nursery tender in Sabadell prices 23 of the 30 palette species at 18/20 cm [@sabadell2025arbrat, annex 1]. Most of them (16 of 23) cost between 110 € and 280 €; the flowering and fruit species cost more, up to 462 € for *Citrus*. Weighted by the species each layout plants in Porta, a tree of the method's mix costs about 170 € and a tree of city practice about 181 € (our estimate; the seven species without a price are left out). The choice of species therefore changes the cost of a replacement by a few per cent at most.
+**What the species costs.** Most of a replacement's cost is the work: felling the old tree and removing its stump. The young tree is the cheapest part. The Plec asks for street trees with a trunk circumference of 18–20 cm (small), 20–25 cm (medium) or 25–30 cm (large) and a clear trunk of 2.25–2.5 m [@parcsjardins2024plec, Fig. 42]. A 2025 nursery tender in Sabadell prices 23 of the 30 palette species at 18/20 cm [@sabadell2025arbrat, annex 1]. Most of them (16 of 23) cost between 110 € and 280 €; the flowering and fruit species cost more, up to 462 € for *Citrus*. Weighted by the species each layout plants across the city, with the full palette at the same diversity, a tree of the method's mix costs about 194 € and a tree of city practice about 199 € (our estimate; the seven species without a price are left out). The choice of species therefore changes the cost of a replacement by a few per cent at most.
 
-**What 10 million euros would change.** At the high unit cost, with every pit widened (1,170 € per tree), 10 M€ pays for about **8,500 replacements**. Chosen with the method, at the whole-city gain per tree (6.7 m² of average shaded area), they shade about **6 ha** more open ground than city practice on a summer afternoon, at no extra cost. The figure excludes watering and the value of the trees that are cut, and the gain grows as the trees grow. Read backwards, the 10,976 replacements the city made from 2018 to 2026 cost about 13 M€ at about 1,200 € each; chosen with the method, at the same gain per tree, they would shade about 7.3 ha more (an upper bound, since the gain per tree is measured on planes). In Porta, the 513 trees of the city's own plan would shade about 1,950 m² more with the method's species.
+**What 10 million euros would change.** At the high unit cost, with every pit widened (1,170 € per tree), 10 M€ pays for about **8,500 replacements**. Chosen with the method, at the whole-city gain per tree with the full palette at city practice's diversity (3.9 m² of average shaded area), they shade about **3.3 ha** more open ground than city practice on a summer afternoon, at no extra cost. The figure excludes watering and the value of the trees that are cut, and the gain grows as the trees grow. Read backwards, the 10,976 replacements the city made from 2018 to 2026 cost about 13 M€ at about 1,200 € each; chosen with the method, at the same gain per tree, they would shade about 4.3 ha more (an upper bound, since the gain per tree is measured on planes). In Porta, the 513 trees of the city's own plan would shade about 1,950 m² more with the method's species.
 
 ## Sensitivity to crown segmentation {#sec:res-robustness}
 
@@ -274,9 +276,9 @@ A critical reading of the results has to say where the method does not help.
 
 | Question | Result | Compared with |
 |---|---|---|
-| Does the method keep more summer shade than city practice? | Yes: 102.2% vs 97.6% in Porta, at the same diversity; 69 of 69 barris; 65 of 68 with one city-wide cap | S1b |
+| Does the method keep more summer shade than city practice? | Yes: 102.2% vs 97.6% in Porta, at the same diversity; 69 of 70 barris with one city-wide cap and 30 species; 69 of 69 barris; 65 of 68 with one city-wide cap | S1b |
 | Does it keep more than the city's own plan? | Yes, +3.2 points at the same diversity | S1c |
-| Does it cost winter sun? | No in Porta (98.8% vs 106.4%); at city scale the balanced layout does, a winter-weighted one does not | S1b, S0 |
+| Does it cost winter sun? | No in Porta (98.8% vs 106.4%) nor city-wide with the full palette (96.0% vs 102.5%); with seven species only a winter-weighted layout avoids it | S1b, S0 |
 | Does it worsen runoff? | No; differences are below model resolution | S1b |
 | Does diversity cost much? | 0.2 points at the announced mix's level, 1 at city practice's | S1a, S1b |
 | Does it cost more? | No: same trees, same works, same cost | S1b |

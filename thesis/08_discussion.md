@@ -14,12 +14,12 @@ All numbers are for the balanced layout (summer 0.50, winter 0.25, runoff 0.25),
 
 | Question | Verdict | Main evidence |
 |---|---|---|
-| SQ1 heat (shade) | Supported | Porta 102.2% of today's summer shade vs 97.6% for city practice, at the same diversity; 23 of 26 back-test groups; 69 of 69 barris; 65 of 68 with one city-wide cap |
+| SQ1 heat (shade) | Supported | Porta 102.2% of today's summer shade vs 97.6% for city practice, at the same diversity; 23 of 26 back-test groups; 69 of 69 barris; 69 of 70 with one city-wide cap at the same diversity |
 | SQ1 heat (UTCI) | Direction supported, size within model error | Infrared City: −0.12 °C vs city practice in Porta, −0.24 °C vs the city's plan near its 513 changed positions (−0.09 over the area), −0.45 °C on Av. Rio de Janeiro; +0.12 °C vs today |
 | SQ2 runoff | Equal (do no harm holds) | Total runoff −12 m³ vs city practice in Porta, below the 91 m³ the model resolves; never above city practice in the back-test and the barris, or above local practice in Mataró and Florence |
 | SQ3 trade-off | Heat–runoff: different species, same outcome; summer–winter: a real trade-off | Summer-only and runoff-only layouts within 0.8 pts of summer shade and within model resolution on runoff; winter-only layout at 75% summer shade |
 | SQ4 additions | Partly answered | 267 candidate spots in Porta, 153 free; add-only runs in three barris without planes |
-| H1 | Supported in Porta; at city scale with a winter-weighted layout | Better than practice in summer and in UTCI, equal runoff, winter shade 98.8% of today |
+| H1 | Supported in Porta and city-wide with the full palette at city practice's diversity | Better than practice in summer and in UTCI, equal runoff, winter shade 98.8% of today |
 | H2 | Supported in species, not in outcome | The corner layouts lead with different species, but give almost the same shade and runoff |
 
 : Verdicts on the sub-questions and hypotheses (Porta unless stated). {#tbl:verdicts}
@@ -29,7 +29,7 @@ All numbers are for the balanced layout (summer 0.50, winter 0.25, runoff 0.25),
 - **Porta:** replacing the 832 planes, the method keeps 102.2% of today's summer shade at city practice's diversity, against 97.6% for city practice and 98.3% for the announced mix. A random choice of fitting species keeps 91.4%, so the gain comes from the choice, not from the palette alone.
 - **The city's own plan:** for the 513 planes Parcs i Jardins plans to change, the method at the plan's diversity gives 101.4%, against the plan's 98.2%.
 - **Back-test:** in 23 of the 26 groups the city really replaced, the method's species, at the same positions and trunk size, give more summer shade, 1.7 times as much per new tree at the median.
-- **The city:** ahead of city practice in all 69 barris run one at a time, and in 65 of 68 with one city-wide cap (90.0% against 81.7%).
+- **The city:** ahead of city practice in all 69 barris run one at a time, and in 69 of 70 with one city-wide cap, the full palette and city practice's diversity (91.4% against 86.6%; with the seven usual species, 65 of 68 and 90.0% against 81.7%).
 
 The question was asked in UTCI. Two engines answer it. Ladybug agrees with the proxy on which points are hotter (r = −0.73) and which layout change cools more (r = −0.82). Infrared City, on the final layouts, finds the method 0.12 °C cooler than city practice over Porta, 0.24 °C cooler than the city's plan near its 513 positions, and 0.45 °C cooler than the city's choice on Av. Rio de Janeiro. The direction is the one the proxy predicts. The size is below 0.8 °C, the lower end of the UTCI bias between Ladybug and ENVI-met [@mannucci2025], so the thesis claims the direction and not the size.
 
@@ -53,7 +53,7 @@ This is why runoff is a check in H1 and not a target. At the scale of a design s
 - better in summer (+4.6 points of shade at the same diversity; −0.12 °C UTCI for the layout without a floor);
 - no more winter shade than today (98.8% of today; city practice casts 106.4%).
 
-It also holds against the city's per-tree plan (+3.2 points in summer, 98% against 104% winter shade, equal runoff). At city scale, the balanced layout keeps the summer gain but casts 5% more winter shade than today, so H1 is not met by that layout. A layout with more weight on winter sun meets it, at 88.8% summer and 99.1% winter shade, still 7.1 points above city practice. H1 is therefore supported, with the weights as the designer's lever.
+It also holds against the city's per-tree plan (+3.2 points in summer, 98% against 104% winter shade, equal runoff). At city scale, with the full palette at city practice's diversity, the balanced layout meets it too: 91.4% against 86.6% summer shade, and 96.0% winter shade against 102.5%. With the seven usual species only, the balanced layout casts 5% more winter shade than today, and a layout with more weight on winter sun is needed (88.8% summer, 99.1% winter). H1 is therefore supported, with the palette and the weights as the designer's levers.
 
 **H2, the heat-best and runoff-best layouts differ in species.** Supported in species, not in outcome. The two corner layouts lead with different species, as H2 predicted. But H2 assumed that the difference would matter: that species would trade cooling against interception, through leaf habit or transpiration. In the method as built, both objectives follow crown area and leaf density, transpiration is not modelled, and the large crowns win on both. The trade-off that matters is between summer and winter, and that is where a designer's choice of weights has an effect.
 
@@ -63,7 +63,7 @@ It also holds against the city's per-tree plan (+3.2 points in summer, 98% again
 
 A method that wins everywhere should be distrusted. This one does not.
 
-- **It loses in some places.** In 3 of the 26 back-test groups, the city's choice gave more summer shade than the method's. With a stricter reading of the sizing rule, the method wins 20 of 26; with only the façade test, 15 of 26. The margin depends on how the city's rules are read, and the headline reading is the city's own sizing rule. With one city-wide cap, it loses in 2 of 68 barris.
+- **It loses in some places.** In 3 of the 26 back-test groups, the city's choice gave more summer shade than the method's. With a stricter reading of the sizing rule, the method wins 20 of 26; with only the façade test, 15 of 26. The margin depends on how the city's rules are read, and the headline reading is the city's own sizing rule. With one city-wide cap, it loses in 1 of 70 barris with the full palette (Can Baró, by 0.1 points), 2 of 68 with the seven usual species.
 - **Runoff does not move.** Every total-runoff difference in Porta is below what the model resolves. The method can claim "no worse", never "better".
 - **Diversity falls without a floor.** Left free, the balanced layout puts 376 of Porta's 832 positions, 45%, on one species. Its effective number of species is 7.1, against 15.8 for city practice. The 15% cap is respected, but a neighbourhood with nearly half its new trees of one species repeats the plane's problem on a smaller scale. A diversity floor fixes this cheaply: matching city practice's diversity costs 1 point of summer shade, and the method still beats practice. The thesis therefore recommends running the method with a floor at least equal to the baseline's diversity, and its Porta headline uses the 15.6 floor; the result without a floor is a bound.
 - **Winter is a cost.** Any layout that maximises summer shade also casts more winter shade, unless winter is weighted. At city scale the balanced weights are not enough.
@@ -128,7 +128,7 @@ The question also travels less well than the method. Barcelona's 15% cap and its
 
 **Same works, same cost.** The method replaces the same trees as city practice, at the same positions, so the works and their cost are the same. Only the species change. At Parcs i Jardins' average planting price of 185 € per tree, and up to about 1,070 € with the removal of a large stump, replacing every plane costs 0.15–0.89 M€ in Porta and 7.2–41.9 M€ across the city, whichever species are chosen.
 
-**The 10 M€ question.** The tutor asked what the method would change with a budget of ten million euros. At the high unit cost, 10 M€ pays for about 8,500 replacements. Chosen with the method instead of city practice, they would shade about 6 ha more open ground on a summer afternoon, for the same money, with runoff no worse. Two caveats stay attached to this statement. It is shade, not degrees. And it holds at equal trunk size, so it describes the trees the city plants, not the trees they will become; the gain grows as they grow.
+**The 10 M€ question.** The tutor asked what the method would change with a budget of ten million euros. At the high unit cost, 10 M€ pays for about 8,500 replacements. Chosen with the method instead of city practice, they would shade about 3.3 ha more open ground on a summer afternoon, for the same money, with runoff no worse. Two caveats stay attached to this statement. It is shade, not degrees. And it holds at equal trunk size, so it describes the trees the city plants, not the trees they will become; the gain grows as they grow.
 
 **What the city would gain beyond shade.** The method makes visible something the current rules do not: the cost of each rule. Running it with and without a constraint shows what that constraint costs in shade. Matching city practice's diversity costs 1 point in Porta. Planting only the seven species the city plants most, instead of the 30 its catalogue allows, costs a median of 1.3 points per barri and up to 12.5. These are policy numbers. They let the city decide, for example, whether a wider palette in practice is worth its management cost, with the trade-off in front of it.
 
