@@ -54,9 +54,9 @@ fig, a = plt.subplots(figsize=(14, 6), facecolor=BG)
 xs = np.linspace(0, 40, 400)
 z = 7 - 0.2 * xs - 2.2 * np.exp(-((xs - 24) / 2.4) ** 2)          # schematic street profile, not to scale
 a.add_patch(Polygon(np.c_[np.r_[xs, 40, 0], np.r_[z, -1.5, -1.5]], color=GROUND, lw=0, zorder=1))
-pool = (xs > 21.2) & (xs < 26.6)
 lvl = z[(xs > 24) & (xs < 30)].max() - 0.05                       # up to the downstream lip
-a.fill_between(xs[pool], z[pool], lvl, where=z[pool] < lvl, color=WATER, lw=0, zorder=2)
+xp = np.linspace(20, 27.5, 2000); zp = 7 - 0.2 * xp - 2.2 * np.exp(-((xp - 24) / 2.4) ** 2)
+a.fill_between(xp, zp, lvl, where=zp < lvl, interpolate=True, color=WATER, lw=0, zorder=0.5)  # behind the ground: no corners
 for x in (5.5, 34):
     tree(a, x, float(np.interp(x, xs, z)), 0.8)
 top = lambda x: float(np.interp(x, xs, z)) + H * 0.8
@@ -108,13 +108,19 @@ for i in range(5):
         bal = (s, w) == (0.5, 0.25)
         a.scatter([x], [y], s=420 if bal else 170, color=BLUE if bal else "#7F8EA6", ec=INK if bal else "none",
                   lw=2.5, zorder=3)
-        lab = "  ".join(f"{v:g}" for v in (s, w, r))
-        a.text(x, y - 0.045, lab, ha="center", va="top", fontsize=8.5, color=INK if bal else MUTED,
-               weight="bold" if bal else "normal", zorder=4,
-               bbox=dict(fc=BG, ec="none", pad=1.2))
+        kw = dict(fontsize=8.5, color=INK if bal else MUTED, weight="bold" if bal else "normal", zorder=4,
+                  bbox=dict(fc=BG, ec="none", pad=0.6))
+        d = 0.042 if bal else 0.032                                      # weights as a small triangle round the dot
+        a.text(x, y + d, f"{s:g}", ha="center", va="bottom", **kw)       # summer shade above
+        a.text(x - d * 0.8, y - d * 0.8, f"{w:g}", ha="right", va="top", **kw)   # winter sun lower left
+        a.text(x + d * 0.8, y - d * 0.8, f"{r:g}", ha="left", va="top", **kw)    # runoff lower right
 a.text(0.5, 0.93, "summer shade", ha="center", va="bottom", fontsize=15, color=MUTED)
 a.text(-0.02, -0.1, "winter sun", ha="left", va="top", fontsize=15, color=MUTED)
 a.text(1.02, -0.1, "runoff", ha="right", va="top", fontsize=15, color=MUTED)
-a.text(0.5, -0.2, "small numbers: weights of summer shade, winter sun, runoff", ha="center", va="top", fontsize=10, color=MUTED)
-a.set_xlim(-0.08, 1.08); a.set_ylim(-0.27, 1.0); a.set_aspect("equal"); a.set_axis_off()
+kx, ky = 0.5, -0.2                                                   # key: how to read the numbers
+a.scatter([kx], [ky], s=170, color="#7F8EA6", zorder=3)
+a.text(kx, ky + 0.032, "summer shade", ha="center", va="bottom", fontsize=9.5, color=MUTED)
+a.text(kx - 0.026, ky - 0.026, "winter sun", ha="right", va="top", fontsize=9.5, color=MUTED)
+a.text(kx + 0.026, ky - 0.026, "runoff", ha="left", va="top", fontsize=9.5, color=MUTED)
+a.set_xlim(-0.08, 1.08); a.set_ylim(-0.3, 1.0); a.set_aspect("equal"); a.set_axis_off()
 save(fig, "ch5_weight_triangle.png")

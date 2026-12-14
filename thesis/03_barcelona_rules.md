@@ -159,7 +159,7 @@ Two of his examples bear on the species this thesis considers:
 - sycamore anthracnose, a disease of *Platanus*;
 - fire blight, to which genera of the rose family, including *Pyrus*, are "potentially susceptible" [@santamour1990, pp. 58, 63].
 
-Within the thesis's seven-species palette, Tipuana and *Styphnolobium* share a family, the legumes (Fabaceae). A family-level cap would bind them together. The method therefore reports every layout's largest genus and family share against Santamour's 20% and 30%, without imposing them, since the city does not (Chapter 5).
+Among the city's seven usual replacement species, Tipuana and *Styphnolobium* share a family, the legumes (Fabaceae). A family-level cap would bind them together. The method therefore reports every layout's largest genus and family share against Santamour's 20% and 30%, without imposing them, since the city does not (Chapter 5).
 
 Kendal et al. [-@kendal2014] tested such benchmarks against 151 tree inventories from 108 cities:
 

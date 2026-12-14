@@ -39,9 +39,9 @@ The back-test and the transfer tests are in Chapter 6.
 
 **Chance.** A random choice from the same palette, under the same rules, gives 91.4%. Choosing species well is worth about 11 points of summer shade over choosing them at random, and city practice already captures more than half of that gain.
 
-![Porta: the species planted at the 832 plane positions by city practice (S1b, one draw, left) and by the method (balanced layout without a diversity floor, right)](fig/ch7_porta_practice_vs_method.png){#fig:porta-map}
+![Porta: the species planted at the 832 plane positions by city practice (S1b, one draw, left) and by the method (balanced layout with the diversity floor of 15.6, right)](fig/ch7_porta_practice_vs_method.png){#fig:porta-map}
 
-@fig:porta-map places the two layouts on the map. City practice spreads many species evenly over the streets. The method puts the large, dense crowns of *Gleditsia triacanthos* and *Celtis australis* on the wide sidewalks, and smaller species where the sidewalk allows only those.
+@fig:porta-map places the two layouts on the map. City practice spreads many species evenly over the streets. The method groups species by street: the large, dense crowns of *Gleditsia triacanthos* and *Celtis australis* go on the wide sidewalks, and smaller species where the sidewalk allows only those.
 
 ### The trade-off between the objectives {#sec:res-tradeoff}
 
@@ -78,7 +78,7 @@ The method and city practice fill the same positions, under the same rules. The 
 | *Melia azedarach* | 8.01 | 2.92 | medium | deciduous | 42 | 112 |
 | *Platanus × hispanica* (today) | 8.69 | 2.81 | large | deciduous | — | — |
 
-: The species behind the result, at equal trunk size, and how many of each the method and city practice (draw 0) plant in Porta. Crown and LAI are medians of the species' Barcelona street trees measured by LiDAR. {#tbl:why-species}
+: The species behind the result, at equal trunk size, and how many of each the method (balanced, no floor) and city practice (draw 0) plant in Porta. With the floor of 15.6 the method plants 176 *Gleditsia*, 127 *Celtis*, 72 *Melia* and 63 *Grevillea*. Crown and LAI are medians of the species' Barcelona street trees measured by LiDAR. {#tbl:why-species}
 
 ![The plane and the five species the method plants most in Porta. Photographs from Wikimedia Commons: Platanus, Richard Croft (CC BY-SA 2.0); Gleditsia, Plant Image Library (CC BY-SA 2.0); Celtis, Friedrich Haag (CC BY-SA 4.0); Grevillea, James H (CC BY 4.0); Tilia, Ptelea (CC BY-SA 4.0); Melia, O Tupinólogo (CC BY 4.0)](fig/ch7_species_photos.png){#fig:species-photos}
 
@@ -169,6 +169,8 @@ Carbon storage, pollen and diversity are not objectives of the method. They are 
 - **Pollen.** Every replacement lowers the allergenic load well below today's plane-dominated streets. The method's load, 29% of today's, is higher than city practice's, 25%: its larger crowns carry more pollen, and some of its species have a moderate class. The cost is real but small next to the drop from today.
 - **Diversity** is lower without a floor, as shown above; with the floor at the announced mix's level, carbon barely moves.
 
+Survival is not in this table because it comes from a different comparison. It is measured in the back-test (Chapter 6), on the 366 positions the city really replaced, from the city's own records of which trees still stand: 84.7% expected for the method's species against 83.7% for the city's choice. The co-benefits above are for the replacement of all 832 planes in Porta.
+
 ## New trees in free spots {#sec:res-additions}
 
 The streets of Porta have room for more trees than they hold. Chapter 5 found **267 candidate spots** on sidewalks of at least 2.5 m. The street furniture mapped in OpenStreetMap divides them into three classes:
@@ -205,7 +207,7 @@ The method was run on every barri with planes, 70 with Porta: 69 besides Porta, 
 
 ## The whole city: one shared cap {#sec:res-city}
 
-The barri runs read the 15% cap barri by barri. The city's cap, though, is city-wide (Chapter 3). The whole-city run solves one linear programme over every plane in 70 barris, 40,137 trees, with **one 15% cap for the whole city** and the 30-species Barcelona palette, with and without a diversity floor equal to city practice's (17.7 effective species). The baselines are each barri's own S1a and S1b draws with that palette, summed (@tbl:city30).
+The barri runs read the 15% cap barri by barri. The city's cap, though, is city-wide (Chapter 3). The whole-city run replaces every plane in the city. That is not the city's plan, which removes more than half of the planes over ten years (Chapter 1): it is a stress test of the method at the largest scale, not a proposal. The whole-city run solves one linear programme over every plane in 70 barris, 40,137 trees, with **one 15% cap for the whole city** and the 30-species Barcelona palette, with and without a diversity floor equal to city practice's (17.7 effective species). The baselines are each barri's own S1a and S1b draws with that palette, summed (@tbl:city30).
 
 | Layout | Summer % | Winter % | Effective species |
 |---|---|---|---|
@@ -246,7 +248,7 @@ The barri runs read the 15% cap barri by barri. The city's cap, though, is city-
 | Porta | 832 | 0.15–0.89 | 97.6 → 102.2 | 0 |
 | Whole city | 40,137 | 7.4–42.9 | 86.6 → 91.4 | 0 |
 
-: Cost of replacing every plane, the same for the method and city practice. {#tbl:cost}
+: Cost of replacing every plane, the same for the method and city practice. The whole-city row is the stress test of @sec:res-city, not a planned programme. {#tbl:cost}
 
 **What the species costs.** Most of a replacement's cost is the work: felling the old tree and removing its stump. The young tree is the cheapest part. The Plec asks for street trees with a trunk circumference of 18–20 cm (small), 20–25 cm (medium) or 25–30 cm (large) and a clear trunk of 2.25–2.5 m [@parcsjardins2024plec, Fig. 42]. A 2025 nursery tender in Sabadell prices 23 of the 30 palette species at 18/20 cm [@sabadell2025arbrat, annex 1]. Most of them (16 of 23) cost between 110 € and 280 €; the flowering and fruit species cost more, up to 462 € for *Citrus*. Weighted by the species each layout plants across the city, with the full palette at the same diversity, a tree of the method's mix costs about 194 € and a tree of city practice about 199 € (our estimate; the seven species without a price are left out). The choice of species therefore changes the cost of a replacement by a few per cent at most.
 
@@ -267,7 +269,7 @@ A critical reading of the results has to say where the method does not help.
 - **Narrow sidewalks.** Where only small species fit, the palette offers little, and the city's choice can be as good or better. One of the three back-test losses is of this kind (Chapter 6).
 - **Runoff.** In Porta every total-runoff difference between layouts is below what the model resolves. The method does not make runoff worse, but it cannot claim to make it better.
 - **Diversity.** Without a floor the method is less diverse than city practice. The floor fixes this at little cost, but it must be set.
-- **Winter at city scale.** The balanced whole-city layout casts more winter shade than today. A layout that does not exists, and costs one point of summer shade.
+- **Winter at city scale with seven species.** With the city's seven usual species, the balanced whole-city layout casts more winter shade than today. A layout that does not exists, and costs 1.2 points of summer shade. With the full palette the balanced layout already casts less winter shade than today.
 - **Against today.** In most of the city any replacement keeps less shade than today's large planes, because the new trees are compared at a smaller trunk size. The method reduces that loss; it does not remove it.
 - **Heat in degrees.** Infrared City finds the method 0.12 °C cooler than city practice in Porta, but 0.12 °C warmer than today, and every difference is within model error (Chapter 6). The method's result is more shade, not a proven drop in felt temperature.
 
@@ -275,7 +277,7 @@ A critical reading of the results has to say where the method does not help.
 
 | Question | Result | Compared with |
 |---|---|---|
-| Does the method keep more summer shade than city practice? | Yes: 102.2% vs 97.6% in Porta, at the same diversity; 69 of 70 barris with one city-wide cap and 30 species; 69 of 69 barris; 65 of 68 with one city-wide cap | S1b |
+| Does the method keep more summer shade than city practice? | Yes: 102.2% vs 97.6% in Porta, at the same diversity; 69 of 69 barris one at a time; 69 of 70 with one city-wide cap and 30 species; 65 of 68 with one city-wide cap and seven species | S1b |
 | Does it keep more than the city's own plan? | Yes, +3.2 points at the same diversity | S1c |
 | Does it cost winter sun? | No in Porta (98.8% vs 106.4%) nor city-wide with the full palette (96.0% vs 102.5%); with seven species only a winter-weighted layout avoids it | S1b, S0 |
 | Does it worsen runoff? | No; differences are below model resolution | S1b |

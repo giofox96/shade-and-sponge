@@ -66,7 +66,7 @@ A method that wins everywhere should be distrusted. This one does not.
 - **It loses in some places.** In 3 of the 26 back-test groups, the city's choice gave more summer shade than the method's. With a stricter reading of the sizing rule, the method wins 20 of 26; with only the façade test, 15 of 26. The margin depends on how the city's rules are read, and the headline reading is the city's own sizing rule. With one city-wide cap, it loses in 1 of 70 barris with the full palette (Can Baró, by 0.1 points), 2 of 68 with the seven usual species.
 - **Runoff does not move.** Every total-runoff difference in Porta is below what the model resolves. The method can claim "no worse", never "better".
 - **Diversity falls without a floor.** Left free, the balanced layout puts 376 of Porta's 832 positions, 45%, on one species. Its effective number of species is 7.1, against 15.8 for city practice. The 15% cap is respected, but a neighbourhood with nearly half its new trees of one species repeats the plane's problem on a smaller scale. A diversity floor fixes this cheaply: matching city practice's diversity costs 1 point of summer shade, and the method still beats practice. The thesis therefore recommends running the method with a floor at least equal to the baseline's diversity, and its Porta headline uses the 15.6 floor; the result without a floor is a bound.
-- **Winter is a cost.** Any layout that maximises summer shade also casts more winter shade, unless winter is weighted. At city scale the balanced weights are not enough.
+- **Winter is a cost.** Any layout that maximises summer shade also casts more winter shade, unless winter is weighted. At city scale with the seven usual species the balanced weights are not enough; with the full palette they are.
 - **Felt temperature against today.** Infrared City finds the method 0.12 °C warmer than today's mature planes over Porta. Every replacement at equal trunk size is; the method is the least warm of them.
 - **Carbon drops with any replacement.** At equal trunk size, every replacement starts with less stored carbon than today's mature planes. At the same diversity the method keeps 53% of today's stock against 45% for city practice. Allergenic load falls with any replacement, but the method's is higher than city practice's (29% against 25% of today's).
 
@@ -81,11 +81,11 @@ Four kinds of uncertainty bear on the results.
 **Some results rest on approximations.**
 
 - **S1c and the back-test** were run before the last update of the crown pool and were not re-run.
-- **The whole-city run** uses the city's narrow palette of seven species; with the full palette the gain would likely be larger, as it is barri by barri.
+- **The whole-city run** replaces every plane in the city, which the city does not plan to do: it is a stress test of the method at the largest scale, not a proposal.
 - **Mataró and Florence** give the new trees Barcelona's crowns. In Florence, all LAI values come from Barcelona.
 - **Underground services:** the free spots are an upper bound. We obtained real utility plans for one project area only; they cannot be shared or shown, so the public tool and the figures use a synthetic layer, and a design team holding real plans can load them into the tool as a CAD file, which stays in its browser.
 
-**The parameters are sourced or declared.** Every parameter in the code is either cited or marked `ASSUMPTION` (Appendix A). The interception rate is calibrated on Freiburg field data [@anys2024], and its sensitivity is reported in Chapter 6.
+**The parameters are sourced or declared.** Every parameter in the code is either cited or marked `ASSUMPTION` in the open code. The interception rate is calibrated on Freiburg field data [@anys2024], and its sensitivity is reported in Chapter 6.
 
 ## Limits {#sec:disc-limits}
 

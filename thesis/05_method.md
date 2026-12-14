@@ -38,7 +38,7 @@ Its results for Porta follow in Chapter 7, and its validation in Chapter 6.
 
 The tool also reports canopy cover and the largest genus and family shares, as indicators, not objectives.
 
-**Design principles.** The software follows two principles. There is one core, in Python, with two front-ends: Grasshopper for computational designers, and a web application for non-specialists. And every parameter in the code is either taken from a cited source or marked as an assumption, with the range used to test it where it has been tested. The assumptions are collected in Appendix A.
+**Design principles.** The software follows two principles. There is one core, in Python, with two front-ends: Grasshopper for computational designers, and a web application for non-specialists. And every parameter in the code is either taken from a cited source or marked as an assumption, with the range used to test it where it has been tested. The assumptions are marked `ASSUMPTION` in the open code.
 
 ![The method in one diagram: the data, the city screening, the project area, the design actions (keep, move, replace, add), the evaluation on heat, runoff and canopy against today and the city's baselines, and the validation](fig/ch5_method_flow.png){#fig:method-flow}
 
@@ -66,7 +66,7 @@ All layers are reprojected to ETRS89 / UTM 31N (EPSG:25831) on a 1 m grid over P
 | Leaf calendar per species | `phenology_palette.csv`: literature, species guides and Barcelona iNaturalist photos (Chapter 2) | Leaf-on fraction per month |
 | Sidewalk widths | 1:1000 topographic base map, read as SVG vectors from its WMS in 250 m tiles (CC BY 4.0) | Size class per position |
 
-: Input data. Sources and licences are listed in full in Appendix B. {#tbl:input-data}
+: Input data, with sources and licences. {#tbl:input-data}
 
 The LiDAR flight covering Porta is entirely from 26 September 2021, which falls in the leaf-on season. Crowns and LAI are therefore measured in full leaf, and the leaf calendar scales them for other months.
 
@@ -186,7 +186,6 @@ millimetres of rain before the rest falls through. Each crown is a disc: of the 
 
 The rain left on each cell, P − S, then goes through the SCS curve number, with an initial abstraction of 0.2 times the SCS retention, *S*~CN~ = 25.4 × (1000/CN − 10) mm.
 
-![The canopy as a bucket, a worked example at full leaf: a *Celtis australis* replacement with its median LiDAR crown in the palette (Ø 8.1 m) and LAI (3.5) in the two-year, one-hour design storm. It holds about 320 of the 1,660 litres that fall on its crown](fig/ch5_bucket.png){#fig:bucket}
 
 **Calibration.** The storage parameter s was calibrated on the open field data of Anys and Weiler [-@anys2024]: 16 urban lime and maple trees, April–September 2021, 51 events of at least 1 mm. The result is s = 1.75 mm per unit LAI, the pooled median (lime 1.85, maple 1.60). This effective value includes evaporation during events. For Barcelona's short, intense storms it may be lower, so the surface-storage value of 0.86 mm [@xiao2016] is the lower bound in the sensitivity runs. The same s is used for every species, so species differ in runoff only through crown size, LAI and leaf calendar.
 
@@ -377,7 +376,7 @@ All 69 barris with plane trees that the method was run on can be opened from a m
 
 ![The web application, guided mode: the opening question. https://giofox96.github.io/shade-and-sponge/](fig/ch5_tool_guided.png){#fig:tool-guided}
 
-![The web application, expert mode, Porta: the 3D map of today's trees and buildings, the city map of results per barri (left), and the triangle of priorities with the summer and winter trade-off chart (right)](fig/ch5_tool_expert.png){#fig:tool-expert}
+![The web application, expert mode, Porta: the 3D map of the balanced layout among today's trees and buildings, the steps of the workflow (left), and the triangle of priorities with the summer and winter trade-off chart and the result (right)](fig/ch5_tool_expert.png){#fig:tool-expert}
 
 ![The web application, expert mode: today, city practice and the method side by side, with their metrics and species mix](fig/ch5_tool_compare.png){#fig:tool-compare}
 
