@@ -140,3 +140,9 @@ Source: `cost_per_layout.csv`, `scripts/cost_per_layout.py`; the whole-city row 
 - Replacing every plane, same cost for the method and city practice: **Porta 832 trees, 0.15–0.89 M€; whole city 40,137 trees, 7.4–42.9 M€** (47.0 M€ with every pit widened). The method's extra cost over city practice is **0**.
 - **10 M€** at the high unit cost (1,170 €/tree) ≈ **8,500 replacements**; at the city-wide gain per tree (6.7 m² balanced, 7.2 m² summer only) the method shades **≈ 6 ha** more than city practice on summer afternoons (5.7–6.1 ha). The deck's budget slide uses the 10,976 observed replacements × 6.7 m² ≈ 7.3 ha, at no extra cost.
 - City replacements 2018–2026: 10,976 observed, 13% of them planes; 47% of replacements are isolated single trees (`notes/tutor_feedback_10nov.md`).
+
+## Whole city, 15% planes kept (MAIN city result since 14 Dec evening, Giovanni)
+
+PR #300, `city_lp.py --keep=0.15`: 21,061 planes kept (largest LiDAR crowns, Ø ≥ 8.4 m, ASSUMPTION = the plan's large avenues; 15% of 140,404 street trees), 19,076 replaced in 70 barris; Barcelona palette, floor 17.7, balanced. S1b redrawn on the same replaced positions (10 draws); no S1a in this run.
+`citylp_barcelona_div17.7_keep0.15_balanced_city.csv`: method 102.7 summer / 102.7 winter / 17.8 eff. species; S1b 100.8 / 105.5 / 17.5. Hotspot runoff −0.03% vs +0.06% of today. Per barri (`_balanced_per_barri.csv`): wins 68 of 69 replacing barris, median +1.3 pts, Can Baró −0.1 (tie), Vallbona keeps all planes. +3.2 m² per replaced tree → 10 M€ (8,547 trees) ≈ 2.7 ha; 10,976 replacements ≈ 3.5 ha. Cost 19,076 × 185 € = 3.5 M€ to × 1,069 € = 20.4 M€.
+Do NOT use the S1a/S1b rows of `citylp_barcelona_div17.7_keep0.15_city.csv` (all-planes runs). The all-planes 30-species run (91.4 vs 86.6, 69 of 70) is now the STRESS TEST.

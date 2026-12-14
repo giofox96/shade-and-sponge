@@ -51,7 +51,7 @@
  "tbl:diversity": "Porta: the balanced layout under increasing diversity floors",
  "tbl:cobenefits": "Porta: co-benefit indicators",
  "tbl:barris": "The 69 barris: medians",
- "tbl:city": "The whole city with the seven-species palette",
+ "tbl:city": "Stress test with the seven-species palette",
  "tbl:cost": "Cost of replacing every plane",
  "tbl:res-summary": "The results in one table",
  "fig:porta-map": "Porta: the species at the plane positions, city practice and method",
@@ -65,8 +65,8 @@
  "tbl:verdicts": "Verdicts on the sub-questions and hypotheses",
  "tbl:transfer": "Four degrees of transfer",
  "tbl:rules": "The placement rules and how the tool applies them",
- "tbl:city30": "The whole city with the 30-species palette",
- "fig:city-map30": "The whole city, 30 species at city practice's diversity: gain per barri",
+ "tbl:city30": "Stress test: every plane replaced, 30 species",
+ "fig:city-map30": "Stress test: gain over city practice per barri, every plane replaced",
  "fig:city-screening": "The screening table: one row per position, a score per species",
  "fig:budget": "What a budget buys: cost per tree and the 2018–2026 replacements",
  "fig:actors": "Who uses the tool, who checks it, who benefits",
@@ -77,5 +77,7 @@
  "fig:cards5": "Species cards, part 5 of 8",
  "fig:cards6": "Species cards, part 6 of 8",
  "fig:cards7": "Species cards, part 7 of 8",
- "fig:cards8": "Species cards, part 8 of 8"
+ "fig:cards8": "Species cards, part 8 of 8",
+ "tbl:city-keep": "The whole city keeping 15% planes, against city practice",
+ "fig:city-map-keep": "Barcelona: gain over city practice per barri, 15% planes kept"
 }
