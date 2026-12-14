@@ -1,0 +1,6 @@
+scenario,barris,summer_m2h,summer_pct_of_today,winter_pct_of_today,runoff_hot_change_pct,eff_species,Celtis australis,Melia azedarach,Pyrus calleryana,Jacaranda mimosifolia,Tipuana tipu,Brachychiton populneus,Styphnolobium japonicum,Ligustrum lucidum,Prunus cerasifera,Gleditsia triacanthos,Cercis siliquastrum,Citrus × aurantium,Koelreuteria paniculata,Magnolia grandiflora,Grevillea robusta,Tilia x euchlora,Pinus pinea,Celtis sinensis,Quercus ilex,Firmiana simplex,Fraxinus angustifolia,Tilia x europaea,Casuarina cunninghamiana,Hibiscus syriacus,Ginkgo biloba,Acer campestre,Pinus halepensis,Cupressus sempervirens,Catalpa bignonioides,Acer monspessulanum
+S0_today,70,19371249,100.0,100.0,0.0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+S1a_city_announced_mix,70,16141627,83.3,99.3,0.85,6.3,4866,7881,7226,1464,8424,1392,8529,15,34,0,3,141,7,6,0,2,2,8,2,2,9,2,3,0,8,66,2,9,3,33
+S1b_city_practice,70,15821557,81.7,95.7,0.92,6.7,4996,8894,5827,8116,1196,3767,6908,5,59,33,6,141,33,7,25,0,2,5,0,2,7,0,11,1,10,35,0,14,20,17
+method_per_barri_sum,70,17150664,88.5,106.6,0.64,6.9,4042,8875,3546,6288,9396,4168,3308,32,15,152,6,143,0,30,14,1,0,6,19,8,2,18,1,5,1,35,0,15,7,4
+method_city_lp,70,17904534,92.4,100.2,0.73,7.7,1676,2027,261,0,327,2150,402,904,159,19791,128,2447,1,2164,2803,277,0,93,1479,335,104,182,6,208,2,1222,0,466,420,103
