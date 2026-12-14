@@ -117,10 +117,5 @@ for i in range(5):
 a.text(0.5, 0.93, "summer shade", ha="center", va="bottom", fontsize=15, color=MUTED)
 a.text(-0.02, -0.1, "winter sun", ha="left", va="top", fontsize=15, color=MUTED)
 a.text(1.02, -0.1, "runoff", ha="right", va="top", fontsize=15, color=MUTED)
-kx, ky = 0.5, -0.2                                                   # key: how to read the numbers
-a.scatter([kx], [ky], s=170, color="#7F8EA6", zorder=3)
-a.text(kx, ky + 0.032, "summer shade", ha="center", va="bottom", fontsize=9.5, color=MUTED)
-a.text(kx - 0.026, ky - 0.026, "winter sun", ha="right", va="top", fontsize=9.5, color=MUTED)
-a.text(kx + 0.026, ky - 0.026, "runoff", ha="left", va="top", fontsize=9.5, color=MUTED)
-a.set_xlim(-0.08, 1.08); a.set_ylim(-0.3, 1.0); a.set_aspect("equal"); a.set_axis_off()
+a.set_xlim(-0.08, 1.08); a.set_ylim(-0.16, 1.0); a.set_aspect("equal"); a.set_axis_off()
 save(fig, "ch5_weight_triangle.png")

@@ -342,9 +342,18 @@ def main(template, docx, out_dir, md=None):
             h = heads.get(tag)  # a heading right above the table moves with it (no orphan heading)
             if h and text.rfind(("\n" + h + "\n").encode(), 0, off) == off - len(h.encode()) - 2:
                 off -= len(h.encode()) + 1
+            ts = text[:off].decode(errors="ignore")  # a heading a short paragraph or two above the caption moves too
+            for hm in heads_md:
+                m = re.search(r"\n(" + r"\s+".join(map(re.escape, hm.split())) + r")\n", ts[-450:])
+                if m:
+                    off = len(ts[:len(ts) - 450 + m.start(1)].encode()) if len(ts) > 450 else len(ts[:m.start(1)].encode())
+                    break
             L += [j("text.select", story=story, anchor=off, focus=off), j("type.para", attrs={"startParagraph": "nextFrame"})]
         for h in low:
-            off = text.find(("\n" + h + "\n").encode()) + 1
+            ts = text.decode()  # the heading's number and title may be split by any space character in the story
+            m = re.search(r"\n(" + r"\s+".join(map(re.escape, h.split())) + r")\n", ts)
+            off = len(ts[:m.start(1)].encode()) if m else 0
+            print("move heading", " ".join(h.split()), "ok" if off else "NOT FOUND")
             if off > 0:
                 L += [j("text.select", story=story, anchor=off, focus=off), j("type.para", attrs={"startParagraph": "nextFrame"})]
         L.append(j("story.get", story=story))
