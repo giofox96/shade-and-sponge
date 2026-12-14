@@ -5,7 +5,10 @@ Input: databases/barcelona/citylp_summary.csv + citylp_city.csv (python scripts/
 --per-barri: plot the per-barri runs instead (barris_summary.csv; each barri with its own cap), the baseline.
 --balanced: the joint city LP at the balanced weights S4_s0.50_w0.25_r0.25 (user, 28 Nov; citylp_city_balanced.csv from
             citylp_balanced.py, per-barri shares from citylp/tool_v0_citylp_<slug>.csv) instead of the summer-only layout.
-Output: slides/fig_v7/res_08_city_all[_per_barri|_balanced].svg/.png. Run from scripts/: python make_citywide_all.py [--per-barri|--balanced]
+--bcn30: the 14 Dec run (Barcelona palette, 30 species, city-wide diversity floor 17.7 = city practice), balanced weights:
+          citylp/tool_v0_citylp_barcelona_div17.7_<slug>.csv against each barri's own Barcelona-palette S1b (mean of its draws in
+          tool_v0_summary_<slug>_barcelona_sizeexact_trunkTERCERA.csv); city totals from citylp_barcelona_comparison.csv.
+Output: slides/fig_v7/res_08_city_all[_per_barri|_balanced|_bcn30].svg/.png. Run from scripts/: python make_citywide_all.py [--per-barri|--balanced|--bcn30]
 """
 import json, math, re, sys, unicodedata
 import numpy as np
@@ -17,6 +20,7 @@ mi.OUT = ROOT / "slides/fig_v7"
 DB = ROOT / "databases/barcelona"
 PER = "--per-barri" in sys.argv
 BAL = "--balanced" in sys.argv
+B30 = "--bcn30" in sys.argv
 key = lambda n: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", str(n)).encode("ascii", "ignore").decode().lower())
 
 if PER:
@@ -34,6 +38,24 @@ if BAL:
     d["method"] = [round(100 * sh(pd.read_csv(DB / f"citylp/tool_v0_citylp_{slug(b)}.csv").set_index("scenario")), 1) for b in d.barri]
     d["gain"] = d.method - d.summer_pct_s1b
     c, m = pd.read_csv(DB / "citylp_city_balanced.csv").set_index("scenario"), "method_city_lp_balanced"
+if B30:
+    sys.path.insert(0, str(ROOT))
+    from shade_sponge.site import slug
+    pct = lambda r, s0: round(100 * r.shade_summer_m2h / s0.shade_summer_m2h, 1)
+    d = pd.read_csv(DB / "citylp_barcelona_div17.7_summary.csv")[["barri"]]
+    meth, prac = [], []
+    for b in d.barri:
+        lp = pd.read_csv(DB / f"citylp/tool_v0_citylp_barcelona_div17.7_{slug(b)}.csv").set_index("scenario")
+        own = pd.read_csv(DB / f"tool_v0_summary{'' if b == 'Porta' else '_' + slug(b)}_barcelona_sizeexact_trunkTERCERA.csv")
+        meth.append(pct(lp.loc["S4_s0.50_w0.25_r0.25"], lp.loc["S0_current"]))
+        prac.append(pct(own[own.scenario.str.startswith("S1b")].mean(numeric_only=True), own.iloc[0]))
+    d["method"], d["summer_pct_s1b"] = meth, prac
+    d["gain"] = (d.method - d.summer_pct_s1b).round(1)
+    d.to_csv(DB / "citylp_barcelona_div17.7_balanced_per_barri.csv", index=False)
+    c = pd.read_csv(DB / "citylp_barcelona_comparison.csv", comment="#")
+    c = c[c.diversity_floor.isna() | (c.scenario == "method_city_lp_balanced") & (c.diversity_floor == "17.7")]
+    c = c[~((c.scenario == "method_city_lp_balanced") & c.diversity_floor.isna())].set_index("scenario")
+    m = "method_city_lp_balanced"
 fa = DB / "citylp_add_only.csv"
 add = pd.read_csv(fa) if fa.exists() else pd.DataFrame(columns=["barri", "spots", "summer_added_pct_method"])
 
@@ -63,7 +85,7 @@ def fig():
         b += rect(980 + i * 50, 180, 50, 22, TREE, rx=0, op=0.15 + 0.85 * v / hi) + t(980 + i * 50, 222, f"{v:.0f}", 13, MUTED)
     b += t(980, 168, "Summer shade gain over city practice (points)", 16, INK, "bold")
     b += rect(980, 236, 22, 22, WARN, rx=0, op=0.9) + t(1010, 253, "below city practice", 14, MUTED)
-    b += rect(1180, 236, 22, 22, GRID, rx=0) + t(1210, 253, "no barri baseline" if BAL else "not computed", 14, MUTED)
+    b += rect(1180, 236, 22, 22, GRID, rx=0) + t(1210, 253, "no barri baseline" if BAL and not B30 else "not computed", 14, MUTED)
     if len(add):
         b += rect(1380, 236, 22, 22, HEAT, rx=0, op=0.6) + t(1410, 253, "no planes: trees added", 14, MUTED)
 
@@ -88,9 +110,9 @@ def fig():
         b += para(980, y, f"No planes in {', '.join(add.barri)}: {int(add.spots.sum())} trees added in free spots, "
                   "summer shade " + ", ".join(f"{r.summer_added_pct_method:+.0f}%" for r in add.itertuples()) +
                   " (not in the totals above)", 560, 16, fill=MUTED)[0]
-    sub = ("Each barri with its own 15% cap" if PER else "One city-wide 15% cap") + \
+    sub = ("Each barri with its own 15% cap" if PER else "One city-wide 15% cap" + (", 30 species, diversity as city practice" if B30 else "")) + \
           f": every plane replaced in {len(d)} barris, against the city's own practice"
-    save("res_08_city_all" + ("_per_barri" if PER else "_balanced" if BAL else ""), "The whole city: same rules, every plane", sub, b,
+    save("res_08_city_all" + ("_per_barri" if PER else "_bcn30" if B30 else "_balanced" if BAL else ""), "The whole city: same rules, every plane", sub, b,
          "Ajuntament de Barcelona, Open Data BCN (street tree inventory; barri outlines, CC BY 4.0); ICGC LiDAR 2021; "
          "Pla director de l'arbrat de Barcelona 2017-2037 (15% species cap). Heat = effective-shade proxy, not UTCI.")
 
