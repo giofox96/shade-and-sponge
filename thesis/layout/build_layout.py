@@ -143,7 +143,7 @@ def setup(docx):
 
 COL_W = (595.28 - MARGINS["inside"] - MARGINS["outside"] - GUTTER * (COLS - 1)) / COLS
 FIG_MAX_H = 430  # pt
-FIG = re.compile(r"!\[(Figure \d+\.\d+\.)[^\]]*\]\(([^)]+)\)")
+FIG = re.compile(r"!\[(Figure [\dA-Z]+\.\d+\.)(?:[^\[\]]|\[[^\]]*\])*\]\(([^)]+)\)")  # captions may hold [@citations]
 
 
 def figures(story, md, inp, out):
@@ -156,7 +156,7 @@ def figures(story, md, inp, out):
             print("figure skipped:", tag, path)
             continue
         w, h = Image.open(img).size  # full text width, but never taller than FIG_MAX_H (a tall map must fit a page)
-        L += [j("file.place", path=str(img.resolve()), embed=True, spread=0, x=-700, y=0, width=min(COL_W, FIG_MAX_H * w / h)),
+        L += [j("file.place", path=str(img.resolve()), embed=True, spread=0, x=-700, y=0, width=min(COL_W, (640 if "appB_" in path else FIG_MAX_H) * w / h)),  # species cards: one page each
               j("anchored.insert", ids=["$last.id"], story=story, pos=pos, position="aboveLine", align="center",  # centred (Giovanni 9 Dec)
                 spaceAfter=4)]
     if L:
@@ -301,8 +301,9 @@ def main(template, docx, out_dir, md=None):
 
     # a table is never split (Giovanni 8 Dec): move the caption of a split table to the next page, until none is split
     tables = table_ends(md) if md else []
-    moved = set()
-    for _ in range(6):
+    moved, moved_h = set(), set()
+    heads_md = [m.group(1) for m in re.finditer(r"(?m)^#{2,3}\s+(\d.*?)\s*(?:\{.*\})?$", Path(md).read_text(encoding="utf-8"))] if md else []
+    for _ in range(8):
         pages = page_texts()
         split = []
         for tag, last_cell in tables:
@@ -316,7 +317,22 @@ def main(template, docx, out_dir, md=None):
         split = [s for s in split if s not in moved]  # moved once and still split: longer than a page, header repeats
         moved |= set(split)
         print("split tables:", split)
-        if not split:
+        # a heading with fewer than 4 lines under it at the foot of a page goes to the next page (Giovanni 14 Dec)
+        low = []
+        for h in heads_md:
+            flat = " ".join(h.split())
+            for pg in pages[FRONT_PAGES + 1:]:
+                lines = [x for x in pg.splitlines() if x.strip()]
+                if lines and lines[-1].strip().isdigit():
+                    lines = lines[:-1]
+                if flat in [" ".join(x.split()) for x in lines]:
+                    k = [" ".join(x.split()) for x in lines].index(flat)
+                    if len(lines) - k - 1 < 4 and k > 0 and h not in moved_h:
+                        low.append(h)
+                    break
+        moved_h |= set(low)
+        print("headings moved:", [" ".join(h.split()) for h in low])
+        if not split and not low:
             break
         text = run([j("story.get", story=story)], final, final)[0]["text"].encode()
         L = []
@@ -327,6 +343,10 @@ def main(template, docx, out_dir, md=None):
             if h and text.rfind(("\n" + h + "\n").encode(), 0, off) == off - len(h.encode()) - 2:
                 off -= len(h.encode()) + 1
             L += [j("text.select", story=story, anchor=off, focus=off), j("type.para", attrs={"startParagraph": "nextFrame"})]
+        for h in low:
+            off = text.find(("\n" + h + "\n").encode()) + 1
+            if off > 0:
+                L += [j("text.select", story=story, anchor=off, focus=off), j("type.para", attrs={"startParagraph": "nextFrame"})]
         L.append(j("story.get", story=story))
         grow(final, story, run(L, final, final)[-1])
     # blank pages (the page before a chapter that starts on the right): no page number; trailing blanks: delete
@@ -350,7 +370,8 @@ def table_info(md):
             cells = [[re.sub(r"\]\{[^}]*\}|[*\[]|-?@\w+", lambda m: "x" * 24 if "@" in m.group() else "", c).strip()
                       for c in r.strip().strip("|").split("|")]  # a citation renders as ~24 characters
                      for r in rows if not re.fullmatch(r"\|[-|: ]+\|", r)]
-            w = [min(max([0.6 * len(cells[0][k])] + [len(r[k]) for r in cells[1:] if k < len(r)]), 45) + 3
+            w = [min(max([0.6 * len(cells[0][k]), 1.15 * max(map(len, cells[0][k].split() or [""]))]  # a header word is never split
+                         + [len(r[k]) for r in cells[1:] if k < len(r)]), 45) + 3
                  for k in range(len(cells[0]))]  # headers wrap more readily than values
             body = [r for r in rows if not re.fullmatch(r"\|[-|: ]+\|", r)]
             marks = [(ri, ci, "SS Green" if "Better" in c else "SS Terracotta")

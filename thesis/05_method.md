@@ -42,6 +42,14 @@ The tool also reports canopy cover and the largest genus and family shares, as i
 
 ![The method in one diagram: the data, the city screening, the project area, the design actions (keep, move, replace, add), the evaluation on heat, runoff and canopy against today and the city's baselines, and the validation](fig/ch5_method_flow.png){#fig:method-flow}
 
+**The screening.** Every street-tree position in the project area, and every free spot, becomes one row of a table (@fig:city-screening). The row has three groups of columns. The first describes the existing tree: its species, trunk class, crown diameter, leaf area index and a replacement priority, which ranks the trees that are candidates for replacement. The second describes the place: the sidewalk width, the tree size it allows under the city's rule, and whether the rain on that position drains to a flood hotspot. The third holds a score for each of the 30 palette species at that position, the weighted sum of its summer shade, winter sun and water held; a species that does not fit the sidewalk gets no score. In Porta the table has one row for each of the 2,825 street-tree positions and the 153 free spots. The optimiser then picks one species per row.
+
+![The screening table, with illustrative values: one row per street-tree position or free spot, with the existing tree (A), the place (B) and a score for each of the 30 palette species (C); the starred cell is the species the solver picks for that row](fig/ch5_city_screening.png){#fig:city-screening}
+
+**The solver.** The choice of one species for every position is solved with HiGHS, an open-source solver for linear and mixed-integer programmes [@huangfu2018], called through SciPy. Each position scores each palette species; the city's rules become constraints (one species per position, only species that fit the sidewalk, no species above its cap); HiGHS returns the layout with the highest total score and, with it, a proof that no layout obeying the rules scores higher (@fig:highs). A greedy choice, the best species position by position, can break the cap or miss the best total; heuristic searches such as genetic or ant-colony algorithms obey the rules but cannot tell whether they found the best. Because the problem has the structure of a transportation problem, the solution comes out in whole trees, and in Porta it takes 0.1–0.3 s in the browser. The optimiser section below gives the details.
+
+![How the exact solver works, with illustrative scores: each position scores each species, the city's rules become constraints, and HiGHS returns the best layout that obeys them together with a proof that no other scores higher. A greedy, position-by-position choice can break the cap or miss the best total. The time shown is the re-solve in the web application. Solver: HiGHS [@huangfu2018]](fig/ch5_highs.png){#fig:highs}
+
 ## Data {#sec:method-data}
 
 All layers are reprojected to ETRS89 / UTM 31N (EPSG:25831) on a 1 m grid over Porta (83.7 ha).
@@ -112,7 +120,7 @@ Equal trunk size is a fair comparison between species, not a forecast of how lar
 
 ![Porta: water flow paths routed over the LiDAR terrain (upstream area) and the flood hotspots of the Barcelona Resilience Atlas (hazard index ≥ 40), with the 832 planes. Sources: ICGC, LiDAR 2021; Barcelona Resilience Atlas](fig/ch5_porta_water.png){#fig:porta-water}
 
-![Why position matters for runoff: the same tree holds the same rain anywhere, but only upstream of a flood hotspot does that rain count against the hotspot's water. Illustration: Giovanni Carlo Volpe](fig/ch5_hill.png){#fig:hill}
+![Why position matters for runoff: the same tree holds the same rain anywhere, but only upstream of a flood hotspot does that rain count against the hotspot's water. Schematic section, not to scale](fig/ch5_hill.png){#fig:hill}
 
 ## The heat proxy {#sec:method-heat}
 
@@ -178,7 +186,7 @@ millimetres of rain before the rest falls through. Each crown is a disc: of the 
 
 The rain left on each cell, P − S, then goes through the SCS curve number, with an initial abstraction of 0.2 times the SCS retention, *S*~CN~ = 25.4 × (1000/CN − 10) mm.
 
-![The canopy as a bucket, a worked example at full leaf: a *Celtis australis* replacement with its median LiDAR crown in the palette (Ø 8.1 m) and LAI (3.5) in the two-year, one-hour design storm. It holds about 320 of the 1,660 litres that fall on its crown. Illustration: Giovanni Carlo Volpe](fig/ch5_bucket.png){#fig:bucket}
+![The canopy as a bucket, a worked example at full leaf: a *Celtis australis* replacement with its median LiDAR crown in the palette (Ø 8.1 m) and LAI (3.5) in the two-year, one-hour design storm. It holds about 320 of the 1,660 litres that fall on its crown](fig/ch5_bucket.png){#fig:bucket}
 
 **Calibration.** The storage parameter s was calibrated on the open field data of Anys and Weiler [-@anys2024]: 16 urban lime and maple trees, April–September 2021, 51 events of at least 1 mm. The result is s = 1.75 mm per unit LAI, the pooled median (lime 1.85, maple 1.60). This effective value includes evaporation during events. For Barcelona's short, intense storms it may be lower, so the surface-storage value of 0.86 mm [@xiao2016] is the lower bound in the sensitivity runs. The same s is used for every species, so species differ in runoff only through crown size, LAI and leaf calendar.
 
@@ -314,7 +322,6 @@ The optimiser works in three steps.
 
 ![The 15 weight sets on the simplex of summer shade, winter sun and runoff, in steps of 0.25; the large point is the balanced set (summer 0.5, winter 0.25, runoff 0.25)](fig/ch5_weight_triangle.png){#fig:weights}
 
-![How the exact solver works, with illustrative scores: each position scores each species, the city's rules become constraints, and HiGHS returns the best layout that obeys them together with a proof that no other scores higher. A greedy, position-by-position choice can break the cap or miss the best total. The time shown is the re-solve in the web application. Solver: HiGHS [@huangfu2018]](fig/ch5_highs.png){#fig:highs}
 
 **3. Re-scoring.** Every resulting layout is re-scored with the full raster models, overlaps included. The Pareto front is taken over all replacement layouts, the baselines included.
 
@@ -327,6 +334,7 @@ A weighted sum can miss parts of a front that is not convex. NSGA-II is the fall
 | **S0** | Today: the measured trees, planes included (807 planes have crown metrics, against 832 positions replanted in the other scenarios) |
 | **S1b** | **City practice** (the reference baseline): what the city actually planted where planes were replaced, 2018–2026 (1,444 cases in the quarterly Open Data BCN inventory), used as relative weights of a random draw within the exact sizing rule and the cap. The most constrained positions are drawn first. 10 seeds |
 | **S1a** | The announced mix: the 2026 press figures (Celtis 12, Melia 7.25, *Pyrus*, *Styphnolobium* and Tipuana 5 each), drawn in the same way. 10 seeds |
+| **S1c** | The city's plan: Parcs i Jardins' internal per-tree replacement list, which names a new species for 513 of Porta's 832 planes (the other planes are kept). Obtained for Porta only; compared with the method on the same 513 positions (Chapter 7) |
 | **S1 random** | Any fitting palette species at random under the cap. 10 seeds; a check of what optimisation adds over chance |
 | **S4** | The optimised layouts of the weight sweep |
 

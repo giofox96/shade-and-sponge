@@ -226,7 +226,7 @@ Mataró, a coastal city 30 km north-east of Barcelona, was chosen because it pub
 
 : Mataró transfer test: summer shade of the new trees as a % of the shade of today's planes, as measured by Mataró's LiDAR. Green: better than S1m, Mataró's own practice; terracotta: worse. Barcelona's mixes are shown for reference and not coloured. {#tbl:mataro}
 
-![Mataró: the six streets with the most plane trees, summer shade of the method against Mataró's own practice (S1m), as a share of the planes' shade](fig/ch6_mataro_map.png){#fig:mataro-map}
+![Mataró: the six streets with the most plane trees, summer shade of the method against Mataró's own practice (S1m), as a share of the planes' shade. Sources: Ajuntament de Mataró, arbrat (2026); ICGC, LiDAR 2021; Overture Maps (ODbL)](fig/ch6_mataro_map.png){#fig:mataro-map}
 
 - **Summer shade:** the method beats Mataró's own practice on **all six streets**, with 123% of the planes' shade against 83%. Several streets exceed 100%: there the new trees cast more shade than today's planes as LiDAR measures them. For reference, Barcelona's practice would reach 101%.
 - **Runoff:** the method's runoff is below Mataró's practice on all six streets, and within ±1.3% of today's planes.
@@ -251,7 +251,7 @@ Florence is the harder test: another country, no species cap, no sizing rule by 
 
 : Florence transfer test, Firenze Nova: summer shade of the new trees as a % of the shade of today's planes, as measured by the Comune's LiDAR. Green: better than S1f, Florence's own practice; terracotta: worse. Barcelona's mixes are shown for reference and not coloured. {#tbl:florence}
 
-![Florence, Firenze Nova: the ten test sites](fig/ch6_florence_map.png){#fig:florence-map}
+![Florence, Firenze Nova: the ten test sites, summer shade of the method against Florence's own practice (S1f), as a share of the planes' shade. Sources: Comune di Firenze, LiDAR 2023 and Alberi (CC BY 4.0); Overture Maps (ODbL)](fig/ch6_florence_map.png){#fig:florence-map}
 
 - **Summer shade:** the method beats Florence's own practice on **all ten sites**, with or without the diversity floor. With the floor at Barcelona's announced-mix level (9.4 effective species over the pooled project), it keeps 91.7% of the planes' shade against 62.6% for Florence's recent plantings. For reference, Barcelona's practice would reach 73.6%.
 - **Runoff and winter:** the method's runoff is below Florence's practice on all ten sites, with or without the floor. Its winter shade is lower than Florence's practice on all ten sites without the floor, and on eight of ten with the floor at 9.4.

@@ -85,7 +85,8 @@ Porta covers 0.84 km² and has 2,825 street trees of 53 taxa, of which 832 are p
 
 ![A street in Porta in winter, with community vegetable gardens and leafless street trees. Photograph: Julio Manuel Merino, via Google Maps (Local Guides)](fig/ch1_porta_street.jpg){#fig:porta-street}
 
-![Site selection over Barcelona's barris. From left: share of area at high flood hazard, summer surface temperature above the city median, street planes per km², and the barris in the top 40% on all three (7 of 72, Porta first). Outlined barris are in the top 40%. Sources: Barcelona Resilience Atlas; Landsat 8/9 land-surface temperature; Open Data BCN, street-tree inventory](fig/ch1_site_screening.png){#fig:site-screening}
+
+![Site selection over Barcelona's barris. From left: summer surface temperature above the city median, share of area at high flood hazard, street planes per km², and the barris in the top 40% on all three (7 of 72, Porta first). Outlined barris are in the top 40%. Sources: Barcelona Resilience Atlas; Landsat 8/9 land-surface temperature; Open Data BCN, street-tree inventory](fig/ch1_site_screening.png){#fig:site-screening}
 
 Sant Antoni, which ranks first for flood hazard but below the city median for surface heat, failed the both-hazards condition. Two other cities test whether the method travels: Mataró, a Catalan city on the same coast, and Florence (Chapter 6).
 
@@ -116,10 +117,6 @@ The plane is the first case, and the validated one. The logic covers any tree a 
 - **H1 (do no harm, improve where possible):** for the trees a project must replace, the method's layout is no worse than city practice on heat or runoff, better on summer heat, and casts no more winter shade than today. Winter shade counts as a cost, because a crown that shades in January takes the winter sun from the street. Runoff is a check, not a target: in our runs the choice of species moves hotspot runoff by less than the model can resolve (Chapter 6), and tree pits matter at least as much as the crown (Chapter 2).
 - **H2 (trade-off):** the heat-best and runoff-best layouts differ in species.
 
-Two earlier formulations were dropped:
-
-- a third hypothesis, that the runoff benefit shrinks as the storm grows, withdrawn: in the interception model every crown is full at every design storm, so the claim is true by construction, an identity rather than a hypothesis;
-- the wording "jointly reduce heat stress and runoff", replaced by "retain" and then by "improve, or at least do no harm". At equal trunk size the plane has one of the largest crowns in the palette, so almost every replacement loses some shade against today, and "reduce" would be misleading.
 
 <!-- H1 wording: notes/topic_decision.md §11.4 (amended 26 Nov, Giovanni: "no more winter shade than today"; final-deck
 commit c4018de; scripts/make_final_new.py n_question). H2: §11.4. H3 withdrawn: notes/topic_decision.md §8 point 2 (v5, 19 Oct). "Reduce" →
