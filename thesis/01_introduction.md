@@ -29,7 +29,7 @@ So the question of which species goes back is asked thousands of times, street b
 
 ## The problem {#sec:intro-problem}
 
-**In one sentence.** Barcelona replaces street trees one at a time, at least about 1,300 a year with a change of species, and the planes are the largest single case; the only published rule for which species goes back is qualitative, and no published document estimates whether a replacement keeps, loses or improves a street's shade and rain interception.
+**In one sentence.** Barcelona replaces street trees one at a time, at least about 1,300 a year with a change of species, and the planes are the largest single case; the only published rule for which species goes back is qualitative, and no published document that we found estimates whether a replacement keeps, loses or improves a street's shade and rain interception.
 
 The problem has five parts.
 
@@ -52,7 +52,7 @@ Heat and rain both reach Barcelona's residents directly. From May to September 2
 
 <!-- slides/final/hook_sources_12dec.md (verified 12 Dec). 75+: 297 of ~370 (ASPB table), share is our calculation. -->
 
-A question asked at the review of 20 October was simple: does Barcelona have enough trees? In Porta, the answer is no, and the shortfall sits where the planes are.
+Porta has too few trees, and the shortfall sits where the planes are.
 
 - **Porta's tree cover was 20.1%** of its 83.7 ha in 2021, measured from the leaf-on LiDAR flight of 26 September 2021 (canopy taller than 2 m). That is about ten points below the city's 2037 target of 30%.
 - **Planes are its largest single canopy component.** Their crowns cover 5.75% of the neighbourhood, about 29% of its canopy.
