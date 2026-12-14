@@ -218,8 +218,8 @@ The barri runs read the 15% cap barri by barri. The city's cap, though, is city-
 
 ![Barcelona: summer shade gain of the method over city practice per barri, keeping 15% planes (largest crowns) and replacing the rest, one city-wide 15% cap, 30-species palette, diversity floor 17.7, balanced layout. Ochre: below city practice; light grey: all planes kept; light rust: no planes, trees added in free spots. Sources: Open Data BCN, street-tree inventory and barri outlines; ICGC, LiDAR 2021; Ajuntament de Barcelona, Pla director de l'arbrat 2017–2037](fig/ch7_city_map_keep15.png){#fig:city-map-keep}
 
-- The method keeps **102.7%** of today's summer shade against **100.8%** for city practice, 1.9 points more, at the same diversity (17.8 against 17.5 effective species). It beats city practice in **68 of the 69 barris** that replace planes, with a median margin of 1.3 points; Can Baró is level with practice (−0.1 points), and Vallbona keeps all its planes (@fig:city-map-keep).
-- With the largest planes kept, both layouts end above today's summer shade, and both cast more winter shade than today: the method 102.7%, city practice 105.5%. The method casts less winter shade than practice, but not less than today, so at city scale this layout does not meet the winter part of H1.
+- The method keeps **102.7%** of today's summer shade against **100.8%** for city practice, 1.9 points more, at the same diversity (17.8 against 17.5 effective species). It beats city practice in **68 of the 69 barris** that replace planes, with a median margin of 1.3 points; the one loss is Can Baró, by 0.1 points, and Vallbona keeps all its planes (@fig:city-map-keep).
+- With the largest planes kept, both layouts end above today's summer shade, and both cast more winter shade than today: the method 102.7%, city practice 105.5%. The method casts less winter shade than practice, but not less than today, so at city scale this layout does not meet the winter part of H1. A layout weighted towards winter sun (summer 0.25, winter 0.75, runoff 0) brings winter shade to about today's level (100.3%) and keeps 101.9% of summer shade, still ahead of practice; no layout of the sweep casts less winter shade than today and still beats practice in summer.
 - Runoff at the flood hotspots changes by −0.03% of today with the method and +0.06% with city practice: equal within what the model resolves.
 - Each replaced tree adds on average **3.2 m²** of shaded ground over city practice's choice on a summer afternoon.
 
@@ -296,7 +296,7 @@ A critical reading of the results has to say where the method does not help.
 |---|---|---|
 | Does the method keep more summer shade than city practice? | Yes: 102.2% vs 97.6% in Porta, at the same diversity; 69 of 69 barris one at a time; 68 of 69 with one city-wide cap and 15% planes kept (102.7% vs 100.8%); 69 of 70 and 65 of 68 in the stress tests with every plane replaced | S1b |
 | Does it keep more than the city's own plan? | Yes, +3.2 points at the same diversity | S1c |
-| Does it cost winter sun? | No in Porta (98.8% vs 106.4%). City-wide with 15% planes kept it casts less winter shade than practice but more than today (102.7% vs 105.5%); with every plane replaced, less than today (96.0%) | S1b, S0 |
+| Does it cost winter sun? | No in Porta (98.8% vs 106.4%). City-wide with 15% planes kept it casts less winter shade than practice but more than today (102.7% vs 105.5%), about today's with a winter-weighted layout (100.3%); with every plane replaced, less than today (96.0%) | S1b, S0 |
 | Does it worsen runoff? | No; differences are below model resolution | S1b |
 | Does diversity cost much? | 0.2 points at the announced mix's level, 1 at city practice's | S1a, S1b |
 | Does it cost more? | No: same trees, same works, same cost | S1b |
