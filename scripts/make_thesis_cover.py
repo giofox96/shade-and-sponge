@@ -24,8 +24,10 @@ TOP, BOT = 0.30, 0.17                                                 # text ban
 # band opacity, blur radius under the bands (pt), output: optional args for variants
 ALPHA, BLUR = (float(sys.argv[1]), float(sys.argv[2])) if len(sys.argv) > 2 else (0.88, 4.0)
 OUT = sys.argv[3] if len(sys.argv) > 3 else "thesis/fig/cover_trees.png"
-TREE_A = float(sys.argv[6]) if len(sys.argv) > 6 else 0.95   # crown opacity
-SYM = sys.argv[4] if len(sys.argv) > 4 else None   # folder of hand-drawn crown symbols (sym_NN.npy): one shape per species
+TREE_A = float(sys.argv[6]) if len(sys.argv) > 6 else 0.75   # crown opacity (Giovanni 14 Dec: 75%, overlaps show)
+# hand-drawn crown symbols, one shape per species (cut from Giovanni's sheet, 14 Dec); "-" = flat circles
+SYM = sys.argv[4] if len(sys.argv) > 4 else "thesis/layout/cover_symbols"
+SYM = None if SYM == "-" else SYM
 
 fig = plt.figure(figsize=(W / 72, H / 72), dpi=300)
 a = fig.add_axes([0, 0, 1, 1])
@@ -68,7 +70,12 @@ img = Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[..., :3].copy())
 plt.close(fig)
 if SYM:   # each crown drawn with its species' symbol, tinted with the species colour, white veins kept light
     import glob
-    syms = [np.load(f) for f in sorted(glob.glob(SYM + "/sym_*.npy"))]
+    syms = []
+    for f in sorted(glob.glob(SYM + "/sym_*.png")):   # -> channels: white-vein weight, texture, alpha
+        q = np.asarray(Image.open(f).convert("RGBA")).astype(np.float32) / 255
+        m, lum = q[..., 3] > 0.5, q[..., :3].mean(2)
+        body = np.median(lum[m])
+        syms.append(np.dstack([np.clip((lum - body) / (0.97 - body), 0, 1) * m, (lum - body) * m, q[..., 3]]))
     names = sorted(set(spp))
     pick = {n: syms[(i * 7) % len(syms)] for i, n in enumerate(names)}
     base = np.asarray(img).astype(np.float32) / 255
