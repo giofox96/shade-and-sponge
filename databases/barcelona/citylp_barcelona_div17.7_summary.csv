@@ -1,0 +1,71 @@
+barri,planes,layout,summer_pct_citylp,winter_pct_citylp,runoff_hot_change_pct_citylp,max_genus_pct_citylp,max_genus_citylp,summer_pct_s1a,summer_pct_s1b,summer_pct_tool,citylp_minus_local_pts
+Porta,832,S4_s1.00_w0.00_r0.00,103.1,115.6,-0.1,14.7,Celtis,91.2,93.8,99.8,3.3
+"Sant Pere, Santa Caterina i la Ribera",830,S4_s1.00_w0.00_r0.00,92.0,102.6,0.7,30.3,Gleditsia,79.6,75.7,89.2,2.8
+el Barri Gòtic,191,S4_s1.00_w0.00_r0.00,79.2,134.3,0.7,14.5,Tipuana,70.8,71.2,79.8,-0.6
+el Raval,479,S4_s1.00_w0.00_r0.00,89.9,111.9,1.5,16.8,Tipuana,81.2,81.4,88.3,1.6
+la Barceloneta,321,S4_s1.00_w0.00_r0.00,98.8,109.6,0.1,25.0,Tipuana,96.2,97.4,99.1,-0.3
+Sant Antoni,989,S4_s1.00_w0.00_r0.00,89.8,121.3,1.5,45.6,Celtis,82.6,80.3,88.2,1.6
+el Fort Pienc,980,S4_s1.00_w0.00_r0.00,89.8,108.9,0.3,31.4,Celtis,73.7,77.1,82.3,7.5
+l'Antiga Esquerra de l'Eixample,1444,S4_s1.00_w0.00_r0.00,85.3,114.9,1.5,34.1,Celtis,71.6,71.9,78.0,7.3
+la Dreta de l'Eixample,2696,S4_s1.00_w0.00_r0.00,89.0,118.0,1.0,30.5,Celtis,70.0,66.1,80.8,8.2
+la Nova Esquerra de l'Eixample,1186,S4_s1.00_w0.00_r0.00,86.8,113.0,2.1,38.5,Celtis,79.9,79.0,86.9,-0.1
+la Sagrada Família,1147,S4_s1.00_w0.00_r0.00,88.2,120.5,2.7,37.7,Celtis,80.8,75.3,84.4,3.8
+Vallcarca i els Penitents,385,S4_s1.00_w0.00_r0.00,88.8,100.2,0.2,18.5,Brachychiton,87.9,88.6,91.4,-2.6
+el Camp d'en Grassot i Gràcia Nova,419,S4_s1.00_w0.00_r0.00,83.4,104.5,2.9,21.7,Celtis,77.7,77.0,80.6,2.8
+el Coll,20,S4_s1.00_w0.00_r0.00,94.3,97.4,,15.3,Celtis,91.4,91.1,94.2,0.1
+la Salut,49,S4_s1.00_w0.00_r0.00,94.2,102.3,0.0,16.8,Gleditsia,93.0,93.8,94.6,-0.4
+la Vila de Gràcia,276,S4_s1.00_w0.00_r0.00,88.8,116.2,0.8,18.3,Ligustrum,84.8,85.3,89.3,-0.5
+Can Baró,12,S4_s1.00_w0.00_r0.00,97.9,98.4,,25.9,Firmiana,98.1,98.1,98.3,-0.4
+Horta,552,S4_s1.00_w0.00_r0.00,100.9,108.2,0.1,20.1,Styphnolobium,93.9,93.2,100.0,0.9
+Montbau,250,S4_s1.00_w0.00_r0.00,96.8,113.8,0.0,18.9,Gleditsia,86.0,85.7,94.8,2.0
+Sant Genís dels Agudells,166,S4_s1.00_w0.00_r0.00,86.0,121.9,,21.0,Styphnolobium,84.0,83.6,87.1,-1.1
+el Baix Guinardó,359,S4_s1.00_w0.00_r0.00,89.9,106.3,,21.2,Styphnolobium,84.2,83.8,86.2,3.7
+el Carmel,32,S4_s1.00_w0.00_r0.00,99.5,98.9,0.0,36.1,Styphnolobium,98.0,97.8,99.1,0.4
+el Guinardó,159,S4_s1.00_w0.00_r0.00,94.2,101.0,0.3,14.4,Styphnolobium,92.4,92.8,94.0,0.2
+la Font d'en Fargues,323,S4_s1.00_w0.00_r0.00,92.1,115.7,0.5,16.8,Styphnolobium,89.8,88.1,91.4,0.7
+la Teixonera,22,S4_s1.00_w0.00_r0.00,102.6,113.1,,19.6,Cercis,102.3,102.0,103.0,-0.4
+la Vall d'Hebron,110,S4_s1.00_w0.00_r0.00,103.1,108.9,-0.6,18.8,Celtis,100.5,100.7,103.5,-0.4
+Pedralbes,980,S4_s1.00_w0.00_r0.00,93.6,103.9,-0.0,16.5,Celtis,87.8,84.5,91.4,2.2
+la Maternitat i Sant Ramon,729,S4_s1.00_w0.00_r0.00,100.4,108.4,0.0,17.6,Gleditsia,90.0,82.9,93.4,7.0
+les Corts,1633,S4_s1.00_w0.00_r0.00,92.2,111.7,0.3,18.4,Tipuana,81.6,81.3,84.8,7.4
+Can Peguera,37,S4_s1.00_w0.00_r0.00,103.0,103.6,0.1,23.5,Melia,99.6,100.0,103.3,-0.3
+Canyelles,109,S4_s1.00_w0.00_r0.00,98.0,103.4,,18.3,Celtis,94.3,94.3,97.9,0.1
+Vallbona,2,S4_s1.00_w0.00_r0.00,97.8,100.3,0.0,36.5,Celtis,97.6,97.5,97.8,0.0
+Verdun,155,S4_s1.00_w0.00_r0.00,94.2,98.3,0.3,21.6,Brachychiton,91.0,92.5,94.5,-0.3
+Vilapicina i la Torre Llobeta,301,S4_s1.00_w0.00_r0.00,94.0,109.5,0.1,18.7,Styphnolobium,,,,
+el Turó de la Peira,369,S4_s1.00_w0.00_r0.00,92.9,112.0,1.3,14.3,Tilia,83.7,81.1,88.5,4.4
+la Guineueta,215,S4_s1.00_w0.00_r0.00,90.7,100.1,0.3,14.5,Celtis,84.5,83.6,89.8,0.9
+la Prosperitat,208,S4_s1.00_w0.00_r0.00,101.1,107.0,-0.1,20.7,Brachychiton,94.4,93.8,98.7,2.4
+la Trinitat Nova,106,S4_s1.00_w0.00_r0.00,97.4,103.0,,37.6,Celtis,93.3,93.0,96.4,1.0
+les Roquetes,33,S4_s1.00_w0.00_r0.00,97.5,101.6,,14.6,Brachychiton,96.9,96.7,97.4,0.1
+Baró de Viver,15,S4_s1.00_w0.00_r0.00,98.6,100.4,0.0,48.8,Celtis,97.5,96.8,98.5,0.1
+Navas,324,S4_s1.00_w0.00_r0.00,93.3,111.1,0.7,28.9,Melia,87.9,86.8,91.9,1.4
+Sant Andreu,681,S4_s1.00_w0.00_r0.00,102.7,112.6,-0.1,17.5,Citrus,94.6,93.7,103.6,-0.9
+el Bon Pastor,666,S4_s1.00_w0.00_r0.00,89.8,105.0,0.1,34.2,Celtis,84.9,80.9,90.0,-0.2
+el Congrés i els Indians,184,S4_s1.00_w0.00_r0.00,91.9,101.5,0.4,12.5,Melia,90.2,89.8,91.1,0.8
+la Sagrera,417,S4_s1.00_w0.00_r0.00,98.3,116.3,-0.0,20.5,Melia,95.7,94.1,98.6,-0.3
+la Trinitat Vella,167,S4_s1.00_w0.00_r0.00,96.0,107.8,0.0,13.0,Citrus,91.6,90.5,95.7,0.3
+Diagonal Mar i el Front Marítim del Poblenou,728,S4_s1.00_w0.00_r0.00,94.2,107.4,0.2,26.4,Celtis,76.9,79.1,82.6,11.6
+Provençals del Poblenou,1463,S4_s1.00_w0.00_r0.00,79.3,88.7,0.7,25.9,Gleditsia,71.4,68.4,76.8,2.5
+Sant Martí de Provençals,1258,S4_s1.00_w0.00_r0.00,85.7,119.2,1.2,20.4,Celtis,75.8,75.4,82.5,3.2
+el Besòs i el Maresme,1583,S4_s1.00_w0.00_r0.00,88.8,115.8,0.8,16.0,Celtis,81.0,75.5,86.7,2.1
+el Camp de l'Arpa del Clot,496,S4_s1.00_w0.00_r0.00,88.3,119.8,0.4,42.6,Celtis,83.5,83.1,87.0,1.3
+el Clot,657,S4_s1.00_w0.00_r0.00,86.6,111.3,0.9,18.4,Celtis,75.5,75.0,81.0,5.6
+el Parc i la Llacuna del Poblenou,1120,S4_s1.00_w0.00_r0.00,84.1,104.8,0.8,22.2,Gleditsia,76.6,70.4,82.4,1.7
+el Poblenou,1861,S4_s1.00_w0.00_r0.00,83.2,121.4,1.0,14.5,Celtis,70.3,65.8,79.3,3.9
+la Verneda i la Pau,1692,S4_s1.00_w0.00_r0.00,87.2,126.0,0.5,14.8,Celtis,79.5,80.3,86.8,0.4
+la Vila Olímpica del Poblenou,1069,S4_s1.00_w0.00_r0.00,88.3,110.9,0.7,19.8,Tipuana,76.1,77.7,81.3,7.0
+Hostafrancs,181,S4_s1.00_w0.00_r0.00,106.6,121.1,,22.5,Tipuana,98.5,97.5,101.9,4.7
+Sants,382,S4_s1.00_w0.00_r0.00,84.0,103.7,0.1,16.1,Styphnolobium,,,,
+Sants - Badal,90,S4_s1.00_w0.00_r0.00,85.6,94.3,0.3,27.5,Styphnolobium,87.0,86.8,87.5,-1.9
+el Poble-sec,2289,S4_s1.00_w0.00_r0.00,98.0,103.1,1.2,33.5,Gleditsia,82.2,77.2,87.4,10.6
+la Bordeta,78,S4_s1.00_w0.00_r0.00,99.9,112.9,0.0,16.7,Styphnolobium,101.1,100.0,104.7,-4.8
+la Font de la Guatlla,191,S4_s1.00_w0.00_r0.00,100.2,112.1,,18.7,Styphnolobium,88.3,86.7,96.0,4.2
+la Marina de Port,481,S4_s1.00_w0.00_r0.00,94.9,106.0,0.2,22.5,Styphnolobium,92.1,91.5,94.4,0.5
+la Marina del Prat Vermell,333,S4_s1.00_w0.00_r0.00,92.7,103.3,0.0,18.2,Styphnolobium,89.4,87.6,92.7,0.0
+Sant Gervasi - Galvany,722,S4_s1.00_w0.00_r0.00,90.3,113.3,0.6,14.1,Styphnolobium,84.7,84.2,90.0,0.3
+Sant Gervasi - la Bonanova,550,S4_s1.00_w0.00_r0.00,96.1,105.0,0.0,13.2,Styphnolobium,95.0,94.5,97.4,-1.3
+Sarrià,498,S4_s1.00_w0.00_r0.00,94.4,101.9,0.9,14.6,Celtis,90.8,89.6,93.6,0.8
+"Vallvidrera, el Tibidabo i les Planes",6,S4_s1.00_w0.00_r0.00,96.2,96.1,,32.1,Celtis,95.3,95.2,96.2,0.0
+el Putxet i el Farró,102,S4_s1.00_w0.00_r0.00,95.3,104.3,0.0,18.8,Ligustrum,94.0,94.1,94.8,0.5
+les Tres Torres,747,S4_s1.00_w0.00_r0.00,89.6,107.8,0.0,16.2,Tipuana,76.8,74.1,78.0,11.6
