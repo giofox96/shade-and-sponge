@@ -131,6 +131,9 @@ Source: `porta_planting_spots.csv`, `porta_spots_utilities_synthetic.csv`.
 - **Δmin** = 91 m³ of Porta's total runoff: 1 mm interception error over 10.40 ha of S0 crowns = 104 m³ interception = 102 m³ runoff at T2-60; minimum event RMSE 0.89 mm → 91 m³.
 - **Flow routing vs RESCCUE:** AUC 0.52 overall; the top 0.5% of open ground by upstream area is wet in 58–80% of cases (1.7–2.6× random).
 
+## 8b. Whole city, 30-species palette, one shared cap (14 Dec, PR #288/#290)
+`citylp_barcelona_comparison.csv`: S1a 87.2/101.9/11.2, S1b 86.6/102.5/17.7, balanced no floor 92.3/95.9/8.6, **balanced floor 17.7 91.4/96.0/17.8** (summer/winter % of today, eff. species). `citylp_barcelona_div17.7_balanced_per_barri.csv`: wins **69 of 70**, median gain +3.3 pts, loss Can Baró −0.1. Figure `ch7_city_map_bcn30.png` (crop of `slides/fig_v7/res_08_city_all_bcn30.png`). Headline for the city since Giovanni's go (14 Dec). Budget on this run (Giovanni 14 Dec): gain per tree = 4.8% × 19,371,249 / 6 / 40,137 ≈ 3.9 m²; 10 M€ (8,547 trees) ≈ 3.3 ha; 10,976 observed replacements ≈ 4.3 ha; nursery mix method ~194 € vs practice ~199 € (Sabadell, deck thread); Porta 1,950 m² unchanged; winter 96.0 vs 102.5 (H1 holds city-wide).
+
 ## 14. Cost and scale
 Source: `cost_per_layout.csv`, `scripts/cost_per_layout.py`; the whole-city row of that CSV is the summer-only city LP (90.5%), so the balanced whole-city gain (90.0%, 6.7 m² per tree) comes from `citylp_city_balanced.csv`.
 - Planting a street tree: **185 €** excl. VAT, average of Parcs i Jardins' latest planting contract (pers. comm. 7 Dec 2026). High bound 1,070 € with a large stump (CYPE); widening a pit +100 €.
