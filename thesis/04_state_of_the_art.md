@@ -127,7 +127,7 @@ The closest is the Chicago study. It optimises the species and positions of a fi
 
 **One species optimiser for stormwater and microclimate.** The nearest neighbour is a Philadelphia study [@dong2026]. It optimises the species mix of new trees per 0.25 km² cell for stormwater, microclimate, air quality and carbon, with NSGA-III and i-Tree Eco values for the 30 most common local species. At 15% more canopy, the optimised mix reduced runoff by 0.71 against 0.60 million m³ per year for a random mix, and raised the energy-saving value by 77.1% [@dong2026].
 
-The study classed *Platanus × acerifolia* and *Pyrus calleryana* as Pareto-dominated there: on i-Tree Eco values, at least one other species was better on every objective. Its microclimate objective is building energy saving, not pedestrian comfort. Its decision variable is species shares per cell, with no tree positions or crown geometry.
+The study classed *Platanus × hispanica* and *Pyrus calleryana* as Pareto-dominated there: on i-Tree Eco values, at least one other species was better on every objective. Its microclimate objective is building energy saving, not pedestrian comfort. Its decision variable is species shares per cell, with no tree positions or crown geometry.
 
 **A recommender built for diversity.** SylvCiT recommends functional groups and species for a user-selected area, such as a park, from seven functional traits, to raise functional diversity in Montreal [@nicol2026]. It places no trees. Its runoff module is disabled, marked as under development, and it has no heat objective. Its traits concern resilience and diversity, not interception or shade.
 

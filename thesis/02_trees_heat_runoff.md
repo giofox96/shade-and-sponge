@@ -63,7 +63,7 @@ Interception also falls as storms grow:
 
 **Leaf-off.** Deciduous trees lose much of their storage in winter:
 
-- leaf-off cut the storage of a young *Platanus × acerifolia* by about 90% [@baptista2018];
+- leaf-off cut the storage of a young *Platanus × hispanica* by about 90% [@baptista2018];
 - a leafless birch intercepted 32% of an event on average, against 51% in leaf [@zabret2018];
 - a modelled 40-year crown held 85% of a five-minute, two-year storm in leaf and 16% leafless [@xiao2016].
 
