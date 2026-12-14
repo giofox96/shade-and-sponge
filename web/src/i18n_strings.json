@@ -1,0 +1,2882 @@
+{
+ "Loading site…": [
+  "Cargando el barrio…",
+  "Carregant el barri…"
+ ],
+ ", Barcelona": [
+  ", Barcelona",
+  ", Barcelona"
+ ],
+ "The method is validated in Porta only: here it is applied with the same model and the barri's own data": [
+  "El método está validado solo en Porta: aquí se aplica con el mismo modelo y los datos propios del barrio",
+  "El mètode està validat només a Porta: aquí s'aplica amb el mateix model i les dades pròpies del barri"
+ ],
+ "applied, not validated": [
+  "aplicado, no validado",
+  "aplicat, no validat"
+ ],
+ "Mode": [
+  "Modo",
+  "Mode"
+ ],
+ "One step at a time (v0.2.0)": [
+  "Paso a paso (v0.2.0)",
+  "Pas a pas (v0.2.0)"
+ ],
+ "Guided": [
+  "Guiado",
+  "Guiat"
+ ],
+ "Every setting at once (as v0.1.0)": [
+  "Todos los ajustes a la vez (como v0.1.0)",
+  "Tots els ajustos alhora (com v0.1.0)"
+ ],
+ "Expert": [
+  "Experto",
+  "Expert"
+ ],
+ "Colour theme": [
+  "Tema de color",
+  "Tema de color"
+ ],
+ "Where": [
+  "Dónde",
+  "On"
+ ],
+ "The neighbourhood, then the street you are redesigning.": [
+  "El barrio y luego la calle que estás rediseñando.",
+  "El barri i després el carrer que estàs redissenyant."
+ ],
+ "Neighbourhood": [
+  "Barrio",
+  "Barri"
+ ],
+ "Project area": [
+  "Área del proyecto",
+  "Àrea del projecte"
+ ],
+ "Move, add or remove the corners of the area": [
+  "Mueve, añade o quita las esquinas del área",
+  "Mou, afegeix o treu les cantonades de l'àrea"
+ ],
+ "Cancel": [
+  "Cancelar",
+  "Cancel·lar"
+ ],
+ "Finish (": [
+  "Terminar (",
+  "Acabar ("
+ ],
+ "corners)": [
+  "esquinas)",
+  "cantonades)"
+ ],
+ "Whole site": [
+  "Todo el barrio",
+  "Tot el barri"
+ ],
+ "How it works": [
+  "Cómo funciona",
+  "Com funciona"
+ ],
+ "Trees are replaced where a dead tree, a project or a street rebuild opens the ground. Draw that place: only the trees inside are replaced and compared, today's trees stay everywhere else. Free spots are sidewalks of at least 2.5 m with room for a tree by the city's spacing rule (Plec 2024), away from the crossings, traffic signals, parking entrances and bus stops mapped in OpenStreetMap (still an upper bound: driveways, lamps and services are not in the data); each gets its sidewalk's size class.": [
+  "Los árboles se sustituyen donde un árbol muerto, un proyecto o una reforma de la calle abre el suelo. Dibuja ese lugar: solo se sustituyen y comparan los árboles de dentro; los árboles de hoy se quedan en todo lo demás. Los huecos libres son aceras de al menos 2,5 m con sitio para un árbol según la regla de separación de la ciudad (Plec 2024), lejos de los pasos de peatones, semáforos, entradas de aparcamiento y paradas de autobús de OpenStreetMap (sigue siendo un límite superior: vados, farolas y servicios no están en los datos); cada uno recibe la clase de tamaño de su acera.",
+  "Els arbres se substitueixen on un arbre mort, un projecte o una reforma del carrer obre el sòl. Dibuixa aquest lloc: només se substitueixen i comparen els arbres de dins; els arbres d'avui es queden a tota la resta. Els escocells lliures són voreres d'almenys 2,5 m amb lloc per a un arbre segons la regla de separació de la ciutat (Plec 2024), lluny dels passos de vianants, semàfors, entrades d'aparcament i parades d'autobús d'OpenStreetMap (continua sent un límit superior: guals, fanals i serveis no són a les dades); cadascun rep la classe de mida de la seva vorera."
+ ],
+ "Today": [
+  "Hoy",
+  "Avui"
+ ],
+ "What grows there now: the starting point of every comparison.": [
+  "Lo que crece allí ahora: el punto de partida de cada comparación.",
+  "El que hi creix ara: el punt de partida de cada comparació."
+ ],
+ "Show today's trees": [
+  "Mostrar los árboles de hoy",
+  "Mostrar els arbres d'avui"
+ ],
+ "Tree table": [
+  "Tabla de árboles",
+  "Taula d'arbres"
+ ],
+ "Replace": [
+  "Sustituir",
+  "Substituir"
+ ],
+ "Which trees change. Mark single trees Keep, Move or Replace in the tree table.": [
+  "Qué árboles cambian. Marca árboles uno a uno como Mantener, Mover o Sustituir en la tabla.",
+  "Quins arbres canvien. Marca arbres un a un com a Mantenir, Moure o Substituir a la taula."
+ ],
+ "Replace all": [
+  "Sustituir todos",
+  "Substituir-los tots"
+ ],
+ "New trees are scored at the selected size, today's at theirs: replacing young or healthy trees looks like a gain that takes years to arrive.": [
+  "Los árboles nuevos se evalúan al tamaño elegido, los de hoy al suyo: sustituir árboles jóvenes o sanos parece una ganancia que tarda años en llegar.",
+  "Els arbres nous s'avaluen a la mida triada, els d'avui a la seva: substituir arbres joves o sans sembla un guany que triga anys a arribar."
+ ],
+ "Draw a project area first (step 1): only the planes inside it are replaced.": [
+  "Dibuja primero un área de proyecto (paso 1): solo se sustituyen los plátanos de dentro.",
+  "Dibuixa primer una àrea de projecte (pas 1): només se substitueixen els plàtans de dins."
+ ],
+ "Add": [
+  "Añadir",
+  "Afegir"
+ ],
+ "New trees on the free spots, or anywhere you click.": [
+  "Árboles nuevos en los huecos libres, o donde hagas clic.",
+  "Arbres nous als escocells lliures, o on facis clic."
+ ],
+ "Plant a tree on every free spot inside the area": [
+  "Plantar un árbol en cada hueco libre del área",
+  "Plantar un arbre a cada escocell lliure de l'àrea"
+ ],
+ "Fill": [
+  "Rellenar",
+  "Omplir"
+ ],
+ "spots": [
+  "huecos",
+  "escocells"
+ ],
+ "Conditional spots (amber dot) need a sign, crossing, lamp, bollard or bus stop moved: check on site": [
+  "Los huecos condicionados (punto ámbar) necesitan mover una señal, paso, farola, bolardo o parada: comprobar in situ",
+  "Els escocells condicionats (punt ambre) necessiten moure un senyal, pas, fanal, pilona o parada: comprovar in situ"
+ ],
+ "Include": [
+  "Incluir",
+  "Incloure"
+ ],
+ "conditional spots": [
+  "huecos condicionados",
+  "escocells condicionats"
+ ],
+ "Download CSV": [
+  "Descargar CSV",
+  "Descarregar CSV"
+ ],
+ "Clear": [
+  "Borrar",
+  "Esborrar"
+ ],
+ "The map shades where a tree can go: green = open ground, amber = allowed with a warning (under 2 m from a building or": [
+  "El mapa sombrea dónde puede ir un árbol: verde = suelo libre, ámbar = permitido con aviso (a menos de 2 m de un edificio o",
+  "El mapa ombreja on pot anar un arbre: verd = sòl lliure, ambre = permès amb avís (a menys de 2 m d'un edifici o"
+ ],
+ "m from a tree). Click there or on a green free spot. Each tree gets the best species for the current priorities (change it in the inspector). The": [
+  "m de un árbol). Haz clic allí o en un hueco libre verde. Cada árbol recibe la mejor especie para las prioridades actuales (cámbiala en el inspector). La",
+  "m d'un arbre). Fes clic allà o en un escocell lliure verd. Cada arbre rep la millor espècie per a les prioritats actuals (canvia-la a l'inspector). La"
+ ],
+ "m spacing is an assumption.": [
+  "m de separación es una hipótesis.",
+  "m de separació és una hipòtesi."
+ ],
+ "Priorities": [
+  "Prioridades",
+  "Prioritats"
+ ],
+ "result on the right (5, 6)": [
+  "resultado a la derecha (5, 6)",
+  "resultat a la dreta (5, 6)"
+ ],
+ "What matters most: summer shade, winter sun, less water to the flood spots. Pick on the triangle; the rules below bound every layout.": [
+  "Lo que más importa: sombra en verano, sol en invierno, menos agua hacia los puntos de inundación. Elige en el triángulo; las reglas de abajo limitan cada distribución.",
+  "El que més importa: ombra a l'estiu, sol a l'hivern, menys aigua cap als punts d'inundació. Tria al triangle; les regles de sota limiten cada distribució."
+ ],
+ "Rules and species": [
+  "Reglas y especies",
+  "Regles i espècies"
+ ],
+ "% cap": [
+  "% límite",
+  "% límit"
+ ],
+ "Compare": [
+  "Comparar",
+  "Comparar"
+ ],
+ "Show another layout on the map, or put them side by side.": [
+  "Muestra otra distribución en el mapa, o ponlas lado a lado.",
+  "Mostra una altra distribució al mapa, o posa-les una al costat de l'altra."
+ ],
+ "City practice": [
+  "Práctica de la ciudad",
+  "Pràctica de la ciutat"
+ ],
+ "Optimised": [
+  "Optimizado",
+  "Optimitzat"
+ ],
+ "A random palette under the same rules: what optimisation adds over chance": [
+  "Una paleta aleatoria con las mismas reglas: lo que la optimización añade al azar",
+  "Una paleta aleatòria amb les mateixes regles: el que l'optimització afegeix a l'atzar"
+ ],
+ "Random": [
+  "Aleatorio",
+  "Aleatori"
+ ],
+ "Side by side": [
+  "Lado a lado",
+  "Costat a costat"
+ ],
+ "Report and save": [
+  "Informe y guardar",
+  "Informe i desar"
+ ],
+ "A one-page report, the project file, and the layout for CAD or GIS.": [
+  "Un informe de una página, el archivo del proyecto y la distribución para CAD o SIG.",
+  "Un informe d'una pàgina, el fitxer del projecte i la distribució per a CAD o SIG."
+ ],
+ "Report": [
+  "Informe",
+  "Informe"
+ ],
+ "Save project": [
+  "Guardar proyecto",
+  "Desar projecte"
+ ],
+ "AutoCAD R12 DXF: crowns, labels, free spots, buildings extruded to their height": [
+  "AutoCAD R12 DXF: copas, etiquetas, huecos libres, edificios extruidos a su altura",
+  "AutoCAD R12 DXF: capçades, etiquetes, escocells lliures, edificis extruïts a la seva alçada"
+ ],
+ "GeoPackage for QGIS or ArcGIS: trees, free spots, buildings, sidewalk edges": [
+  "GeoPackage para QGIS o ArcGIS: árboles, huecos libres, edificios, bordes de acera",
+  "GeoPackage per a QGIS o ArcGIS: arbres, escocells lliures, edificis, vores de vorera"
+ ],
+ "GIS (GeoPackage)": [
+  "SIG (GeoPackage)",
+  "SIG (GeoPackage)"
+ ],
+ "The layout on screen, in EPSG:25831 metres: trees (existing, replacement, added), free spots, and buildings and sidewalk edges within 20 m.": [
+  "La distribución en pantalla, en metros EPSG:25831: árboles (existentes, de sustitución, añadidos), huecos libres, y edificios y bordes de acera a menos de 20 m.",
+  "La distribució en pantalla, en metres EPSG:25831: arbres (existents, de substitució, afegits), escocells lliures, i edificis i vores de vorera a menys de 20 m."
+ ],
+ "Data and sources": [
+  "Datos y fuentes",
+  "Dades i fonts"
+ ],
+ "Code and method": [
+  "Código y método",
+  "Codi i mètode"
+ ],
+ "View": [
+  "Vista",
+  "Vista"
+ ],
+ "Tree schedule: every tree and free spot as a table linked to the map, with Action, Reason and Field check": [
+  "Ficha de árboles: cada árbol y hueco libre en una tabla enlazada al mapa, con Acción, Motivo y Comprobación in situ",
+  "Fitxa d'arbres: cada arbre i escocell lliure en una taula enllaçada al mapa, amb Acció, Motiu i Comprovació in situ"
+ ],
+ "Schedule": [
+  "Ficha",
+  "Fitxa"
+ ],
+ "Selected tree": [
+  "Árbol seleccionado",
+  "Arbre seleccionat"
+ ],
+ "Close": [
+  "Cerrar",
+  "Tancar"
+ ],
+ "Click a point to re-optimise": [
+  "Haz clic en un punto para volver a optimizar",
+  "Fes clic en un punt per tornar a optimitzar"
+ ],
+ "Optimising…": [
+  "Optimizando…",
+  "Optimitzant…"
+ ],
+ "Dots are precomputed layouts with exact scores (filled blue = on the trade-off front). A click anywhere else re-optimises in your browser: the result is an estimate. The same applies inside a project area.": [
+  "Los puntos son distribuciones precalculadas con valores exactos. Un clic en cualquier otro sitio vuelve a optimizar en tu navegador: el resultado es una estimación. Lo mismo vale dentro de un área de proyecto.",
+  "Els punts són distribucions precalculades amb valors exactes. Un clic a qualsevol altre lloc torna a optimitzar al teu navegador: el resultat és una estimació. El mateix val dins d'una àrea de projecte."
+ ],
+ "Summer shade vs winter shade": [
+  "Sombra en verano frente a sombra en invierno",
+  "Ombra a l'estiu davant ombra a l'hivern"
+ ],
+ "Result": [
+  "Resultado",
+  "Resultat"
+ ],
+ "Canopy cover": [
+  "Cobertura de copas",
+  "Coberta de capçades"
+ ],
+ "Co-benefits": [
+  "Cobeneficios",
+  "Cobeneficis"
+ ],
+ "indicators, not optimised": [
+  "indicadores, no optimizados",
+  "indicadors, no optimitzats"
+ ],
+ "Map of Barcelona's neighbourhoods: click one to select it": [
+  "Mapa de los barrios de Barcelona: haz clic en uno para elegirlo",
+  "Mapa dels barris de Barcelona: fes clic en un per triar-lo"
+ ],
+ "Search a neighbourhood…": [
+  "Buscar un barrio…",
+  "Cercar un barri…"
+ ],
+ "Search a neighbourhood": [
+  "Buscar un barrio",
+  "Cercar un barri"
+ ],
+ "planes of": [
+  "plátanos de",
+  "plàtans de"
+ ],
+ "street trees": [
+  "árboles de calle",
+  "arbres de carrer"
+ ],
+ "Method (own barri)": [
+  "Método (barrio propio)",
+  "Mètode (barri propi)"
+ ],
+ "City practice (S1b)": [
+  "Práctica de la ciudad (S1b)",
+  "Pràctica de la ciutat (S1b)"
+ ],
+ "City announced mix (S1a)": [
+  "Mezcla anunciada por la ciudad (S1a)",
+  "Barreja anunciada per la ciutat (S1a)"
+ ],
+ "Method, city-wide LP": [
+  "Método, LP de toda la ciudad",
+  "Mètode, LP de tota la ciutat"
+ ],
+ "Summer shade of the street trees, % of today, every plane replaced.": [
+  "Sombra en verano de los árboles de calle, % de hoy, sustituyendo todos los plátanos.",
+  "Ombra a l'estiu dels arbres de carrer, % d'avui, substituint tots els plàtans."
+ ],
+ "No planes: shade added": [
+  "Sin plátanos: sombra añadida",
+  "Sense plàtans: ombra afegida"
+ ],
+ "in": [
+  "en",
+  "a"
+ ],
+ "free spots": [
+  "huecos libres",
+  "escocells lliures"
+ ],
+ "Method": [
+  "Método",
+  "Mètode"
+ ],
+ "Not computed yet.": [
+  "Aún no calculado.",
+  "Encara no calculat."
+ ],
+ "The map still shows": [
+  "El mapa sigue mostrando",
+  "El mapa continua mostrant"
+ ],
+ "computed": [
+  "calculado",
+  "calculat"
+ ],
+ "not computed": [
+  "no calculado",
+  "no calculat"
+ ],
+ "full tool": [
+  "herramienta completa",
+  "eina completa"
+ ],
+ "method − practice, 0 → 10 pts": [
+  "método − práctica, 0 → 10 pts",
+  "mètode − pràctica, 0 → 10 pts"
+ ],
+ "shade added": [
+  "sombra añadida",
+  "ombra afegida"
+ ],
+ "Outlines:": [
+  "Contornos:",
+  "Contorns:"
+ ],
+ "Skip": [
+  "Saltar",
+  "Saltar"
+ ],
+ "Shown for today, the saved optimised layouts and draw #0 of the city layouts; select one of those.": [
+  "Se muestra para hoy, las distribuciones optimizadas guardadas y la tirada n.º 0 de las distribuciones de la ciudad; elige una de ellas.",
+  "Es mostra per a avui, les distribucions optimitzades desades i la tirada núm. 0 de les distribucions de la ciutat; tria'n una."
+ ],
+ "Diversity floor: what each minimum costs": [
+  "Mínimo de diversidad: lo que cuesta cada mínimo",
+  "Mínim de diversitat: el que costa cada mínim"
+ ],
+ "floor": [
+  "mínimo",
+  "mínim"
+ ],
+ "species": [
+  "especies",
+  "espècies"
+ ],
+ "summer shade": [
+  "sombra en verano",
+  "ombra a l'estiu"
+ ],
+ "pollen": [
+  "polen",
+  "pol·len"
+ ],
+ "carbon": [
+  "carbono",
+  "carboni"
+ ],
+ "Same weights, optimised again with a minimum number of effective species (exp of Shannon diversity). 9.4 = the city's 2026 mix, 10 = Santamour's 10% species cap (1 / 0.10), 15.6 = what the city actually plants, 20 = test. All % of today. The city's layouts reach 96–97% summer shade.": [
+  "Mismos pesos, optimizados de nuevo con un número mínimo de especies efectivas (exp de la diversidad de Shannon). 9,4 = la mezcla 2026 de la ciudad, 10 = el límite del 10% por especie de Santamour (1 / 0,10), 15,6 = lo que la ciudad planta de verdad, 20 = prueba. Todo en % de hoy. Las distribuciones de la ciudad llegan al 96–97% de sombra en verano.",
+  "Mateixos pesos, optimitzats de nou amb un nombre mínim d'espècies efectives (exp de la diversitat de Shannon). 9,4 = la barreja 2026 de la ciutat, 10 = el límit del 10% per espècie de Santamour (1 / 0,10), 15,6 = el que la ciutat planta de debò, 20 = prova. Tot en % d'avui. Les distribucions de la ciutat arriben al 96–97% d'ombra a l'estiu."
+ ],
+ "Evaluation indicators, not optimised. Today's planes = 100%.": [
+  "Indicadores de evaluación, no optimizados. Plátanos de hoy = 100%.",
+  "Indicadors d'avaluació, no optimitzats. Plàtans d'avui = 100%."
+ ],
+ "Co-benefits are computed for the Barcelona palette with established trees only.": [
+  "Los cobeneficios se calculan para la paleta de Barcelona solo con árboles establecidos.",
+  "Els cobeneficis es calculen per a la paleta de Barcelona només amb arbres establerts."
+ ],
+ "Species present today": [
+  "Especies presentes hoy",
+  "Espècies presents avui"
+ ],
+ ": plane positions and the other street trees with LiDAR crowns.": [
+  ": posiciones de plátanos y los demás árboles de calle con copa LiDAR.",
+  ": posicions de plàtans i els altres arbres de carrer amb capçada LiDAR."
+ ],
+ "canopy cover - plan target": [
+  "cobertura de copas - objetivo del plan",
+  "coberta de capçades - objectiu del pla"
+ ],
+ "vs today (": [
+  "frente a hoy (",
+  "davant d'avui ("
+ ],
+ "added tree": [
+  "árbol añadido",
+  "arbre afegit"
+ ],
+ "% today →": [
+  "% hoy →",
+  "% avui →"
+ ],
+ "m² of crowns)": [
+  "m² de copas)",
+  "m² de capçades)"
+ ],
+ "For scale: planting all": [
+  "Como referencia: plantar todos los",
+  "Com a referència: plantar tots els"
+ ],
+ "free street spots (an upper bound), with the optimised species, adds": [
+  "huecos libres de calle (un límite superior), con las especies optimizadas, añade",
+  "escocells lliures de carrer (un límit superior), amb les espècies optimitzades, afegeix"
+ ],
+ "with the city's announced mix).": [
+  "con la mezcla anunciada por la ciudad).",
+  "amb la barreja anunciada per la ciutat)."
+ ],
+ "Today = LiDAR canopy over 2 m (2021). Changes come from the crown discs": [
+  "Hoy = copa LiDAR por encima de 2 m (2021). Los cambios vienen de los discos de copa",
+  "Avui = capçada LiDAR per sobre de 2 m (2021). Els canvis venen dels discos de capçada"
+ ],
+ ", summed without overlaps (an estimate that runs high where new crowns overlap existing ones)": [
+  ", sumados sin solapes (una estimación que sale alta donde las copas nuevas se solapan con las existentes)",
+  ", sumats sense solapaments (una estimació que surt alta on les capçades noves se solapen amb les existents)"
+ ],
+ "Which trees for this street?": [
+  "¿Qué árboles para esta calle?",
+  "Quins arbres per a aquest carrer?"
+ ],
+ "Draw the street you are redesigning. I compare the trees you could plant there on summer shade, winter sun and flooding, against what the city plants today.": [
+  "Dibuja la calle que estás rediseñando. Comparo los árboles que podrías plantar allí en sombra en verano, sol en invierno e inundaciones, frente a lo que planta hoy la ciudad.",
+  "Dibuixa el carrer que estàs redissenyant. Comparo els arbres que hi podries plantar en ombra a l'estiu, sol a l'hivern i inundacions, davant del que planta avui la ciutat."
+ ],
+ "Start": [
+  "Empezar",
+  "Començar"
+ ],
+ "Resume last project": [
+  "Retomar el último proyecto",
+  "Reprendre l'últim projecte"
+ ],
+ "Open a saved project": [
+  "Abrir un proyecto guardado",
+  "Obrir un projecte desat"
+ ],
+ "Show tips": [
+  "Mostrar consejos",
+  "Mostrar consells"
+ ],
+ "Show me tips along the way?": [
+  "¿Te muestro consejos por el camino?",
+  "Et mostro consells pel camí?"
+ ],
+ "Yes": [
+  "Sí",
+  "Sí"
+ ],
+ "No": [
+  "No",
+  "No"
+ ],
+ "Where are you working?": [
+  "¿Dónde estás trabajando?",
+  "On estàs treballant?"
+ ],
+ "Load the area from a saved project (.json) or a GeoJSON polygon": [
+  "Carga el área desde un proyecto guardado (.json) o un polígono GeoJSON",
+  "Carrega l'àrea des d'un projecte desat (.json) o un polígon GeoJSON"
+ ],
+ "Load area": [
+  "Cargar área",
+  "Carregar àrea"
+ ],
+ "Click on the map around your street, corner by corner. Close it with": [
+  "Haz clic en el mapa alrededor de tu calle, esquina a esquina. Ciérrala con",
+  "Fes clic al mapa al voltant del teu carrer, cantonada a cantonada. Tanca-la amb"
+ ],
+ "Finish": [
+  "Terminar",
+  "Acabar"
+ ],
+ ", a right-click or Enter.": [
+  ", un clic derecho o Intro.",
+  ", un clic dret o Retorn."
+ ],
+ "Got it:": [
+  "Hecho:",
+  "Fet:"
+ ],
+ "street trees in your area.": [
+  "árboles de calle en tu área.",
+  "arbres de carrer a la teva àrea."
+ ],
+ "Here is what grows there today": [
+  "Esto es lo que crece allí hoy",
+  "Això és el que hi creix avui"
+ ],
+ "plane trees, the ones the city replaces": [
+  "plátanos, los que la ciudad sustituye",
+  "plàtans, els que la ciutat substitueix"
+ ],
+ "free spots for new trees": [
+  "huecos libres para árboles nuevos",
+  "escocells lliures per a arbres nous"
+ ],
+ "canopy cover, target 30%": [
+  "cobertura de copas, objetivo 30%",
+  "coberta de capçades, objectiu 30%"
+ ],
+ "more spots are possible if a sign, a lamp or a buried service is moved.": [
+  "huecos más son posibles si se mueve una señal, una farola o un servicio enterrado.",
+  "escocells més són possibles si es mou un senyal, un fanal o un servei soterrat."
+ ],
+ "How to read the map": [
+  "Cómo leer el mapa",
+  "Com llegir el mapa"
+ ],
+ "Trees": [
+  "Árboles",
+  "Arbres"
+ ],
+ "Planting spots": [
+  "Huecos de plantación",
+  "Escocells de plantació"
+ ],
+ "Which trees do you change?": [
+  "¿Qué árboles cambias?",
+  "Quins arbres canvies?"
+ ],
+ "Only the plane trees": [
+  "Solo los plátanos",
+  "Només els plàtans"
+ ],
+ "trees": [
+  "árboles",
+  "arbres"
+ ],
+ "All street trees": [
+  "Todos los árboles de calle",
+  "Tots els arbres de carrer"
+ ],
+ "None": [
+  "Ninguno",
+  "Cap"
+ ],
+ "keep every tree, only add": [
+  "mantener todos los árboles, solo añadir",
+  "mantenir tots els arbres, només afegir"
+ ],
+ "Decide tree by tree in the table": [
+  "Decidir árbol por árbol en la tabla",
+  "Decidir arbre per arbre a la taula"
+ ],
+ "Where do you want to add trees?": [
+  "¿Dónde quieres añadir árboles?",
+  "On vols afegir arbres?"
+ ],
+ "Nowhere": [
+  "En ningún sitio",
+  "Enlloc"
+ ],
+ "only replace": [
+  "solo sustituir",
+  "només substituir"
+ ],
+ "On the free spots": [
+  "En los huecos libres",
+  "Als escocells lliures"
+ ],
+ "Also after a field check": [
+  "También tras una comprobación in situ",
+  "També després d'una comprovació in situ"
+ ],
+ "Where I click": [
+  "Donde haga clic",
+  "On faci clic"
+ ],
+ "on the map": [
+  "en el mapa",
+  "al mapa"
+ ],
+ "Click on the map: green ground takes a tree, amber with a warning.": [
+  "Haz clic en el mapa: el suelo verde admite un árbol, el ámbar con aviso.",
+  "Fes clic al mapa: el sòl verd admet un arbre, l'ambre amb avís."
+ ],
+ "added so far.": [
+  "añadidos hasta ahora.",
+  "afegits fins ara."
+ ],
+ "Choose spot by spot in the table": [
+  "Elegir hueco a hueco en la tabla",
+  "Triar escocell a escocell a la taula"
+ ],
+ "What matters most on this street?": [
+  "¿Qué importa más en esta calle?",
+  "Què importa més en aquest carrer?"
+ ],
+ "Choosing the species…": [
+  "Eligiendo las especies…",
+  "Triant les espècies…"
+ ],
+ "Anything in between": [
+  "Cualquier punto intermedio",
+  "Qualsevol punt intermedi"
+ ],
+ "Click inside the triangle: each corner is one goal at 100%.": [
+  "Haz clic dentro del triángulo: cada vértice es un objetivo al 100%.",
+  "Fes clic dins del triangle: cada vèrtex és un objectiu al 100%."
+ ],
+ "Species and rules": [
+  "Especies y reglas",
+  "Espècies i regles"
+ ],
+ "Here is the street with the new trees": [
+  "Esta es la calle con los árboles nuevos",
+  "Aquest és el carrer amb els arbres nous"
+ ],
+ "Against today's trees in the area: one hot summer day for shade, one 2-year, 1-hour storm for water.": [
+  "Frente a los árboles de hoy en el área: un día caluroso de verano para la sombra, una tormenta de 2 años y 1 hora para el agua.",
+  "Davant dels arbres d'avui a l'àrea: un dia calorós d'estiu per a l'ombra, una tempesta de 2 anys i 1 hora per a l'aigua."
+ ],
+ "water to flood spots": [
+  "agua hacia los puntos de inundación",
+  "aigua cap als punts d'inundació"
+ ],
+ "canopy (was": [
+  "copas (antes",
+  "capçades (abans"
+ ],
+ "effective species": [
+  "especies efectivas",
+  "espècies efectives"
+ ],
+ "And against what the city would plant?": [
+  "¿Y frente a lo que plantaría la ciudad?",
+  "I davant del que plantaria la ciutat?"
+ ],
+ "The city's mix: the species it actually planted in place of plane trees in recent years, on the same positions and on the same added spots.": [
+  "La mezcla de la ciudad: las especies que realmente plantó en lugar de plátanos en los últimos años, en las mismas posiciones y en los mismos huecos añadidos.",
+  "La barreja de la ciutat: les espècies que realment va plantar en lloc de plàtans els darrers anys, a les mateixes posicions i als mateixos escocells afegits."
+ ],
+ "m²·h summer shade vs the city's mix": [
+  "m²·h de sombra en verano frente a la mezcla de la ciudad",
+  "m²·h d'ombra a l'estiu davant de la barreja de la ciutat"
+ ],
+ "water than the city's mix": [
+  "agua que la mezcla de la ciudad",
+  "aigua que la barreja de la ciutat"
+ ],
+ "Every number": [
+  "Todos los números",
+  "Tots els números"
+ ],
+ "What it costs": [
+  "Lo que cuesta",
+  "El que costa"
+ ],
+ "Direct costs from the CYPE construction price base, without overhead, profit or VAT; watering is not included. Change them to your own: they stay in this browser.": [
+  "Costes directos de la base de precios CYPE, sin gastos generales, beneficio ni IVA; el riego no está incluido. Cámbialos por los tuyos: se quedan en este navegador.",
+  "Costos directes de la base de preus CYPE, sense despeses generals, benefici ni IVA; el reg no hi és inclòs. Canvia'ls pels teus: es queden en aquest navegador."
+ ],
+ "in total": [
+  "en total",
+  "en total"
+ ],
+ "per tree": [
+  "por árbol",
+  "per arbre"
+ ],
+ "Your one-page report": [
+  "Tu informe de una página",
+  "El teu informe d'una pàgina"
+ ],
+ "Print or save as PDF": [
+  "Imprimir o guardar como PDF",
+  "Imprimir o desar com a PDF"
+ ],
+ "Take it with you": [
+  "Llévatelo",
+  "Emporta-te'l"
+ ],
+ "a .json to open later": [
+  "un .json para abrir más tarde",
+  "un .json per obrir més tard"
+ ],
+ "Everything": [
+  "Todo",
+  "Tot"
+ ],
+ "one .zip": [
+  "un .zip",
+  "un .zip"
+ ],
+ "Your project is also kept in this browser.": [
+  "Tu proyecto también se guarda en este navegador.",
+  "El teu projecte també es desa en aquest navegador."
+ ],
+ "The project file (.json) holds your area, the trees you kept, moved or added, your priorities and rules. To work on it again: open the tool, and on the welcome screen press": [
+  "El archivo del proyecto (.json) guarda tu área, los árboles que mantuviste, moviste o añadiste, tus prioridades y reglas. Para volver a trabajar en él: abre la herramienta y en la pantalla de bienvenida pulsa",
+  "El fitxer del projecte (.json) desa la teva àrea, els arbres que vas mantenir, moure o afegir, les teves prioritats i regles. Per tornar-hi a treballar: obre l'eina i a la pantalla de benvinguda prem"
+ ],
+ "and pick the file. CAD, GIS and IFC are in EPSG:25831 metres (the IFC in local metres from the site origin, georeferenced).": [
+  "y elige el archivo. CAD, SIG e IFC están en metros EPSG:25831 (el IFC en metros locales desde el origen del barrio, georreferenciado).",
+  "i tria el fitxer. CAD, SIG i IFC són en metres EPSG:25831 (l'IFC en metres locals des de l'origen del barri, georeferenciat)."
+ ],
+ "First, draw your street": [
+  "Primero, dibuja tu calle",
+  "Primer, dibuixa el teu carrer"
+ ],
+ "Go to step 1": [
+  "Ir al paso 1",
+  "Anar al pas 1"
+ ],
+ "Pages of this step": [
+  "Páginas de este paso",
+  "Pàgines d'aquest pas"
+ ],
+ "Previous page": [
+  "Página anterior",
+  "Pàgina anterior"
+ ],
+ "Next page": [
+  "Página siguiente",
+  "Pàgina següent"
+ ],
+ "Steps": [
+  "Pasos",
+  "Passos"
+ ],
+ "Back": [
+  "Atrás",
+  "Enrere"
+ ],
+ "Next:": [
+  "Siguiente:",
+  "Següent:"
+ ],
+ "Show the tips for this step again": [
+  "Volver a mostrar los consejos de este paso",
+  "Tornar a mostrar els consells d'aquest pas"
+ ],
+ "Show the tips again": [
+  "Volver a mostrar los consejos",
+  "Tornar a mostrar els consells"
+ ],
+ "value": [
+  "valor",
+  "valor"
+ ],
+ "vs current": [
+  "frente a hoy",
+  "davant d'avui"
+ ],
+ "Mean of the 10 city-practice layouts (the mix the city planted in place of planes 2018–2026, within the sizing rule)": [
+  "Media de las 10 distribuciones de práctica de la ciudad (la mezcla que la ciudad plantó en lugar de plátanos 2018–2026, dentro de la regla de tamaño)",
+  "Mitjana de les 10 distribucions de pràctica de la ciutat (la barreja que la ciutat va plantar en lloc de plàtans 2018–2026, dins de la regla de mida)"
+ ],
+ "vs city practice": [
+  "frente a la práctica de la ciudad",
+  "davant de la pràctica de la ciutat"
+ ],
+ "In the project area": [
+  "En el área del proyecto",
+  "A l'àrea del projecte"
+ ],
+ "- its": [
+  "- sus",
+  "- els seus"
+ ],
+ "street trees today (": [
+  "árboles de calle hoy (",
+  "arbres de carrer avui ("
+ ],
+ "replaced)": [
+  "sustituidos)",
+  "substituïts)"
+ ],
+ ", on their own": [
+  ", por sí solos",
+  ", per si sols"
+ ],
+ "today": [
+  "hoy",
+  "avui"
+ ],
+ "after": [
+  "después",
+  "després"
+ ],
+ "change": [
+  "cambio",
+  "canvi"
+ ],
+ "litres": [
+  "litros",
+  "litres"
+ ],
+ "water reach the flood hotspots in the design storm (T2, 1 h, season-weighted), with these trees instead of today's.": [
+  "de agua llegan a los puntos críticos de inundación en la tormenta de diseño (T2, 1 h, ponderada por estación), con estos árboles en lugar de los de hoy.",
+  "d'aigua arriben als punts crítics d'inundació en la tempesta de disseny (T2, 1 h, ponderada per estació), amb aquests arbres en lloc dels d'avui."
+ ],
+ "Species mix of the replaced positions": [
+  "Mezcla de especies de las posiciones sustituidas",
+  "Barreja d'espècies de les posicions substituïdes"
+ ],
+ "tree": [
+  "árbol",
+  "arbre"
+ ],
+ "Point at the bar to see each species": [
+  "Pasa por la barra para ver cada especie",
+  "Passa per la barra per veure cada espècie"
+ ],
+ "Includes": [
+  "Incluye",
+  "Inclou"
+ ],
+ ", estimated with the same calibration.": [
+  ", estimado con la misma calibración.",
+  ", estimat amb la mateixa calibració."
+ ],
+ "Project area:": [
+  "Área del proyecto:",
+  "Àrea del projecte:"
+ ],
+ "replaced, today's trees everywhere else. \"vs city practice\" = the mix the city planted in place of planes 2018–2026, on the same positions (expected value). New trees are scored at the selected stage (": [
+  "sustituidos, los árboles de hoy en todo lo demás. «frente a la práctica de la ciudad» = la mezcla que la ciudad plantó en lugar de plátanos 2018–2026, en las mismas posiciones (valor esperado). Los árboles nuevos se evalúan en la etapa elegida (",
+  "substituïts, els arbres d'avui a tota la resta. «davant de la pràctica de la ciutat» = la barreja que la ciutat va plantar en lloc de plàtans 2018–2026, a les mateixes posicions (valor esperat). Els arbres nous s'avaluen a l'etapa triada ("
+ ],
+ "), today's at their measured size, so replacing young trees shows a gain that only arrives as the new ones grow. Estimates from single-tree potentials, calibrated on the saved layouts.": [
+  "), los de hoy a su tamaño medido, así que sustituir árboles jóvenes muestra una ganancia que solo llega cuando crecen los nuevos. Estimaciones a partir de potenciales de árboles individuales, calibradas con las distribuciones guardadas.",
+  "), els d'avui a la seva mida mesurada, així que substituir arbres joves mostra un guany que només arriba quan creixen els nous. Estimacions a partir de potencials d'arbres individuals, calibrades amb les distribucions desades."
+ ],
+ "Live estimate in": [
+  "Estimación en vivo en",
+  "Estimació en directe en"
+ ],
+ "ms: summed single-tree potentials, calibrated on the 16 saved layouts (R² summer": [
+  "ms: potenciales de árboles individuales sumados, calibrados con las 16 distribuciones guardadas (R² verano",
+  "ms: potencials d'arbres individuals sumats, calibrats amb les 16 distribucions desades (R² estiu"
+ ],
+ ", winter": [
+  ", invierno",
+  ", hivern"
+ ],
+ ", hotspot runoff": [
+  ", escorrentía a puntos críticos",
+  ", escolament a punts crítics"
+ ],
+ "). Exact values need a run of the Python tool.": [
+  "). Los valores exactos necesitan una ejecución de la herramienta en Python.",
+  "). Els valors exactes necessiten una execució de l'eina en Python."
+ ],
+ "Heat is a shade proxy, not UTCI; runoff is the season-weighted T2-60 storm.": [
+  "El calor es un indicador de sombra, no UTCI; la escorrentía es la tormenta T2-60 ponderada por estación.",
+  "La calor és un indicador d'ombra, no UTCI; l'escolament és la tempesta T2-60 ponderada per estació."
+ ],
+ "The winter gain of trading summer-only for balanced weights ranges": [
+  "La ganancia invernal de pasar de pesos solo de verano a pesos equilibrados va de",
+  "El guany hivernal de passar de pesos només d'estiu a pesos equilibrats va de"
+ ],
+ "% to": [
+  "% a",
+  "% a"
+ ],
+ "% across the sensitivity runs.": [
+  "% en las pruebas de sensibilidad.",
+  "% en les proves de sensibilitat."
+ ],
+ "Map layers": [
+  "Capas del mapa",
+  "Capes del mapa"
+ ],
+ "3D ground": [
+  "Terreno 3D",
+  "Terreny 3D"
+ ],
+ "The ground model from the LiDAR flight (ICGC), true scale: the same one that routes the storm water. Trees and buildings sit on it.": [
+  "El modelo del terreno del vuelo LiDAR (ICGC), a escala real: el mismo que dirige el agua de la tormenta. Árboles y edificios se apoyan en él.",
+  "El model del terreny del vol LiDAR (ICGC), a escala real: el mateix que dirigeix l'aigua de la tempesta. Arbres i edificis s'hi recolzen."
+ ],
+ "Aerial photo": [
+  "Foto aérea",
+  "Foto aèria"
+ ],
+ "Orthophoto of Catalonia, ICGC.": [
+  "Ortofoto de Cataluña, ICGC.",
+  "Ortofoto de Catalunya, ICGC."
+ ],
+ "Sidewalk lines": [
+  "Líneas de acera",
+  "Línies de vorera"
+ ],
+ "Grey = façade, dark = kerb, both from the city's 1:1000 map; a tree's sidewalk width is measured along a line through it: 1,545 of Porta's 2,825 street trees. Squares at the trunks = the minimum tree pit of the 2011 guide (1 × 1 or 1.2 × 1.2 m), not a measured pit.": [
+  "Gris = fachada, oscuro = bordillo, ambos del mapa 1:1000 de la ciudad; el ancho de acera de un árbol se mide en una línea que pasa por él: 1.545 de los 2.825 árboles de calle de Porta. Los cuadrados en los troncos = el alcorque mínimo de la guía de 2011 (1 × 1 o 1,2 × 1,2 m), no un alcorque medido.",
+  "Gris = façana, fosc = vorada, tots dos del mapa 1:1000 de la ciutat; l'amplada de vorera d'un arbre es mesura en una línia que hi passa: 1.545 dels 2.825 arbres de carrer de Porta. Els quadrats als troncs = l'escocell mínim de la guia de 2011 (1 × 1 o 1,2 × 1,2 m), no un escocell mesurat."
+ ],
+ "Free planting spots": [
+  "Huecos libres de plantación",
+  "Escocells lliures de plantació"
+ ],
+ "Green discs = free spots, light to dark = small / medium / large tree; an amber centre = a field check first, orange = a buried service (SYNTHETIC lines in this public version), red = blocked.": [
+  "Discos verdes = huecos libres, de claro a oscuro = árbol pequeño / mediano / grande; centro ámbar = primero una comprobación in situ, naranja = un servicio enterrado (líneas SINTÉTICAS en esta versión pública), rojo = bloqueado.",
+  "Discos verds = escocells lliures, de clar a fosc = arbre petit / mitjà / gran; centre ambre = primer una comprovació in situ, taronja = un servei soterrat (línies SINTÈTIQUES en aquesta versió pública), vermell = bloquejat."
+ ],
+ "Underground services": [
+  "Servicios subterráneos",
+  "Serveis soterrats"
+ ],
+ ", read in this browser only. A free spot whose pit would sit on a line gets an orange centre.": [
+  ", leídos solo en este navegador. Un hueco libre cuyo alcorque caería sobre una línea recibe un centro naranja.",
+  ", llegits només en aquest navegador. Un escocell lliure que cauria sobre una línia rep un centre taronja."
+ ],
+ "Random lines drawn from how the real networks sit in Porta's streets (eWise plans, aggregates only): not the real services. A free spot whose pit would sit on a line gets an orange centre. Open it to load your own plans.": [
+  "Líneas aleatorias trazadas a partir de cómo están las redes reales en las calles de Porta (planos eWise, solo agregados): no son los servicios reales. Un hueco libre cuyo alcorque caería sobre una línea recibe un centro naranja. Ábrelo para cargar tus propios planos.",
+  "Línies aleatòries traçades a partir de com estan les xarxes reals als carrers de Porta (plànols eWise, només agregats): no són els serveis reals. Un escocell lliure que cauria sobre una línia rep un centre taronja. Obre'l per carregar els teus plànols."
+ ],
+ "Load the services plans the city's utilities gave you (DXF or GeoJSON).": [
+  "Carga los planos de servicios que te dieron las compañías (DXF o GeoJSON).",
+  "Carrega els plànols de serveis que et van donar les companyies (DXF o GeoJSON)."
+ ],
+ "Buildings": [
+  "Edificios",
+  "Edificis"
+ ],
+ "Underground services legend": [
+  "Leyenda de servicios subterráneos",
+  "Llegenda de serveis soterrats"
+ ],
+ "your plans": [
+  "tus planos",
+  "els teus plànols"
+ ],
+ "spots with the pit on a line (within": [
+  "huecos con el alcorque sobre una línea (a menos de",
+  "escocells amb el forat sobre una línia (a menys de"
+ ],
+ "synthetic": [
+  "sintético",
+  "sintètic"
+ ],
+ "thin line: service to a building": [
+  "línea fina: acometida a un edificio",
+  "línia fina: escomesa a un edifici"
+ ],
+ "DXF (EPSG:25831) or GeoJSON. The file stays in this browser:": [
+  "DXF (EPSG:25831) o GeoJSON. El archivo se queda en este navegador:",
+  "DXF (EPSG:25831) o GeoJSON. El fitxer es queda en aquest navegador:"
+ ],
+ "nothing is uploaded, saved or exported.": [
+  "no se sube, guarda ni exporta nada.",
+  "no es puja, desa ni exporta res."
+ ],
+ "One overlay at a time.": [
+  "Una capa a la vez.",
+  "Una capa alhora."
+ ],
+ "More map tools": [
+  "Más herramientas del mapa",
+  "Més eines del mapa"
+ ],
+ "Month and building opacity": [
+  "Mes y opacidad de los edificios",
+  "Mes i opacitat dels edificis"
+ ],
+ "Month": [
+  "Mes",
+  "Mes"
+ ],
+ "- crowns follow each species' leaf calendar": [
+  "- las copas siguen el calendario foliar de cada especie",
+  "- les capçades segueixen el calendari foliar de cada espècie"
+ ],
+ "% opaque": [
+  "% opaco",
+  "% opac"
+ ],
+ "Building opacity": [
+  "Opacidad de los edificios",
+  "Opacitat dels edificis"
+ ],
+ "Priority triangle: pick the weights of summer shade, winter sun and runoff": [
+  "Triángulo de prioridades: elige los pesos de sombra en verano, sol en invierno y escorrentía",
+  "Triangle de prioritats: tria els pesos d'ombra a l'estiu, sol a l'hivern i escolament"
+ ],
+ "winter sun": [
+  "sol en invierno",
+  "sol a l'hivern"
+ ],
+ "runoff": [
+  "escorrentía",
+  "escolament"
+ ],
+ "summer": [
+  "verano",
+  "estiu"
+ ],
+ "- winter": [
+  "- invierno",
+  "- hivern"
+ ],
+ "- runoff": [
+  "- escorrentía",
+  "- escolament"
+ ],
+ "(exact)": [
+  "(exacto)",
+  "(exacte)"
+ ],
+ "live estimate: summer": [
+  "estimación en vivo: verano",
+  "estimació en directe: estiu"
+ ],
+ "Project area report": [
+  "Informe del área del proyecto",
+  "Informe de l'àrea del projecte"
+ ],
+ "; Barcelona palette, 30 species": [
+  "; paleta de Barcelona, 30 especies",
+  "; paleta de Barcelona, 30 espècies"
+ ],
+ "Centre": [
+  "Centro",
+  "Centre"
+ ],
+ "Key map of Barcelona": [
+  "Mapa de situación de Barcelona",
+  "Mapa de situació de Barcelona"
+ ],
+ "winter shade": [
+  "sombra en invierno",
+  "ombra a l'hivern"
+ ],
+ "canopy, was": [
+  "copas, antes",
+  "capçades, abans"
+ ],
+ "The area": [
+  "El área",
+  "L'àrea"
+ ],
+ "Under the map": [
+  "Bajo el mapa",
+  "Sota el mapa"
+ ],
+ "Map of the project area with buildings, sidewalks and trees": [
+  "Mapa del área del proyecto con edificios, aceras y árboles",
+  "Mapa de l'àrea del projecte amb edificis, voreres i arbres"
+ ],
+ "new tree, colour of its species": [
+  "árbol nuevo, color de su especie",
+  "arbre nou, color de la seva espècie"
+ ],
+ "tree kept": [
+  "árbol mantenido",
+  "arbre mantingut"
+ ],
+ "project area": [
+  "área del proyecto",
+  "àrea del projecte"
+ ],
+ "street trees (": [
+  "árboles de calle (",
+  "arbres de carrer ("
+ ],
+ "plane trees),": [
+  "plátanos),",
+  "plàtans),"
+ ],
+ "planting spots.": [
+  "huecos de plantación.",
+  "escocells de plantació."
+ ],
+ "trees are replaced": [
+  "árboles se sustituyen",
+  "arbres se substitueixen"
+ ],
+ "and": [
+  "y",
+  "i"
+ ],
+ "new trees are planted": [
+  "árboles nuevos se plantan",
+  "arbres nous es planten"
+ ],
+ "The versions compared": [
+  "Las versiones comparadas",
+  "Les versions comparades"
+ ],
+ "Versions in the report": [
+  "Versiones en el informe",
+  "Versions a l'informe"
+ ],
+ "water reach the flood hotspots in the 2-year, 1-hour design storm": [
+  "de agua llegan a los puntos críticos de inundación en la tormenta de diseño de 2 años y 1 hora",
+  "d'aigua arriben als punts crítics d'inundació en la tempesta de disseny de 2 anys i 1 hora"
+ ],
+ "than the city's mix": [
+  "que la mezcla de la ciudad",
+  "que la barreja de la ciutat"
+ ],
+ "Comparison map layers": [
+  "Capas de los mapas de comparación",
+  "Capes dels mapes de comparació"
+ ],
+ "Under the maps": [
+  "Bajo los mapas",
+  "Sota els mapes"
+ ],
+ ", the most likely species at each position": [
+  ", la especie más probable en cada posición",
+  ", l'espècie més probable a cada posició"
+ ],
+ "Priorities and options": [
+  "Prioridades y opciones",
+  "Prioritats i opcions"
+ ],
+ "The weights this project was optimised with: summer shade, winter sun, runoff": [
+  "Los pesos con que se optimizó este proyecto: sombra en verano, sol en invierno, escorrentía",
+  "Els pesos amb què es va optimitzar aquest projecte: ombra a l'estiu, sol a l'hivern, escolament"
+ ],
+ "Every layout the tool scored for the whole neighbourhood: summer shade against winter shade": [
+  "Todas las distribuciones que la herramienta evaluó para todo el barrio: sombra en verano frente a sombra en invierno",
+  "Totes les distribucions que l'eina va avaluar per a tot el barri: ombra a l'estiu davant ombra a l'hivern"
+ ],
+ "with this project": [
+  "con este proyecto",
+  "amb aquest projecte"
+ ],
+ "The notch is the city's 30% target; the arc runs from 0 to 50%.": [
+  "La marca es el objetivo del 30% de la ciudad; el arco va de 0 a 50%.",
+  "La marca és l'objectiu del 30% de la ciutat; l'arc va de 0 a 50%."
+ ],
+ "m² of crowns with this project.": [
+  "m² de copas con este proyecto.",
+  "m² de capçades amb aquest projecte."
+ ],
+ "Species planted": [
+  "Especies plantadas",
+  "Espècies plantades"
+ ],
+ "effective species in the area": [
+  "especies efectivas en el área",
+  "espècies efectives a l'àrea"
+ ],
+ "Species planted, as a donut chart": [
+  "Especies plantadas, en un gráfico de anillo",
+  "Espècies plantades, en un gràfic d'anell"
+ ],
+ "The species planted": [
+  "Las especies plantadas",
+  "Les espècies plantades"
+ ],
+ "Side views at one scale, with a 1.7 m person. Height, crown, clear trunk and LAI: medians of the LiDAR-measured Porta trees (ICGC 2021), LAI a LiDAR proxy; sidewalk size classes: Parcs i Jardins Plec 2024. Photos: Wikimedia Commons, each under the licence shown.": [
+  "Vistas laterales a una misma escala, con una persona de 1,7 m. Altura, copa, fuste libre y LAI: medianas de los árboles de Porta medidos con LiDAR (ICGC 2021), LAI un indicador LiDAR; clases de tamaño de acera: Parcs i Jardins Plec 2024. Fotos: Wikimedia Commons, cada una con la licencia indicada.",
+  "Vistes laterals a una mateixa escala, amb una persona d'1,7 m. Alçada, capçada, tronc lliure i LAI: medianes dels arbres de Porta mesurats amb LiDAR (ICGC 2021), LAI un indicador LiDAR; classes de mida de vorera: Parcs i Jardins Plec 2024. Fotos: Wikimedia Commons, cadascuna amb la llicència indicada."
+ ],
+ "Tree statistics": [
+  "Estadísticas de árboles",
+  "Estadístiques d'arbres"
+ ],
+ "the street trees of the area with this project": [
+  "los árboles de calle del área con este proyecto",
+  "els arbres de carrer de l'àrea amb aquest projecte"
+ ],
+ "reported, not optimised": [
+  "informado, no optimizado",
+  "informat, no optimitzat"
+ ],
+ "Tree diversity": [
+  "Diversidad de árboles",
+  "Diversitat d'arbres"
+ ],
+ "Pollen load": [
+  "Carga de polen",
+  "Càrrega de pol·len"
+ ],
+ "% of today": [
+  "% de hoy",
+  "% d'avui"
+ ],
+ "Carbon stock": [
+  "Carbono almacenado",
+  "Carboni emmagatzemat"
+ ],
+ "t of carbon": [
+  "t de carbono",
+  "t de carboni"
+ ],
+ "Diversity: exp(Shannon) over all the area's street trees. Pollen: allergenic class (0-4, Cariñanos and Marinangeli 2021) times crown area and height class; a range only where a tree's species has no class (counted as 0 and as 4). Carbon: above-ground, from height and crown width (Jucker et al. 2017), a lower bound. New trees at the palette's crowns, today's at their measured ones.": [
+  "Diversidad: exp(Shannon) sobre todos los árboles de calle del área. Polen: clase alergénica (0-4, Cariñanos y Marinangeli 2021) por área de copa y clase de altura; un rango solo donde la especie de un árbol no tiene clase (contada como 0 y como 4). Carbono: sobre el suelo, a partir de la altura y el ancho de copa (Jucker et al. 2017), un límite inferior. Árboles nuevos con las copas de la paleta, los de hoy con las medidas.",
+  "Diversitat: exp(Shannon) sobre tots els arbres de carrer de l'àrea. Pol·len: classe al·lergènica (0-4, Cariñanos i Marinangeli 2021) per àrea de capçada i classe d'alçada; un rang només on l'espècie d'un arbre no té classe (comptada com a 0 i com a 4). Carboni: sobre el sòl, a partir de l'alçada i l'amplada de capçada (Jucker et al. 2017), un límit inferior. Arbres nous amb les capçades de la paleta, els d'avui amb les mesurades."
+ ],
+ "Estimated cost": [
+  "Coste estimado",
+  "Cost estimat"
+ ],
+ "at €": [
+  "a €",
+  "a €"
+ ],
+ "each": [
+  "cada uno",
+  "cadascun"
+ ],
+ "per tree.": [
+  "por árbol.",
+  "per arbre."
+ ],
+ "per 1,000 m²·h of summer shade gained.": [
+  "por cada 1.000 m²·h de sombra en verano ganada.",
+  "per cada 1.000 m²·h d'ombra a l'estiu guanyada."
+ ],
+ "Direct costs, no VAT or overhead, watering not priced: replacements at Parcs i Jardins' latest planting contract price, the rest from the CYPE price base.": [
+  "Costes directos, sin IVA ni gastos generales, riego no incluido: sustituciones al precio del último contrato de plantación de Parcs i Jardins, el resto de la base de precios CYPE.",
+  "Costos directes, sense IVA ni despeses generals, reg no inclòs: substitucions al preu de l'últim contracte de plantació de Parcs i Jardins, la resta de la base de preus CYPE."
+ ],
+ "Limits": [
+  "Límites",
+  "Límits"
+ ],
+ "Estimates from single-tree potentials calibrated on full model runs. Heat is a shade proxy, not UTCI; runoff is the season-weighted 2-year, 1-hour design storm. New trees are scored at their established size. Validated for Porta (Barcelona). Base map © OpenStreetMap contributors (ODbL); orthophoto © ICGC (CC BY 4.0); barris © Ajuntament de Barcelona (CC BY 4.0). Method and data: github.com/giofox96/shade-and-sponge.": [
+  "Estimaciones a partir de potenciales de árboles individuales calibrados con ejecuciones completas del modelo. El calor es un indicador de sombra, no UTCI; la escorrentía es la tormenta de diseño de 2 años y 1 hora ponderada por estación. Los árboles nuevos se evalúan a su tamaño establecido. Validado para Porta (Barcelona). Mapa base © colaboradores de OpenStreetMap (ODbL); ortofoto © ICGC (CC BY 4.0); barrios © Ajuntament de Barcelona (CC BY 4.0). Método y datos: github.com/giofox96/shade-and-sponge.",
+  "Estimacions a partir de potencials d'arbres individuals calibrats amb execucions completes del model. La calor és un indicador d'ombra, no UTCI; l'escolament és la tempesta de disseny de 2 anys i 1 hora ponderada per estació. Els arbres nous s'avaluen a la seva mida establerta. Validat per a Porta (Barcelona). Mapa base © col·laboradors d'OpenStreetMap (ODbL); ortofoto © ICGC (CC BY 4.0); barris © Ajuntament de Barcelona (CC BY 4.0). Mètode i dades: github.com/giofox96/shade-and-sponge."
+ ],
+ "Draw a project area and run it to get the report.": [
+  "Dibuja un área de proyecto y ejecútala para obtener el informe.",
+  "Dibuixa una àrea de projecte i executa-la per obtenir l'informe."
+ ],
+ "Max share per species": [
+  "Cuota máxima por especie",
+  "Quota màxima per espècie"
+ ],
+ "Maximum share per species": [
+  "Cuota máxima por especie",
+  "Quota màxima per espècie"
+ ],
+ "Of all": [
+  "De todos los",
+  "De tots els"
+ ],
+ "street trees; the city tree plan sets 15%.": [
+  "árboles de calle; el plan del arbolado fija el 15%.",
+  "arbres de carrer; el pla de l'arbrat fixa el 15%."
+ ],
+ "Diversity floor": [
+  "Mínimo de diversidad",
+  "Mínim de diversitat"
+ ],
+ "Keep a minimum Shannon diversity": [
+  "Mantener una diversidad de Shannon mínima",
+  "Mantenir una diversitat de Shannon mínima"
+ ],
+ "Minimum effective number of species": [
+  "Número mínimo de especies efectivas",
+  "Nombre mínim d'espècies efectives"
+ ],
+ "exp(Shannon H) of the replanted positions. This layout:": [
+  "exp(Shannon H) de las posiciones replantadas. Esta distribución:",
+  "exp(Shannon H) de les posicions replantades. Aquesta distribució:"
+ ],
+ "Species": [
+  "Especies",
+  "Espècies"
+ ],
+ "click a card to leave a species out": [
+  "haz clic en una ficha para excluir una especie",
+  "fes clic en una fitxa per excloure una espècie"
+ ],
+ "How the species look": [
+  "Cómo son las especies",
+  "Com són les espècies"
+ ],
+ "crown": [
+  "copa",
+  "capçada"
+ ],
+ "m, height": [
+  "m, altura",
+  "m, alçada"
+ ],
+ "Schedule tab": [
+  "Pestaña de la ficha",
+  "Pestanya de la fitxa"
+ ],
+ "trees and": [
+  "árboles y",
+  "arbres i"
+ ],
+ "spots decided": [
+  "huecos decididos",
+  "escocells decidits"
+ ],
+ "Search (id, species, reason…)": [
+  "Buscar (id, especie, motivo…)",
+  "Cercar (id, espècie, motiu…)"
+ ],
+ "Search rows": [
+  "Buscar filas",
+  "Cercar files"
+ ],
+ "Schedule as CSV (both tabs)": [
+  "Ficha en CSV (las dos pestañas)",
+  "Fitxa en CSV (les dues pestanyes)"
+ ],
+ "Export CSV": [
+  "Exportar CSV",
+  "Exportar CSV"
+ ],
+ "Save actions, reasons, checks, project area, added trees, rules and priorities": [
+  "Guardar acciones, motivos, comprobaciones, área del proyecto, árboles añadidos, reglas y prioridades",
+  "Desar accions, motius, comprovacions, àrea del projecte, arbres afegits, regles i prioritats"
+ ],
+ "Load a saved configuration (.json) or a schedule exported as CSV": [
+  "Cargar una configuración guardada (.json) o una ficha exportada en CSV",
+  "Carregar una configuració desada (.json) o una fitxa exportada en CSV"
+ ],
+ "Open file": [
+  "Abrir archivo",
+  "Obrir fitxer"
+ ],
+ "Close the schedule": [
+  "Cerrar la ficha",
+  "Tancar la fitxa"
+ ],
+ "only": [
+  "solo",
+  "només"
+ ],
+ "Show all": [
+  "Mostrar todo",
+  "Mostrar-ho tot"
+ ],
+ "Remove this new tree": [
+  "Quitar este árbol nuevo",
+  "Treure aquest arbre nou"
+ ],
+ "why": [
+  "por qué",
+  "per què"
+ ],
+ "Show the new tree on this spot": [
+  "Mostrar el árbol nuevo en este hueco",
+  "Mostrar l'arbre nou en aquest escocell"
+ ],
+ "planted →": [
+  "plantado →",
+  "plantat →"
+ ],
+ "of": [
+  "de",
+  "de"
+ ],
+ "rows -": [
+  "filas -",
+  "files -"
+ ],
+ "or draw a project area": [
+  "o dibuja un área de proyecto",
+  "o dibuixa una àrea de projecte"
+ ],
+ "No free photo yet": [
+  "Aún no hay foto libre",
+  "Encara no hi ha foto lliure"
+ ],
+ "today's tree, not in the palette": [
+  "árbol de hoy, no está en la paleta",
+  "arbre d'avui, no és a la paleta"
+ ],
+ "height": [
+  "altura",
+  "alçada"
+ ],
+ "crown width": [
+  "ancho de copa",
+  "amplada de capçada"
+ ],
+ "clear trunk": [
+  "fuste libre",
+  "tronc lliure"
+ ],
+ "trunk": [
+  "tronco",
+  "tronc"
+ ],
+ "sidewalk size class": [
+  "clase de tamaño de acera",
+  "classe de mida de vorera"
+ ],
+ "trees (15% cap)": [
+  "árboles (límite 15%)",
+  "arbres (límit 15%)"
+ ],
+ "Leaf on:": [
+  "Con hoja:",
+  "Amb fulla:"
+ ],
+ "The street trees of the layout on screen, then the": [
+  "Los árboles de calle de la distribución en pantalla, y luego las",
+  "Els arbres de carrer de la distribució en pantalla, i després les"
+ ],
+ "species of this palette with the traits the tool uses: medians of the Porta trees measured by LiDAR (ICGC 2021). Same drawing scale on every card.": [
+  "especies de esta paleta con los rasgos que usa la herramienta: medianas de los árboles de Porta medidos con LiDAR (ICGC 2021). La misma escala de dibujo en cada ficha.",
+  "espècies d'aquesta paleta amb els trets que fa servir l'eina: medianes dels arbres de Porta mesurats amb LiDAR (ICGC 2021). La mateixa escala de dibuix a cada fitxa."
+ ],
+ "Trees counted": [
+  "Árboles contados",
+  "Arbres comptats"
+ ],
+ "Whole neighbourhood": [
+  "Todo el barrio",
+  "Tot el barri"
+ ],
+ "Sort": [
+  "Ordenar",
+  "Ordenar"
+ ],
+ "Sort species": [
+  "Ordenar especies",
+  "Ordenar espècies"
+ ],
+ "Palette order": [
+  "Orden de la paleta",
+  "Ordre de la paleta"
+ ],
+ "Trees in view": [
+  "Árboles a la vista",
+  "Arbres a la vista"
+ ],
+ "Height": [
+  "Altura",
+  "Alçada"
+ ],
+ "Crown width": [
+  "Ancho de copa",
+  "Amplada de capçada"
+ ],
+ "Height, crown width, clear trunk (crown base) and LAI: medians of the LiDAR-measured Porta trees of the trunk class shown (the thesis compares species at equal trunk size); the LAI is a LiDAR proxy, not a measured value. Trunk classes: Barcelona street-tree guide 2011; sidewalk size classes: Parcs i Jardins Plec 2024. Photos: Wikimedia Commons, each under the licence shown.": [
+  "Altura, ancho de copa, fuste libre (base de la copa) y LAI: medianas de los árboles de Porta medidos con LiDAR de la clase de tronco indicada (la tesis compara especies a igual tamaño de tronco); el LAI es un indicador LiDAR, no un valor medido. Clases de tronco: guía del arbolado viario de Barcelona 2011; clases de tamaño de acera: Parcs i Jardins Plec 2024. Fotos: Wikimedia Commons, cada una con la licencia indicada.",
+  "Alçada, amplada de capçada, tronc lliure (base de la capçada) i LAI: medianes dels arbres de Porta mesurats amb LiDAR de la classe de tronc indicada (la tesi compara espècies a igual mida de tronc); el LAI és un indicador LiDAR, no un valor mesurat. Classes de tronc: guia de l'arbrat viari de Barcelona 2011; classes de mida de vorera: Parcs i Jardins Plec 2024. Fotos: Wikimedia Commons, cadascuna amb la llicència indicada."
+ ],
+ "largest:": [
+  "la mayor:",
+  "la més gran:"
+ ],
+ "evergreen": [
+  "perenne",
+  "perenne"
+ ],
+ "mean height": [
+  "altura media",
+  "alçada mitjana"
+ ],
+ "mean crown width": [
+  "ancho de copa medio",
+  "amplada de capçada mitjana"
+ ],
+ "mean LAI": [
+  "LAI medio",
+  "LAI mitjà"
+ ],
+ "crown area (discs)": [
+  "área de copas (discos)",
+  "àrea de capçades (discos)"
+ ],
+ "Species mix": [
+  "Mezcla de especies",
+  "Barreja d'espècies"
+ ],
+ "dashed line = 15% cap": [
+  "línea discontinua = límite del 15%",
+  "línia discontínua = límit del 15%"
+ ],
+ "Today's trees carry their own LiDAR crown, height and LAI; new and added trees the palette medians. Habit of today's other species from their leaf calendar (\"unknown\" when there is none). The 15% cap is the plan's city-wide rule: inside a small area it is only a reference.": [
+  "Los árboles de hoy llevan su propia copa, altura y LAI LiDAR; los nuevos y añadidos, las medianas de la paleta. Hábito de las demás especies de hoy según su calendario foliar («desconocido» si no lo hay). El límite del 15% es la regla del plan para toda la ciudad: dentro de un área pequeña es solo una referencia.",
+  "Els arbres d'avui porten la seva pròpia capçada, alçada i LAI LiDAR; els nous i afegits, les medianes de la paleta. Hàbit de les altres espècies d'avui segons el seu calendari foliar («desconegut» si no n'hi ha). El límit del 15% és la regla del pla per a tota la ciutat: dins d'una àrea petita és només una referència."
+ ],
+ "Street trees without a matched LiDAR crown (": [
+  "Los árboles de calle sin copa LiDAR asociada (",
+  "Els arbres de carrer sense capçada LiDAR associada ("
+ ],
+ ") are not counted.": [
+  ") no se cuentan.",
+  ") no es compten."
+ ],
+ "Better is": [
+  "Mejor es",
+  "Millor és"
+ ],
+ "right": [
+  "derecho",
+  "dret"
+ ],
+ "(more summer shade) and": [
+  "(más sombra en verano) y",
+  "(més ombra a l'estiu) i"
+ ],
+ "down": [
+  "abajo",
+  "avall"
+ ],
+ "(less winter shade) of today's trees. Click a point to open it.": [
+  "(menos sombra en invierno) que los árboles de hoy. Haz clic en un punto para abrirlo.",
+  "(menys ombra a l'hivern) que els arbres d'avui. Fes clic en un punt per obrir-lo."
+ ],
+ "Random palettes and city-practice layouts #1–9 are scored but have no saved layout, so only #0 of each opens on the map.": [
+  "Las paletas aleatorias y las distribuciones de práctica de la ciudad n.º 1–9 se evalúan pero no tienen distribución guardada, así que solo la n.º 0 de cada una se abre en el mapa.",
+  "Les paletes aleatòries i les distribucions de pràctica de la ciutat núm. 1–9 s'avaluen però no tenen distribució desada, així que només la núm. 0 de cadascuna s'obre al mapa."
+ ],
+ "Decide it in the Schedule (under the map).": [
+  "Decídelo en la Ficha (bajo el mapa).",
+  "Decideix-ho a la Fitxa (sota el mapa)."
+ ],
+ "Click a tree on the map to see why it got its species": [
+  "Haz clic en un árbol del mapa para ver por qué recibió su especie",
+  "Fes clic en un arbre del mapa per veure per què va rebre la seva espècie"
+ ],
+ "Summer sun": [
+  "Sol de verano",
+  "Sol d'estiu"
+ ],
+ "of 12–17 h": [
+  "de 12–17 h",
+  "de 12–17 h"
+ ],
+ "Winter sun": [
+  "Sol de invierno",
+  "Sol d'hivern"
+ ],
+ "of 10–15 h": [
+  "de 10–15 h",
+  "de 10–15 h"
+ ],
+ "Drains to hotspot": [
+  "Drena a un punto crítico",
+  "Drena a un punt crític"
+ ],
+ "of nearby ground": [
+  "del suelo cercano",
+  "del sòl proper"
+ ],
+ "Water convergence": [
+  "Convergencia del agua",
+  "Convergència de l'aigua"
+ ],
+ "m² upstream": [
+  "m² aguas arriba",
+  "m² aigües amunt"
+ ],
+ "Sidewalk": [
+  "Acera",
+  "Vorera"
+ ],
+ "Pit": [
+  "Alcorque",
+  "Escocell"
+ ],
+ "If planted here": [
+  "Si se planta aquí",
+  "Si es planta aquí"
+ ],
+ "winter": [
+  "invierno",
+  "hivern"
+ ],
+ "water": [
+  "agua",
+  "aigua"
+ ],
+ "(no space)": [
+  "(sin espacio)",
+  "(sense espai)"
+ ],
+ "Shade in m²·h on sunlit ground (summer is a benefit, winter a cost); water in litres intercepted per storm over ground that drains to a hotspot. Single-tree estimates, without overlaps.": [
+  "Sombra en m²·h sobre suelo soleado (el verano es un beneficio, el invierno un coste); agua en litros interceptados por tormenta sobre suelo que drena a un punto crítico. Estimaciones de árboles individuales, sin solapes.",
+  "Ombra en m²·h sobre sòl assolellat (l'estiu és un benefici, l'hivern un cost); aigua en litres interceptats per tempesta sobre sòl que drena a un punt crític. Estimacions d'arbres individuals, sense solapaments."
+ ],
+ "Click a row to plant that species.": [
+  "Haz clic en una fila para plantar esa especie.",
+  "Fes clic en una fila per plantar aquesta espècie."
+ ],
+ "Use recommended": [
+  "Usar la recomendada",
+  "Fer servir la recomanada"
+ ],
+ "Remove tree": [
+  "Quitar árbol",
+  "Treure arbre"
+ ],
+ "Fill spots": [
+  "Rellenar huecos",
+  "Omplir escocells"
+ ],
+ "Couldn't load the site data (§). Run python -m shade_sponge.web_export first.": [
+  "No se pudieron cargar los datos del barrio (§). Ejecuta primero python -m shade_sponge.web_export.",
+  "No s'han pogut carregar les dades del barri (§). Executa primer python -m shade_sponge.web_export."
+ ],
+ "Electricity, low voltage": [
+  "Electricidad, baja tensión",
+  "Electricitat, baixa tensió"
+ ],
+ "Electricity, medium voltage": [
+  "Electricidad, media tensión",
+  "Electricitat, mitjana tensió"
+ ],
+ "Telecom (Telefónica)": [
+  "Telecomunicaciones (Telefónica)",
+  "Telecomunicacions (Telefónica)"
+ ],
+ "Telecom (Vodafone-ONO)": [
+  "Telecomunicaciones (Vodafone-ONO)",
+  "Telecomunicacions (Vodafone-ONO)"
+ ],
+ "Street lighting": [
+  "Alumbrado público",
+  "Enllumenat públic"
+ ],
+ "gas service": [
+  "acometida de gas",
+  "escomesa de gas"
+ ],
+ "water service": [
+  "acometida de agua",
+  "escomesa d'aigua"
+ ],
+ "electricity service": [
+  "acometida eléctrica",
+  "escomesa elèctrica"
+ ],
+ "Current trees (mature planes)": [
+  "Árboles actuales (plátanos maduros)",
+  "Arbres actuals (plàtans madurs)"
+ ],
+ "Project area, § § replaced: summer §, winter §, runoff §": [
+  "Área del proyecto, § § sustituidos: verano §, invierno §, escorrentía §",
+  "Àrea del projecte, § § substituïts: estiu §, hivern §, escolament §"
+ ],
+ "City practice (observed) #§": [
+  "Práctica de la ciudad (observada) n.º §",
+  "Pràctica de la ciutat (observada) núm. §"
+ ],
+ "City announced mix (2026) #§": [
+  "Mezcla anunciada por la ciudad (2026) n.º §",
+  "Barreja anunciada per la ciutat (2026) núm. §"
+ ],
+ "Random palette #§": [
+  "Paleta aleatoria n.º §",
+  "Paleta aleatòria núm. §"
+ ],
+ "Loading the site grid…": [
+  "Cargando la malla del barrio…",
+  "Carregant la malla del barri…"
+ ],
+ "That's a roof: pick open ground.": [
+  "Eso es un tejado: elige suelo libre.",
+  "Això és una teulada: tria sòl lliure."
+ ],
+ "Outside the site: pick open ground in Porta.": [
+  "Fuera del barrio: elige suelo libre en Porta.",
+  "Fora del barri: tria sòl lliure a Porta."
+ ],
+ "Against a building (under 1 m): pick open ground.": [
+  "Contra un edificio (a menos de 1 m): elige suelo libre.",
+  "Contra un edifici (a menys d'1 m): tria sòl lliure."
+ ],
+ "Outside the project area: add trees inside it, or use Whole site.": [
+  "Fuera del área del proyecto: añade árboles dentro, o usa Todo el barrio.",
+  "Fora de l'àrea del projecte: afegeix arbres a dins, o fes servir Tot el barri."
+ ],
+ "§ m from another tree (under § m)": [
+  "§ m de otro árbol (menos de § m)",
+  "§ m d'un altre arbre (menys de § m)"
+ ],
+ "only § m to the nearest building": [
+  "solo § m hasta el edificio más cercano",
+  "només § m fins a l'edifici més proper"
+ ],
+ "no sidewalk sizing rule here: check the species": [
+  "aquí no hay regla de tamaño de acera: comprueba la especie",
+  "aquí no hi ha regla de mida de vorera: comprova l'espècie"
+ ],
+ "Click on the map to place the corners of the project area. Right-click, Enter or Space closes it.": [
+  "Haz clic en el mapa para poner las esquinas del área del proyecto. Clic derecho, Intro o Espacio la cierra.",
+  "Fes clic al mapa per posar les cantonades de l'àrea del projecte. Clic dret, Retorn o Espai la tanca."
+ ],
+ "An area needs at least three corners.": [
+  "Un área necesita al menos tres esquinas.",
+  "Una àrea necessita almenys tres cantonades."
+ ],
+ "no area in this file": [
+  "no hay área en este archivo",
+  "no hi ha àrea en aquest fitxer"
+ ],
+ "No street trees inside that area: draw it around some trees.": [
+  "No hay árboles de calle dentro de esa área: dibújala alrededor de algunos árboles.",
+  "No hi ha arbres de carrer dins d'aquesta àrea: dibuixa-la al voltant d'alguns arbres."
+ ],
+ "Drag a corner to move it, click a midpoint to add one, right-click a corner to remove it. Enter or Done applies, Escape cancels.": [
+  "Arrastra una esquina para moverla, haz clic en un punto medio para añadir una, clic derecho en una esquina para quitarla. Intro o Hecho aplica, Escape cancela.",
+  "Arrossega una cantonada per moure-la, fes clic en un punt mitjà per afegir-ne una, clic dret en una cantonada per treure-la. Retorn o Fet aplica, Escape cancel·la."
+ ],
+ "buried service§": [
+  "servicio enterrado§",
+  "servei soterrat§"
+ ],
+ "Click an empty spot on the map for this tree.": [
+  "Haz clic en un hueco vacío del mapa para este árbol.",
+  "Fes clic en un escocell buit del mapa per a aquest arbre."
+ ],
+ "conditional spot: move § first": [
+  "hueco condicionado: mover § primero",
+  "escocell condicionat: moure § primer"
+ ],
+ "Leave empty": [
+  "Dejar vacío",
+  "Deixar buit"
+ ],
+ "Roots damage paving": [
+  "Las raíces dañan el pavimento",
+  "Les arrels malmeten el paviment"
+ ],
+ "To do": [
+  "Por hacer",
+  "Per fer"
+ ],
+ "Not possible": [
+  "No es posible",
+  "No és possible"
+ ],
+ "A blocked spot cannot take a tree.": [
+  "Un hueco bloqueado no admite un árbol.",
+  "Un escocell bloquejat no admet un arbre."
+ ],
+ "not a Shade and sponge configuration file": [
+  "no es un archivo de configuración de Shade and sponge",
+  "no és un fitxer de configuració de Shade and sponge"
+ ],
+ "not a schedule CSV from this tool": [
+  "no es un CSV de ficha de esta herramienta",
+  "no és un CSV de fitxa d'aquesta eina"
+ ],
+ "no tree or spot of this site in the file": [
+  "no hay ningún árbol ni hueco de este barrio en el archivo",
+  "no hi ha cap arbre ni escocell d'aquest barri al fitxer"
+ ],
+ "Exported § trees, § free spots, § buildings.": [
+  "Exportados § árboles, § huecos libres, § edificios.",
+  "Exportats § arbres, § escocells lliures, § edificis."
+ ],
+ "Export failed: §": [
+  "La exportación falló: §",
+  "L'exportació ha fallat: §"
+ ],
+ "this layout": [
+  "esta distribución",
+  "aquesta distribució"
+ ],
+ "city practice": [
+  "práctica de la ciudad",
+  "pràctica de la ciutat"
+ ],
+ "Effective number of species, exp(Shannon), over the replaced positions; today = 1 (all planes)": [
+  "Número efectivo de especies, exp(Shannon), sobre las posiciones sustituidas; hoy = 1 (todo plátanos)",
+  "Nombre efectiu d'espècies, exp(Shannon), sobre les posicions substituïdes; avui = 1 (tot plàtans)"
+ ],
+ "Allergenic load (Cariñanos et al. 2014), as a range: species without a published score counted as 0 and as the scale maximum": [
+  "Carga alergénica (Cariñanos et al. 2014), como rango: especies sin puntuación publicada contadas como 0 y como el máximo de la escala",
+  "Càrrega al·lergènica (Cariñanos et al. 2014), com a rang: espècies sense puntuació publicada comptades com a 0 i com el màxim de l'escala"
+ ],
+ "Above-ground carbon from height × crown (Jucker et al. 2017), at the same trunk class as the shade results": [
+  "Carbono sobre el suelo a partir de altura × copa (Jucker et al. 2017), a la misma clase de tronco que los resultados de sombra",
+  "Carboni sobre el sòl a partir d'alçada × capçada (Jucker et al. 2017), a la mateixa classe de tronc que els resultats d'ombra"
+ ],
+ "Summer shade": [
+  "Sombra en verano",
+  "Ombra a l'estiu"
+ ],
+ "Winter shade": [
+  "Sombra en invierno",
+  "Ombra a l'hivern"
+ ],
+ "Runoff to hotspots": [
+  "Escorrentía a puntos críticos",
+  "Escolament a punts crítics"
+ ],
+ "Total runoff": [
+  "Escorrentía total",
+  "Escolament total"
+ ],
+ "other species": [
+  "otras especies",
+  "altres espècies"
+ ],
+ "§ other species": [
+  "§ otras especies",
+  "§ altres espècies"
+ ],
+ "Measured trees, by species": [
+  "Árboles medidos, por especie",
+  "Arbres mesurats, per espècie"
+ ],
+ "In the project area (§ positions): expected observed mix - map: draw #0": [
+  "En el área del proyecto (§ posiciones): mezcla observada esperada - mapa: tirada n.º 0",
+  "A l'àrea del projecte (§ posicions): barreja observada esperada - mapa: tirada núm. 0"
+ ],
+ "Metrics: mean of 10 draws of the mix planted in place of planes 2018–2026 - map and mix: draw #0": [
+  "Métricas: media de 10 tiradas de la mezcla plantada en lugar de plátanos 2018–2026 - mapa y mezcla: tirada n.º 0",
+  "Mètriques: mitjana de 10 tirades de la barreja plantada en lloc de plàtans 2018–2026 - mapa i barreja: tirada núm. 0"
+ ],
+ "replacements established": [
+  "sustituciones establecidas",
+  "substitucions establertes"
+ ],
+ "What grows there": [
+  "Lo que crece allí",
+  "El que hi creix"
+ ],
+ "Against the city": [
+  "Frente a la ciudad",
+  "Davant de la ciutat"
+ ],
+ "Type the name of your neighbourhood, or click it on the little map.": [
+  "Escribe el nombre de tu barrio, o haz clic en él en el mapa pequeño.",
+  "Escriu el nom del teu barri, o fes-hi clic al mapa petit."
+ ],
+ "Then press here and click on the big map around your street, corner by corner.": [
+  "Luego pulsa aquí y haz clic en el mapa grande alrededor de tu calle, esquina a esquina.",
+  "Després prem aquí i fes clic al mapa gran al voltant del teu carrer, cantonada a cantonada."
+ ],
+ "What grows there today. Big numbers are counts in your area.": [
+  "Lo que crece allí hoy. Los números grandes son recuentos en tu área.",
+  "El que hi creix avui. Els números grans són recomptes a la teva àrea."
+ ],
+ "Some steps have more than one page: use these arrows to go down.": [
+  "Algunos pasos tienen más de una página: usa estas flechas para bajar.",
+  "Alguns passos tenen més d'una pàgina: fes servir aquestes fletxes per baixar."
+ ],
+ "When you are ready, go to the next step here.": [
+  "Cuando estés listo, pasa al siguiente paso aquí.",
+  "Quan estiguis a punt, passa al pas següent aquí."
+ ],
+ "Choose which trees the tool may replace.": [
+  "Elige qué árboles puede sustituir la herramienta.",
+  "Tria quins arbres pot substituir l'eina."
+ ],
+ "Or decide tree by tree in the table.": [
+  "O decide árbol por árbol en la tabla.",
+  "O decideix arbre per arbre a la taula."
+ ],
+ "Choose where new trees can go: the free spots, more spots after a field check, or anywhere you click.": [
+  "Elige dónde pueden ir los árboles nuevos: los huecos libres, más huecos tras una comprobación in situ, o donde hagas clic.",
+  "Tria on poden anar els arbres nous: els escocells lliures, més escocells després d'una comprovació in situ, o on facis clic."
+ ],
+ "Pick what matters most. The tool chooses the species again for each choice.": [
+  "Elige lo que más importa. La herramienta vuelve a elegir las especies para cada opción.",
+  "Tria el que més importa. L'eina torna a triar les espècies per a cada opció."
+ ],
+ "Go down for the fine-tuning triangle and the species rules.": [
+  "Baja para el triángulo de ajuste fino y las reglas de especies.",
+  "Baixa per al triangle d'ajust fi i les regles d'espècies."
+ ],
+ "Green means better than today, rust means worse.": [
+  "Verde significa mejor que hoy, óxido significa peor.",
+  "Verd vol dir millor que avui, rovell vol dir pitjor."
+ ],
+ "Click any tree on the map to see why it got its species.": [
+  "Haz clic en cualquier árbol del mapa para ver por qué recibió su especie.",
+  "Fes clic en qualsevol arbre del mapa per veure per què va rebre la seva espècie."
+ ],
+ "Each row is one tree in your area. Click it to find the tree on the map.": [
+  "Cada fila es un árbol de tu área. Haz clic para encontrarlo en el mapa.",
+  "Cada fila és un arbre de la teva àrea. Fes-hi clic per trobar-lo al mapa."
+ ],
+ "Action: Keep it, Move it, or Replace it. \"Replace\" in grey is what the tool proposes.": [
+  "Acción: Mantenerlo, Moverlo o Sustituirlo. «Sustituir» en gris es lo que propone la herramienta.",
+  "Acció: Mantenir-lo, Moure'l o Substituir-lo. «Substituir» en gris és el que proposa l'eina."
+ ],
+ "Reason: why you act on this tree (dead, pests, works…). It goes into the report.": [
+  "Motivo: por qué actúas sobre este árbol (muerto, plagas, obras…). Va al informe.",
+  "Motiu: per què actues sobre aquest arbre (mort, plagues, obres…). Va a l'informe."
+ ],
+ "The Spots tab lists the empty places: set Add to plant one, Leave empty to keep it free.": [
+  "La pestaña Huecos lista los lugares vacíos: pon Añadir para plantar uno, Dejar vacío para mantenerlo libre.",
+  "La pestanya Escocells llista els llocs buits: posa Afegir per plantar-ne un, Deixar buit per mantenir-lo lliure."
+ ],
+ "Could not open §: §": [
+  "No se pudo abrir §: §",
+  "No s'ha pogut obrir §: §"
+ ],
+ "Could not load an area from §: §": [
+  "No se pudo cargar un área desde §: §",
+  "No s'ha pogut carregar una àrea des de §: §"
+ ],
+ "Cooler summers": [
+  "Veranos más frescos",
+  "Estius més frescos"
+ ],
+ "as much shade as possible": [
+  "tanta sombra como sea posible",
+  "tanta ombra com sigui possible"
+ ],
+ "Less flooding": [
+  "Menos inundaciones",
+  "Menys inundacions"
+ ],
+ "hold rain where water gathers": [
+  "retener la lluvia donde se junta el agua",
+  "retenir la pluja on s'acumula l'aigua"
+ ],
+ "Bare in winter": [
+  "Desnudo en invierno",
+  "Despullat a l'hivern"
+ ],
+ "Green all year": [
+  "Verde todo el año",
+  "Verd tot l'any"
+ ],
+ "Loses part of its leaves": [
+  "Pierde parte de sus hojas",
+  "Perd part de les fulles"
+ ],
+ "Small spot": [
+  "Hueco pequeño",
+  "Escocell petit"
+ ],
+ "Room for a small tree": [
+  "Sitio para un árbol pequeño",
+  "Lloc per a un arbre petit"
+ ],
+ "Medium spot": [
+  "Hueco mediano",
+  "Escocell mitjà"
+ ],
+ "Room for a medium tree": [
+  "Sitio para un árbol mediano",
+  "Lloc per a un arbre mitjà"
+ ],
+ "Large spot": [
+  "Hueco grande",
+  "Escocell gran"
+ ],
+ "Room for a large tree": [
+  "Sitio para un árbol grande",
+  "Lloc per a un arbre gran"
+ ],
+ "White centre": [
+  "Centro blanco",
+  "Centre blanc"
+ ],
+ "Free: nothing in the way, plant it": [
+  "Libre: nada en medio, plántalo",
+  "Lliure: res al mig, planta'l"
+ ],
+ "Conditioned spots": [
+  "Huecos condicionados",
+  "Escocells condicionats"
+ ],
+ "Amber centre": [
+  "Centro ámbar",
+  "Centre ambre"
+ ],
+ "A street sign, lamp, bollard, crossing or bus stop close by: the project can move it (check on site)": [
+  "Una señal, farola, bolardo, paso de peatones o parada de autobús cerca: el proyecto puede moverlo (comprobar in situ)",
+  "Un senyal, fanal, pilona, pas de vianants o parada d'autobús a prop: el projecte el pot moure (comprovar in situ)"
+ ],
+ "Orange centre": [
+  "Centro naranja",
+  "Centre taronja"
+ ],
+ "A buried service under the pit (synthetic layer in this version)": [
+  "Un servicio enterrado bajo el alcorque (capa sintética en esta versión)",
+  "Un servei soterrat sota l'escocell (capa sintètica en aquesta versió)"
+ ],
+ "Blocked spots": [
+  "Huecos bloqueados",
+  "Escocells bloquejats"
+ ],
+ "Red centre": [
+  "Centro rojo",
+  "Centre vermell"
+ ],
+ "A traffic light or a garage entrance close by: moving them means changing the traffic or private property, so no tree here (outside Porta, any OpenStreetMap exclusion counts as blocked)": [
+  "Un semáforo o una entrada de garaje cerca: moverlos implica cambiar el tráfico o una propiedad privada, así que aquí no va árbol (fuera de Porta, cualquier exclusión de OpenStreetMap cuenta como bloqueo)",
+  "Un semàfor o una entrada de garatge a prop: moure'ls implica canviar el trànsit o una propietat privada, així que aquí no hi va arbre (fora de Porta, qualsevol exclusió d'OpenStreetMap compta com a bloqueig)"
+ ],
+ "per replaced tree": [
+  "por árbol sustituido",
+  "per arbre substituït"
+ ],
+ "Planting in the existing pit, excl. VAT: Parcs i Jardins, latest planting contract (pers. comm. 7 Dec 2026)": [
+  "Plantación en el alcorque existente, sin IVA: Parcs i Jardins, último contrato de plantación (com. pers. 7 dic. 2026)",
+  "Plantació a l'escocell existent, sense IVA: Parcs i Jardins, últim contracte de plantació (com. pers. 7 des. 2026)"
+ ],
+ "per tree on a free spot": [
+  "por árbol en un hueco libre",
+  "per arbre en un escocell lliure"
+ ],
+ "New pit on a free spot, planting included (CYPE price base, direct cost)": [
+  "Alcorque nuevo en un hueco libre, plantación incluida (base de precios CYPE, coste directo)",
+  "Escocell nou en un lloc lliure, plantació inclosa (base de preus CYPE, cost directe)"
+ ],
+ "per transplant": [
+  "por trasplante",
+  "per trasplantament"
+ ],
+ "Young-tree transplant (CYPE JSP020, direct cost)": [
+  "Trasplante de árbol joven (CYPE JSP020, coste directo)",
+  "Trasplantament d'arbre jove (CYPE JSP020, cost directe)"
+ ],
+ "per object moved": [
+  "por objeto movido",
+  "per objecte mogut"
+ ],
+ "Dismantling and re-installing a traffic sign without the post (CYPE DTM030 + TSV050, direct cost)": [
+  "Desmontaje y reinstalación de una señal de tráfico sin el poste (CYPE DTM030 + TSV050, coste directo)",
+  "Desmuntatge i reinstal·lació d'un senyal de trànsit sense el pal (CYPE DTM030 + TSV050, cost directe)"
+ ],
+ "More information": [
+  "Más información",
+  "Més informació"
+ ],
+ "Rain held by the crowns": [
+  "Lluvia retenida por las copas",
+  "Pluja retinguda per les capçades"
+ ],
+ "Water reaching the flood hotspots": [
+  "Agua que llega a los puntos críticos de inundación",
+  "Aigua que arriba als punts crítics d'inundació"
+ ],
+ "Reading…": [
+  "Leyendo…",
+  "Llegint…"
+ ],
+ "Could not read §: §": [
+  "No se pudo leer §: §",
+  "No s'ha pogut llegir §: §"
+ ],
+ "Visible on map - click to hide": [
+  "Visible en el mapa - clic para ocultar",
+  "Visible al mapa - clic per amagar"
+ ],
+ "Hidden - click to show": [
+  "Oculto - clic para mostrar",
+  "Amagat - clic per mostrar"
+ ],
+ "Added, but §": [
+  "Añadido, pero §",
+  "Afegit, però §"
+ ],
+ "Add trees": [
+  "Añadir árboles",
+  "Afegir arbres"
+ ],
+ "Blocked spot: §.": [
+  "Hueco bloqueado: §.",
+  "Escocell bloquejat: §."
+ ],
+ "§ planting spot - § tree - sidewalk § m": [
+  "§ hueco de plantación - árbol § - acera § m",
+  "§ escocell de plantació - arbre § - vorera § m"
+ ],
+ "\nMove first: §": [
+  "\nMover primero: §",
+  "\nMoure primer: §"
+ ],
+ "\nThe pit would sit on a buried §line (PTEV 2024 p. 31)": [
+  "\nEl alcorque caería sobre una §línea enterrada (PTEV 2024 p. 31)",
+  "\nL'escocell cauria sobre una §línia soterrada (PTEV 2024 p. 31)"
+ ],
+ "§\n(§, your plans, only in this browser)": [
+  "§\n(§, tus planos, solo en este navegador)",
+  "§\n(§, els teus plànols, només en aquest navegador)"
+ ],
+ "SYNTHETIC § line, not real data\n(random, drawn from how the real networks sit in the street)": [
+  "Línea § SINTÉTICA, no son datos reales\n(aleatoria, a partir de cómo están las redes reales en la calle)",
+  "Línia § SINTÈTICA, no són dades reals\n(aleatòria, a partir de com estan les xarxes reals al carrer)"
+ ],
+ "§ (§ tree, context only)§": [
+  "§ (árbol §, solo contexto)§",
+  "§ (arbre §, només context)§"
+ ],
+ "§ - crown § m\n(method, §; whole-city view)": [
+  "§ - copa § m\n(método, §; vista de toda la ciudad)",
+  "§ - capçada § m\n(mètode, §; vista de tota la ciutat)"
+ ],
+ "City's mix": [
+  "Mezcla de la ciudad",
+  "Barreja de la ciutat"
+ ],
+ "This project": [
+  "Este proyecto",
+  "Aquest projecte"
+ ],
+ "water reaching the flood hotspots": [
+  "agua que llega a los puntos críticos de inundación",
+  "aigua que arriba als punts crítics d'inundació"
+ ],
+ "canopy cover": [
+  "cobertura de copas",
+  "coberta de capçades"
+ ],
+ "New trees on free spots": [
+  "Árboles nuevos en huecos libres",
+  "Arbres nous en escocells lliures"
+ ],
+ "Objects moved": [
+  "Objetos movidos",
+  "Objectes moguts"
+ ],
+ "Deciduous, bare in winter": [
+  "Caducifolio, desnudo en invierno",
+  "Caducifoli, despullat a l'hivern"
+ ],
+ "Evergreen, green all year": [
+  "Perenne, verde todo el año",
+  "Perenne, verd tot l'any"
+ ],
+ "City announced mix 9.4": [
+  "Mezcla anunciada por la ciudad 9,4",
+  "Barreja anunciada per la ciutat 9,4"
+ ],
+ "Effective species of the city's announced 2026 mix on Porta's plane positions": [
+  "Especies efectivas de la mezcla 2026 anunciada por la ciudad en las posiciones de plátanos de Porta",
+  "Espècies efectives de la barreja 2026 anunciada per la ciutat a les posicions de plàtans de Porta"
+ ],
+ "No species above 10% (Santamour 1990) means at least 10 effective species": [
+  "Ninguna especie por encima del 10% (Santamour 1990) significa al menos 10 especies efectivas",
+  "Cap espècie per sobre del 10% (Santamour 1990) vol dir almenys 10 espècies efectives"
+ ],
+ "New tree - spot §": [
+  "Árbol nuevo - hueco §",
+  "Arbre nou - escocell §"
+ ],
+ "New tree §": [
+  "Árbol nuevo §",
+  "Arbre nou §"
+ ],
+ "New species": [
+  "Especie nueva",
+  "Espècie nova"
+ ],
+ "In the way": [
+  "En medio",
+  "Al mig"
+ ],
+ "Field check": [
+  "Comprobación in situ",
+  "Comprovació in situ"
+ ],
+ "Loading…": [
+  "Cargando…",
+  "Carregant…"
+ ],
+ "Loaded § decisions from §.": [
+  "Cargadas § decisiones de §.",
+  "Carregades § decisions de §."
+ ],
+ "Loaded §.": [
+  "Cargado §.",
+  "Carregat §."
+ ],
+ "Could not load §: §": [
+  "No se pudo cargar §: §",
+  "No s'ha pogut carregar §: §"
+ ],
+ "all trunk classes (too few trees in one)": [
+  "todas las clases de tronco (demasiado pocos árboles en una)",
+  "totes les classes de tronc (massa pocs arbres en una)"
+ ],
+ "Leaf habit": [
+  "Hábito foliar",
+  "Hàbit foliar"
+ ],
+ "Today's and new trees": [
+  "Árboles de hoy y nuevos",
+  "Arbres d'avui i nous"
+ ],
+ "Current trees": [
+  "Árboles actuales",
+  "Arbres actuals"
+ ],
+ "Random palette": [
+  "Paleta aleatoria",
+  "Paleta aleatòria"
+ ],
+ "City announced mix": [
+  "Mezcla anunciada por la ciudad",
+  "Barreja anunciada per la ciutat"
+ ],
+ "summer shade (k m²·h) →": [
+  "sombra en verano (miles de m²·h) →",
+  "ombra a l'estiu (milers de m²·h) →"
+ ],
+ "winter shade ↓": [
+  "sombra en invierno ↓",
+  "ombra a l'hivern ↓"
+ ],
+ "Live (estimate)": [
+  "En vivo (estimación)",
+  "En directe (estimació)"
+ ],
+ "Existing street tree (not a plane)": [
+  "Árbol de calle existente (no es un plátano)",
+  "Arbre de carrer existent (no és un plàtan)"
+ ],
+ "not measured": [
+  "no medido",
+  "no mesurat"
+ ],
+ "Planting spot §": [
+  "Hueco de plantación §",
+  "Escocell de plantació §"
+ ],
+ "nothing mapped": [
+  "nada mapeado",
+  "res cartografiat"
+ ],
+ "no façade within 30 m": [
+  "ninguna fachada a menos de 30 m",
+  "cap façana a menys de 30 m"
+ ],
+ "no kerb found": [
+  "no se encontró bordillo",
+  "no s'ha trobat vorada"
+ ],
+ "not measured: §; no size filter applied": [
+  "no medido: §; sin filtro de tamaño",
+  "no mesurat: §; sense filtre de mida"
+ ],
+ "minimum for this sidewalk's class": [
+  "mínimo para la clase de esta acera",
+  "mínim per a la classe d'aquesta vorera"
+ ],
+ "minimum for every street, no sidewalk class": [
+  "mínimo para todas las calles, sin clase de acera",
+  "mínim per a tots els carrers, sense classe de vorera"
+ ],
+ "Flat map - click for the relief": [
+  "Mapa plano - clic para el relieve",
+  "Mapa pla - clic per al relleu"
+ ],
+ "Street map - click for the aerial photo": [
+  "Mapa de calles - clic para la foto aérea",
+  "Mapa de carrers - clic per a la foto aèria"
+ ],
+ "§% opaque - click to hide": [
+  "§% opaco - clic para ocultar",
+  "§% opac - clic per amagar"
+ ],
+ "§ pts to the target, about § ha of crowns": [
+  "§ pts hasta el objetivo, unas § ha de copas",
+  "§ pts fins a l'objectiu, unes § ha de capçades"
+ ],
+ ". The 30% is the plan's city-wide target for 2037.": [
+  ". El 30% es el objetivo del plan para toda la ciudad en 2037.",
+  ". El 30% és l'objectiu del pla per a tota la ciutat el 2037."
+ ],
+ "city 2026 mix": [
+  "mezcla 2026 de la ciudad",
+  "barreja 2026 de la ciutat"
+ ],
+ "Follow the system setting": [
+  "Seguir el ajuste del sistema",
+  "Seguir l'ajust del sistema"
+ ],
+ "Light": [
+  "Claro",
+  "Clar"
+ ],
+ "Dark": [
+  "Oscuro",
+  "Fosc"
+ ],
+ "§ theme": [
+  "Tema §",
+  "Tema §"
+ ],
+ "Map": [
+  "Mapa",
+  "Mapa"
+ ],
+ "Zoom in": [
+  "Acercar",
+  "Apropar"
+ ],
+ "Zoom out": [
+  "Alejar",
+  "Allunyar"
+ ],
+ "Drag to rotate map, click to reset north": [
+  "Arrastra para girar el mapa, clic para volver al norte",
+  "Arrossega per girar el mapa, clic per tornar al nord"
+ ],
+ "Draw the area": [
+  "Dibujar el área",
+  "Dibuixar l'àrea"
+ ],
+ "Draw an area": [
+  "Dibujar un área",
+  "Dibuixar una àrea"
+ ],
+ "Next: §": [
+  "Siguiente: §",
+  "Següent: §"
+ ],
+ "Step §: §": [
+  "Paso §: §",
+  "Pas §: §"
+ ],
+ "Save": [
+  "Guardar",
+  "Desar"
+ ],
+ "whole site": [
+  "todo el barrio",
+  "tot el barri"
+ ],
+ "Compare side by side": [
+  "Comparar lado a lado",
+  "Comparar costat a costat"
+ ],
+ "Click on the map to add trees": [
+  "Haz clic en el mapa para añadir árboles",
+  "Fes clic al mapa per afegir arbres"
+ ],
+ "Allowed: click to leave it out": [
+  "Permitida: clic para excluirla",
+  "Permesa: clic per excloure-la"
+ ],
+ "Left out: click to allow it": [
+  "Excluida: clic para permitirla",
+  "Exclosa: clic per permetre-la"
+ ],
+ "Resize the left panel (arrow keys)": [
+  "Cambiar el tamaño del panel izquierdo (flechas)",
+  "Canviar la mida del panell esquerre (fletxes)"
+ ],
+ "Hide the left panel": [
+  "Ocultar el panel izquierdo",
+  "Amagar el panell esquerre"
+ ],
+ "Resize the right panel (arrow keys)": [
+  "Cambiar el tamaño del panel derecho (flechas)",
+  "Canviar la mida del panell dret (fletxes)"
+ ],
+ "Hide the right panel": [
+  "Ocultar el panel derecho",
+  "Amagar el panell dret"
+ ],
+ "Show the left panel": [
+  "Mostrar el panel izquierdo",
+  "Mostrar el panell esquerre"
+ ],
+ "Show the right panel": [
+  "Mostrar el panel derecho",
+  "Mostrar el panell dret"
+ ],
+ "Tree crowns, §": [
+  "Copas de los árboles, §",
+  "Capçades dels arbres, §"
+ ],
+ "§ in view": [
+  "§ a la vista",
+  "§ a la vista"
+ ],
+ "Sum of the crown discs, overlaps counted twice": [
+  "Suma de los discos de copa, solapes contados dos veces",
+  "Suma dels discos de capçada, solapaments comptats dues vegades"
+ ],
+ "§: § trees, §": [
+  "§: § árboles, §",
+  "§: § arbres, §"
+ ],
+ "Profile: § m tall, crown § m wide from § m": [
+  "Perfil: § m de altura, copa de § m de ancho desde § m",
+  "Perfil: § m d'alçada, capçada de § m d'amplada des de § m"
+ ],
+ "§ cm perimeter (§ class)": [
+  "§ cm de perímetro (clase §)",
+  "§ cm de perímetre (classe §)"
+ ],
+ "Leaf area index: leaf area per unit of crown ground area (LiDAR proxy)": [
+  "Índice de área foliar: área de hojas por unidad de superficie de copa (indicador LiDAR)",
+  "Índex d'àrea foliar: àrea de fulles per unitat de superfície de capçada (indicador LiDAR)"
+ ],
+ "today's trees": [
+  "árboles de hoy",
+  "arbres d'avui"
+ ],
+ "Spots": [
+  "Huecos",
+  "Escocells"
+ ],
+ "Action": [
+  "Acción",
+  "Acció"
+ ],
+ "Reason": [
+  "Motivo",
+  "Motiu"
+ ],
+ "Keep": [
+  "Mantener",
+  "Mantenir"
+ ],
+ "Move": [
+  "Mover",
+  "Moure"
+ ],
+ "Detach: a window you can move and resize": [
+  "Separar: una ventana que puedes mover y redimensionar",
+  "Separar: una finestra que pots moure i redimensionar"
+ ],
+ "Filter §": [
+  "Filtrar §",
+  "Filtrar §"
+ ],
+ "Action for §": [
+  "Acción para §",
+  "Acció per a §"
+ ],
+ "Reason for §": [
+  "Motivo para §",
+  "Motiu per a §"
+ ],
+ "Dead": [
+  "Muerto",
+  "Mort"
+ ],
+ "Diseased": [
+  "Enfermo",
+  "Malalt"
+ ],
+ "Pests": [
+  "Plagas",
+  "Plagues"
+ ],
+ "Dangerous": [
+  "Peligroso",
+  "Perillós"
+ ],
+ "Works": [
+  "Obras",
+  "Obres"
+ ],
+ "§ of § rows -": [
+  "§ de § filas -",
+  "§ de § files -"
+ ],
+ "English": [
+  "Inglés",
+  "Anglès"
+ ],
+ "Redraw": [
+  "Redibujar",
+  "Redibuixar"
+ ],
+ "Done": [
+  "Hecho",
+  "Fet"
+ ],
+ "Edit area": [
+  "Editar área",
+  "Editar àrea"
+ ],
+ "Replace all § trees, not only the § planes": [
+  "Sustituir los § árboles, no solo los § plátanos",
+  "Substituir els § arbres, no només els § plàtans"
+ ],
+ "All the street trees inside are replaced.": [
+  "Se sustituyen todos los árboles de calle de dentro.",
+  "Se substitueixen tots els arbres de carrer de dins."
+ ],
+ "Only the § planes are replaced.": [
+  "Solo se sustituyen los § plátanos.",
+  "Només se substitueixen els § plàtans."
+ ],
+ "§ added": [
+  "§ añadidos",
+  "§ afegits"
+ ],
+ "Click inside the project area to add trees": [
+  "Haz clic dentro del área del proyecto para añadir árboles",
+  "Fes clic dins de l'àrea del projecte per afegir arbres"
+ ],
+ "Stop adding": [
+  "Dejar de añadir",
+  "Deixar d'afegir"
+ ],
+ ", ≥ § species": [
+  ", ≥ § especies",
+  ", ≥ § espècies"
+ ],
+ "- § excluded": [
+  "- § excluidas",
+  "- § excloses"
+ ],
+ "One-page report of the project area": [
+  "Informe de una página del área del proyecto",
+  "Informe d'una pàgina de l'àrea del projecte"
+ ],
+ "Draw a project area first": [
+  "Dibuja primero un área de proyecto",
+  "Dibuixa primer una àrea de projecte"
+ ],
+ "Canopy cover §% of a §% target": [
+  "Cobertura de copas §% de un objetivo del §%",
+  "Coberta de capçades §% d'un objectiu del §%"
+ ],
+ ", not computed yet": [
+  ", aún no calculado",
+  ", encara no calculat"
+ ],
+ "Tip § of §": [
+  "Consejo § de §",
+  "Consell § de §"
+ ],
+ "Next tip": [
+  "Siguiente consejo",
+  "Consell següent"
+ ],
+ "Got it": [
+  "Entendido",
+  "Entesos"
+ ],
+ "All § plane positions": [
+  "Las § posiciones de plátanos",
+  "Les § posicions de plàtans"
+ ],
+ "Species mix, §": [
+  "Mezcla de especies, §",
+  "Barreja d'espècies, §"
+ ],
+ "Canopy cover § percent of a § percent target": [
+  "Cobertura de copas § por ciento de un objetivo del § por ciento",
+  "Coberta de capçades § per cent d'un objectiu del § per cent"
+ ],
+ "Target reached": [
+  "Objetivo alcanzado",
+  "Objectiu assolit"
+ ],
+ "Redraw the area": [
+  "Redibujar el área",
+  "Redibuixar l'àrea"
+ ],
+ "estimate: R² § on the saved layouts": [
+  "estimación: R² § en las distribuciones guardadas",
+  "estimació: R² § a les distribucions desades"
+ ],
+ ", plus § added trees": [
+  ", más § árboles añadidos",
+  ", més § arbres afegits"
+ ],
+ "§ L per tree": [
+  "§ L por árbol",
+  "§ L per arbre"
+ ],
+ "all § trees": [
+  "los § árboles",
+  "els § arbres"
+ ],
+ "§ plane positions": [
+  "§ posiciones de plátanos",
+  "§ posicions de plàtans"
+ ],
+ "≈ 10 years": [
+  "≈ 10 años",
+  "≈ 10 anys"
+ ],
+ "Relief on - click for the flat map": [
+  "Relieve activado - clic para el mapa plano",
+  "Relleu activat - clic per al mapa pla"
+ ],
+ "On - click for the street map": [
+  "Activada - clic para el mapa de calles",
+  "Activada - clic per al mapa de carrers"
+ ],
+ ": your plans": [
+  ": tus planos",
+  ": els teus plànols"
+ ],
+ "§ lines; untick a layer that is not a service": [
+  "§ líneas; desmarca una capa que no sea un servicio",
+  "§ línies; desmarca una capa que no sigui un servei"
+ ],
+ "Load other plans": [
+  "Cargar otros planos",
+  "Carregar altres plànols"
+ ],
+ "Load your plans": [
+  "Cargar tus planos",
+  "Carregar els teus plànols"
+ ],
+ "Back to synthetic": [
+  "Volver al sintético",
+  "Tornar al sintètic"
+ ],
+ "Remove": [
+  "Quitar",
+  "Treure"
+ ],
+ "Key map of §": [
+  "Mapa de situación de §",
+  "Mapa de situació de §"
+ ],
+ "Map of the area, §": [
+  "Mapa del área, §",
+  "Mapa de l'àrea, §"
+ ],
+ "≥ § effective species": [
+  "≥ § especies efectivas",
+  "≥ § espècies efectives"
+ ],
+ "Needs more species than this palette allows: use the Barcelona palette": [
+  "Necesita más especies de las que permite esta paleta: usa la paleta de Barcelona",
+  "Necessita més espècies de les que permet aquesta paleta: fes servir la paleta de Barcelona"
+ ],
+ "Dots": [
+  "Puntos",
+  "Punts"
+ ],
+ "Elevations": [
+  "Alzados",
+  "Alçats"
+ ],
+ "Leaf habit not found": [
+  "Hábito foliar no encontrado",
+  "Hàbit foliar no trobat"
+ ],
+ "Both": [
+  "Ambos",
+  "Tots dos"
+ ],
+ "Dock it back at the bottom": [
+  "Volver a fijarlo abajo",
+  "Tornar a fixar-lo a baix"
+ ],
+ "Detach": [
+  "Separar",
+  "Separar"
+ ],
+ "Dock": [
+  "Fijar",
+  "Fixar"
+ ],
+ "Replaced by the layout on screen: pick an action to fix it": [
+  "Sustituido por la distribución en pantalla: elige una acción para fijarlo",
+  "Substituït per la distribució en pantalla: tria una acció per fixar-lo"
+ ],
+ "Moving to spot §: click to choose another": [
+  "Se mueve al hueco §: clic para elegir otro",
+  "Es mou a l'escocell §: clic per triar-ne un altre"
+ ],
+ "Choose the empty spot this tree goes to": [
+  "Elige el hueco vacío al que va este árbol",
+  "Tria l'escocell buit on va aquest arbre"
+ ],
+ "choose spot": [
+  "elegir hueco",
+  "triar escocell"
+ ],
+ "Reason text for §": [
+  "Texto del motivo para §",
+  "Text del motiu per a §"
+ ],
+ "Field check for §": [
+  "Comprobación in situ para §",
+  "Comprovació in situ per a §"
+ ],
+ "§, photo": [
+  "§, foto",
+  "§, foto"
+ ],
+ "whole neighbourhood": [
+  "todo el barrio",
+  "tot el barri"
+ ],
+ "in the area": [
+  "en el área",
+  "a l'àrea"
+ ],
+ "in view": [
+  "a la vista",
+  "a la vista"
+ ],
+ "§ donut chart": [
+  "gráfico de anillo §",
+  "gràfic d'anell §"
+ ],
+ ", or click open ground to add one": [
+  ", o haz clic en suelo libre para añadir uno",
+  ", o fes clic en sòl lliure per afegir-ne un"
+ ],
+ "added - recommended": [
+  "añadido - recomendado",
+  "afegit - recomanat"
+ ],
+ "added - your choice": [
+  "añadido - tu elección",
+  "afegit - la teva tria"
+ ],
+ "New tree": [
+  "Árbol nuevo",
+  "Arbre nou"
+ ],
+ "Position": [
+  "Posición",
+  "Posició"
+ ],
+ "less water to flood spots": [
+  "menos agua hacia los puntos de inundación",
+  "menys aigua cap als punts d'inundació"
+ ],
+ "more water to flood spots": [
+  "más agua hacia los puntos de inundación",
+  "més aigua cap als punts d'inundació"
+ ],
+ "less water than the city's mix": [
+  "menos agua que la mezcla de la ciudad",
+  "menys aigua que la barreja de la ciutat"
+ ],
+ "more water than the city's mix": [
+  "más agua que la mezcla de la ciudad",
+  "més aigua que la barreja de la ciutat"
+ ],
+ "Hide the § panel": [
+  "Ocultar el panel §",
+  "Amagar el panell §"
+ ],
+ "Show the § panel": [
+  "Mostrar el panel §",
+  "Mostrar el panell §"
+ ],
+ "left": [
+  "izquierdo",
+  "esquerre"
+ ],
+ "§ litres less": [
+  "§ litros menos",
+  "§ litres menys"
+ ],
+ "§ litres more": [
+  "§ litros más",
+  "§ litres més"
+ ],
+ "§ litres less water reach the flood hotspots in the 2-year, 1-hour design storm": [
+  "§ litros menos de agua llegan a los puntos críticos de inundación en la tormenta de diseño de 2 años y 1 hora",
+  "§ litres menys d'aigua arriben als punts crítics d'inundació en la tempesta de disseny de 2 anys i 1 hora"
+ ],
+ "§ litres more water reach the flood hotspots in the 2-year, 1-hour design storm": [
+  "§ litros más de agua llegan a los puntos críticos de inundación en la tormenta de diseño de 2 años y 1 hora",
+  "§ litres més d'aigua arriben als punts crítics d'inundació en la tempesta de disseny de 2 anys i 1 hora"
+ ],
+ "; § litres less than the city's mix": [
+  "; § litros menos que la mezcla de la ciudad",
+  "; § litres menys que la barreja de la ciutat"
+ ],
+ "; § litres more than the city's mix": [
+  "; § litros más que la mezcla de la ciudad",
+  "; § litres més que la barreja de la ciutat"
+ ],
+ "§ January §": [
+  "§ de enero de §",
+  "§ de gener de §"
+ ],
+ "§ February §": [
+  "§ de febrero de §",
+  "§ de febrer de §"
+ ],
+ "§ March §": [
+  "§ de marzo de §",
+  "§ de març de §"
+ ],
+ "§ April §": [
+  "§ de abril de §",
+  "§ d'abril de §"
+ ],
+ "§ May §": [
+  "§ de mayo de §",
+  "§ de maig de §"
+ ],
+ "§ June §": [
+  "§ de junio de §",
+  "§ de juny de §"
+ ],
+ "§ July §": [
+  "§ de julio de §",
+  "§ de juliol de §"
+ ],
+ "§ August §": [
+  "§ de agosto de §",
+  "§ d'agost de §"
+ ],
+ "§ September §": [
+  "§ de septiembre de §",
+  "§ de setembre de §"
+ ],
+ "§ October §": [
+  "§ de octubre de §",
+  "§ d'octubre de §"
+ ],
+ "§ November §": [
+  "§ de noviembre de §",
+  "§ de novembre de §"
+ ],
+ "§ December §": [
+  "§ de diciembre de §",
+  "§ de desembre de §"
+ ],
+ "planes replaced": [
+  "plátanos sustituidos",
+  "plàtans substituïts"
+ ]
+}
