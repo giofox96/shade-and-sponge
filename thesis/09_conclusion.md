@@ -53,7 +53,7 @@ The contribution has four parts:
 
 Six extensions follow from the limits of this thesis:
 
-- **The whole city in full detail.** The whole-city run of Chapter 7 uses the city's seven usual species and one balanced weight set. The next step is to run every barri with the full palette, the free planting spots and the diversity floor, under one city-wide cap, and to open all of it in the web tool. The tool's data for 69 barris already take about 680 MB, so the whole city needs hosting outside GitHub Pages, and the computation would benefit from running on a server rather than a laptop.
+- **The whole city in full detail.** The whole-city run of Chapter 7 already uses the full palette and a diversity floor under one city-wide cap. The next step is to add the free planting spots, and to open all of it in the web tool. The tool's data for 69 barris already take about 680 MB, so the whole city needs hosting outside GitHub Pages, and the computation would benefit from running on a server rather than a laptop.
 - **Park and square trees.** The city's 15% cap counts the trees of parks and squares too. The method reads it over street trees only; adding the other trees would make the cap exact.
 - **Tree pits and water.** Pit size and soil volume, the soil type under each street, and an interception rate per species instead of one for all would let runoff become an objective rather than a check. Evapotranspiration would add the cooling that comes from water, not only from shade.
 - **From method to practice.** The method is open and tested on the city's own replacements. The next step is pilot streets with Parcs i Jardins, within one to three years; the horizon is the city's own target for 2037: 30% cover and no species above 15%.
