@@ -367,11 +367,12 @@ def table_info(md):
         if line.startswith("|"):
             rows.append(line)
         elif line.startswith(": Table ") and rows:
-            cells = [[re.sub(r"\]\{[^}]*\}|[*\[]|-?@\w+", lambda m: "x" * 24 if "@" in m.group() else "", c).strip()
+            cells = [[re.sub(r"\]\{[^}]*\}|\]\([^)]*\)|[*\[]|-?@\w+", lambda m: "x" * 24 if "@" in m.group() else "", c).strip()
                       for c in r.strip().strip("|").split("|")]  # a citation renders as ~24 characters
                      for r in rows if not re.fullmatch(r"\|[-|: ]+\|", r)]
-            w = [min(max([0.6 * len(cells[0][k]), 1.15 * max(map(len, cells[0][k].split() or [""]))]  # a header word is never split
-                         + [len(r[k]) for r in cells[1:] if k < len(r)]), 45) + 3
+            w = [min(max([(0.9 if len(cells[0][k]) <= 15 else 0.6) * len(cells[0][k]),  # short headers stay on one line
+                          1.15 * max(map(len, cells[0][k].split() or [""]))]  # a header word is never split
+                         + [len(r[k]) for r in cells[1:] if k < len(r)]), 45) + 5
                  for k in range(len(cells[0]))]  # headers wrap more readily than values
             body = [r for r in rows if not re.fullmatch(r"\|[-|: ]+\|", r)]
             marks = [(ri, ci, "SS Green" if "Better" in c else "SS Terracotta")

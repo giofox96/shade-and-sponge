@@ -52,7 +52,7 @@ Heat and rain both reach Barcelona's residents directly. From May to September 2
 
 <!-- slides/final/hook_sources_12dec.md (verified 12 Dec). 75+: 297 of ~370 (ASPB table), share is our calculation. -->
 
-A question asked at the review of 20 October was simple: does Barcelona have enough trees? In Porta, the answer is no, and the shortfall sits where the planes are.
+Porta has too few trees, and the shortfall sits where the planes are.
 
 - **Porta's tree cover was 20.1%** of its 83.7 ha in 2021, measured from the leaf-on LiDAR flight of 26 September 2021 (canopy taller than 2 m). That is about ten points below the city's 2037 target of 30%.
 - **Planes are its largest single canopy component.** Their crowns cover 5.75% of the neighbourhood, about 29% of its canopy.

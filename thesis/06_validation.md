@@ -18,14 +18,14 @@ No field data exist that would measure a layout before it is planted. Validation
 - **Resolution:** the smallest difference the model can tell apart, so that smaller differences are not read as results;
 - **Back-testing:** the method given the same choice the city faced, at the same positions, and compared with what the city did.
 
-| Part of the method | Checked against | Kind of check | Section |
+| Part of the method | Checked against | Type of check | Section |
 |---|---|---|---|
 | Rain held by a crown | Field interception data from Freiburg | Calibration | [Interception](#sec:val-interception) |
 | Heat proxy (shade) | Ladybug UTCI, Tier 1 and Tier 2 | Cross-model | [Heat proxy](#sec:val-heat) |
 | Flood hotspots from flow routing | RESCCUE flood model maps | Cross-model | [Routing](#sec:val-routing) |
 | Runoff differences | Error of the calibration | Resolution | [Resolution](#sec:val-resolution) |
 | The whole method | What the city planted, 26 groups | Back-test | [Back-test](#sec:val-backtest) |
-| Shade as felt temperature | Infrared City UTCI, Porta and two back-test streets | Cross-model | [Felt temperature](#sec:val-infrared) |
+| Shade as felt temperature | Infrared City UTCI, Porta and two back-test streets | Cross-model | [Infrared](#sec:val-infrared) |
 | The whole method elsewhere | Mataró and Florence, their streets and their practice | Transfer test | [Transfer](#sec:val-transfer) |
 
 : What each part of the method is validated against. {#tbl:val-strategy}
@@ -87,7 +87,7 @@ These Ladybug runs used seven-species layouts computed with the crowns before to
 
 Infrared City computes UTCI on a 1 m grid [@chronis2020] from the same buildings and terrain; each tree is given by its genus, height and crown diameter, with the engine's default canopy (no LAI). Its terms of use do not allow its results to train a surrogate model, so it is used here only as a check on finished layouts, never inside the optimiser.
 
-**Porta.** The mean UTCI from 12 to 17 h on 15 July, over the 37,037 cells near the planes, is 28.34 °C today, 28.58 °C with city practice and 28.46 °C with the method (@fig:infrared-porta). The method is **0.12 °C cooler than city practice**, the direction the shade proxy predicts. It is also **0.12 °C warmer than today**: the new trees are compared at a smaller trunk size than today's mature planes, and their crowns are younger. On the 513 positions of the city's own plan (S1c), the method is 0.24 °C cooler than the plan near the changed trees, and 0.09 °C cooler over the whole area.
+**Porta.** The mean UTCI from 12 to 17 h on 15 July, over the 37,037 cells near the planes, is 28.34 °C today, 28.58 °C with city practice and 28.46 °C with the method (@fig:infrared-porta). The method is **0.12 °C cooler than city practice**, the direction the shade proxy predicts. It is also **0.12 °C warmer than today**: every new tree enters with the median crown of its species at one trunk size class (Chapter 5), while today's planes are mature trees, many of them larger than that class. On the 513 positions of the city's own plan (S1c), the method is 0.24 °C cooler than the plan near the changed trees, and 0.09 °C cooler over the whole area.
 
 ![Porta, mean UTCI from 12 to 17 h on 15 July (Infrared City): today, city practice (S1b), the city's plan (S1c; Parcs i Jardins de Barcelona, Institut Municipal. Ajuntament de Barcelona) and the method (balanced layout, all 832 positions). Top row: the four layouts; titles give the mean of the cells within 4 m of all 832 planes. Bottom row: the method minus today, minus city practice and, for the method layout restricted to the plan's 513 positions, minus the plan (mean near those positions); blue is cooler. The −0.09 °C against S1c in the text is that restricted layout over the whole area](fig/ch6_infrared_porta.png){#fig:infrared-porta}
 
@@ -108,13 +108,15 @@ The routing finds the main points where water converges. It is not a flood map. 
 
 ## What the runoff model can resolve {#sec:val-resolution}
 
-A difference in runoff means something only if it is larger than the error of the model that computes it. The calibration's event RMSE gives that error:
+A difference in runoff means something only if it is larger than the error of the model that computes it. That error comes from the interception calibration (above), and turning it into cubic metres takes three steps.
 
-- 1 mm of interception error over today's street crowns in Porta (10.4 ha) is 104 m³ of water held;
-- at the T2-60 design storm, that becomes 102 m³ of runoff;
-- the smallest RMSE in the calibration, 0.89 mm, therefore corresponds to **Δmin = 91 m³** of runoff over Porta.
+1. **The error per square metre of crown.** Against the measured storms, the calibrated model gets the interception of an event wrong by 0.89 mm on average (the smallest RMSE of the calibration). That is 0.89 litres of water per square metre of crown.
+2. **From one square metre to Porta.** Today's street crowns cover 10.4 ha of Porta, 104,000 m². An error of 1 mm over that area is 104,000 litres, or 104 m³ of water held, or not held, by the crowns.
+3. **From water held to runoff.** Not all of the water that the crowns fail to hold runs off: part of it soaks into the ground. Running the runoff model with 1 mm more interception on every crown, in the 2-year, 60-minute storm (T2-60), lowers Porta's total runoff by 102 m³.
 
-This is about 0.5% of Porta's runoff in the design storm. It treats the error as the same for all trees (`ASSUMPTION`); independent errors would partly cancel, but the calibration cannot tell which case holds.
+So an interception error of 0.89 mm is a runoff error of 0.89 × 102 ≈ **91 m³**. This is **Δmin**: two layouts whose total runoff differs by less than 91 m³ cannot be told apart by the model. It is about 0.5% of Porta's runoff in the design storm (about 17,650 m³). For example, the method and city practice differ by 12 m³, less than a seventh of Δmin, so they are read as equal.
+
+The calculation treats the error as the same for every tree (`ASSUMPTION`). If the errors of single trees were independent, they would partly cancel and Δmin would be smaller; the calibration cannot tell which case holds, so the larger, safer value is used.
 
 **Consequence.** Δmin is a difference in Porta's total runoff. Every total-runoff difference between layouts in Porta is below it (Chapter 7). Hotspot runoff is reported, but not tested against Δmin, because Δmin was not derived at that scale; nor is it applied to other barris. Runoff is therefore used as a **do-no-harm check**: a layout passes if it is not worse than city practice. It is never claimed as a gain.
 
@@ -146,14 +148,14 @@ All species are compared at the same trunk size (`ASSUMPTION`). The comparison i
 
 **Result.** The method gives more summer shade than the city's choice in **23 of the 26 groups** (@tbl:backtest).
 
-| Measure | City | Method |
-|---|---|---|
-| Groups with more summer shade (gain > 1%) | — | 23 of 26 |
-| Summer shade per new tree, median (m² h) | 76 | [130]{custom-style="Better"} |
-| The same as average shaded area per tree (m²) | 12.6 | [21.6]{custom-style="Better"} |
-| All 366 positions together | — | +45% |
-| Groups with more runoff at the flood hotspots | — | 0 of 26 |
-| Groups with less winter shade (more winter sun) | — | 14 of 26 |
+| Measure | Method compared with the city's choice |
+|---|---|
+| Groups where the method gives more summer shade (gain > 1%) | 23 of 26 |
+| Summer shade per new tree, median (m² h) | 130 against 76 |
+| The same as average shaded area per tree (m²) | 21.6 against 12.6 |
+| Summer shade, all 366 positions together | +45% |
+| Groups where the method sends more runoff to the flood hotspots | 0 of 26 |
+| Groups where the method casts less winter shade (more winter sun) | 14 of 26 |
 
 : Back-test on 26 groups the city replaced between 2018 and 2026, same positions, same trunk size. Average shaded area = m² h over the six hourly sun positions from 12:00 to 17:00, divided by six. Green: better than the city's choice; terracotta: worse. {#tbl:backtest}
 
