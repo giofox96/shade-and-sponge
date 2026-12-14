@@ -14,7 +14,7 @@ const SIZE = { small: 'Small', medium: 'Medium', large: 'Large' }
 const PERSON_M = 1.7 // scale figure only
 const PERSON_W = PERSON_M * 113 / 334 // silhouette width in metres (113 x 334 px image)
 const trunk = (cls) => {
-  const r = TRUNK[cls]
+  const r = TRUNK[(cls || '').split(' ')[0]]
   if (!r) return { v: 'mixed', sub: 'all trunk classes (too few trees in one)' }
   return { v: `Ø ${Math.round(r[0] / Math.PI)}–${Math.round(r[1] / Math.PI)} cm`, sub: `${r[0]}–${r[1]} cm perimeter (${cls.toLowerCase()} class)` }
 }
