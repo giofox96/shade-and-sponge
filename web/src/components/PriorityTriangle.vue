@@ -36,18 +36,22 @@ function weightsAt(evt) {
 </script>
 
 <template>
-  <svg ref="svg" viewBox="0 -8 240 214" class="tri" role="img"
+  <svg ref="svg" viewBox="-4 -14 248 228" class="tri" role="img"
        aria-label="Priority triangle: pick the weights of summer shade, winter sun and runoff"
        @click="runLive(weightsAt($event))">
     <polygon :points="[V.s, V.w, V.r].map((p) => p.join(',')).join(' ')" class="edge" />
-    <text :x="V.s[0]" :y="V.s[1] - 12" text-anchor="middle">summer shade</text>
-    <text :x="V.w[0]" :y="V.w[1] + 16">winter sun</text>
-    <text :x="V.r[0]" :y="V.r[1] + 16" text-anchor="end">runoff</text>
+    <text :x="V.s[0]" :y="V.s[1] - 18" text-anchor="middle">summer shade</text>
+    <text :x="V.w[0]" :y="V.w[1] + 26">winter sun</text>
+    <text :x="V.r[0]" :y="V.r[1] + 26" text-anchor="end">runoff</text>
     <g v-for="pt in points" :key="pt.id" class="pt" @click.stop="state.area ? runArea(pt.w) : (state.scenarioId = pt.id)">
       <title>summer {{ pt.w[0] }} - winter {{ pt.w[1] }} - runoff {{ pt.w[2] }} (exact)</title>
       <circle :cx="pt.p[0]" :cy="pt.p[1]" r="9" class="hit" />
-      <circle :cx="pt.p[0]" :cy="pt.p[1]" :r="isOn(pt) ? 7 : 4.5"
-              :class="{ on: isOn(pt), front: pt.pareto }" />
+      <circle :cx="pt.p[0]" :cy="pt.p[1]" :r="isOn(pt) ? 7 : 4.5" :class="{ on: isOn(pt) }" />
+      <g class="wt" :class="{ on: isOn(pt) }">
+        <text :x="pt.p[0]" :y="pt.p[1] - 9" text-anchor="middle">{{ pt.w[0] }}</text>
+        <text :x="pt.p[0] - 5" :y="pt.p[1] + 13" text-anchor="end">{{ pt.w[1] }}</text>
+        <text :x="pt.p[0] + 5" :y="pt.p[1] + 13">{{ pt.w[2] }}</text>
+      </g>
     </g>
     <g v-if="live" class="live" @click.stop="state.scenarioId = state.area ? AREA : LIVE">
       <title>live estimate: summer {{ liveW[0] }} - winter {{ liveW[1] }} - runoff {{ liveW[2] }}</title>
@@ -64,8 +68,9 @@ text { user-select: none; }
 text { font-size: 11px; fill: var(--muted); pointer-events: none; }
 .pt { cursor: pointer; }
 .hit { fill: transparent; }
-.pt circle:not(.hit) { fill: var(--line); stroke: var(--bg); stroke-width: 1.5; }
-.pt circle.front { fill: var(--accent); fill-opacity: 0.55; }
+.pt circle:not(.hit) { fill: var(--accent); fill-opacity: 0.55; stroke: var(--bg); stroke-width: 1.5; }
+.wt text { font-size: 7px; }
+.wt.on text { font-weight: 700; fill: var(--text); }
 .pt circle.on { fill: var(--accent); fill-opacity: 1; stroke: var(--text); stroke-width: 2; }
 .pt:hover circle:not(.hit) { fill: var(--accent); }
 .live polygon { fill: var(--warn); fill-opacity: 0.6; stroke: var(--warn); stroke-width: 1; cursor: pointer; }
