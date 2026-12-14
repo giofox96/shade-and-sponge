@@ -24,6 +24,7 @@ Source: `databases/barcelona/tool_v0_summary_barcelona_sizeexact_trunkTERCERA.cs
 | Winter only (w=1) | 75.3 | 82.5 | 2,719.5 | 17,721.5 | 704.7 | 5.4 |
 | s0.50 w0.50 r0 | 103.2 | 96.9 | 2,701.2 | 17,648.5 | 812.7 | 6.9 |
 
+- **HEADLINE (Giovanni 13–14 Dec, as the deck): balanced layout with diversity floor 15.6 (≈ S1b)**, `tool_v0_summary_barcelona_div15.6_sizeexact_trunkTERCERA.csv`, row S4_s0.50_w0.25_r0.25: summer **102.2**, winter **98.8**, total runoff 17,648.0 (−12.5 vs S1b, −5.2 vs S1a, −1.2 vs S0), hot 2,697.4, interception 812.6, eff. species 15.6, top genus Celtis 18.3%; average shaded area 61,352 m² (+2,761 vs S1b, +1,332 vs S0). Species: Gleditsia 176, Celtis australis 127, Melia 72, Grevillea 63, Tipuana 53, Tilia × europaea 53. The rows below are the layout without a floor (a bound; Infrared UTCI, gain split and weight sweep use it).
 - **Method vs city practice:** +5.6 pts of summer shade (103.2 vs 97.6), 98.4% vs 106.4% winter shade (more winter sun). Total runoff 17,646.7 vs 17,660.5 m³ (−13.8 m³), below Δmin = 91 m³ (a total-runoff threshold), so **equal**. Hotspot runoff −7.1 m³ is reported, not tested against Δmin.
 - **Method vs today:** +3.2 pts summer, −1.6 pts winter, total runoff −2.5 m³ (equal).
 - **Balanced layout's species** (`web/public/data/porta-barcelona/meta.json`): Gleditsia triacanthos 376 (45.2%), Celtis australis 127, Grevillea robusta 84, Tilia × europaea 64, Melia azedarach 42, Prunus cerasifera 20, Acer campestre 20, Brachychiton 15, others. **City practice** (draw 0): Celtis australis 127, Melia 112, Gleditsia 94, Grevillea 72, Koelreuteria 59, Styphnolobium 50, Jacaranda 50.
@@ -71,6 +72,7 @@ Source: `cobenefits_porta.csv` (27 Nov; S1a/S1b draw 0). Carbon from Jucker et a
 | S1b city practice | 45.2 | 7.9 | 15.7 |
 | Method (balanced) | 56.0 | 11.0 | 7.1 |
 
+- **Allergenic load (13 Dec, replaces the 2014 range):** Cariñanos & Marinangeli (2021) class 0–4 for all 30 species (`databases/traits/pollen_class_carinanos2021*.csv/md`), load = class × crown area × height class, % of today's planes: method floor 15.6 **29.3**, no floor 28.8, S1b 24.9, S1a 25.0 (10 draws). Carbon floor 15.6: **52.6** (§4).
 - Pollen is a range (unscored species at 0 to the index maximum); quote it only with that caveat.
 
 ## 6. Back-test: 26 groups the city really replaced (2018–2026)

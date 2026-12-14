@@ -26,19 +26,20 @@ The back-test and the transfer tests are in Chapter 6.
 | S1a announced mix | [98.3]{custom-style="Better"} | [59,023]{custom-style="Better"} | [107.7]{custom-style="Worse"} | 17,653 | [7.8]{custom-style="Worse"} |
 | **S1b city practice** | **97.6** | **58,591** | **106.4** | **17,660** | **15.8** |
 | S1 random palette | [91.4]{custom-style="Worse"} | [54,870]{custom-style="Worse"} | [108.3]{custom-style="Worse"} | 17,681 | [28.5]{custom-style="Better"} |
-| **Method (balanced)** | [**103.2**]{custom-style="Better"} | [**61,932**]{custom-style="Better"} | [**98.4**]{custom-style="Better"} | **17,647** | [**7.1**]{custom-style="Worse"} |
+| Method, no diversity floor | [103.2]{custom-style="Better"} | [61,932]{custom-style="Better"} | [98.4]{custom-style="Better"} | 17,647 | [7.1]{custom-style="Worse"} |
+| **Method, diversity floor 15.6** | [**102.2**]{custom-style="Better"} | [**61,352**]{custom-style="Better"} | [**98.8**]{custom-style="Better"} | **17,648** | **15.6** |
 
-: Porta, the 832 plane positions replaced. Barcelona palette (30 species), sizing rule by sidewalk width, all species at the same trunk size class (TERCERA where the city has enough trees of the species, else SEGONA). S1a, S1b and random are means of 10 draws. Green: better than city practice (S1b); terracotta: worse. Runoff differences are below what the model resolves (Chapter 6) and are not coloured. {#tbl:porta-r}
+: Porta, the 832 plane positions replaced. Barcelona palette (30 species), sizing rule by sidewalk width, all species at the same trunk size class (TERCERA where the city has enough trees of the species, else SEGONA). S1a, S1b and random are means of 10 draws. The method's headline layout is the balanced one with a diversity floor of 15.6 effective species, the diversity of city practice (see Diversity below); the layout without a floor is shown as a bound. Green: better than city practice (S1b); terracotta: worse. Runoff differences are below what the model resolves (Chapter 6) and are not coloured. {#tbl:porta-r}
 
-**Summer.** City practice keeps slightly less shade than today's planes (97.6%). The method gives **103.2%**, 5.6 points more. As an area, the method shades about **3,300 m² more** open ground than city practice on an average summer afternoon, and about 1,900 m² more than today's planes.
+**Summer.** City practice keeps slightly less shade than today's planes (97.6%). At the same diversity, the method gives **102.2%**, 4.6 points more. As an area, the method shades about **2,800 m² more** open ground than city practice on an average summer afternoon, and about 1,300 m² more than today's planes. Without the floor it gives 103.2%.
 
-**Winter.** In winter, shade is a cost, because it takes sun from people who want it. City practice casts 6% more winter shade than today's planes. The method casts slightly less than today (98.4%). The method therefore gives more summer shade **and** more winter sun than city practice.
+**Winter.** In winter, shade is a cost, because it takes sun from people who want it. City practice casts 6% more winter shade than today's planes. The method casts slightly less than today (98.8%). The method therefore gives more summer shade **and** more winter sun than city practice.
 
-**Runoff.** Total runoff over Porta is 17,647 m³ with the method against 17,660 m³ with city practice, a difference of 14 m³. That is well below Δmin = 91 m³, the smallest total-runoff difference the model can resolve (Chapter 6). The result is read as **equal**: the method does no harm to runoff. At the flood hotspots the method sends 2,697 m³, against 2,705 m³ for city practice; this is reported because it shows where the water goes, but it is not tested against Δmin.
+**Runoff.** Total runoff over Porta is 17,648 m³ with the method against 17,660 m³ with city practice, a difference of 12 m³ (5 m³ against the announced mix). That is well below Δmin = 91 m³, the smallest total-runoff difference the model can resolve (Chapter 6). The result is read as **equal**: the method does no harm to runoff. At the flood hotspots the method sends 2,697 m³, against 2,705 m³ for city practice; this is reported because it shows where the water goes, but it is not tested against Δmin.
 
-**Chance.** A random choice from the same palette, under the same rules, gives 91.4%. Choosing species well is worth about 12 points of summer shade over choosing them at random, and city practice already captures about half of that gain.
+**Chance.** A random choice from the same palette, under the same rules, gives 91.4%. Choosing species well is worth about 11 points of summer shade over choosing them at random, and city practice already captures more than half of that gain.
 
-![Porta: the species planted at the 832 plane positions by city practice (S1b, one draw, left) and by the method (balanced layout, right)](fig/ch7_porta_practice_vs_method.png){#fig:porta-map}
+![Porta: the species planted at the 832 plane positions by city practice (S1b, one draw, left) and by the method (balanced layout without a diversity floor, right)](fig/ch7_porta_practice_vs_method.png){#fig:porta-map}
 
 @fig:porta-map places the two layouts on the map. City practice spreads many species evenly over the streets. The method puts the large, dense crowns of *Gleditsia triacanthos* and *Celtis australis* on the wide sidewalks, and smaller species where the sidewalk allows only those.
 
@@ -95,7 +96,7 @@ The method and city practice fill the same positions, under the same rules. The 
 | The wider 30-species palette | +13,859 | 69% |
 | **Total** | **+20,044** | 100% |
 
-: Porta, the gain of the method over city practice split into three steps (mean of 10 draws of city practice). {#tbl:gain-split}
+: Porta, the gain of the method (balanced layout without a diversity floor) over city practice split into three steps (mean of 10 draws of city practice). {#tbl:gain-split}
 
 ![The gain over city practice split into placement, species choice and the wider palette, in % of city practice's summer shade: Porta and the pooled back-test (left), and each back-test group (right)](fig/ch7_gain_decomposition.png){#fig:gain-split}
 
@@ -149,23 +150,23 @@ The method therefore has a **diversity floor**: a minimum effective number of sp
 
 Diversity is cheap. Several species in the palette give almost as much shade as the best one, so the floor moves trees between them at little loss. Diversity rules of thumb, such as the 10% rule for one species [@santamour1990], have no empirical basis [@kendal2014]; this result does not give them one.
 
-**Recommendation.** Reported without a floor, the method looks less diverse than the city. The method should be run with a floor at least equal to the baseline it is compared with: 9.4 against the announced mix, 15.6 against city practice, 9.7 against the city's plan.
+**Recommendation.** Reported without a floor, the method looks less diverse than the city. The method should be run with a floor at least equal to the baseline it is compared with: 9.4 against the announced mix, 15.6 against city practice, 9.7 against the city's plan. The headline result for Porta (@tbl:porta-r) therefore uses the 15.6 floor.
 
 ## Co-benefits {#sec:res-cobenefits}
 
 Carbon storage, pollen and diversity are not objectives of the method. They are reported as indicators, so that a gain in shade is not bought with a hidden loss (@tbl:cobenefits).
 
-| Scenario | Carbon stock, % of today | Pollen load, % of today (lower–upper bound) | New trees with a pollen score (%) | Effective species |
-|---|---|---|---|---|
-| S1a announced mix | [45.1]{custom-style="Worse"} | 5.8–56.4 | 52 | [7.7]{custom-style="Worse"} |
-| S1b city practice | 45.2 | 7.9–43.4 | 62 | 15.7 |
-| Method (balanced) | [56.0]{custom-style="Better"} | 11.0–31.9 | 84 | [7.1]{custom-style="Worse"} |
-| Method, floor 9.4 | [55.1]{custom-style="Better"} | 11.3–35.9 | 81 | [9.4]{custom-style="Worse"} |
+| Scenario | Carbon stock, % of today | Allergenic load, % of today | Effective species |
+|---|---|---|---|
+| S1a announced mix | [45.1]{custom-style="Worse"} | [25.0]{custom-style="Worse"} | [7.7]{custom-style="Worse"} |
+| S1b city practice | 45.2 | 24.9 | 15.7 |
+| Method, no floor | [56.0]{custom-style="Better"} | [28.8]{custom-style="Worse"} | [7.1]{custom-style="Worse"} |
+| **Method, floor 15.6** | [**52.6**]{custom-style="Better"} | [**29.3**]{custom-style="Worse"} | **15.6** |
 
-: Porta, co-benefit indicators (S1a and S1b: one draw). Carbon from an allometry on tree height and crown diameter. Pollen from a published allergenicity index for urban trees: species without a score count as zero for the lower bound and as the index maximum for the upper bound. Green: better than city practice (S1b); terracotta: worse. Pollen ranges are not coloured. {#tbl:cobenefits}
+: Porta, co-benefit indicators (carbon and effective species: one draw of S1a and S1b; allergenic load: mean of 10 draws). Carbon from an allometry on tree height and crown diameter [@jucker2017]. Allergenic load: each tree's allergenicity class, from nil (0) to very high (4) [@carinanos2021], times its crown area and height class, summed; every palette species has a class. Green: better than city practice (S1b); terracotta: worse; for pollen, lower is better. {#tbl:cobenefits}
 
-- **Carbon.** Every replacement stores less carbon than today's planes, because all new trees are taken at the same trunk size and today's planes are large. The method keeps 56% of today's stock, against 45% for city practice. The larger crowns that give more shade also hold more wood.
-- **Pollen.** Every replacement lowers the pollen load well below today's plane-dominated streets. The method's range, 11–32%, is narrower than city practice's, 8–43%, because more of its trees have a score. Neither is clearly lower.
+- **Carbon.** Every replacement stores less carbon than today's planes, because all new trees are taken at the same trunk size and today's planes are large. At city practice's diversity the method keeps 53% of today's stock, against 45% for city practice (56% without the floor). The larger crowns that give more shade also hold more wood.
+- **Pollen.** Every replacement lowers the allergenic load well below today's plane-dominated streets. The method's load, 29% of today's, is higher than city practice's, 25%: its larger crowns carry more pollen, and some of its species have a moderate class. The cost is real but small next to the drop from today.
 - **Diversity** is lower without a floor, as shown above; with the floor at the announced mix's level, carbon barely moves.
 
 ## New trees in free spots {#sec:res-additions}
@@ -228,7 +229,7 @@ The barri runs read the 15% cap barri by barri. The city's cap, though, is city-
 
 | Case | Trees replaced | Cost, low–high (M€) | Summer shade, practice → method (% of today) | Extra cost of the method |
 |---|---|---|---|---|
-| Porta | 832 | 0.15–0.89 | 97.6 → 103.2 | 0 |
+| Porta | 832 | 0.15–0.89 | 97.6 → 102.2 | 0 |
 | Whole city | 40,137 | 7.4–42.9 | 81.7 → 90.0 | 0 |
 
 : Cost of replacing every plane, the same for the method and city practice. {#tbl:cost}
@@ -258,9 +259,9 @@ A critical reading of the results has to say where the method does not help.
 
 | Question | Result | Compared with |
 |---|---|---|
-| Does the method keep more summer shade than city practice? | Yes: 103.2% vs 97.6% in Porta; 69 of 69 barris; 65 of 68 with one city-wide cap | S1b |
+| Does the method keep more summer shade than city practice? | Yes: 102.2% vs 97.6% in Porta, at the same diversity; 69 of 69 barris; 65 of 68 with one city-wide cap | S1b |
 | Does it keep more than the city's own plan? | Yes, +3.2 points at the same diversity | S1c |
-| Does it cost winter sun? | No in Porta (98.4% vs 106.4%); at city scale the balanced layout does, a winter-weighted one does not | S1b, S0 |
+| Does it cost winter sun? | No in Porta (98.8% vs 106.4%); at city scale the balanced layout does, a winter-weighted one does not | S1b, S0 |
 | Does it worsen runoff? | No; differences are below model resolution | S1b |
 | Does diversity cost much? | 0.2 points at the announced mix's level, 1 at city practice's | S1a, S1b |
 | Does it cost more? | No: same trees, same works, same cost | S1b |
@@ -270,9 +271,9 @@ A critical reading of the results has to say where the method does not help.
 <!--
 ARITHMETIC (average shaded area = m² h ÷ 6 hourly sun positions, 12:00–17:00 CEST, heat.py hours_utc=range(10,16)):
 S0 360,119 / 6 = 60,020; S1a 354,135 / 6 = 59,023; S1b 351,548 / 6 = 58,591; random 329,221 / 6 = 54,870; method 371,591 / 6 = 61,932.
-Method − S1b = 3,341 m²; method − S0 = 1,912 m².
+Method − S1b = 3,341 m²; method − S0 = 1,912 m². Floor 15.6 (tool_v0_summary_barcelona_div15.6_sizeexact_trunkTERCERA.csv): 368,111 / 6 = 61,352; − S1b = 2,761 m²; − S0 = 1,332 m²; total runoff 17,648.0 vs S1b 17,660.5 (−12.5), S1a 17,653.2 (−5.2). Pollen: databases/traits/pollen_class_carinanos2021_README.md.
 Whole city per tree: (17,432,832 − 15,821,557) / 6 / 40,137 = 6.69 m²; 8,547 × 6.69 = 57,180 m² ≈ 5.7 ha (summer-only LP: (17,550,229 − 15,821,557) / 6 / 40,137 = 7.18 m², 6.1 ha).
-Random gap: 103.2 − 91.4 = 11.8 pts; practice − random = 6.2 pts ≈ half.
+Random gap: 102.2 − 91.4 = 10.8 pts; practice − random = 6.2 pts, more than half (no floor: 11.8).
 Summer only → s0.75 w0.25: 103.80 → 103.22 summer (−0.6), 130.6 → 99.3 winter (−31.3).
 Florence/Mataró: Chapter 6.
 CITATION KEYS: nicol2026, santamour1990, kendal2014 (as in ch. 2–5).
