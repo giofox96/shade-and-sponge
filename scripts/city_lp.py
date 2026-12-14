@@ -24,7 +24,11 @@ Outputs: databases/barcelona/citylp/tool_v0_citylp_<slug>.csv (S0 + the 15 swept
          databases/barcelona/citylp_species.csv (species counts per barri and layout, and the city cap),
          databases/barcelona/citylp_city.csv (city totals over the barris run: today S0, city announced mix S1a, city
          practice S1b, the sum of the per-barri runs (each with its own local cap) and the joint city LP),
-         databases/barcelona/citylp_add_only.csv (the barris with no planes: shade added in free spots, add_only())."""
+         databases/barcelona/citylp_add_only.csv (the barris with no planes: shade added in free spots, add_only()).
+--keep=F (user, 14 Dec): keep enough planes that Platanus stays at F (e.g. 0.15) of the city's street trees, instead of
+replacing them all. Kept = the planes with the largest LiDAR crowns today across the barris run (ASSUMPTION: the master
+plan keeps planes on large avenues, where the mature planes are). Each barri's S1b (10 draws, as python -m shade_sponge)
+is re-drawn on the same replaced positions and written beside the swept layouts. Outputs carry the suffix _keepF."""
 import sys, pathlib, numpy as np, pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -35,6 +39,7 @@ from shade_sponge.site import load_site, DB  # noqa: E402
 TRUNK, SIZE = "TERCERA", "exact"                          # Porta's reference options (run_barris.py)
 OUT = DB / "citylp"
 TAG = "_sizeexact_trunkTERCERA"
+KEEP = next((float(a[7:]) for a in sys.argv if a.startswith("--keep=")), None)   # --keep=0.15: Platanus share kept (user, 14 Dec)
 PAL = "barcelona" if "--palette=barcelona" in sys.argv else "city"   # --palette=barcelona: the Barcelona shortlist palette (user, 13 Dec)
 EXTRA = ["Sants", "Vilapicina i la Torre Llobeta"]        # per-barri city palette infeasible: joint LP only (user, 10 Dec)
 ADD_ONLY = ["la Clota", "Ciutat Meridiana", "Torre Baró"]   # no planes: trees added in free spots only (user, 28 Nov)
@@ -150,6 +155,14 @@ def score(arg):
         res.append(dict(scenario=sc, **layout.evaluate(site, layout.apply(site, q["pos"], q["pal"], c), sun, lit, p),
                         eff_species=layout.eff_species(c, len(species)), **n))
         counts.append(dict(barri=q["name"], scenario=sc, **n))
+    if KEEP and len(q["pos"]):                       # city practice on the same replaced positions (as python -m shade_sponge)
+        pal = q["pal"]
+        fit_s1a = layout.fits(site, q["pos"], pal, "exact", cap=pal.cap.values)
+        mix_b = layout.s1b_mix()
+        for k in range(10):
+            c = layout.s1a_layout(pal, pal.cap.values, fit_s1a, np.random.default_rng(200 + k), mix_b)
+            res.append(dict(scenario=f"S1b_obs_{k}", **layout.evaluate(site, layout.apply(site, q["pos"], pal, c), sun, lit, p),
+                            eff_species=layout.eff_species(c, len(species)), **{sp: int((c == j).sum()) for j, sp in enumerate(species)}))
     res = pd.DataFrame(res).set_index("scenario")
     res.round(1).to_csv(OUT / f"tool_v0_citylp{sfx}_{q['slug']}.csv")
     return res, counts
@@ -169,8 +182,8 @@ if __name__ == "__main__":
     loc = "--local-ceiling" in sys.argv
     # --diversity=N: floor on the effective number of species of the new trees, city-wide (layout.assign min_eff; user, 13 Dec)
     div = next((float(a[12:]) for a in sys.argv if a.startswith("--diversity=")), None)
-    relax = loc                                       # user decision (15 Nov): the single-fit exception is part of the local ceiling
-    sfx = ("_local" if loc else "") + ("_barcelona" if PAL == "barcelona" else "") + (f"_div{div:g}" if div else "")   # outputs of the other runs untouched
+    relax = loc                                     # user decision (15 Nov): the single-fit exception is part of the local ceiling
+    sfx = ("_local" if loc else "") + ("_barcelona" if PAL == "barcelona" else "") + (f"_div{div:g}" if div else "") + (f"_keep{KEEP:g}" if KEEP else "")   # outputs of the other runs untouched
     if "--totals" in sys.argv:
         city_totals(barris, sfx)
         add_only()
@@ -194,8 +207,25 @@ if __name__ == "__main__":
     t = t[t.tipus_element == "ARBRE VIARI"]
     n_sp = t.cat_nom_cientific.value_counts().reindex(species).fillna(0).values
     planes_city = int(t.cat_nom_cientific.str.startswith("Platanus").sum())
+    repl_city = planes_city
+    if KEEP:                                          # keep the largest crowns so that Platanus stays at KEEP of street trees
+        keep_city = int(np.ceil(KEEP * len(t)))
+        P_all = sum(len(q["pos"]) for q in parts)
+        k = max(0, keep_city - (planes_city - P_all))  # planes outside the barris run stay anyway
+        crown = np.concatenate([q["pos"].crown_diam_m.fillna(0).values for q in parts])
+        kept = np.zeros(len(crown), bool)
+        kept[np.argsort(-crown, kind="stable")[:k]] = True
+        cut0 = np.cumsum([0] + [len(q["pos"]) for q in parts])
+        for i, q in enumerate(parts):
+            m = ~kept[cut0[i]:cut0[i + 1]]
+            q["pos"] = q["pos"][m].reset_index(drop=True)
+            for key in ("summer", "winter", "water", "fit"):
+                q[key] = q[key][m]
+        repl_city = planes_city - keep_city
+        print(f"KEEP {KEEP}: {keep_city} planes city-wide, {k} of {P_all} kept here (crown >= {crown[kept].min() if k else 0:.1f} m),",
+              f"{P_all - k} replaced")
     P = sum(len(q["pos"]) for q in parts)
-    cap = layout.city_cap(n_sp, len(t), P, planes_city)
+    cap = layout.city_cap(n_sp, len(t), P, repl_city)
     print(f"{len(t)} street trees, {planes_city} planes; {P} planes in {len(parts)} barris; city cap here:",
           dict(zip(species, cap)))
 
