@@ -99,6 +99,7 @@ The method takes the following as given. Each limit is a place where a result co
 - **Free spots are an upper bound.** There are no open data on underground services, and conditional spots need a field check.
 - **The cap's scope.** The city's cap counts all municipal trees, about 201,600 in the urban fabric [@ajuntament2017arbres]; Parcs i Jardins confirms that it is set city-wide today and may later be applied per district (pers. comm., 7 December 2026). The thesis counts street trees only; the Porta and barri runs read the cap within the area, and the whole-city run applies one cap to the city. Both are declared simplifications.
 - **Baselines.** The announced mix (S1a) comes from press reports. City practice (S1b) comes from the city's own inventory, and that is why it is the reference. We obtained the city's per-tree plan (S1c) for Porta only; whether similar lists exist for other barris is not known.
+- **No expert review yet.** The results have not been reviewed by the technicians of Parcs i Jardins. A review was not possible before the defence. The checks so far are against the city's own data: its replacements, its inventory and, for Porta, its per-tree plan.
 - **Licences.** The flood hazard layer, the Mataró inventory, the Florence point cloud and the utility plans carry restrictions. Only aggregates are published.
 
 ## How far the method travels {#sec:disc-transfer}
