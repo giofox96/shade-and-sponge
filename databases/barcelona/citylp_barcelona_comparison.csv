@@ -1,0 +1,8 @@
+# City-wide totals over 70 barris (40,137 planes), Barcelona palette, one shared city-wide 15% cap; % of today (S0). S1a/S1b = mean of their draws in each barri's own Barcelona-palette run (tool_v0_summary_<slug>_barcelona_sizeexact_trunkTERCERA.csv), summed; city LP rows from citylp/tool_v0_citylp_barcelona[_div17.7]_<slug>.csv. Computed 14 Dec 2026.
+scenario,diversity_floor,summer_pct_of_today,winter_pct_of_today,eff_species
+S1a_city_announced_mix,,87.2,101.9,11.2
+S1b_city_practice,,86.6,102.5,17.7
+method_city_lp_max_summer,none,92.4,100.2,7.7
+method_city_lp_balanced,none,92.3,95.9,8.6
+method_city_lp_max_summer,17.7,91.7,108.4,17.8
+method_city_lp_balanced,17.7,91.4,96.0,17.8
