@@ -795,7 +795,7 @@ Know these exist and what the recommended default is; the tutor may ask.
 | May a barri lose while the city gains? | Ask the tutor; a per-barri floor (no barri below the city mix) is one more constraint set | `notes/citywide_plan.md` §6.9 |
 | Local ceiling in small barris | Different rule for barris with few planes (open) | `notes/citywide_plan.md` §6.9 |
 | Is Sant Antoni enough as a transfer test? | Yes for within-city; Florence/Mataró as future work. Ask the tutor | `notes/citywide_plan.md` §4 |
-| Infrared City | ~160 runs on final layouts, then calibrate the proxy; surrogate only as plan B. Awaiting reply (porous crowns?) | `notes/email_infrared_city_reply.md` |
+| Infrared City | ~160 runs on final layouts, then calibrate the proxy; surrogate only as plan B. Awaiting reply (porous crowns?) | `notes/data_requests.md` |
 | Parcs i Jardins | Follow up (RGF7342); ask for the current per-street list and the "adapted" species list | `notes/todo_manual.md` |
 | Contribution statement | Choose among A (method), B (knowledge), C (validation) | `notes/decisions/contribution_statement.md` |
 | Weather sensitivities | City station, city-terrain wind, +1.5 °C | `notes/decisions/weather_forcing.md` |

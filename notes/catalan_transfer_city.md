@@ -1,6 +1,6 @@
 # The Catalan fallback transfer city: screening of 18+ municipalities
 
-*18 Oct 2026; design rainfall added 19 Oct (§5b). Fallback to Florence (`notes/firenze_lidar_request.md`), whose point cloud must be requested. Criteria and their severity order from `notes/transferability.md` §2–3. Everything below was established by opening the document, the API or the point cloud itself; status marks as in the inventories.*
+*18 Oct 2026; design rainfall added 19 Oct (§5b). Fallback to Florence, whose point cloud must be requested. Criteria and their severity order from `notes/transferability.md` §2–3. Everything below was established by opening the document, the API or the point cloud itself; status marks as in the inventories.*
 
 ## Verification status (18 Oct 2026) — READ FIRST
 A six-domain adversarial fact-check was run in full (two domains first, four after the account limit reset). Outcome per section:

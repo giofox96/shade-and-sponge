@@ -81,7 +81,7 @@ Status marks: ✅ already true · 🟡 partly · ⬜ to do · ❓ decision for G
 - **Authentication: no.** The app is static (GitHub Pages); a login needs a server and a database only to save a project. Instead: (1) autosave in the browser (`localStorage`), (2) "Download project / Open project" as a small JSON file (trees, actions, settings), (3) optional share link with the state in the URL. Argument for the thesis: the project data stay with whoever made them.
 - **Private and public app: yes.** Same code, different data folder. Public = GitHub Pages with synthetic utilities/substrate. Private = runs only locally on the OMEN with the real data from a gitignored folder, never deployed. The only way that fits the eWise terms (AGBAR exclusive use, Nedgia confidential). Needs a build guard so the private data can never be published by mistake.
 - **Parcs i Jardins 2013 document** (`Diversificació d'espècies`, internal, machine translation; check the Catalan original before citing):
-  - p.6: target that **by 2062** no street-tree species exceeds 15%, **also in each of the 10 districts**. Coloma Rull wrote today "always city-wide". The two sources differ → one-line question to her, and D4.
+  - p.6: target that **by 2062** no street-tree species exceeds 15%, **also in each of the 10 districts**. Parcs i Jardins wrote today "always city-wide". The two sources differ → one-line question to her, and D4.
   - §6: trees are replaced "as the trees die or when remodeling works are done": the thesis's starting case.
   - p.7 criteria: climate, space (adult crown and height vs façade and sidewalk), environmental services, coexistence (allergies, fragility), durability. Shade only as a "feeling of freshness", runoff absent: no criterion quantifies heat or water (supports the gap).
   - Names the technicians of the Directorate of Green Spaces and Biodiversity and the NTJ 14B gardening standard (first lead for §3d).
@@ -110,7 +110,7 @@ Proposal (cheap, same LP): on the back-test groups and Porta, run
 ### 3d. Stakeholders and decision maker (S1–S3)
 What we already know, with sources:
 - **The city approves and pays** for street projects. Example inside Porta: Santapau executive project approved definitively by the Comissió de Govern on 9 Oct 2025, EUR 1,101,205.00 incl. VAT; Desfar initial approval 16 Sep 2025, EUR 557,352.07 (BOPB notices, `notes/sylvcit_followups.md` §1). The district runs the works news.
-- **Parcs i Jardins de Barcelona, Institut Municipal** manages the trees: decides the species per pit (the per-tree plan sent 24 Nov), sets the 15% cap and the diversification criteria (Department of Green Strategy and Biodiversity, head Coloma Rull; 2013 document names technicians of the Directorate of Green Spaces and Biodiversity).
+- **Parcs i Jardins de Barcelona, Institut Municipal** manages the trees: decides the species per pit (the per-tree plan sent 24 Nov), sets the 15% cap and the diversification criteria (Department of Green Strategy and Biodiversity; 2013 document names technicians of the Directorate of Green Spaces and Biodiversity).
 - **Utility companies** (water, sewer, electricity, gas, telecom) give the affected-services plans via ACEFAT/eWise.
 - **Residents** comment during the public display of the project (30 working days, e.g. from 30 Sep 2025 for this project).
 
@@ -160,7 +160,7 @@ Every number on a map of Porta or of a back-test group, not in a box (W2, P2).
 | D1 What "all of Barcelona" means | **Run the same pipeline on every barri overnight on the OMEN if it fits in one night**; otherwise Porta full + city-wide back-test (already 26 groups) + Mataró + Florence | The tutor said yes to generalising. The back-test is already city-wide; a full city run is the strongest "generalise" proof if runtime allows |
 | D2 Primary user: designer or city planner | **Keep one primary user: the designer of a city street project**, working for the city and inside its rules; Parcs i Jardins = the one who approves. Revisit after §3d | The 18 Nov narrative, the four actions and the tree schedule are all designer tools. "Tied to the city's rules" holds for any designer of a public project. Changing user now costs slides and thesis text |
 | D3 Guided UI before or after the freeze | **Flow chart this week, build after the results run (from ~2 Dec), ready by ~10 Dec for the video** | Does not change results; competes with Florence and the gain decomposition only for OMEN time, which it does not need |
-| D4 15% cap: city / district / street-only | **Keep street-only as the declared simplification for now; ask Coloma one line on "district or city"** | Two city sources disagree (2013 document vs 24 Nov email); a rerun only if the answer changes the base |
+| D4 15% cap: city / district / street-only | **Keep street-only as the declared simplification for now; ask Parcs i Jardins one line on "district or city"** | Two city sources disagree (2013 document vs 24 Nov email); a rerun only if the answer changes the base |
 | D5 Headline unit | **% of today's summer shade + average m² of shaded sidewalk**; m²·h only in the methods | §3f |
 | D6 What to bring on 1 Dec | **The critical review (§3g) as a short PDF + 6–8 visuals, then the questions in §5**. No full deck | Angelos asked for the review; he wants to discuss, not watch a presentation |
 | D7 Tool report (O5) | **Yes, as step 7 of the guided flow, after 6 Dec**; the same script can produce the per-area pages of the critical review earlier | Report and review share content; building it once saves work |
@@ -182,7 +182,7 @@ Carried over from today, not answered: diversity floor for the headline (Q1), S1
 |---|---|---|---|
 | Tue 24 night | Needle-tree recompute ends on OMEN; then S1c run | OMEN RC thread + tool thread | new numbers listed |
 | Wed 25 | Decide D1–D7 (Giovanni, from the explanation file) | Giovanni | answers in this note |
-| Wed 25 | Line to Coloma: 15% cap per district or city-wide? (D4) | Giovanni / institutions thread | sent |
+| Wed 25 | Line to Parcs i Jardins: 15% cap per district or city-wide? (D4) | Giovanni / institutions thread | sent |
 | Wed 25 – Thu 26 | Stakeholder desk research (§3d) | this thread (sources only) | slide draft with sources |
 | Wed 25 – Fri 27 | Gain decomposition (§3b) + cost per layout (§3c) on Porta and back-test | tool thread (OMEN if needed) | stacked bar + € table |
 | Thu 26 – Fri 27 | Guided-flow chart (§3e) + v0.1.0 tag/release | tool thread | image approved by Giovanni |

@@ -73,7 +73,7 @@ If another office (for example BCASA) is the right contact, a name or address wo
 Kind regards,
 Giovanni Carlo Volpe
 MaCAD student, Institute for Advanced Architecture of Catalonia (IAAC)
-giovanni.carlo.volpe@students.iaac.net
+[contact details removed]
 
 ### 4b. New request to BCASA (short enough for a ~1,000-character web form)
 **Subject:** Data request for a master's thesis (IAAC): rain-gauge series and pluvial flood model results
@@ -89,7 +89,7 @@ you share, or tell me how to request:
 All data would be credited to BCASA and not redistributed.
 
 Kind regards,
-Giovanni Carlo Volpe, MaCAD student, IAAC · giovanni.carlo.volpe@students.iaac.net
+Giovanni Carlo Volpe, MaCAD student, IAAC
 
 ## 5. BCASA reply to BDM9240 (30 Oct) and the formal request
 BCASA (Sanejament, AM27188) answered the same day: published material is the PDISBA
