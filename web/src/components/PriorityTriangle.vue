@@ -8,6 +8,32 @@ const V = { s: [120, 18], w: [16, 186], r: [224, 186] } // summer top, winter bo
 const xy = ([s, w, r]) => [s * V.s[0] + w * V.w[0] + r * V.r[0], s * V.s[1] + w * V.w[1] + r * V.r[1]]
 const svg = ref(null)
 
+// a ring of three sectors around each dot, one per weight, as thesis fig 5.10 (user, 16 Dec): summer on top (ochre),
+// winter lower-left (grey), runoff lower-right (blue); the stronger the weight, the stronger the colour
+const R1 = 8, R2 = 16.5, RT = 12.3   // smaller, more space between dots (user, 16 Dec)
+const SECT = [['summer', -90, '#8C6A24'], ['winter', 150, '#665E4F'], ['runoff', 30, '#283F66']]
+const pol = (x, y, r, a) => [x + r * Math.cos(a * Math.PI / 180), y + r * Math.sin(a * Math.PI / 180)]
+function sector(x, y, mid) {
+  const [a, b] = [mid - 60, mid + 60]
+  const [p1, p2, p3, p4] = [pol(x, y, R2, a), pol(x, y, R2, b), pol(x, y, R1, b), pol(x, y, R1, a)]
+  return `M${p1}A${R2},${R2} 0 0 1 ${p2}L${p3}A${R1},${R1} 0 0 0 ${p4}Z`
+}
+// light grey links between neighbouring dots (weights 0.25 apart on two axes), drawn behind the rings
+const links = computed(() => {
+  const P = points.value, out = []
+  for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+    const d = P[i].w.map((v, k) => Math.abs(v - P[j].w[k]))
+    if (Math.max(...d) < 0.26 && d.filter((v) => v > 0.01).length === 2) out.push([P[i].p, P[j].p])
+  }
+  return out
+})
+// corner labels, small and curved along the corner ring (user sketch, 16 Dec)
+const uid = 'tri' + Math.random().toString(36).slice(2, 7)
+const LR = R2 + 2.5, LB = R2 + 8
+const arc = ([x, y], r, a, b, sweep) => `M${pol(x, y, r, a)}A${r},${r} 0 0 ${sweep} ${pol(x, y, r, b)}`
+const LABELS = [['summer shade', arc(V.s, LR, -175, -5, 1)], ['winter sun', arc(V.w, LB, 215, 85, 0)], ['runoff', arc(V.r, LB, 95, -35, 0)]]
+const tint = (c, w) => `color-mix(in srgb, ${c} ${Math.round((0.12 + 0.55 * w) * 100)}%, var(--bg))`
+
 const points = computed(() =>
   (state.meta?.scenarios ?? [])
     .filter((s) => s.weights && s.in_layouts)
@@ -36,21 +62,23 @@ function weightsAt(evt) {
 </script>
 
 <template>
-  <svg ref="svg" viewBox="-4 -14 248 228" class="tri" role="img"
+  <svg ref="svg" viewBox="-14 -18 268 238" class="tri" role="img"
        aria-label="Priority triangle: pick the weights of summer shade, winter sun and runoff"
        @click="runLive(weightsAt($event))">
     <polygon :points="[V.s, V.w, V.r].map((p) => p.join(',')).join(' ')" class="edge" />
-    <text :x="V.s[0]" :y="V.s[1] - 18" text-anchor="middle">summer shade</text>
-    <text :x="V.w[0]" :y="V.w[1] + 26">winter sun</text>
-    <text :x="V.r[0]" :y="V.r[1] + 26" text-anchor="end">runoff</text>
+    <path v-for="([t, d], i) in LABELS" :id="`${uid}${i}`" :key="t" :d="d" fill="none" />
+    <text v-for="([t], i) in LABELS" :key="t" class="corner"><textPath :href="`#${uid}${i}`" startOffset="50%" text-anchor="middle">{{ t }}</textPath></text>
+    <line v-for="([a, b], i) in links" :key="'l' + i" :x1="a[0]" :y1="a[1]" :x2="b[0]" :y2="b[1]" class="link" />
     <g v-for="pt in points" :key="pt.id" class="pt" @click.stop="state.area ? runArea(pt.w) : (state.scenarioId = pt.id)">
       <title>summer {{ pt.w[0] }} - winter {{ pt.w[1] }} - runoff {{ pt.w[2] }} (exact)</title>
-      <circle :cx="pt.p[0]" :cy="pt.p[1]" r="9" class="hit" />
-      <circle :cx="pt.p[0]" :cy="pt.p[1]" :r="isOn(pt) ? 7 : 4.5" :class="{ on: isOn(pt) }" />
+      <circle :cx="pt.p[0]" :cy="pt.p[1]" :r="R2" class="hit" />
+      <path v-for="([k, mid, c], i) in SECT" :key="k" :d="sector(pt.p[0], pt.p[1], mid)" class="sec" :style="{ fill: tint(c, pt.w[i]) }" />
+      <circle v-if="isOn(pt)" :cx="pt.p[0]" :cy="pt.p[1]" :r="R2" class="ring-on" />
+      <circle :cx="pt.p[0]" :cy="pt.p[1]" :r="R1" class="gap" />
+      <circle :cx="pt.p[0]" :cy="pt.p[1]" :r="isOn(pt) ? 5.5 : 4.8" class="dot" :class="{ on: isOn(pt) }" />
       <g class="wt" :class="{ on: isOn(pt) }">
-        <text :x="pt.p[0]" :y="pt.p[1] - 9" text-anchor="middle">{{ pt.w[0] }}</text>
-        <text :x="pt.p[0] - 5" :y="pt.p[1] + 13" text-anchor="end">{{ pt.w[1] }}</text>
-        <text :x="pt.p[0] + 5" :y="pt.p[1] + 13">{{ pt.w[2] }}</text>
+        <text v-for="([k, mid], i) in SECT" :key="k" :x="pol(pt.p[0], pt.p[1], RT, mid)[0]" :y="pol(pt.p[0], pt.p[1], RT, mid)[1]"
+              text-anchor="middle" dominant-baseline="central">{{ pt.w[i] }}</text>
       </g>
     </g>
     <g v-if="live" class="live" @click.stop="state.scenarioId = state.area ? AREA : LIVE">
@@ -66,13 +94,18 @@ text { user-select: none; }
 .tri { width: 100%; display: block; cursor: crosshair; }
 .edge { fill: var(--hover); fill-opacity: 0.4; stroke: var(--muted); stroke-width: 1; }
 text { font-size: 11px; fill: var(--muted); pointer-events: none; }
+.corner { font-size: 7.5px; letter-spacing: 0.2px; }
 .pt { cursor: pointer; }
 .hit { fill: transparent; }
-.pt circle:not(.hit) { fill: var(--accent); fill-opacity: 0.55; stroke: var(--bg); stroke-width: 1.5; }
-.wt text { font-size: 7px; }
-.wt.on text { font-weight: 700; fill: var(--text); }
-.pt circle.on { fill: var(--accent); fill-opacity: 1; stroke: var(--text); stroke-width: 2; }
-.pt:hover circle:not(.hit) { fill: var(--accent); }
+.sec { stroke: var(--bg); stroke-width: 1.2; }
+.gap { fill: var(--bg); }
+.dot { fill: var(--accent); fill-opacity: 0.55; }
+.dot.on { fill-opacity: 1; }
+.ring-on { fill: none; stroke: var(--text); stroke-width: 1.6; }
+.pt:hover .dot { fill-opacity: 0.85; }
+.link { stroke: var(--muted); stroke-opacity: 0.3; stroke-width: 1; }
+.wt text { font-size: 5.2px; fill: var(--text); }
+.wt.on text { font-weight: 700; }
 .live polygon { fill: var(--warn); fill-opacity: 0.6; stroke: var(--warn); stroke-width: 1; cursor: pointer; }
 .live polygon.on { fill-opacity: 1; stroke: var(--text); stroke-width: 1.5; }
 </style>
