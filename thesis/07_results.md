@@ -180,11 +180,7 @@ The streets of Porta have room for more trees than they hold. The tool finds the
 3. **What is in the way:** each spot is checked against the street furniture of the city's open inventories and of OpenStreetMap, each object with its clearance (3 m for signs and crossings, half the Plec distance for lamps, 1 m for bollards, 8 m for bus stops, 3 m for traffic lights and driveways), and takes the strictest class among the objects it touches (@fig:spots-obstacles).
 4. **What is underground:** a spot whose pit would touch a service line becomes conditional.
 
-Steps 1 to 3 divide the spots into three classes:
-
-- **153 free:** nothing in the way;
-- **103 conditional:** a sign, a crossing, a lamp, a bollard or a bus stop is within clearance, which a street project could move;
-- **11 blocked:** a traffic light or a driveway.
+Steps 1 to 3 divide the spots into **153 free** (nothing in the way), **103 conditional** (a sign, a crossing, a lamp, a bollard or a bus stop within clearance, which a street project could move) and **11 blocked** (a traffic light or a driveway) (@fig:spots-map).
 
 ![Porta: the 153 free, 103 conditional and 11 blocked planting spots among the street trees of today and the 832 planes, before the check against underground services. Sources: Open Data BCN; OpenStreetMap](fig/ch7_spots_map.png){#fig:spots-map}
 
