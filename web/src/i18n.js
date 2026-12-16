@@ -7,7 +7,18 @@ import DICT from './i18n_strings.json'
 
 const LANGS = ['en', 'es', 'ca']
 const saved = (() => { try { return localStorage.getItem('lang') } catch { return null } })()
-export const lang = ref(LANGS.includes(saved) ? saved : 'en')
+// first visit (user, 16 Dec): Catalan or Spanish among the browser's languages, then its time zone (Spain -> Spanish), else English
+function guess() {
+  try {
+    for (const l of navigator.languages || [navigator.language]) {
+      const c = (l || '').slice(0, 2).toLowerCase()
+      if (c === 'ca' || c === 'es') return c
+    }
+    if (Intl.DateTimeFormat().resolvedOptions().timeZone === 'Europe/Madrid') return 'es'
+  } catch { /* no navigator */ }
+  return 'en'
+}
+export const lang = ref(LANGS.includes(saved) ? saved : guess())
 
 const ATTRS = ['title', 'placeholder', 'aria-label', 'alt']
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
