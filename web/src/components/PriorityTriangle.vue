@@ -71,7 +71,7 @@ function weightsAt(evt) {
     <line v-for="([a, b], i) in links" :key="'l' + i" :x1="a[0]" :y1="a[1]" :x2="b[0]" :y2="b[1]" class="link" />
     <g v-for="pt in points" :key="pt.id" class="pt" @click.stop="state.area ? runArea(pt.w) : (state.scenarioId = pt.id)">
       <title>summer {{ pt.w[0] }} - winter {{ pt.w[1] }} - runoff {{ pt.w[2] }} (exact)</title>
-      <circle :cx="pt.p[0]" :cy="pt.p[1]" :r="R2" class="hit" />
+      <circle :cx="pt.p[0]" :cy="pt.p[1]" :r="R1" class="hit" />
       <path v-for="([k, mid, c], i) in SECT" :key="k" :d="sector(pt.p[0], pt.p[1], mid)" class="sec" :style="{ fill: tint(c, pt.w[i]) }" />
       <circle v-if="isOn(pt)" :cx="pt.p[0]" :cy="pt.p[1]" :r="R2" class="ring-on" />
       <circle :cx="pt.p[0]" :cy="pt.p[1]" :r="R1" class="gap" />
@@ -97,6 +97,7 @@ text { font-size: 11px; fill: var(--muted); pointer-events: none; }
 .corner { font-size: 7.5px; letter-spacing: 0.2px; }
 .pt { cursor: pointer; }
 .hit { fill: transparent; }
+.sec, .ring-on, .gap, .wt { pointer-events: none; }   /* only the dot picks a layout: a click on the ring or between dots = in-between weights (user, 16 Dec) */
 .sec { stroke: var(--bg); stroke-width: 1.2; }
 .gap { fill: var(--bg); }
 .dot { fill: var(--accent); fill-opacity: 0.55; }
