@@ -53,24 +53,42 @@ for sp, g in r.groupby("species"):
 print(f"pooled: s per LAI median {r.s_per_LAI.median():.3f}, s per PAI median {r.s_per_PAI.median():.3f}; "
       f"slope through origin S~LAI = {(r.S_fit_mm * r.LAI).sum() / (r.LAI ** 2).sum():.3f}")
 
-fig, ax = plt.subplots(1, 2, figsize=(12, 5))
+# figure in the project palette (thesis fig 6.1); source and licence go in the caption
+from matplotlib import font_manager
+INK, MUTED, BG, GRID = "#2A2622", "#665E4F", "#F2F0EA", "#E2DED5"
+COL = {"Acer platanoides": "#283F66", "Tilia cordata": "#8C6A24"}
+for f in pathlib.Path("/mnt/project-files/thesis_layout/Document Fonts").glob("IBMPlexSans-*.ttf"):
+    font_manager.fontManager.addfont(str(f))
+plt.rcParams.update({"font.family": "IBM Plex Sans", "font.size": 10, "text.color": INK, "axes.labelcolor": INK,
+                     "xtick.color": MUTED, "ytick.color": MUTED, "axes.edgecolor": MUTED})
+fig, ax = plt.subplots(1, 2, figsize=(10, 4.4), facecolor=BG)
+for a in ax:
+    a.set_facecolor(BG)
+    a.spines[["top", "right"]].set_visible(False)
+    a.grid(color=GRID, lw=0.6)
+    a.set_axisbelow(True)
 for sp, g in r.groupby("species"):
-    ax[0].scatter(g.LAI, g.S_fit_mm, label=sp)
+    ax[0].scatter(g.LAI, g.S_fit_mm, s=34, color=COL[sp], edgecolor=BG, lw=0.6, label=sp, zorder=3)
 k = (r.S_fit_mm * r.LAI).sum() / (r.LAI ** 2).sum()
 xx = np.linspace(0, r.LAI.max() * 1.1, 10)
-ax[0].plot(xx, k * xx, "k--", label=f"S = {k:.2f} x LAI")
+ax[0].plot(xx, k * xx, "--", color=INK, lw=1, label=f"S = {k:.2f} × LAI")
 ax[0].set_xlabel("Measured LAI (TLS)")
 ax[0].set_ylabel("Fitted canopy storage S (mm)")
-ax[0].legend()
+leg = ax[0].legend(frameon=False, loc="upper left")
+for t in leg.get_texts():
+    if t.get_text() in COL:
+        t.set_style("italic")
 tr = r.iloc[0].tree
 g = x.groupby("event")[tr].sum()
 e = ev.assign(TF=g)
 e = e[e.P >= 1]
-ax[1].scatter(e.P, e.P - e.TF, s=10, label=f"observed ({tr})")
+ax[1].scatter(e.P, e.P - e.TF, s=14, color=COL[r.iloc[0].species], edgecolor=BG, lw=0.4,
+              label=f"observed, tree {tr}", zorder=3)
 pp = np.linspace(0, e.P.max(), 50)
-ax[1].plot(pp, np.minimum(pp, r.iloc[0].S_fit_mm), "r-", label="bucket model")
+ax[1].plot(pp, np.minimum(pp, r.iloc[0].S_fit_mm), "-", color="#663825", lw=1.6, label="bucket model, I = min(P, S)")
 ax[1].set_xlabel("Event rainfall P (mm)")
-ax[1].set_ylabel("Interception P - TF (mm)")
-ax[1].legend()
-fig.suptitle("Calibration of canopy storage on Anys & Weiler (2024) Freiburg data (CC BY-NC 4.0)")
-fig.savefig(ROOT / "notes/figures/interception_calibration.png", dpi=130, bbox_inches="tight")
+ax[1].set_ylabel("Interception P − TF (mm)")
+ax[1].legend(frameon=False, loc="upper left")
+fig.tight_layout(w_pad=3)
+fig.savefig(ROOT / "notes/figures/interception_calibration.png", dpi=130, bbox_inches="tight", facecolor=BG)
+fig.savefig(ROOT / "thesis/fig/ch6_interception_calibration.png", dpi=300, bbox_inches="tight", facecolor=BG)
