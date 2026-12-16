@@ -132,11 +132,7 @@ The strongest test of a method that advises a decision is to give it a decision 
 
 This gives **26 groups and 366 positions** across Barcelona (@fig:backtest-map). Street works were found in city notices or the press for some of them: on Carrer de Piquer, the works and the tree change are both confirmed. The others are probably replacement campaigns. In every case, the inventory records what the city actually planted.
 
-![The 26 back-test groups across Barcelona: dot size is the number of trees, colour the method's summer shade gain over what the city planted (%)](fig/ch6_backtest_map.png){#fig:backtest-map}
-
 **City practice is not a rule.** In the 26 groups, about one new tree in five is of a larger size class than its sidewalk allows under the sizing rule of the Plec of 2024 (36 of 171 trees with a known class on both sides, @fig:practice-rule). The method is held to the sizing rule, so the back-test compares it with a city that does not always follow it; the comparison is conservative for the method.
-
-![The 26 back-test groups: share of the city's new trees that are larger than the sidewalk allows (green: all within the rule; terracotta: all larger). Dot size is the number of trees. Sources: Open Data BCN, street-tree inventory 2018–2026; Parcs i Jardins, sizing rule](fig/ch6_practice_vs_rule.png){#fig:practice-rule}
 
 **The test.** In each group, every other tree is kept as measured. The same positions are then given three answers:
 
@@ -145,6 +141,10 @@ This gives **26 groups and 366 positions** across Barcelona (@fig:backtest-map).
 - **method:** the species the method chooses, with the balanced weights and the city's rules (the 15% cap, the sizing rule by sidewalk width of the 2011 street-tree guide, unchanged in the Plec of 2024 [@parcsjardins2024plec], and the Barcelona palette).
 
 All species are compared at the same trunk size (`ASSUMPTION`). The comparison is therefore between species, not between young trees and old ones. Shade is scored within 40 m of the positions (`ASSUMPTION`), which holds every summer shadow in the 12–17 h window.
+
+![The 26 back-test groups across Barcelona: dot size is the number of trees, colour the method's summer shade gain over what the city planted (%)](fig/ch6_backtest_map.png){#fig:backtest-map}
+
+![The 26 back-test groups: share of the city's new trees that are larger than the sidewalk allows (green: all within the rule; terracotta: all larger). Dot size is the number of trees. Sources: Open Data BCN, street-tree inventory 2018–2026; Parcs i Jardins, sizing rule](fig/ch6_practice_vs_rule.png){#fig:practice-rule}
 
 **Result.** The method gives more summer shade than the city's choice in **23 of the 26 groups** (@tbl:backtest).
 

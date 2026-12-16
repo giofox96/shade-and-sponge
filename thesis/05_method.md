@@ -305,7 +305,7 @@ Two indicators are reported for every layout:
 - **Genus and family check:** the largest genus and family shares, against Santamour's 20% and 30% (Chapter 3).
 - **Canopy cover:** crown discs plus the fixed background. It is a relative measure, comparable between layouts only, and it reads 23.3% today against 20.1% from the LiDAR canopy model.
 
-![Porta: the conditional planting spots by what is in the way (traffic sign, street lamp, pedestrian crossing, bollard), over today's street trees and the 832 planes. One spot can have more than one obstacle. Sources: Open Data BCN; OpenStreetMap](fig/ch7_spots_obstacles.png){#fig:spots-obstacles}
+![Porta: the conditional planting spots by what is in the way and the clearance the tool applies (traffic sign, street lamp, pedestrian crossing, bollard, bus stop), over today's street trees and the 832 planes. One spot can have more than one obstacle. Sources: Open Data BCN; OpenStreetMap](fig/ch7_spots_obstacles.png){#fig:spots-obstacles}
 
 ## The optimiser {#sec:method-optimiser}
 

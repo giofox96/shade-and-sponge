@@ -259,7 +259,8 @@ def main(template, docx, out_dir, md=None):
     print("overset after columns:", res[-2].get("oversetChars"))
     # list of tables and figures: each entry keeps its label and gets the short title of list_titles.json
     short = json.loads(Path(md).with_name(Path(md).stem + "_list.json").read_text(encoding="utf-8")) if md else {}
-    lst = [r for r in res if isinstance(r, dict) and "entries" in r][-1]["story"]
+    tocs = [r["story"] for r in res if isinstance(r, dict) and "entries" in r]
+    lst = tocs[-1]
     txt = run([j("story.get", story=lst)], b, b)[0]["text"].encode()
     L, pos = [], 0
     for para in txt.split(b"\n"):
@@ -272,6 +273,9 @@ def main(template, docx, out_dir, md=None):
     L = [c for s0, s1, t in reversed(L) for c in (j("text.select", story=lst, anchor=s0, focus=s1), j("text.insert", text=t, raw=True))]
     if L:
         run(L, b, b)
+    # list entries tighter than the contents (16 Dec: the last 7 entries, A.2-A.8, did not fit the two pages)
+    n_lst = len(run([j("story.get", story=lst)], b, b)[0]["text"])
+    run([j("text.select", story=lst, anchor=0, focus=n_lst), j("type.para", attrs={"spaceBefore": 1, "spaceAfter": 1})], b, b)
     # contents run onto the facing page; the list of tables and figures onto the next spread too
     L = []
     sps = res[-1]["spreads"]
@@ -358,6 +362,40 @@ def main(template, docx, out_dir, md=None):
                 L += [j("text.select", story=story, anchor=off, focus=off), j("type.para", attrs={"startParagraph": "nextFrame"})]
         L.append(j("story.get", story=story))
         grow(final, story, run(L, final, final)[-1])
+    # page numbers of the contents and the list, read again from the final pages: the moves above shift pages
+    # after the lists were generated (16 Dec: References was listed at 95, printed on 101)
+    pages = page_texts()
+    norm = [[" ".join(x.split()) for x in pg.splitlines() if x.strip()] for pg in pages]
+
+    def page_of(key):
+        lab = " ".join(key.split()[:2]) + " "
+        for i in range(FRONT_PAGES + 1, len(norm)):
+            ls = norm[i]
+            if key.startswith(("Figure ", "Table ")):
+                if any(x.startswith(lab) for x in ls):
+                    return i + 1
+            elif key in ls or key in [a + " " + b for a, b in zip(ls, ls[1:])]:
+                return i + 1
+        return None
+
+    L, fixed = [], 0
+    for sid in tocs:
+        txt = run([j("story.get", story=sid)], final, final)[0]["text"].encode()
+        pos, ed = 0, []
+        for para in txt.split(b"\n"):
+            tab = para.rfind(b"\t")
+            if tab > 0:
+                pg = page_of(" ".join(para[:tab].decode().split()))
+                if pg and str(pg).encode() != para[tab + 1:].strip():
+                    ed.append((pos + tab + 1, pos + len(para), str(pg)))
+            pos += len(para) + 1
+        fixed += len(ed)
+        L += [c for s0, s1, s in reversed(ed) for c in (j("text.select", story=sid, anchor=s0, focus=s1),
+                                                        j("text.insert", text=s, raw=True))]
+    print("toc page numbers fixed:", fixed)
+    if L:
+        run(L, final, final)
+        pages = page_texts()
     # blank pages (the page before a chapter that starts on the right): no page number; trailing blanks: delete
     blank = [p for p, s in enumerate(pages, 1) if 1 < p < len(pages) and not re.sub(r"\d", "", s).strip()]
     tail = [p for p in blank if all(q in blank for q in range(p, len(pages)))]

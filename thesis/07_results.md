@@ -173,13 +173,20 @@ Survival is not in this table because it comes from a different comparison. It i
 
 ## New trees in free spots {#sec:res-additions}
 
-The streets of Porta have room for more trees than they hold. Chapter 5 found **267 candidate spots** on sidewalks of at least 2.5 m. The street furniture mapped in OpenStreetMap divides them into three classes:
+The streets of Porta have room for more trees than they hold. The tool finds the empty places for new trees in four steps, with the rules of Chapter 5 (@sec:method-rules):
+
+1. **Where:** only sidewalks at least 2.5 m wide, within 15 m of a street centreline; a spot sits 0.7 m in from the kerb.
+2. **How many:** spots are laid out along the kerb at the minimum spacing of the sidewalk's class (7, 9 or 13 m), measured from every existing street tree and from each other. This gives **267 candidate spots**.
+3. **What is in the way:** each spot is checked against the street furniture of the city's open inventories and of OpenStreetMap, each object with its clearance (3 m for signs and crossings, half the Plec distance for lamps, 1 m for bollards, 8 m for bus stops, 3 m for traffic lights and driveways), and takes the strictest class among the objects it touches (@fig:spots-obstacles).
+4. **What is underground:** a spot whose pit would touch a service line becomes conditional.
+
+Steps 1 to 3 divide the spots into three classes:
 
 - **153 free:** nothing in the way;
 - **103 conditional:** a sign, a crossing, a lamp, a bollard or a bus stop is within clearance, which a street project could move;
 - **11 blocked:** a traffic light or a driveway.
 
-![Porta: the 153 free, 103 conditional and 11 blocked planting spots among the street trees of today and the 832 planes](fig/ch7_spots_map.png){#fig:spots-map}
+![Porta: the 153 free, 103 conditional and 11 blocked planting spots among the street trees of today and the 832 planes, before the check against underground services. Sources: Open Data BCN; OpenStreetMap](fig/ch7_spots_map.png){#fig:spots-map}
 
 Underground services are not in the open data, so the free spots are an upper bound. With the synthetic layer of services that the public tool uses, 72 of the 153 free spots become conditional. Street trees alone cannot close Porta's canopy gap to the city's 30% target: the free spots are few, and most sidewalks are narrow. That is a finding for the city as much as for the method.
 
