@@ -96,7 +96,6 @@ function pick(name) {
       <tr><td>City practice (S1b)</td><td>{{ pct(infoRes.summer_pct_s1b) }}</td></tr>
       <tr><td>City announced mix (S1a)</td><td>{{ pct(infoRes.summer_pct_s1a) }}</td></tr>
       <tr><td>Method, city-wide LP</td><td>{{ pct(infoRes.summer_pct_citylp) }}</td></tr>
-      <tr><td colspan="2" class="muted">Summer shade of the street trees, % of today, every plane replaced.</td></tr>
     </table>
     <table v-else-if="infoRes?.add_only" class="small res">
       <tr><td colspan="2"><b>No planes: shade added</b> in {{ infoRes.spots }} free spots</td></tr>
@@ -109,8 +108,6 @@ function pick(name) {
       Not computed yet.<template v-if="!simple"> The map still shows {{ state.meta.site.name }}. Running a barri needs its LiDAR crowns, sidewalk widths
       and site bundle (city-wide plan, §6).</template>
     </p>
-    <p v-if="simple" class="small muted legend"><span><span class="sw ready"></span> computed</span><span><span class="sw"></span> not computed</span></p>
-    <p v-else class="small muted legend"><span><span class="sw ready"></span> full tool</span><span><span class="sw grad"></span> method − practice, 0 → 10 pts</span><span><span class="sw add"></span> shade added</span><span><span class="sw"></span> not computed</span></p>
     <p class="small muted">Outlines: {{ fc.source }}</p>
   </div>
 </template>
