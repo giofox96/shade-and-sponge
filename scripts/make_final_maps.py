@@ -140,6 +140,11 @@ for kind in ("top", "elev", "vsplane", "elevplane"):
         a.text(x0 + cw / 2, gy - 0.4, "Platanus ×\nhispanica", ha="center", va="top", fontsize=7, style="italic", linespacing=1.0)
         a.text(x0 + cw / 2, gy - 4.6, "today", ha="center", va="top", fontsize=8, weight="bold", color=INK)
         a.plot([-0.2 * cw] * 2, [-2.3 * ch, ch * 0.95], color=GRID, lw=0.8)
+        sx = x0 + 0.3                                                   # 10 m height scale, same scale as the trees (16 Dec)
+        a.plot([sx, sx], [gy, gy + 10], color=INK, lw=1.2, solid_capstyle="butt")
+        for k in (0, 5, 10):
+            a.plot([sx, sx + 0.5], [gy + k] * 2, color=INK, lw=1.0)
+            a.text(sx - 0.4, gy + k, f"{k} m", ha="right", va="center", fontsize=7, color=INK)
     a.set_aspect("equal")
     a.autoscale_view()
     a.set_axis_off()
@@ -336,16 +341,23 @@ bt["cls"] = bt.sp_city.map(SIZE_CLASS)
 bt["ok"] = bt.size_class.isin(list(RANK)) & bt.cls.isin(["small", "medium", "large"])
 bt["over"] = bt.ok & (bt.cls.map(RANK) > bt.size_class.map(RANK))
 grp = bt.groupby("group").agg(x=("x", "mean"), y=("y", "mean"), n=("ok", "sum"), over=("over", "sum"))
-fig, a = plt.subplots(figsize=(8.4, 4.9), facecolor=BG)
+fig, a = plt.subplots(figsize=(7.6, 5.6), facecolor=BG)
 gb.plot(ax=a, color="#E2DED5", edgecolor=BG, linewidth=0.4)
 q = grp[grp.n > 0]
 sc = a.scatter(q.x, q.y, s=12 * q.n + 20, c=q.over / q.n, cmap=LinearSegmentedColormap.from_list("ok", [TREE, "#D9CFB8", HEAT]),
                vmin=0, vmax=1, edgecolor=INK, linewidths=0.5, zorder=3)
 for lab, c in (("all within the rule", TREE), ("all larger than the sidewalk allows", HEAT)):
     a.scatter([], [], s=80, color=c, edgecolor=INK, linewidths=0.5, label=lab)
-a.legend(loc="upper center", bbox_to_anchor=(0.5, -0.06 if off else -0.1), ncol=2, frameon=False, fontsize=10)
+lg = a.legend(loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=2, frameon=False, fontsize=10)
+a.add_artist(lg)
+hs = [a.scatter([], [], s=12 * n + 20, facecolor="none", edgecolor=INK, linewidths=0.5, label=f"{n} trees")
+      for n in (10, 20, 30)]                                  # dot size = new trees in the group (Giovanni 16 Dec)
+lg2 = a.legend(handles=hs, loc="upper center", bbox_to_anchor=(0.5, -0.07), ncol=3, frameon=False, fontsize=10,
+         columnspacing=2.0)
 a.set_aspect("equal"); a.set_axis_off()
-fig.savefig(OUT / "city_practice_rule.png", dpi=250, bbox_inches="tight", facecolor=BG)
+x0_, y0_, x1_, y1_ = gb.total_bounds
+a.set_xlim(x0_, x1_); a.set_ylim(y0_, y1_)
+fig.savefig(OUT / "city_practice_rule.png", dpi=250, bbox_inches="tight", bbox_extra_artists=[lg, lg2], facecolor=BG)
 print("wrote city_practice_rule", int(bt.ok.sum()), int(bt.over.sum()), len(q), "groups")
 
 # 10. S1c: the city's own per-tree plan for 513 Porta planes vs the method on the same positions, by species.

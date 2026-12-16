@@ -17,11 +17,11 @@ This chapter describes the method as implemented in the Python package `shade_sp
 
 Its results for Porta follow in Chapter 7, and its validation in Chapter 6.
 
+![Porta: the 832 plane-tree positions (dark rings) among the other trees of the city's inventory. Source: Open Data BCN, street-tree inventory](fig/ch5_porta_planes.png){#fig:porta-planes}
+
 ## Overview {#sec:method-overview}
 
 **The decision.** For each plane-tree position, the tool chooses which species is planted there. In Porta that means 832 positions, or fewer if the planes of Avinguda Meridiana are kept.
-
-![Porta: the 832 plane-tree positions (dark rings) among the other trees of the city's inventory. Source: Open Data BCN, street-tree inventory](fig/ch5_porta_planes.png){#fig:porta-planes}
 
 **The rules.** Every choice must satisfy the city's rules (Chapter 3):
 
@@ -305,7 +305,7 @@ Two indicators are reported for every layout:
 - **Genus and family check:** the largest genus and family shares, against Santamour's 20% and 30% (Chapter 3).
 - **Canopy cover:** crown discs plus the fixed background. It is a relative measure, comparable between layouts only, and it reads 23.3% today against 20.1% from the LiDAR canopy model.
 
-![Porta: the conditional planting spots by what is in the way (traffic sign, street lamp, pedestrian crossing, bollard), over today's street trees and the 832 planes. One spot can have more than one obstacle. Sources: Open Data BCN; OpenStreetMap](fig/ch7_spots_obstacles.png){#fig:spots-obstacles}
+![Porta: the conditional planting spots by what is in the way and the clearance the tool applies (traffic sign, street lamp, pedestrian crossing, bollard, bus stop), over today's street trees and the 832 planes. One spot can have more than one obstacle. Sources: Open Data BCN; OpenStreetMap](fig/ch7_spots_obstacles.png){#fig:spots-obstacles}
 
 ## The optimiser {#sec:method-optimiser}
 
@@ -331,7 +331,7 @@ A weighted sum can miss parts of a front that is not convex. NSGA-II is the fall
 | Scenario | What it is |
 |---|---|
 | **S0** | Today: the measured trees, planes included (807 planes have crown metrics, against 832 positions replanted in the other scenarios) |
-| **S1b** | **City practice** (the reference baseline): what the city actually planted where planes were replaced, 2018–2026 (1,444 cases in the quarterly Open Data BCN inventory), used as relative weights of a random draw within the exact sizing rule and the cap. The most constrained positions are drawn first. 10 seeds |
+| **S1b** | **City practice** (the reference baseline): synthetic data rebuilt from the open inventory. What the city actually planted where planes were replaced, 2018–2026 (1,444 cases in the quarterly Open Data BCN inventory), is used as relative weights of a random draw within the exact sizing rule and the cap. The most constrained positions are drawn first. 10 seeds |
 | **S1a** | The announced mix: the 2026 press figures (Celtis 12, Melia 7.25, *Pyrus*, *Styphnolobium* and Tipuana 5 each), drawn in the same way. 10 seeds |
 | **S1c** | The city's plan: Parcs i Jardins' internal per-tree replacement list, which names a new species for 513 of Porta's 832 planes (the other planes are kept). Obtained for Porta only; compared with the method on the same 513 positions (Chapter 7) |
 | **S1 random** | Any fitting palette species at random under the cap. 10 seeds; a check of what optimisation adds over chance |

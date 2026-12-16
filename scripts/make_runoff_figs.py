@@ -8,7 +8,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import font_manager
-from matplotlib.patches import Ellipse, Rectangle, FancyBboxPatch, Polygon
+from matplotlib.patches import Circle, Ellipse, Rectangle, FancyBboxPatch, Polygon, Wedge
+from matplotlib.colors import to_rgb
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 for f in glob.glob(str(ROOT / "thesis_layout/Document Fonts/IBMPlexSans-*.ttf")) + glob.glob("/root/.fonts/IBMPlexSans-*.ttf"):
@@ -16,8 +17,16 @@ for f in glob.glob(str(ROOT / "thesis_layout/Document Fonts/IBMPlexSans-*.ttf"))
 plt.rcParams["font.family"] = ["IBM Plex Sans", "DejaVu Sans"]
 BG, INK, MUTED, GROUND = "#F2F0EA", "#2A2622", "#665E4F", "#B9B3A6"
 GREEN, BLUE, CARD_G, CARD_W = "#3F663E", "#283F66", "#E0E2D9", "#E4DED6"
+OCHRE = "#8C6A24"
 WATER = "#7F8EA6"                                   # BLUE #283F66 at ~60% on the background, like the rust rule
 OUT = ROOT / "thesis/fig"
+
+
+def mix(c, k):
+    """Colour c at strength k over the background."""
+    return tuple((1 - k) * b + k * f for f, b in zip(to_rgb(c), to_rgb(BG)))
+
+
 P = {p["species"]: p for p in json.load(open(ROOT / "web/public/data/porta-barcelona/meta.json"))["palette"]}["Celtis australis"]
 D, H, CB, LAI = P["crown_diam_m"], P["height_m"], P["crown_base_m"], P["lai"]
 STORM, S = 31.9, 1.75                               # mm in 1 h (PDISBA T = 2 yr); mm per unit LAI
@@ -106,16 +115,19 @@ for i in range(5):
         x = s * V["s"][0] + w * V["w"][0] + r * V["r"][0]
         y = s * V["s"][1]
         bal = (s, w) == (0.5, 0.25)
-        a.scatter([x], [y], s=420 if bal else 170, color=BLUE if bal else "#7F8EA6", ec=INK if bal else "none",
-                  lw=2.5, zorder=3)
-        kw = dict(fontsize=8.5, color=INK if bal else MUTED, weight="bold" if bal else "normal", zorder=4,
-                  bbox=dict(fc=BG, ec="none", pad=0.6))
-        d = 0.042 if bal else 0.032                                      # weights as a small triangle round the dot
-        a.text(x, y + d, f"{s:g}", ha="center", va="bottom", **kw)       # summer shade above
-        a.text(x - d * 0.8, y - d * 0.8, f"{w:g}", ha="right", va="top", **kw)   # winter sun lower left
-        a.text(x + d * 0.8, y - d * 0.8, f"{r:g}", ha="left", va="top", **kw)    # runoff lower right
-a.text(0.5, 0.93, "summer shade", ha="center", va="bottom", fontsize=15, color=MUTED)
+        # dot, and around it a ring of three sectors holding the weights (Giovanni 16 Dec): summer shade on top,
+        # winter sun lower left, runoff lower right; each sector is tinted by its weight
+        r0, r1 = (0.034, 0.088) if bal else (0.028, 0.078)
+        for wt, c, th in ((s, OCHRE, 90), (w, MUTED, 210), (r, BLUE, 330)):
+            a.add_patch(Wedge((x, y), r1, th - 60, th + 60, width=r1 - r0, fc=mix(c, 0.12 + 0.55 * wt),
+                              ec=INK if bal else BG, lw=1.6 if bal else 1.2, zorder=3))
+            tx, ty = x + 0.5 * (r0 + r1) * math.cos(math.radians(th)), y + 0.5 * (r0 + r1) * math.sin(math.radians(th))
+            a.text(tx, ty, f"{wt:g}", ha="center", va="center", fontsize=8 if bal else 7.2, zorder=4,
+                   color=BG if wt == 1 else INK, weight="bold" if bal else "normal")
+        a.add_patch(Circle((x, y), r0, fc=BG, ec="none", zorder=3.5))                # hides the triangle edge
+        a.add_patch(Circle((x, y), r0 - 0.006, fc=BLUE if bal else WATER, ec="none", zorder=4))
+a.text(0.5, 0.97, "summer shade", ha="center", va="bottom", fontsize=15, color=MUTED)
 a.text(-0.02, -0.1, "winter sun", ha="left", va="top", fontsize=15, color=MUTED)
 a.text(1.02, -0.1, "runoff", ha="right", va="top", fontsize=15, color=MUTED)
-a.set_xlim(-0.08, 1.08); a.set_ylim(-0.16, 1.0); a.set_aspect("equal"); a.set_axis_off()
+a.set_xlim(-0.1, 1.1); a.set_ylim(-0.16, 1.04); a.set_aspect("equal"); a.set_axis_off()
 save(fig, "ch5_weight_triangle.png")

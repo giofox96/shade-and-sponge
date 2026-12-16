@@ -143,7 +143,54 @@ def setup(docx):
 
 COL_W = (595.28 - MARGINS["inside"] - MARGINS["outside"] - GUTTER * (COLS - 1)) / COLS
 FIG_MAX_H = 430  # pt
+FIG_H = {"ch5_porta_planes.png": 340}  # smaller, to sit on the chapter's first page (Giovanni 16 Dec)
 FIG = re.compile(r"!\[(Figure [\dA-Z]+\.\d+\.)(?:[^\[\]]|\[[^\]]*\])*\]\(([^)]+)\)")  # captions may hold [@citations]
+
+
+PAPER = (242, 240, 234)
+
+
+def even_margin(img, k=0.025):
+    """A figure on the paper colour: crop to its content and give it the same margin on all four sides, k of its
+    width (Giovanni 16 Dec: parts of some figures looked cut at the edge). Photos and screenshots stay as they are."""
+    im = Image.open(img).convert("RGB")
+    w, h = im.size
+    px = im.load()
+    if any(max(abs(a - b) for a, b in zip(px[x, y], PAPER)) > 3 for x, y in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1))):
+        return img, (w, h)
+    diff = Image.eval(Image.merge("RGB", [c.point(lambda v, r=r: abs(v - r)) for c, r in zip(im.split(), PAPER)]).convert("L"),
+                      lambda v: 255 if v > 8 else 0)
+    box = diff.getbbox()
+    if not box:
+        return img, (w, h)
+    c = im.crop(box)
+    m = round(k * c.width)
+    out = Image.new("RGB", (c.width + 2 * m, c.height + 2 * m), PAPER)
+    out.paste(c, (m, m))
+    dst = Path("/tmp/thesis_build/figpad") / ("m_" + img.name)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    out.save(dst)
+    return dst, out.size
+
+
+def pad_to_width(img, w_new):
+    """A figure narrower than the text: extend it left and right with its own edge colour, when both side edges are
+    one even colour (Giovanni 16 Dec: maps fill the width, same colour on both sides). Else the figure stays as is."""
+    im = Image.open(img).convert("RGB")
+    w, h = im.size
+    px = im.load()
+    cols = [[px[x, y] for y in range(0, h, 4)] for x in (0, w - 1)]
+    flat = [c for col in cols for c in col]
+    ref = max(set(flat), key=flat.count)
+    if sum(max(abs(a - b) for a, b in zip(c, ref)) <= 6 for c in flat) < 0.97 * len(flat):
+        return img, (w, h)
+    out = Image.new("RGB", (round(w_new), h), ref)
+    out.paste(im, ((round(w_new) - w) // 2, 0))
+    dst = Path("/tmp/thesis_build/figpad") / ("w_" + img.name)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    out.save(dst)
+    print("figure padded:", img.name, w, "->", round(w_new), "px")
+    return dst, out.size
 
 
 def figures(story, md, inp, out):
@@ -156,7 +203,12 @@ def figures(story, md, inp, out):
             print("figure skipped:", tag, path)
             continue
         w, h = Image.open(img).size  # full text width, but never taller than FIG_MAX_H (a tall map must fit a page)
-        L += [j("file.place", path=str(img.resolve()), embed=True, spread=0, x=-700, y=0, width=min(COL_W, (640 if "appB_" in path else FIG_MAX_H) * w / h)),  # species cards: one page each
+        max_h = 640 if "appB_" in path else FIG_H.get(img.name, FIG_MAX_H)  # species cards: one page each
+        if "appB_" not in path:
+            img, (w, h) = even_margin(img)
+        if "appB_" not in path and max_h * w / h < COL_W - 1:
+            img, (w, h) = pad_to_width(img, COL_W * h / max_h)
+        L += [j("file.place", path=str(img.resolve()), embed=True, spread=0, x=-700, y=0, width=min(COL_W, max_h * w / h)),
               j("anchored.insert", ids=["$last.id"], story=story, pos=pos, position="aboveLine", align="center",  # centred (Giovanni 9 Dec)
                 spaceAfter=4)]
     if L:
@@ -259,7 +311,8 @@ def main(template, docx, out_dir, md=None):
     print("overset after columns:", res[-2].get("oversetChars"))
     # list of tables and figures: each entry keeps its label and gets the short title of list_titles.json
     short = json.loads(Path(md).with_name(Path(md).stem + "_list.json").read_text(encoding="utf-8")) if md else {}
-    lst = [r for r in res if isinstance(r, dict) and "entries" in r][-1]["story"]
+    tocs = [r["story"] for r in res if isinstance(r, dict) and "entries" in r]
+    lst = tocs[-1]
     txt = run([j("story.get", story=lst)], b, b)[0]["text"].encode()
     L, pos = [], 0
     for para in txt.split(b"\n"):
@@ -272,6 +325,9 @@ def main(template, docx, out_dir, md=None):
     L = [c for s0, s1, t in reversed(L) for c in (j("text.select", story=lst, anchor=s0, focus=s1), j("text.insert", text=t, raw=True))]
     if L:
         run(L, b, b)
+    # list entries tighter than the contents (16 Dec: the last 7 entries, A.2-A.8, did not fit the two pages)
+    n_lst = len(run([j("story.get", story=lst)], b, b)[0]["text"])
+    run([j("text.select", story=lst, anchor=0, focus=n_lst), j("type.para", attrs={"spaceBefore": 1, "spaceAfter": 1})], b, b)
     # contents run onto the facing page; the list of tables and figures onto the next spread too
     L = []
     sps = res[-1]["spreads"]
@@ -358,6 +414,40 @@ def main(template, docx, out_dir, md=None):
                 L += [j("text.select", story=story, anchor=off, focus=off), j("type.para", attrs={"startParagraph": "nextFrame"})]
         L.append(j("story.get", story=story))
         grow(final, story, run(L, final, final)[-1])
+    # page numbers of the contents and the list, read again from the final pages: the moves above shift pages
+    # after the lists were generated (16 Dec: References was listed at 95, printed on 101)
+    pages = page_texts()
+    norm = [[" ".join(x.split()) for x in pg.splitlines() if x.strip()] for pg in pages]
+
+    def page_of(key):
+        lab = " ".join(key.split()[:2]) + " "
+        for i in range(FRONT_PAGES + 1, len(norm)):
+            ls = norm[i]
+            if key.startswith(("Figure ", "Table ")):
+                if any(x.startswith(lab) for x in ls):
+                    return i + 1
+            elif key in ls or key in [a + " " + b for a, b in zip(ls, ls[1:])]:
+                return i + 1
+        return None
+
+    L, fixed = [], 0
+    for sid in tocs:
+        txt = run([j("story.get", story=sid)], final, final)[0]["text"].encode()
+        pos, ed = 0, []
+        for para in txt.split(b"\n"):
+            tab = para.rfind(b"\t")
+            if tab > 0:
+                pg = page_of(" ".join(para[:tab].decode().split()))
+                if pg and str(pg).encode() != para[tab + 1:].strip():
+                    ed.append((pos + tab + 1, pos + len(para), str(pg)))
+            pos += len(para) + 1
+        fixed += len(ed)
+        L += [c for s0, s1, s in reversed(ed) for c in (j("text.select", story=sid, anchor=s0, focus=s1),
+                                                        j("text.insert", text=s, raw=True))]
+    print("toc page numbers fixed:", fixed)
+    if L:
+        run(L, final, final)
+        pages = page_texts()
     # blank pages (the page before a chapter that starts on the right): no page number; trailing blanks: delete
     blank = [p for p, s in enumerate(pages, 1) if 1 < p < len(pages) and not re.sub(r"\d", "", s).strip()]
     tail = [p for p in blank if all(q in blank for q in range(p, len(pages)))]

@@ -14,7 +14,7 @@ This chapter reports what the method does, from one neighbourhood to the whole c
 
 The back-test and the transfer tests are in Chapter 6.
 
-**Units.** Summer shade is reported as a share of today's (S0), on the hot-afternoon window, 12–17 h. Where an area helps, it is also given as the **average shaded area**: the open ground that the crowns shade, on average, over that afternoon (the sum over six hourly sun positions, divided by six). Runoff is in cubic metres for the T2-60 design storm. Unless stated otherwise, "the method" is the balanced layout (weights: summer 0.50, winter 0.25, runoff 0.25), and "city practice" is S1b, the mix the city really planted where planes were replaced in 2018–2026.
+**Units.** Summer shade is reported as a share of today's (S0), on the hot-afternoon window, 12–17 h. Where an area helps, it is also given as the **average shaded area**: the open ground that the crowns shade, on average, over that afternoon (the sum over six hourly sun positions, divided by six). Runoff is in cubic metres for the T2-60 design storm. Unless stated otherwise, "the method" is the balanced layout (weights: summer 0.50, winter 0.25, runoff 0.25), and "city practice" is S1b: synthetic layouts rebuilt from the open inventory, drawing at random from the mix the city really planted where planes were replaced in 2018–2026.
 
 ## Porta: replacing the plane trees {#sec:res-porta}
 
@@ -173,13 +173,16 @@ Survival is not in this table because it comes from a different comparison. It i
 
 ## New trees in free spots {#sec:res-additions}
 
-The streets of Porta have room for more trees than they hold. Chapter 5 found **267 candidate spots** on sidewalks of at least 2.5 m. The street furniture mapped in OpenStreetMap divides them into three classes:
+The streets of Porta have room for more trees than they hold. The tool finds the empty places for new trees in four steps, with the rules of Chapter 5 (@sec:method-rules):
 
-- **153 free:** nothing in the way;
-- **103 conditional:** a sign, a crossing, a lamp, a bollard or a bus stop is within clearance, which a street project could move;
-- **11 blocked:** a traffic light or a driveway.
+1. **Where:** only sidewalks at least 2.5 m wide, within 15 m of a street centreline; a spot sits 0.7 m in from the kerb.
+2. **How many:** spots are laid out along the kerb at the minimum spacing of the sidewalk's class (7, 9 or 13 m), measured from every existing street tree and from each other. This gives **267 candidate spots**.
+3. **What is in the way:** each spot is checked against the street furniture of the city's open inventories and of OpenStreetMap, each object with its clearance (3 m for signs and crossings, half the Plec distance for lamps, 1 m for bollards, 8 m for bus stops, 3 m for traffic lights and driveways), and takes the strictest class among the objects it touches (@fig:spots-obstacles).
+4. **What is underground:** a spot whose pit would touch a service line becomes conditional.
 
-![Porta: the 153 free, 103 conditional and 11 blocked planting spots among the street trees of today and the 832 planes](fig/ch7_spots_map.png){#fig:spots-map}
+Steps 1 to 3 divide the spots into **153 free** (nothing in the way), **103 conditional** (a sign, a crossing, a lamp, a bollard or a bus stop within clearance, which a street project could move) and **11 blocked** (a traffic light or a driveway) (@fig:spots-map).
+
+![Porta: the 153 free, 103 conditional and 11 blocked planting spots among the street trees of today and the 832 planes, before the check against underground services. Sources: Open Data BCN; OpenStreetMap](fig/ch7_spots_map.png){#fig:spots-map}
 
 Underground services are not in the open data, so the free spots are an upper bound. With the synthetic layer of services that the public tool uses, 72 of the 153 free spots become conditional. Street trees alone cannot close Porta's canopy gap to the city's 30% target: the free spots are few, and most sidewalks are narrow. That is a finding for the city as much as for the method.
 
@@ -216,7 +219,7 @@ The barri runs read the 15% cap barri by barri. The city's cap, though, is city-
 
 : The whole city keeping 15% planes: 21,061 planes kept, 19,076 replaced in 70 barris, one city-wide 15% cap, 30-species palette, as a % of today's shade. Green: better than city practice (S1b); terracotta: worse. {#tbl:city-keep}
 
-![Barcelona: summer shade gain of the method over city practice per barri, keeping 15% planes (largest crowns) and replacing the rest, one city-wide 15% cap, 30-species palette, diversity floor 17.7, balanced layout. Ochre: below city practice; light grey: all planes kept; light rust: no planes, trees added in free spots. Sources: Open Data BCN, street-tree inventory and barri outlines; ICGC, LiDAR 2021; Ajuntament de Barcelona, Pla director de l'arbrat 2017–2037](fig/ch7_city_map_keep15.png){#fig:city-map-keep}
+![Barcelona: summer shade gain of the method over city practice per barri, keeping 15% planes (largest crowns) and replacing the rest, one city-wide 15% cap, 30-species palette, diversity floor 17.7, balanced layout. Ochre: below city practice (1 barri); light rust: no planes, trees added in free spots (3); light grey: all planes kept (1). Right: summer shade of the whole city, barris where the method wins, effective species and winter shade, method against city practice. Sources: Open Data BCN, street-tree inventory and barri outlines; ICGC, LiDAR 2021; Ajuntament de Barcelona, Pla director de l'arbrat 2017–2037](fig/ch7_city_map_keep15.png){#fig:city-map-keep}
 
 - The method keeps **102.7%** of today's summer shade against **100.8%** for city practice, 1.9 points more, at the same diversity (17.8 against 17.5 effective species). It beats city practice in **68 of the 69 barris** that replace planes, with a median margin of 1.3 points; the one loss is Can Baró, by 0.1 points, and Vallbona keeps all its planes (@fig:city-map-keep).
 - With the largest planes kept, both layouts end above today's summer shade, and both cast more winter shade than today: the method 102.7%, city practice 105.5%. The method casts less winter shade than practice, but not less than today, so at city scale this layout does not meet the winter part of H1. A layout weighted towards winter sun (summer 0.25, winter 0.75, runoff 0) brings winter shade to about today's level (100.3%) and keeps 101.9% of summer shade, still ahead of practice; no layout of the sweep casts less winter shade than today and still beats practice in summer.
