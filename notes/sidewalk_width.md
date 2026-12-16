@@ -19,7 +19,7 @@ The city inventory (`arbrat_viari.csv`) has **no sidewalk-width field**. Its col
 | Mapa base de vialitat (open data `mapa-base-de-vialitat`) | WMS only. Its description lists block façade, park, pavement and road-separator contours | WMS image, CC BY 4.0 | Visual check only; its description suggests the topographic layers hold kerbs |
 | ICGC LiDAR 2021 (already in the repo) | Building points (class 6) and ground points (a kerb step; its height in Porta is an `ASSUMPTION` to measure) | LAZ, CC BY 4.0 | Fallback and cross-check |
 | OSM | Some sidewalks as separate ways; `width` tags are rare | ODbL | Not recommended |
-| Parcs i Jardins | May hold widths internally | — | Asked in `notes/email_parcs_i_jardins.md`, question 5 |
+| Parcs i Jardins | May hold widths internally | — | Asked to Parcs i Jardins (Oct 2026), question 5 |
 
 ## Method (primary)
 

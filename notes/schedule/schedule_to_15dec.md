@@ -7,9 +7,9 @@
 ## Week 1 · 23–29 Nov · Midterm, data fixes, transfer tests
 - [ ] Mon 23 – Tue 24 · Rehearse the Pecha Kucha (Giovanni)
 - [ ] **Tue 24 · Midterm Pecha Kucha (5 min)**
-- [ ] Tue 24 · Parcs i Jardins answers + plane replacement list expected (Coloma Rull) → if they arrive, update City practice (S1b)
+- [ ] Tue 24 · Parcs i Jardins answers + plane replacement list expected → if they arrive, update City practice (S1b)
 - [ ] 23–27 · RM cluster blog post (no deadline, do it now): Giovanni sends the draft, collects the cluster's feedback, agree who publishes
-- [ ] Wed 25 · Helena Coch (UPC) follow-up email (Giovanni)
+- [ ] Wed 25 · UPC research group follow-up email (Giovanni)
 - [ ] Thu 26 · AGBAR eWise plans recheck (Giovanni)
 - [ ] 23–25 · OMEN: fix segmentation of the 144 "needle" LiDAR trees, rerun calculations (thread "Sviluppare il tool")
 - [ ] 25–26 · OMEN: web-app data regen with spot classes
