@@ -166,7 +166,7 @@ The reusable pieces are already published, and the method builds on them rather 
 - surrogates or proxies for speed [@tanliu2026; @schrodi2023];
 - the known error of Ladybug against ENVI-met [@mannucci2025].
 
-What is new is putting them together for one decision: which replacement species goes at which plane position in Porta.
+What is new is putting them together for one decision: which species replaces each plane in Porta.
 
 <!--
 PROVISIONAL CITATION KEYS → literature_matrix.csv row (read level in brackets)

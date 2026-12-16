@@ -144,7 +144,7 @@ All species are compared at the same trunk size (`ASSUMPTION`). The comparison i
 
 ![The 26 back-test groups across Barcelona: dot size is the number of trees, colour the method's summer shade gain over what the city planted (%)](fig/ch6_backtest_map.png){#fig:backtest-map}
 
-![The 26 back-test groups: share of the city's new trees that are larger than the sidewalk allows (green: all within the rule; terracotta: all larger). Dot size is the number of trees. Sources: Open Data BCN, street-tree inventory 2018–2026; Parcs i Jardins, sizing rule](fig/ch6_practice_vs_rule.png){#fig:practice-rule}
+![The 26 back-test groups: share of the city's new trees that are larger than the sidewalk allows (green: all within the rule; terracotta: all larger). Dot size is the number of new trees (legend). Sources: Open Data BCN, street-tree inventory 2018–2026; Parcs i Jardins, sizing rule](fig/ch6_practice_vs_rule.png){#fig:practice-rule}
 
 **Result.** The method gives more summer shade than the city's choice in **23 of the 26 groups** (@tbl:backtest).
 
@@ -174,7 +174,7 @@ The three losses have different causes:
 
 **Two streets as people see them.** On Carrer de Piquer the works and the change of species are both on record, and the street can be seen before and after (@fig:piquer). On Av. Rio de Janeiro, the largest group with a felt-temperature check, the method's trees keep the pavement cooler than the city's along the whole row (@fig:rio-utci).
 
-![Carrer de Piquer, el Poble-sec, before (left) and after (right) the replacement recorded in the inventory. Images: Google Street View](fig/ch6_piquer_before_after.jpg){#fig:piquer}
+![Carrer de Piquer, el Poble-sec, before (left, January 2022) and after (right, August 2024) the replacement recorded in the inventory. Images: © Google Street View, captured January 2022 and August 2024](fig/ch6_piquer_before_after.jpg){#fig:piquer}
 
 ![Av. Rio de Janeiro (group 6128): mean UTCI from 12 to 17 h, method minus the city's choice, Infrared City. Blue is cooler with the method; circles are the replaced positions](fig/ch6_rio_utci.png){#fig:rio-utci}
 
@@ -258,6 +258,14 @@ Florence is the harder test: another country, no species cap, no sizing rule by 
 - **Summer shade:** the method beats Florence's own practice on **all ten sites**, with or without the diversity floor. With the floor at Barcelona's announced-mix level (9.4 effective species over the pooled project), it keeps 91.7% of the planes' shade against 62.6% for Florence's recent plantings. For reference, Barcelona's practice would reach 73.6%.
 - **Runoff and winter:** the method's runoff is below Florence's practice on all ten sites, with or without the floor. Its winter shade is lower than Florence's practice on all ten sites without the floor, and on eight of ten with the floor at 9.4.
 
+**Why the gain is so large.** The method and Florence's practice plant the same positions, at the same trunk size and with the same Barcelona crowns, so the whole gap comes from which species go where. Three things widen it in Florence:
+
+- **Florence's practice is close to a random draw.** Its recent mix keeps 62.6% of the planes' shade, a random palette 59.2%. The mix comes from all public trees, parks included, so it is not chosen for street shade; the method, instead, takes the species with the widest crown that fits each position, *Gleditsia triacanthos* on most sites.
+- **No sizing rule applies.** Sidewalk widths are not measured in Florence, so only façade clearance limits the crowns. In Barcelona the sizing rule keeps small species on narrow sidewalks; here large species can go almost everywhere, for the method and the practices alike, and the method uses that room more.
+- **Above 100% on some sites.** Where the method exceeds today's planes (F2, F3, F9, F10), the new trees take Barcelona's median crowns, which can be larger than the crowns the Comune's LiDAR measures on those planes today.
+
+The margin is therefore an upper bound on what the method would add in Florence, not a forecast.
+
 ### What the transfer tests carry {#sec:val-transfer-limits}
 
 The two tests share a set of approximations, which must be stated whenever they are shown:
@@ -268,6 +276,10 @@ The two tests share a set of approximations, which must be stated whenever they 
 4. **Sizing.** Sidewalk widths are not measured in either city, so only façade clearance applies, to the method and to the practices alike.
 5. **The 15% cap** is the method's rule, applied in both cities; neither has such a rule.
 6. **Local practice** (S1m, S1f) is inferred from trunk girth, not from planting dates. In Florence it comes from all public trees, parks included.
+7. **One species per site.** Without a floor, the balanced layout plants mostly one species on each Florence site (*Gleditsia triacanthos*); the floor of 9.4 holds over the pooled project, not on each site.
+8. **The palette is Barcelona's.** The 30 species, their crowns and their leaf calendars come from Barcelona. Whether each one suits Florence's colder winters and its nurseries was not checked, and the city's own rules (its *Regolamento del patrimonio arboreo*) are not encoded.
+
+The transfer tests therefore show that the method runs elsewhere and ranks species consistently against each city's own practice. They do not show how large the gain would be there: that needs the local palette, crowns and rules.
 
 ## What the validation supports {#sec:val-summary}
 

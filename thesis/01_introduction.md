@@ -98,7 +98,7 @@ The research question starts from the project, not from the tree.
 
 It has two references, in this order:
 
-- **city practice:** the species the city has actually planted where it replaced planes between 2018 and 2026 (scenario S1b). The method must be no worse on any service.
+- **city practice:** a synthetic layout rebuilt from the open tree inventory: the species mix the city actually planted where it replaced planes between 2018 and 2026, drawn at random onto the same positions within the city's rules (scenario S1b). It is not the trees the city would plant there. The method must be no worse on any service.
 - **today:** the street as it stands (S0). This is the target, which additions in new spots can help to reach.
 
 "No worse" on runoff means within the smallest difference the model can resolve (Chapter 6).

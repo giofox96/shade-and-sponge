@@ -137,7 +137,7 @@ The article does not say whether the 12% applies to each of the first two specie
 
 The thesis compares its method with three baselines, each built from a different kind of city source:
 
-- **S1b, city practice (the reference):** the species actually planted where planes were replaced in 2018–2026 (1,444 cases from the quarterly open inventory).
+- **S1b, city practice (the reference):** a synthetic baseline rebuilt from the open inventory: the mix of species actually planted where planes were replaced in 2018–2026 (1,444 cases from the quarterly open inventory), drawn at random onto the positions (Chapter 5).
 - **S1a, the announced mix:** the 2026 mix, placed at random within the sizing rule. The tool reads the figures as "each" and uses them as relative weights (12 : 7.25 : 5 : 5 : 5), which is an assumption. Because the mix comes from the press, this baseline carries that uncertainty.
 - **S1c, the city's plan:** Parcs i Jardins' per-tree replacement list, which we obtained for Porta only (Chapter 7).
 

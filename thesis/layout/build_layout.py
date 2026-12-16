@@ -143,7 +143,54 @@ def setup(docx):
 
 COL_W = (595.28 - MARGINS["inside"] - MARGINS["outside"] - GUTTER * (COLS - 1)) / COLS
 FIG_MAX_H = 430  # pt
+FIG_H = {"ch5_porta_planes.png": 340}  # smaller, to sit on the chapter's first page (Giovanni 16 Dec)
 FIG = re.compile(r"!\[(Figure [\dA-Z]+\.\d+\.)(?:[^\[\]]|\[[^\]]*\])*\]\(([^)]+)\)")  # captions may hold [@citations]
+
+
+PAPER = (242, 240, 234)
+
+
+def even_margin(img, k=0.025):
+    """A figure on the paper colour: crop to its content and give it the same margin on all four sides, k of its
+    width (Giovanni 16 Dec: parts of some figures looked cut at the edge). Photos and screenshots stay as they are."""
+    im = Image.open(img).convert("RGB")
+    w, h = im.size
+    px = im.load()
+    if any(max(abs(a - b) for a, b in zip(px[x, y], PAPER)) > 3 for x, y in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1))):
+        return img, (w, h)
+    diff = Image.eval(Image.merge("RGB", [c.point(lambda v, r=r: abs(v - r)) for c, r in zip(im.split(), PAPER)]).convert("L"),
+                      lambda v: 255 if v > 8 else 0)
+    box = diff.getbbox()
+    if not box:
+        return img, (w, h)
+    c = im.crop(box)
+    m = round(k * c.width)
+    out = Image.new("RGB", (c.width + 2 * m, c.height + 2 * m), PAPER)
+    out.paste(c, (m, m))
+    dst = Path("/tmp/thesis_build/figpad") / ("m_" + img.name)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    out.save(dst)
+    return dst, out.size
+
+
+def pad_to_width(img, w_new):
+    """A figure narrower than the text: extend it left and right with its own edge colour, when both side edges are
+    one even colour (Giovanni 16 Dec: maps fill the width, same colour on both sides). Else the figure stays as is."""
+    im = Image.open(img).convert("RGB")
+    w, h = im.size
+    px = im.load()
+    cols = [[px[x, y] for y in range(0, h, 4)] for x in (0, w - 1)]
+    flat = [c for col in cols for c in col]
+    ref = max(set(flat), key=flat.count)
+    if sum(max(abs(a - b) for a, b in zip(c, ref)) <= 6 for c in flat) < 0.97 * len(flat):
+        return img, (w, h)
+    out = Image.new("RGB", (round(w_new), h), ref)
+    out.paste(im, ((round(w_new) - w) // 2, 0))
+    dst = Path("/tmp/thesis_build/figpad") / ("w_" + img.name)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    out.save(dst)
+    print("figure padded:", img.name, w, "->", round(w_new), "px")
+    return dst, out.size
 
 
 def figures(story, md, inp, out):
@@ -156,7 +203,12 @@ def figures(story, md, inp, out):
             print("figure skipped:", tag, path)
             continue
         w, h = Image.open(img).size  # full text width, but never taller than FIG_MAX_H (a tall map must fit a page)
-        L += [j("file.place", path=str(img.resolve()), embed=True, spread=0, x=-700, y=0, width=min(COL_W, (640 if "appB_" in path else FIG_MAX_H) * w / h)),  # species cards: one page each
+        max_h = 640 if "appB_" in path else FIG_H.get(img.name, FIG_MAX_H)  # species cards: one page each
+        if "appB_" not in path:
+            img, (w, h) = even_margin(img)
+        if "appB_" not in path and max_h * w / h < COL_W - 1:
+            img, (w, h) = pad_to_width(img, COL_W * h / max_h)
+        L += [j("file.place", path=str(img.resolve()), embed=True, spread=0, x=-700, y=0, width=min(COL_W, max_h * w / h)),
               j("anchored.insert", ids=["$last.id"], story=story, pos=pos, position="aboveLine", align="center",  # centred (Giovanni 9 Dec)
                 spaceAfter=4)]
     if L:
