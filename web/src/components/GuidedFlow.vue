@@ -9,6 +9,7 @@ import { state, ui, startDrawing, finishArea, cancelDrawing, loadAreaFile, setAr
 import { startCoach, coach, stop as stopCoach, tips, setTips } from '../coach.js'
 import { summary, scopeIsArea } from '../speciesview.js'
 import BarriPicker from './BarriPicker.vue'
+import LangSwitch from './LangSwitch.vue'
 import PriorityTriangle from './PriorityTriangle.vue'
 import KpiPanel from './KpiPanel.vue'
 import RulesPanel from './RulesPanel.vue'
@@ -208,6 +209,7 @@ const COSTS = [['replace', 'per replaced tree', 'Planting in the existing pit, e
     <Transition :name="dir" mode="out-in">
       <!-- 0 - welcome: centred, big -->
       <section v-if="ui.step === 0" :key="key" class="card hero">
+        <LangSwitch big class="hero-lang" />
         <div class="sprout" aria-hidden="true"><b></b><span></span><i></i><i></i><i></i><i></i></div>
         <h1>Which trees for this street?</h1>
         <p class="lead">Draw the street you are redesigning. I compare the trees you could plant there on summer shade, winter sun
@@ -431,6 +433,7 @@ h1 { font-size: 40px; line-height: 1.1; margin: 10px 0 14px; letter-spacing: -0.
 .pop { font-size: 18px; font-weight: 600; margin: 12px 0 0; animation: pop 0.4s ease both; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: inherit; margin-top: 12px; }
 .hero .row { justify-content: center; }
+.hero-lang { margin-bottom: 18px; }
 button.big { font-size: 17px; padding: 12px 22px; border-radius: 999px; display: inline-flex; gap: 8px; align-items: center; }
 button.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 600; transition: transform 0.15s; }
 button.primary:hover:not(:disabled) { transform: translateY(-1px); }

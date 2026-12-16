@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, watch, ref } from 'vue'
 import { download } from './exporter.js'
+import LangSwitch from './components/LangSwitch.vue'
 import { state, load, scenario, label, layoutEff, runLive, runArea, setAddMode, addedCsv, startDrawing, finishArea,
   cancelDrawing, clearArea, configJson, fillableSpots, spotClass, startEditArea, finishEditArea, cancelEditArea, setAreaAll, fillAreaSpots, panels, ui, MIN_SPACING_M, BALANCED, LIVE, AREA } from './store.js'
 import MapView from './components/MapView.vue'
@@ -79,6 +80,7 @@ watch(
         <button :class="{ on: ui.mode === 'guided' }" :aria-pressed="ui.mode === 'guided'" title="One step at a time (v0.2.0)" @click="ui.mode = 'guided'">Guided</button>
         <button :class="{ on: ui.mode === 'expert' }" :aria-pressed="ui.mode === 'expert'" title="Every setting at once (as v0.1.0)" @click="ui.mode = 'expert'">Expert</button>
       </span>
+      <LangSwitch />
       <span class="seg" role="group" aria-label="Colour theme">
         <button v-for="[t, l] in [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']]" :key="t" :class="{ on: ui.theme === t }"
                 :aria-pressed="ui.theme === t" :title="t === 'auto' ? 'Follow the system setting' : `${l} theme`" @click="ui.theme = t">{{ l }}</button>
