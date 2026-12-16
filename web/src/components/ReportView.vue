@@ -296,10 +296,11 @@ function printReport() {
     img.style.width = src[i].style.width || src[i].clientWidth + 'px'
     c.replaceWith(img)
   })
-  w.document.write(`<!doctype html><html data-theme="light"><head><meta charset="utf-8"><title>Project area report</title>${styles}
+  copy.querySelectorAll('img[loading=lazy]').forEach((im) => im.removeAttribute('loading'))   // lazy photos never loaded in the print window
+  w.document.write(`<!doctype html><html data-theme="light"><head><meta charset="utf-8"><base href="${location.href}"><title>Project area report</title>${styles}
     <style>body{background:#fff;margin:0}*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
     .report{position:static!important;max-width:none!important;padding:24px 28px!important;overflow:visible!important}
-    .noprint{display:none!important}section{break-inside:avoid}@page{size:A4;margin:12mm}</style></head><body>${copy.outerHTML}</body></html>`)
+    .noprint{display:none!important}.prio{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)!important}.prio img{max-width:100%;height:auto}section{break-inside:avoid}@page{size:A4;margin:12mm}</style></head><body>${copy.outerHTML}</body></html>`)
   w.document.close()
   w.onload = () => { w.focus(); w.print() }
 }
